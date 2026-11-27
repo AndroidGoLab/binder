@@ -47,10 +47,13 @@ func (p *ProxyServiceProxy) ResolvePacFile(
 	ctx context.Context,
 	host string,
 	url string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProxyService+"."+MethodIProxyServiceResolvePacFile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProxyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProxyService, MethodIProxyServiceResolvePacFile)
 	_compiledDescs := []string{
@@ -72,16 +75,26 @@ func (p *ProxyServiceProxy) ResolvePacFile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProxyService, MethodIProxyServiceResolvePacFile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProxyService, MethodIProxyServiceResolvePacFile, TransactionIProxyServiceResolvePacFile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProxyService, MethodIProxyServiceResolvePacFile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProxyService+"."+MethodIProxyServiceResolvePacFile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProxyService+"."+MethodIProxyServiceResolvePacFile)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -98,9 +111,13 @@ func (p *ProxyServiceProxy) ResolvePacFile(
 func (p *ProxyServiceProxy) SetPacFile(
 	ctx context.Context,
 	scriptContents string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProxyService+"."+MethodIProxyServiceSetPacFile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProxyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProxyService, MethodIProxyServiceSetPacFile)
 	_compiledDescs := []string{
@@ -118,12 +135,20 @@ func (p *ProxyServiceProxy) SetPacFile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProxyService, MethodIProxyServiceSetPacFile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProxyService, MethodIProxyServiceSetPacFile, TransactionIProxyServiceSetPacFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProxyService, MethodIProxyServiceSetPacFile, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProxyService+"."+MethodIProxyServiceSetPacFile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

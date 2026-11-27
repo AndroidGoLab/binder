@@ -38,7 +38,7 @@ type ITvInput interface {
 	OpenStream(ctx context.Context, deviceId int32, streamId int32) (common.NativeHandle, error)
 	SetCallback(ctx context.Context, callback ITvInputCallback) error
 	SetTvMessageEnabled(ctx context.Context, deviceId int32, streamId int32, type_ TvMessageEventType, enabled bool) error
-	GetTvMessageQueueDesc(ctx context.Context, queue fmq.MQDescriptor, deviceId int32, streamId int32) error
+	GetTvMessageQueueDesc(ctx context.Context, queue *fmq.MQDescriptor, deviceId int32, streamId int32) error
 }
 
 const (
@@ -68,9 +68,13 @@ func (p *TvInputProxy) CloseStream(
 	ctx context.Context,
 	deviceId int32,
 	streamId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputCloseStream, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInput, MethodITvInputCloseStream)
 	_compiledDescs := []string{
@@ -92,16 +96,26 @@ func (p *TvInputProxy) CloseStream(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInput, MethodITvInputCloseStream)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInput, MethodITvInputCloseStream, TransactionITvInputCloseStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInput, MethodITvInputCloseStream, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputCloseStream, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInput+"."+MethodITvInputCloseStream)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -113,10 +127,13 @@ func (p *TvInputProxy) CloseStream(
 func (p *TvInputProxy) GetStreamConfigurations(
 	ctx context.Context,
 	deviceId int32,
-) ([]TvStreamConfig, error) {
-	var _result []TvStreamConfig
+) (_result []TvStreamConfig, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInput, MethodITvInputGetStreamConfigurations)
 	_compiledDescs := []string{
@@ -134,16 +151,26 @@ func (p *TvInputProxy) GetStreamConfigurations(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInput, MethodITvInputGetStreamConfigurations)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInput, MethodITvInputGetStreamConfigurations, TransactionITvInputGetStreamConfigurations)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITvInput, MethodITvInputGetStreamConfigurations, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -179,10 +206,13 @@ func (p *TvInputProxy) OpenStream(
 	ctx context.Context,
 	deviceId int32,
 	streamId int32,
-) (common.NativeHandle, error) {
-	var _result common.NativeHandle
+) (_result common.NativeHandle, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputOpenStream, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInput, MethodITvInputOpenStream)
 	_compiledDescs := []string{
@@ -204,16 +234,26 @@ func (p *TvInputProxy) OpenStream(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInput, MethodITvInputOpenStream)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInput, MethodITvInputOpenStream, TransactionITvInputOpenStream)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITvInput, MethodITvInputOpenStream, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputOpenStream, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInput+"."+MethodITvInputOpenStream)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -235,13 +275,17 @@ func (p *TvInputProxy) OpenStream(
 func (p *TvInputProxy) SetCallback(
 	ctx context.Context,
 	callback ITvInputCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInput, MethodITvInputSetCallback)
 	_compiledDescs := []string{
@@ -263,16 +307,26 @@ func (p *TvInputProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInput, MethodITvInputSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInput, MethodITvInputSetCallback, TransactionITvInputSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInput, MethodITvInputSetCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInput+"."+MethodITvInputSetCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -292,9 +346,13 @@ func (p *TvInputProxy) SetTvMessageEnabled(
 	streamId int32,
 	type_ TvMessageEventType,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputSetTvMessageEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInput, MethodITvInputSetTvMessageEnabled)
 	_compiledDescs := []string{
@@ -324,16 +382,26 @@ func (p *TvInputProxy) SetTvMessageEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInput, MethodITvInputSetTvMessageEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInput, MethodITvInputSetTvMessageEnabled, TransactionITvInputSetTvMessageEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInput, MethodITvInputSetTvMessageEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputSetTvMessageEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInput+"."+MethodITvInputSetTvMessageEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -344,12 +412,19 @@ func (p *TvInputProxy) SetTvMessageEnabled(
 
 func (p *TvInputProxy) GetTvMessageQueueDesc(
 	ctx context.Context,
-	queue fmq.MQDescriptor,
+	queue *fmq.MQDescriptor,
 	deviceId int32,
 	streamId int32,
-) error {
+) (_err error) {
+	if queue == nil {
+		return fmt.Errorf("%s: nil queue destination", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInput, MethodITvInputGetTvMessageQueueDesc)
 	_compiledDescs := []string{
@@ -371,16 +446,26 @@ func (p *TvInputProxy) GetTvMessageQueueDesc(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInput, MethodITvInputGetTvMessageQueueDesc)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInput, MethodITvInputGetTvMessageQueueDesc, TransactionITvInputGetTvMessageQueueDesc)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInput, MethodITvInputGetTvMessageQueueDesc, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -391,7 +476,7 @@ func (p *TvInputProxy) GetTvMessageQueueDesc(
 			return _err
 		}
 		if _nullInd != 0 {
-			if _err = queue.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*queue).UnmarshalParcel(_reply); _err != nil {
 				return _err
 			}
 		}
@@ -551,7 +636,7 @@ func (s *TvInputStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_err = s.Impl.GetTvMessageQueueDesc(ctx, _arg_queue, _arg_deviceId, _arg_streamId)
+		_err = s.Impl.GetTvMessageQueueDesc(ctx, &_arg_queue, _arg_deviceId, _arg_streamId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -577,7 +662,7 @@ type ITvInputServer interface {
 	OpenStream(ctx context.Context, deviceId int32, streamId int32) (common.NativeHandle, error)
 	SetCallback(ctx context.Context, callback ITvInputCallback) error
 	SetTvMessageEnabled(ctx context.Context, deviceId int32, streamId int32, type_ TvMessageEventType, enabled bool) error
-	GetTvMessageQueueDesc(ctx context.Context, queue fmq.MQDescriptor, deviceId int32, streamId int32) error
+	GetTvMessageQueueDesc(ctx context.Context, queue *fmq.MQDescriptor, deviceId int32, streamId int32) error
 }
 
 type tvInputStubWrapper struct {
@@ -631,7 +716,7 @@ func (w *tvInputStubWrapper) SetTvMessageEnabled(
 
 func (w *tvInputStubWrapper) GetTvMessageQueueDesc(
 	ctx context.Context,
-	queue fmq.MQDescriptor,
+	queue *fmq.MQDescriptor,
 	deviceId int32,
 	streamId int32,
 ) error {

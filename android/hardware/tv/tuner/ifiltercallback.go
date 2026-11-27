@@ -46,18 +46,20 @@ var _ IFilterCallback = (*FilterCallbackProxy)(nil)
 func (p *FilterCallbackProxy) OnFilterEvent(
 	ctx context.Context,
 	events []DemuxFilterEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilterCallback+"."+MethodIFilterCallbackOnFilterEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFilterCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFilterCallback, MethodIFilterCallbackOnFilterEvent)
 	_compiledDescs := []string{
 		"[Landroid/hardware/tv/tuner/DemuxFilterEvent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if events == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(events)))
 			for _, _item := range events {
 				_data.WriteInt32(1)
@@ -71,9 +73,7 @@ func (p *FilterCallbackProxy) OnFilterEvent(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if events == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(events)))
 					for _, _item := range events {
 						_data.WriteInt32(1)
@@ -86,21 +86,33 @@ func (p *FilterCallbackProxy) OnFilterEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFilterCallback, MethodIFilterCallbackOnFilterEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilterCallback, MethodIFilterCallbackOnFilterEvent, TransactionIFilterCallbackOnFilterEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFilterCallback, MethodIFilterCallbackOnFilterEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilterCallback+"."+MethodIFilterCallbackOnFilterEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *FilterCallbackProxy) OnFilterStatus(
 	ctx context.Context,
 	status DemuxFilterStatus,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilterCallback+"."+MethodIFilterCallbackOnFilterStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFilterCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFilterCallback, MethodIFilterCallbackOnFilterStatus)
 	_compiledDescs := []string{
@@ -118,12 +130,20 @@ func (p *FilterCallbackProxy) OnFilterStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFilterCallback, MethodIFilterCallbackOnFilterStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilterCallback, MethodIFilterCallbackOnFilterStatus, TransactionIFilterCallbackOnFilterStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFilterCallback, MethodIFilterCallbackOnFilterStatus, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFilterCallback+"."+MethodIFilterCallbackOnFilterStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

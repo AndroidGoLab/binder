@@ -77,13 +77,17 @@ func (p *InputMethodSessionProxy) UpdateExtractedText(
 	ctx context.Context,
 	token int32,
 	text viewInputmethod.ExtractedText,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionUpdateExtractedText, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateExtractedText)
 	_compiledDescs := []string{
@@ -111,12 +115,20 @@ func (p *InputMethodSessionProxy) UpdateExtractedText(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateExtractedText)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateExtractedText, TransactionIInputMethodSessionUpdateExtractedText)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateExtractedText, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionUpdateExtractedText, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -128,9 +140,13 @@ func (p *InputMethodSessionProxy) UpdateSelection(
 	newSelEnd int32,
 	candidatesStart int32,
 	candidatesEnd int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionUpdateSelection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateSelection)
 	_compiledDescs := []string{
@@ -168,21 +184,33 @@ func (p *InputMethodSessionProxy) UpdateSelection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateSelection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateSelection, TransactionIInputMethodSessionUpdateSelection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateSelection, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionUpdateSelection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputMethodSessionProxy) ViewClicked(
 	ctx context.Context,
 	focusChanged bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionViewClicked, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionViewClicked)
 	_compiledDescs := []string{
@@ -200,21 +228,33 @@ func (p *InputMethodSessionProxy) ViewClicked(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionViewClicked)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionViewClicked, TransactionIInputMethodSessionViewClicked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionViewClicked, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionViewClicked, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputMethodSessionProxy) UpdateCursor(
 	ctx context.Context,
 	newCursor graphics.Rect,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionUpdateCursor, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateCursor)
 	_compiledDescs := []string{
@@ -238,34 +278,44 @@ func (p *InputMethodSessionProxy) UpdateCursor(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateCursor)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateCursor, TransactionIInputMethodSessionUpdateCursor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateCursor, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionUpdateCursor, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputMethodSessionProxy) DisplayCompletions(
 	ctx context.Context,
 	completions []viewInputmethod.CompletionInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionDisplayCompletions, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionDisplayCompletions)
 	_compiledDescs := []string{
 		"[Landroid/view/inputmethod/CompletionInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if completions == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(completions)))
 			for _, _item := range completions {
 				_data.WriteInt32(1)
@@ -279,9 +329,7 @@ func (p *InputMethodSessionProxy) DisplayCompletions(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if completions == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(completions)))
 					for _, _item := range completions {
 						_data.WriteInt32(1)
@@ -294,12 +342,20 @@ func (p *InputMethodSessionProxy) DisplayCompletions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionDisplayCompletions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionDisplayCompletions, TransactionIInputMethodSessionDisplayCompletions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionDisplayCompletions, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionDisplayCompletions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -307,9 +363,17 @@ func (p *InputMethodSessionProxy) AppPrivateCommand(
 	ctx context.Context,
 	action string,
 	data os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionAppPrivateCommand, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputMethodSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionAppPrivateCommand)
 	_compiledDescs := []string{
@@ -337,41 +401,65 @@ func (p *InputMethodSessionProxy) AppPrivateCommand(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionAppPrivateCommand)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionAppPrivateCommand, TransactionIInputMethodSessionAppPrivateCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionAppPrivateCommand, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionAppPrivateCommand, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputMethodSessionProxy) FinishSession(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionFinishSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionFinishSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionFinishSession, TransactionIInputMethodSessionFinishSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionFinishSession, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionFinishSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputMethodSessionProxy) UpdateCursorAnchorInfo(
 	ctx context.Context,
 	cursorAnchorInfo viewInputmethod.CursorAnchorInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionUpdateCursorAnchorInfo, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateCursorAnchorInfo)
 	_compiledDescs := []string{
@@ -395,44 +483,76 @@ func (p *InputMethodSessionProxy) UpdateCursorAnchorInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateCursorAnchorInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateCursorAnchorInfo, TransactionIInputMethodSessionUpdateCursorAnchorInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateCursorAnchorInfo, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionUpdateCursorAnchorInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputMethodSessionProxy) RemoveImeSurface(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionRemoveImeSurface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionRemoveImeSurface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionRemoveImeSurface, TransactionIInputMethodSessionRemoveImeSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionRemoveImeSurface, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionRemoveImeSurface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputMethodSessionProxy) FinishInput(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionFinishInput, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionFinishInput)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionFinishInput, TransactionIInputMethodSessionFinishInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionFinishInput, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionFinishInput, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -441,13 +561,17 @@ func (p *InputMethodSessionProxy) InvalidateInput(
 	editorInfo viewInputmethod.EditorInfo,
 	inputConnection IRemoteInputConnection,
 	sessionId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionInvalidateInput, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionInvalidateInput)
 	_compiledDescs := []string{
@@ -483,12 +607,20 @@ func (p *InputMethodSessionProxy) InvalidateInput(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionInvalidateInput)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionInvalidateInput, TransactionIInputMethodSessionInvalidateInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionInvalidateInput, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodSession+"."+MethodIInputMethodSessionInvalidateInput, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

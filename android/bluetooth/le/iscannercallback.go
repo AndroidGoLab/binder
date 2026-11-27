@@ -56,9 +56,13 @@ func (p *ScannerCallbackProxy) OnScannerRegistered(
 	ctx context.Context,
 	status int32,
 	scannerId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScannerRegistered, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIScannerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScannerRegistered)
 	_compiledDescs := []string{
@@ -80,21 +84,33 @@ func (p *ScannerCallbackProxy) OnScannerRegistered(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScannerRegistered)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScannerCallback, MethodIScannerCallbackOnScannerRegistered, TransactionIScannerCallbackOnScannerRegistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScannerCallback, MethodIScannerCallbackOnScannerRegistered, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScannerRegistered, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ScannerCallbackProxy) OnScanResult(
 	ctx context.Context,
 	scanResult ScanResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScanResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIScannerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScanResult)
 	_compiledDescs := []string{
@@ -118,30 +134,40 @@ func (p *ScannerCallbackProxy) OnScanResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScanResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScannerCallback, MethodIScannerCallbackOnScanResult, TransactionIScannerCallbackOnScanResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScannerCallback, MethodIScannerCallbackOnScanResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScanResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ScannerCallbackProxy) OnBatchScanResults(
 	ctx context.Context,
 	batchResults []ScanResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnBatchScanResults, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIScannerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnBatchScanResults)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if batchResults == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(batchResults)))
 			for _, _item := range batchResults {
 				_data.WriteInt32(1)
@@ -155,9 +181,7 @@ func (p *ScannerCallbackProxy) OnBatchScanResults(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if batchResults == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(batchResults)))
 					for _, _item := range batchResults {
 						_data.WriteInt32(1)
@@ -170,12 +194,20 @@ func (p *ScannerCallbackProxy) OnBatchScanResults(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnBatchScanResults)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScannerCallback, MethodIScannerCallbackOnBatchScanResults, TransactionIScannerCallbackOnBatchScanResults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScannerCallback, MethodIScannerCallbackOnBatchScanResults, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnBatchScanResults, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -183,9 +215,13 @@ func (p *ScannerCallbackProxy) OnFoundOrLost(
 	ctx context.Context,
 	onFound bool,
 	scanResult ScanResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnFoundOrLost, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIScannerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnFoundOrLost)
 	_compiledDescs := []string{
@@ -213,21 +249,33 @@ func (p *ScannerCallbackProxy) OnFoundOrLost(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnFoundOrLost)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScannerCallback, MethodIScannerCallbackOnFoundOrLost, TransactionIScannerCallbackOnFoundOrLost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScannerCallback, MethodIScannerCallbackOnFoundOrLost, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnFoundOrLost, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ScannerCallbackProxy) OnScanManagerErrorCallback(
 	ctx context.Context,
 	errorCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScanManagerErrorCallback, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIScannerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScanManagerErrorCallback)
 	_compiledDescs := []string{
@@ -245,12 +293,20 @@ func (p *ScannerCallbackProxy) OnScanManagerErrorCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScanManagerErrorCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScannerCallback, MethodIScannerCallbackOnScanManagerErrorCallback, TransactionIScannerCallbackOnScanManagerErrorCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScannerCallback, MethodIScannerCallbackOnScanManagerErrorCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScanManagerErrorCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

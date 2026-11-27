@@ -21,7 +21,7 @@ const (
 
 type IFencedExecutionCallback interface {
 	AsBinder() binder.IBinder
-	GetExecutionInfo(ctx context.Context, timingLaunched Timing, timingFenced Timing) (ErrorStatus, error)
+	GetExecutionInfo(ctx context.Context, timingLaunched *Timing, timingFenced *Timing) (ErrorStatus, error)
 }
 
 type FencedExecutionCallbackProxy struct {
@@ -42,24 +42,43 @@ var _ IFencedExecutionCallback = (*FencedExecutionCallbackProxy)(nil)
 
 func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 	ctx context.Context,
-	timingLaunched Timing,
-	timingFenced Timing,
-) (ErrorStatus, error) {
-	var _result ErrorStatus
+	timingLaunched *Timing,
+	timingFenced *Timing,
+) (_result ErrorStatus, _err error) {
+	if timingLaunched == nil {
+		return _result, fmt.Errorf("%s: nil timingLaunched destination", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo)
+	}
+	if timingFenced == nil {
+		return _result, fmt.Errorf("%s: nil timingFenced destination", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFencedExecutionCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFencedExecutionCallback, MethodIFencedExecutionCallbackGetExecutionInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFencedExecutionCallback, MethodIFencedExecutionCallbackGetExecutionInfo, TransactionIFencedExecutionCallbackGetExecutionInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFencedExecutionCallback, MethodIFencedExecutionCallbackGetExecutionInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -76,7 +95,7 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = timingLaunched.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*timingLaunched).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -87,7 +106,7 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = timingFenced.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*timingFenced).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -122,7 +141,7 @@ func (s *FencedExecutionCallbackStub) OnTransaction(
 	case TransactionIFencedExecutionCallbackGetExecutionInfo:
 		var _arg_timingLaunched Timing
 		var _arg_timingFenced Timing
-		_result, _err := s.Impl.GetExecutionInfo(ctx, _arg_timingLaunched, _arg_timingFenced)
+		_result, _err := s.Impl.GetExecutionInfo(ctx, &_arg_timingLaunched, &_arg_timingFenced)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -148,7 +167,7 @@ func (s *FencedExecutionCallbackStub) OnTransaction(
 // provide to NewFencedExecutionCallbackStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IFencedExecutionCallbackServer interface {
-	GetExecutionInfo(ctx context.Context, timingLaunched Timing, timingFenced Timing) (ErrorStatus, error)
+	GetExecutionInfo(ctx context.Context, timingLaunched *Timing, timingFenced *Timing) (ErrorStatus, error)
 }
 
 type fencedExecutionCallbackStubWrapper struct {
@@ -162,8 +181,8 @@ func (w *fencedExecutionCallbackStubWrapper) AsBinder() binder.IBinder {
 
 func (w *fencedExecutionCallbackStubWrapper) GetExecutionInfo(
 	ctx context.Context,
-	timingLaunched Timing,
-	timingFenced Timing,
+	timingLaunched *Timing,
+	timingFenced *Timing,
 ) (ErrorStatus, error) {
 	return w.impl.GetExecutionInfo(ctx, timingLaunched, timingFenced)
 }

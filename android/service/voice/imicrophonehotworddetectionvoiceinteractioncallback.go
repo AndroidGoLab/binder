@@ -52,9 +52,13 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnDetected(
 	hotwordDetectedResult HotwordDetectedResult,
 	audioFormat media.AudioFormat,
 	audioStream int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback+"."+MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnDetected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback, MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnDetected)
 	_compiledDescs := []string{
@@ -92,21 +96,33 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnDetected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback, MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnDetected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback, MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnDetected, TransactionIMicrophoneHotwordDetectionVoiceInteractionCallbackOnDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback, MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnDetected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback+"."+MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnDetected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnHotwordDetectionServiceFailure(
 	ctx context.Context,
 	hotwordDetectionServiceFailure HotwordDetectionServiceFailure,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback+"."+MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnHotwordDetectionServiceFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback, MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnHotwordDetectionServiceFailure)
 	_compiledDescs := []string{
@@ -130,21 +146,33 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnHotwordDetec
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback, MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnHotwordDetectionServiceFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback, MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnHotwordDetectionServiceFailure, TransactionIMicrophoneHotwordDetectionVoiceInteractionCallbackOnHotwordDetectionServiceFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback, MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnHotwordDetectionServiceFailure, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback+"."+MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnHotwordDetectionServiceFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnRejected(
 	ctx context.Context,
 	hotwordRejectedResult HotwordRejectedResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback+"."+MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnRejected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback, MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnRejected)
 	_compiledDescs := []string{
@@ -168,12 +196,20 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnRejected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback, MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnRejected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback, MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnRejected, TransactionIMicrophoneHotwordDetectionVoiceInteractionCallbackOnRejected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback, MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnRejected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback+"."+MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnRejected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -50,33 +50,57 @@ var _ ICallRedirectionAdapter = (*CallRedirectionAdapterProxy)(nil)
 
 func (p *CallRedirectionAdapterProxy) CancelCall(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterCancelCall, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICallRedirectionAdapter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterCancelCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterCancelCall, TransactionICallRedirectionAdapterCancelCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterCancelCall, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterCancelCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *CallRedirectionAdapterProxy) PlaceCallUnmodified(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterPlaceCallUnmodified, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICallRedirectionAdapter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterPlaceCallUnmodified)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterPlaceCallUnmodified, TransactionICallRedirectionAdapterPlaceCallUnmodified)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterPlaceCallUnmodified, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterPlaceCallUnmodified, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -85,9 +109,13 @@ func (p *CallRedirectionAdapterProxy) RedirectCall(
 	handle net.Uri,
 	targetPhoneAccount androidTelecom.PhoneAccountHandle,
 	confirmFirst bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterRedirectCall, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICallRedirectionAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterRedirectCall)
 	_compiledDescs := []string{
@@ -125,12 +153,20 @@ func (p *CallRedirectionAdapterProxy) RedirectCall(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterRedirectCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterRedirectCall, TransactionICallRedirectionAdapterRedirectCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterRedirectCall, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterRedirectCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

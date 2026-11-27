@@ -46,13 +46,17 @@ var _ IImsMultiEndpoint = (*ImsMultiEndpointProxy)(nil)
 func (p *ImsMultiEndpointProxy) SetListener(
 	ctx context.Context,
 	listener IImsExternalCallStateListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMultiEndpoint+"."+MethodIImsMultiEndpointSetListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMultiEndpoint)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMultiEndpoint, MethodIImsMultiEndpointSetListener)
 	_compiledDescs := []string{
@@ -74,16 +78,26 @@ func (p *ImsMultiEndpointProxy) SetListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMultiEndpoint, MethodIImsMultiEndpointSetListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMultiEndpoint, MethodIImsMultiEndpointSetListener, TransactionIImsMultiEndpointSetListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMultiEndpoint, MethodIImsMultiEndpointSetListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMultiEndpoint+"."+MethodIImsMultiEndpointSetListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMultiEndpoint+"."+MethodIImsMultiEndpointSetListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -99,21 +113,35 @@ func (p *ImsMultiEndpointProxy) SetListener(
 
 func (p *ImsMultiEndpointProxy) RequestImsExternalCallStateInfo(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMultiEndpoint+"."+MethodIImsMultiEndpointRequestImsExternalCallStateInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsMultiEndpoint)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMultiEndpoint, MethodIImsMultiEndpointRequestImsExternalCallStateInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMultiEndpoint, MethodIImsMultiEndpointRequestImsExternalCallStateInfo, TransactionIImsMultiEndpointRequestImsExternalCallStateInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMultiEndpoint, MethodIImsMultiEndpointRequestImsExternalCallStateInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMultiEndpoint+"."+MethodIImsMultiEndpointRequestImsExternalCallStateInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMultiEndpoint+"."+MethodIImsMultiEndpointRequestImsExternalCallStateInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

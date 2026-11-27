@@ -112,7 +112,7 @@ const (
 
 type IUsbManager interface {
 	AsBinder() binder.IBinder
-	GetDeviceList(ctx context.Context, devices os.Bundle) error
+	GetDeviceList(ctx context.Context, devices *os.Bundle) error
 	OpenDevice(ctx context.Context, deviceName string, packageName string) (int32, error)
 	GetCurrentAccessory(ctx context.Context) (UsbAccessory, error)
 	OpenAccessory(ctx context.Context, accessory UsbAccessory) (int32, error)
@@ -177,22 +177,48 @@ var _ IUsbManager = (*UsbManagerProxy)(nil)
 
 func (p *UsbManagerProxy) GetDeviceList(
 	ctx context.Context,
-	devices os.Bundle,
-) error {
+	devices *os.Bundle,
+) (_err error) {
+	if devices == nil {
+		return fmt.Errorf("%s: nil devices destination", DescriptorIUsbManager+"."+MethodIUsbManagerGetDeviceList)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetDeviceList, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetDeviceList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetDeviceList, TransactionIUsbManagerGetDeviceList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetDeviceList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetDeviceList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerGetDeviceList)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -203,7 +229,7 @@ func (p *UsbManagerProxy) GetDeviceList(
 			return _err
 		}
 		if _nullInd != 0 {
-			if _err = devices.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*devices).UnmarshalParcel(_reply); _err != nil {
 				return _err
 			}
 		}
@@ -216,10 +242,13 @@ func (p *UsbManagerProxy) OpenDevice(
 	ctx context.Context,
 	deviceName string,
 	packageName string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerOpenDevice, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerOpenDevice)
 	_compiledDescs := []string{
@@ -241,16 +270,26 @@ func (p *UsbManagerProxy) OpenDevice(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerOpenDevice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerOpenDevice, TransactionIUsbManagerOpenDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerOpenDevice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerOpenDevice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerOpenDevice)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -266,26 +305,39 @@ func (p *UsbManagerProxy) OpenDevice(
 
 func (p *UsbManagerProxy) GetCurrentAccessory(
 	ctx context.Context,
-) (UsbAccessory, error) {
-	var _result UsbAccessory
+) (_result UsbAccessory, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentAccessory, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetCurrentAccessory)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetCurrentAccessory, TransactionIUsbManagerGetCurrentAccessory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetCurrentAccessory, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentAccessory, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentAccessory)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -312,14 +364,17 @@ func (p *UsbManagerProxy) GetCurrentAccessory(
 func (p *UsbManagerProxy) OpenAccessory(
 	ctx context.Context,
 	accessory UsbAccessory,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerOpenAccessory, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerOpenAccessory)
 	_compiledDescs := []string{
@@ -343,16 +398,26 @@ func (p *UsbManagerProxy) OpenAccessory(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerOpenAccessory)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerOpenAccessory, TransactionIUsbManagerOpenAccessory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerOpenAccessory, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerOpenAccessory, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerOpenAccessory)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -375,14 +440,18 @@ func (p *UsbManagerProxy) SetDevicePackage(
 	ctx context.Context,
 	device UsbDevice,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetDevicePackage, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetDevicePackage)
 	_compiledDescs := []string{
@@ -414,16 +483,26 @@ func (p *UsbManagerProxy) SetDevicePackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetDevicePackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetDevicePackage, TransactionIUsbManagerSetDevicePackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetDevicePackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetDevicePackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerSetDevicePackage)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -441,14 +520,18 @@ func (p *UsbManagerProxy) SetAccessoryPackage(
 	ctx context.Context,
 	accessory UsbAccessory,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetAccessoryPackage, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPackage)
 	_compiledDescs := []string{
@@ -480,16 +563,26 @@ func (p *UsbManagerProxy) SetAccessoryPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPackage, TransactionIUsbManagerSetAccessoryPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetAccessoryPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerSetAccessoryPackage)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -508,13 +601,17 @@ func (p *UsbManagerProxy) AddDevicePackagesToPreferenceDenied(
 	device UsbDevice,
 	packageNames []string,
 	user os.UserHandle,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerAddDevicePackagesToPreferenceDenied, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerAddDevicePackagesToPreferenceDenied)
 	_compiledDescs := []string{
@@ -527,9 +624,7 @@ func (p *UsbManagerProxy) AddDevicePackagesToPreferenceDenied(
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -549,9 +644,7 @@ func (p *UsbManagerProxy) AddDevicePackagesToPreferenceDenied(
 					return _err
 				}
 			case 1:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -566,16 +659,26 @@ func (p *UsbManagerProxy) AddDevicePackagesToPreferenceDenied(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerAddDevicePackagesToPreferenceDenied)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerAddDevicePackagesToPreferenceDenied, TransactionIUsbManagerAddDevicePackagesToPreferenceDenied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerAddDevicePackagesToPreferenceDenied, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerAddDevicePackagesToPreferenceDenied, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerAddDevicePackagesToPreferenceDenied)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -594,13 +697,17 @@ func (p *UsbManagerProxy) AddAccessoryPackagesToPreferenceDenied(
 	accessory UsbAccessory,
 	packageNames []string,
 	user os.UserHandle,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied)
 	_compiledDescs := []string{
@@ -613,9 +720,7 @@ func (p *UsbManagerProxy) AddAccessoryPackagesToPreferenceDenied(
 		if _err := accessory.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -635,9 +740,7 @@ func (p *UsbManagerProxy) AddAccessoryPackagesToPreferenceDenied(
 					return _err
 				}
 			case 1:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -652,16 +755,26 @@ func (p *UsbManagerProxy) AddAccessoryPackagesToPreferenceDenied(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied, TransactionIUsbManagerAddAccessoryPackagesToPreferenceDenied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -680,13 +793,17 @@ func (p *UsbManagerProxy) RemoveDevicePackagesFromPreferenceDenied(
 	device UsbDevice,
 	packageNames []string,
 	user os.UserHandle,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied)
 	_compiledDescs := []string{
@@ -699,9 +816,7 @@ func (p *UsbManagerProxy) RemoveDevicePackagesFromPreferenceDenied(
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -721,9 +836,7 @@ func (p *UsbManagerProxy) RemoveDevicePackagesFromPreferenceDenied(
 					return _err
 				}
 			case 1:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -738,16 +851,26 @@ func (p *UsbManagerProxy) RemoveDevicePackagesFromPreferenceDenied(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied, TransactionIUsbManagerRemoveDevicePackagesFromPreferenceDenied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -766,13 +889,17 @@ func (p *UsbManagerProxy) RemoveAccessoryPackagesFromPreferenceDenied(
 	device UsbAccessory,
 	packageNames []string,
 	user os.UserHandle,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied)
 	_compiledDescs := []string{
@@ -785,9 +912,7 @@ func (p *UsbManagerProxy) RemoveAccessoryPackagesFromPreferenceDenied(
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -807,9 +932,7 @@ func (p *UsbManagerProxy) RemoveAccessoryPackagesFromPreferenceDenied(
 					return _err
 				}
 			case 1:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -824,16 +947,26 @@ func (p *UsbManagerProxy) RemoveAccessoryPackagesFromPreferenceDenied(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied, TransactionIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -853,13 +986,17 @@ func (p *UsbManagerProxy) SetDevicePersistentPermission(
 	uid int32,
 	user os.UserHandle,
 	shouldBeGranted bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetDevicePersistentPermission, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetDevicePersistentPermission)
 	_compiledDescs := []string{
@@ -901,16 +1038,26 @@ func (p *UsbManagerProxy) SetDevicePersistentPermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetDevicePersistentPermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetDevicePersistentPermission, TransactionIUsbManagerSetDevicePersistentPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetDevicePersistentPermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetDevicePersistentPermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerSetDevicePersistentPermission)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -930,13 +1077,17 @@ func (p *UsbManagerProxy) SetAccessoryPersistentPermission(
 	uid int32,
 	user os.UserHandle,
 	shouldBeGranted bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetAccessoryPersistentPermission, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPersistentPermission)
 	_compiledDescs := []string{
@@ -978,16 +1129,26 @@ func (p *UsbManagerProxy) SetAccessoryPersistentPermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPersistentPermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPersistentPermission, TransactionIUsbManagerSetAccessoryPersistentPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPersistentPermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetAccessoryPersistentPermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerSetAccessoryPersistentPermission)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1005,14 +1166,17 @@ func (p *UsbManagerProxy) HasDevicePermission(
 	ctx context.Context,
 	device UsbDevice,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerHasDevicePermission, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerHasDevicePermission)
 	_compiledDescs := []string{
@@ -1040,16 +1204,26 @@ func (p *UsbManagerProxy) HasDevicePermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerHasDevicePermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerHasDevicePermission, TransactionIUsbManagerHasDevicePermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerHasDevicePermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerHasDevicePermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerHasDevicePermission)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1074,14 +1248,17 @@ func (p *UsbManagerProxy) HasDevicePermissionWithIdentity(
 	packageName string,
 	pid int32,
 	uid int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerHasDevicePermissionWithIdentity, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerHasDevicePermissionWithIdentity)
 	_compiledDescs := []string{
@@ -1117,16 +1294,26 @@ func (p *UsbManagerProxy) HasDevicePermissionWithIdentity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerHasDevicePermissionWithIdentity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerHasDevicePermissionWithIdentity, TransactionIUsbManagerHasDevicePermissionWithIdentity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerHasDevicePermissionWithIdentity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerHasDevicePermissionWithIdentity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerHasDevicePermissionWithIdentity)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1148,14 +1335,17 @@ func (p *UsbManagerProxy) HasDevicePermissionWithIdentity(
 func (p *UsbManagerProxy) HasAccessoryPermission(
 	ctx context.Context,
 	accessory UsbAccessory,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerHasAccessoryPermission, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermission)
 	_compiledDescs := []string{
@@ -1179,16 +1369,26 @@ func (p *UsbManagerProxy) HasAccessoryPermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermission, TransactionIUsbManagerHasAccessoryPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerHasAccessoryPermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerHasAccessoryPermission)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1212,14 +1412,17 @@ func (p *UsbManagerProxy) HasAccessoryPermissionWithIdentity(
 	accessory UsbAccessory,
 	pid int32,
 	uid int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerHasAccessoryPermissionWithIdentity, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermissionWithIdentity)
 	_compiledDescs := []string{
@@ -1251,16 +1454,26 @@ func (p *UsbManagerProxy) HasAccessoryPermissionWithIdentity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermissionWithIdentity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermissionWithIdentity, TransactionIUsbManagerHasAccessoryPermissionWithIdentity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermissionWithIdentity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerHasAccessoryPermissionWithIdentity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerHasAccessoryPermissionWithIdentity)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1284,13 +1497,17 @@ func (p *UsbManagerProxy) RequestDevicePermission(
 	device UsbDevice,
 	packageName string,
 	pi app.PendingIntent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerRequestDevicePermission, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerRequestDevicePermission)
 	_compiledDescs := []string{
@@ -1328,16 +1545,26 @@ func (p *UsbManagerProxy) RequestDevicePermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerRequestDevicePermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerRequestDevicePermission, TransactionIUsbManagerRequestDevicePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerRequestDevicePermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerRequestDevicePermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerRequestDevicePermission)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1356,13 +1583,17 @@ func (p *UsbManagerProxy) RequestAccessoryPermission(
 	accessory UsbAccessory,
 	packageName string,
 	pi app.PendingIntent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerRequestAccessoryPermission, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerRequestAccessoryPermission)
 	_compiledDescs := []string{
@@ -1400,16 +1631,26 @@ func (p *UsbManagerProxy) RequestAccessoryPermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerRequestAccessoryPermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerRequestAccessoryPermission, TransactionIUsbManagerRequestAccessoryPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerRequestAccessoryPermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerRequestAccessoryPermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerRequestAccessoryPermission)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1427,13 +1668,17 @@ func (p *UsbManagerProxy) GrantDevicePermission(
 	ctx context.Context,
 	device UsbDevice,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGrantDevicePermission, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerGrantDevicePermission)
 	_compiledDescs := []string{
@@ -1461,16 +1706,26 @@ func (p *UsbManagerProxy) GrantDevicePermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGrantDevicePermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGrantDevicePermission, TransactionIUsbManagerGrantDevicePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGrantDevicePermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGrantDevicePermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerGrantDevicePermission)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1488,13 +1743,17 @@ func (p *UsbManagerProxy) GrantAccessoryPermission(
 	ctx context.Context,
 	accessory UsbAccessory,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGrantAccessoryPermission, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerGrantAccessoryPermission)
 	_compiledDescs := []string{
@@ -1522,16 +1781,26 @@ func (p *UsbManagerProxy) GrantAccessoryPermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGrantAccessoryPermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGrantAccessoryPermission, TransactionIUsbManagerGrantAccessoryPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGrantAccessoryPermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGrantAccessoryPermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerGrantAccessoryPermission)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1548,11 +1817,14 @@ func (p *UsbManagerProxy) GrantAccessoryPermission(
 func (p *UsbManagerProxy) HasDefaults(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerHasDefaults, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerHasDefaults)
 	_compiledDescs := []string{
@@ -1574,16 +1846,26 @@ func (p *UsbManagerProxy) HasDefaults(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerHasDefaults)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerHasDefaults, TransactionIUsbManagerHasDefaults)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerHasDefaults, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerHasDefaults, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerHasDefaults)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1600,10 +1882,14 @@ func (p *UsbManagerProxy) HasDefaults(
 func (p *UsbManagerProxy) ClearDefaults(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerClearDefaults, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerClearDefaults)
 	_compiledDescs := []string{
@@ -1625,16 +1911,26 @@ func (p *UsbManagerProxy) ClearDefaults(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerClearDefaults)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerClearDefaults, TransactionIUsbManagerClearDefaults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerClearDefaults, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerClearDefaults, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerClearDefaults)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1646,10 +1942,13 @@ func (p *UsbManagerProxy) ClearDefaults(
 func (p *UsbManagerProxy) IsFunctionEnabled(
 	ctx context.Context,
 	function string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerIsFunctionEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerIsFunctionEnabled)
 	_compiledDescs := []string{
@@ -1667,16 +1966,26 @@ func (p *UsbManagerProxy) IsFunctionEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerIsFunctionEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerIsFunctionEnabled, TransactionIUsbManagerIsFunctionEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerIsFunctionEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerIsFunctionEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerIsFunctionEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1694,9 +2003,13 @@ func (p *UsbManagerProxy) SetCurrentFunctions(
 	ctx context.Context,
 	functions int64,
 	operationId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetCurrentFunctions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunctions)
 	_compiledDescs := []string{
@@ -1718,16 +2031,26 @@ func (p *UsbManagerProxy) SetCurrentFunctions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunctions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunctions, TransactionIUsbManagerSetCurrentFunctions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunctions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetCurrentFunctions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerSetCurrentFunctions)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1741,9 +2064,13 @@ func (p *UsbManagerProxy) SetCurrentFunction(
 	function string,
 	usbDataUnlocked bool,
 	operationId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetCurrentFunction, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunction)
 	_compiledDescs := []string{
@@ -1769,16 +2096,26 @@ func (p *UsbManagerProxy) SetCurrentFunction(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunction)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunction, TransactionIUsbManagerSetCurrentFunction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunction, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetCurrentFunction, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerSetCurrentFunction)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1789,22 +2126,35 @@ func (p *UsbManagerProxy) SetCurrentFunction(
 
 func (p *UsbManagerProxy) GetCurrentFunctions(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentFunctions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetCurrentFunctions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetCurrentFunctions, TransactionIUsbManagerGetCurrentFunctions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetCurrentFunctions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentFunctions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentFunctions)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1820,22 +2170,35 @@ func (p *UsbManagerProxy) GetCurrentFunctions(
 
 func (p *UsbManagerProxy) GetCurrentUsbSpeed(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentUsbSpeed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetCurrentUsbSpeed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetCurrentUsbSpeed, TransactionIUsbManagerGetCurrentUsbSpeed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetCurrentUsbSpeed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentUsbSpeed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentUsbSpeed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1851,22 +2214,35 @@ func (p *UsbManagerProxy) GetCurrentUsbSpeed(
 
 func (p *UsbManagerProxy) GetGadgetHalVersion(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetGadgetHalVersion, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetGadgetHalVersion)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetGadgetHalVersion, TransactionIUsbManagerGetGadgetHalVersion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetGadgetHalVersion, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetGadgetHalVersion, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerGetGadgetHalVersion)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1883,9 +2259,13 @@ func (p *UsbManagerProxy) GetGadgetHalVersion(
 func (p *UsbManagerProxy) SetScreenUnlockedFunctions(
 	ctx context.Context,
 	functions int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetScreenUnlockedFunctions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetScreenUnlockedFunctions)
 	_compiledDescs := []string{
@@ -1903,16 +2283,26 @@ func (p *UsbManagerProxy) SetScreenUnlockedFunctions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetScreenUnlockedFunctions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetScreenUnlockedFunctions, TransactionIUsbManagerSetScreenUnlockedFunctions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetScreenUnlockedFunctions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetScreenUnlockedFunctions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerSetScreenUnlockedFunctions)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1923,22 +2313,35 @@ func (p *UsbManagerProxy) SetScreenUnlockedFunctions(
 
 func (p *UsbManagerProxy) GetScreenUnlockedFunctions(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetScreenUnlockedFunctions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetScreenUnlockedFunctions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetScreenUnlockedFunctions, TransactionIUsbManagerGetScreenUnlockedFunctions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetScreenUnlockedFunctions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetScreenUnlockedFunctions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerGetScreenUnlockedFunctions)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1954,21 +2357,35 @@ func (p *UsbManagerProxy) GetScreenUnlockedFunctions(
 
 func (p *UsbManagerProxy) ResetUsbGadget(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerResetUsbGadget, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerResetUsbGadget)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerResetUsbGadget, TransactionIUsbManagerResetUsbGadget)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerResetUsbGadget, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerResetUsbGadget, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerResetUsbGadget)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1982,13 +2399,17 @@ func (p *UsbManagerProxy) ResetUsbPort(
 	portId string,
 	operationId int32,
 	callback IUsbOperationInternal,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerResetUsbPort, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerResetUsbPort)
 	_compiledDescs := []string{
@@ -2018,16 +2439,26 @@ func (p *UsbManagerProxy) ResetUsbPort(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerResetUsbPort)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerResetUsbPort, TransactionIUsbManagerResetUsbPort)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerResetUsbPort, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerResetUsbPort, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerResetUsbPort)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2047,14 +2478,17 @@ func (p *UsbManagerProxy) EnableUsbData(
 	enable bool,
 	operationId int32,
 	callback IUsbOperationInternal,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerEnableUsbData, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerEnableUsbData)
 	_compiledDescs := []string{
@@ -2088,16 +2522,26 @@ func (p *UsbManagerProxy) EnableUsbData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerEnableUsbData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerEnableUsbData, TransactionIUsbManagerEnableUsbData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerEnableUsbData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerEnableUsbData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerEnableUsbData)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2121,13 +2565,17 @@ func (p *UsbManagerProxy) EnableUsbDataWhileDocked(
 	portId string,
 	operationId int32,
 	callback IUsbOperationInternal,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerEnableUsbDataWhileDocked, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerEnableUsbDataWhileDocked)
 	_compiledDescs := []string{
@@ -2157,16 +2605,26 @@ func (p *UsbManagerProxy) EnableUsbDataWhileDocked(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerEnableUsbDataWhileDocked)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerEnableUsbDataWhileDocked, TransactionIUsbManagerEnableUsbDataWhileDocked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerEnableUsbDataWhileDocked, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerEnableUsbDataWhileDocked, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerEnableUsbDataWhileDocked)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2182,22 +2640,35 @@ func (p *UsbManagerProxy) EnableUsbDataWhileDocked(
 
 func (p *UsbManagerProxy) GetUsbHalVersion(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetUsbHalVersion, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetUsbHalVersion)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetUsbHalVersion, TransactionIUsbManagerGetUsbHalVersion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetUsbHalVersion, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetUsbHalVersion, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerGetUsbHalVersion)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2214,10 +2685,13 @@ func (p *UsbManagerProxy) GetUsbHalVersion(
 func (p *UsbManagerProxy) GetControlFd(
 	ctx context.Context,
 	function int64,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetControlFd, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerGetControlFd)
 	_compiledDescs := []string{
@@ -2235,16 +2709,26 @@ func (p *UsbManagerProxy) GetControlFd(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetControlFd)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetControlFd, TransactionIUsbManagerGetControlFd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetControlFd, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetControlFd, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerGetControlFd)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2260,22 +2744,35 @@ func (p *UsbManagerProxy) GetControlFd(
 
 func (p *UsbManagerProxy) GetPorts(
 	ctx context.Context,
-) ([]ParcelableUsbPort, error) {
-	var _result []ParcelableUsbPort
+) (_result []ParcelableUsbPort, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetPorts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetPorts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetPorts, TransactionIUsbManagerGetPorts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetPorts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetPorts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerGetPorts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2310,10 +2807,13 @@ func (p *UsbManagerProxy) GetPorts(
 func (p *UsbManagerProxy) GetPortStatus(
 	ctx context.Context,
 	portId string,
-) (UsbPortStatus, error) {
-	var _result UsbPortStatus
+) (_result UsbPortStatus, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetPortStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerGetPortStatus)
 	_compiledDescs := []string{
@@ -2331,16 +2831,26 @@ func (p *UsbManagerProxy) GetPortStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetPortStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetPortStatus, TransactionIUsbManagerGetPortStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetPortStatus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetPortStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerGetPortStatus)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2362,10 +2872,13 @@ func (p *UsbManagerProxy) GetPortStatus(
 func (p *UsbManagerProxy) IsModeChangeSupported(
 	ctx context.Context,
 	portId string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerIsModeChangeSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerIsModeChangeSupported)
 	_compiledDescs := []string{
@@ -2383,16 +2896,26 @@ func (p *UsbManagerProxy) IsModeChangeSupported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerIsModeChangeSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerIsModeChangeSupported, TransactionIUsbManagerIsModeChangeSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerIsModeChangeSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerIsModeChangeSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerIsModeChangeSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2411,9 +2934,13 @@ func (p *UsbManagerProxy) SetPortRoles(
 	portId string,
 	powerRole int32,
 	dataRole int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetPortRoles, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetPortRoles)
 	_compiledDescs := []string{
@@ -2439,16 +2966,26 @@ func (p *UsbManagerProxy) SetPortRoles(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetPortRoles)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetPortRoles, TransactionIUsbManagerSetPortRoles)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetPortRoles, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetPortRoles, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerSetPortRoles)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2463,13 +3000,17 @@ func (p *UsbManagerProxy) EnableLimitPowerTransfer(
 	limit bool,
 	operationId int32,
 	callback IUsbOperationInternal,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerEnableLimitPowerTransfer, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerEnableLimitPowerTransfer)
 	_compiledDescs := []string{
@@ -2503,16 +3044,26 @@ func (p *UsbManagerProxy) EnableLimitPowerTransfer(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerEnableLimitPowerTransfer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerEnableLimitPowerTransfer, TransactionIUsbManagerEnableLimitPowerTransfer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerEnableLimitPowerTransfer, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerEnableLimitPowerTransfer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerEnableLimitPowerTransfer)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2530,9 +3081,13 @@ func (p *UsbManagerProxy) EnableContaminantDetection(
 	ctx context.Context,
 	portId string,
 	enable bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerEnableContaminantDetection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerEnableContaminantDetection)
 	_compiledDescs := []string{
@@ -2554,16 +3109,26 @@ func (p *UsbManagerProxy) EnableContaminantDetection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerEnableContaminantDetection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerEnableContaminantDetection, TransactionIUsbManagerEnableContaminantDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerEnableContaminantDetection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerEnableContaminantDetection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerEnableContaminantDetection)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2575,9 +3140,13 @@ func (p *UsbManagerProxy) EnableContaminantDetection(
 func (p *UsbManagerProxy) SetUsbDeviceConnectionHandler(
 	ctx context.Context,
 	usbDeviceConnectionHandler content.ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetUsbDeviceConnectionHandler, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetUsbDeviceConnectionHandler)
 	_compiledDescs := []string{
@@ -2601,16 +3170,26 @@ func (p *UsbManagerProxy) SetUsbDeviceConnectionHandler(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetUsbDeviceConnectionHandler)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetUsbDeviceConnectionHandler, TransactionIUsbManagerSetUsbDeviceConnectionHandler)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetUsbDeviceConnectionHandler, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetUsbDeviceConnectionHandler, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerSetUsbDeviceConnectionHandler)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2622,14 +3201,17 @@ func (p *UsbManagerProxy) SetUsbDeviceConnectionHandler(
 func (p *UsbManagerProxy) RegisterForDisplayPortEvents(
 	ctx context.Context,
 	listener IDisplayPortAltModeInfoListener,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerRegisterForDisplayPortEvents, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerRegisterForDisplayPortEvents)
 	_compiledDescs := []string{
@@ -2651,16 +3233,26 @@ func (p *UsbManagerProxy) RegisterForDisplayPortEvents(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerRegisterForDisplayPortEvents)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerRegisterForDisplayPortEvents, TransactionIUsbManagerRegisterForDisplayPortEvents)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerRegisterForDisplayPortEvents, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerRegisterForDisplayPortEvents, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerRegisterForDisplayPortEvents)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2682,13 +3274,17 @@ func (p *UsbManagerProxy) RegisterForDisplayPortEvents(
 func (p *UsbManagerProxy) UnregisterForDisplayPortEvents(
 	ctx context.Context,
 	listener IDisplayPortAltModeInfoListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerUnregisterForDisplayPortEvents, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerUnregisterForDisplayPortEvents)
 	_compiledDescs := []string{
@@ -2710,16 +3306,26 @@ func (p *UsbManagerProxy) UnregisterForDisplayPortEvents(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerUnregisterForDisplayPortEvents)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerUnregisterForDisplayPortEvents, TransactionIUsbManagerUnregisterForDisplayPortEvents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerUnregisterForDisplayPortEvents, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerUnregisterForDisplayPortEvents, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerUnregisterForDisplayPortEvents)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2758,10 +3364,20 @@ func (s *UsbManagerStub) OnTransaction(
 	switch code {
 	case TransactionIUsbManagerGetDeviceList:
 		var _arg_devices os.Bundle
-		_err := s.Impl.GetDeviceList(ctx, _arg_devices)
+		_err := s.Impl.GetDeviceList(ctx, &_arg_devices)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -2769,6 +3385,7 @@ func (s *UsbManagerStub) OnTransaction(
 		if _err := _arg_devices.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerOpenDevice:
 		_arg_deviceName, _err := _data.ReadString16()
@@ -4115,7 +4732,7 @@ func (s *UsbManagerStub) OnTransaction(
 // provide to NewUsbManagerStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IUsbManagerServer interface {
-	GetDeviceList(ctx context.Context, devices os.Bundle) error
+	GetDeviceList(ctx context.Context, devices *os.Bundle) error
 	OpenDevice(ctx context.Context, deviceName string, packageName string) (int32, error)
 	GetCurrentAccessory(ctx context.Context) (UsbAccessory, error)
 	OpenAccessory(ctx context.Context, accessory UsbAccessory) (int32, error)
@@ -4173,7 +4790,7 @@ func (w *usbManagerStubWrapper) AsBinder() binder.IBinder {
 
 func (w *usbManagerStubWrapper) GetDeviceList(
 	ctx context.Context,
-	devices os.Bundle,
+	devices *os.Bundle,
 ) error {
 	return w.impl.GetDeviceList(ctx, devices)
 }

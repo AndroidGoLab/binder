@@ -47,9 +47,13 @@ func (p *AudioFocusDispatcherProxy) DispatchAudioFocusChange(
 	ctx context.Context,
 	focusChange int32,
 	clientId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioFocusDispatcher+"."+MethodIAudioFocusDispatcherDispatchAudioFocusChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFocusDispatcher)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFocusDispatcher, MethodIAudioFocusDispatcherDispatchAudioFocusChange)
 	_compiledDescs := []string{
@@ -71,12 +75,20 @@ func (p *AudioFocusDispatcherProxy) DispatchAudioFocusChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFocusDispatcher, MethodIAudioFocusDispatcherDispatchAudioFocusChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFocusDispatcher, MethodIAudioFocusDispatcherDispatchAudioFocusChange, TransactionIAudioFocusDispatcherDispatchAudioFocusChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFocusDispatcher, MethodIAudioFocusDispatcherDispatchAudioFocusChange, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioFocusDispatcher+"."+MethodIAudioFocusDispatcherDispatchAudioFocusChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -84,9 +96,13 @@ func (p *AudioFocusDispatcherProxy) DispatchFocusResultFromExtPolicy(
 	ctx context.Context,
 	requestResult int32,
 	clientId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioFocusDispatcher+"."+MethodIAudioFocusDispatcherDispatchFocusResultFromExtPolicy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFocusDispatcher)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFocusDispatcher, MethodIAudioFocusDispatcherDispatchFocusResultFromExtPolicy)
 	_compiledDescs := []string{
@@ -108,12 +124,20 @@ func (p *AudioFocusDispatcherProxy) DispatchFocusResultFromExtPolicy(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFocusDispatcher, MethodIAudioFocusDispatcherDispatchFocusResultFromExtPolicy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFocusDispatcher, MethodIAudioFocusDispatcherDispatchFocusResultFromExtPolicy, TransactionIAudioFocusDispatcherDispatchFocusResultFromExtPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFocusDispatcher, MethodIAudioFocusDispatcherDispatchFocusResultFromExtPolicy, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioFocusDispatcher+"."+MethodIAudioFocusDispatcherDispatchFocusResultFromExtPolicy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

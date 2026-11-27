@@ -56,9 +56,13 @@ func (p *ComponentListenerProxy) OnError(
 	ctx context.Context,
 	status Status,
 	errorCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIComponentListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComponentListener, MethodIComponentListenerOnError)
 	_compiledDescs := []string{
@@ -86,30 +90,40 @@ func (p *ComponentListenerProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComponentListener, MethodIComponentListenerOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentListener, MethodIComponentListenerOnError, TransactionIComponentListenerOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentListener, MethodIComponentListenerOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ComponentListenerProxy) OnFramesRendered(
 	ctx context.Context,
 	renderedFrames []IComponentListenerRenderedFrame,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnFramesRendered, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIComponentListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComponentListener, MethodIComponentListenerOnFramesRendered)
 	_compiledDescs := []string{
 		"[Landroid/hardware/media/c2/IComponentListener$RenderedFrame;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if renderedFrames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(renderedFrames)))
 			for _, _item := range renderedFrames {
 				_data.WriteInt32(1)
@@ -123,9 +137,7 @@ func (p *ComponentListenerProxy) OnFramesRendered(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if renderedFrames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(renderedFrames)))
 					for _, _item := range renderedFrames {
 						_data.WriteInt32(1)
@@ -138,30 +150,40 @@ func (p *ComponentListenerProxy) OnFramesRendered(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComponentListener, MethodIComponentListenerOnFramesRendered)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentListener, MethodIComponentListenerOnFramesRendered, TransactionIComponentListenerOnFramesRendered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentListener, MethodIComponentListenerOnFramesRendered, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnFramesRendered, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ComponentListenerProxy) OnInputBuffersReleased(
 	ctx context.Context,
 	inputBuffers []IComponentListenerInputBuffer,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnInputBuffersReleased, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIComponentListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComponentListener, MethodIComponentListenerOnInputBuffersReleased)
 	_compiledDescs := []string{
 		"[Landroid/hardware/media/c2/IComponentListener$InputBuffer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if inputBuffers == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(inputBuffers)))
 			for _, _item := range inputBuffers {
 				_data.WriteInt32(1)
@@ -175,9 +197,7 @@ func (p *ComponentListenerProxy) OnInputBuffersReleased(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if inputBuffers == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(inputBuffers)))
 					for _, _item := range inputBuffers {
 						_data.WriteInt32(1)
@@ -190,30 +210,40 @@ func (p *ComponentListenerProxy) OnInputBuffersReleased(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComponentListener, MethodIComponentListenerOnInputBuffersReleased)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentListener, MethodIComponentListenerOnInputBuffersReleased, TransactionIComponentListenerOnInputBuffersReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentListener, MethodIComponentListenerOnInputBuffersReleased, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnInputBuffersReleased, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ComponentListenerProxy) OnTripped(
 	ctx context.Context,
 	settingResults []SettingResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnTripped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIComponentListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComponentListener, MethodIComponentListenerOnTripped)
 	_compiledDescs := []string{
 		"[Landroid/hardware/media/c2/SettingResult;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if settingResults == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(settingResults)))
 			for _, _item := range settingResults {
 				_data.WriteInt32(1)
@@ -227,9 +257,7 @@ func (p *ComponentListenerProxy) OnTripped(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if settingResults == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(settingResults)))
 					for _, _item := range settingResults {
 						_data.WriteInt32(1)
@@ -242,21 +270,33 @@ func (p *ComponentListenerProxy) OnTripped(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComponentListener, MethodIComponentListenerOnTripped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentListener, MethodIComponentListenerOnTripped, TransactionIComponentListenerOnTripped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentListener, MethodIComponentListenerOnTripped, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnTripped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ComponentListenerProxy) OnWorkDone(
 	ctx context.Context,
 	workBundle WorkBundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnWorkDone, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIComponentListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComponentListener, MethodIComponentListenerOnWorkDone)
 	_compiledDescs := []string{
@@ -280,12 +320,20 @@ func (p *ComponentListenerProxy) OnWorkDone(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComponentListener, MethodIComponentListenerOnWorkDone)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentListener, MethodIComponentListenerOnWorkDone, TransactionIComponentListenerOnWorkDone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentListener, MethodIComponentListenerOnWorkDone, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentListener+"."+MethodIComponentListenerOnWorkDone, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

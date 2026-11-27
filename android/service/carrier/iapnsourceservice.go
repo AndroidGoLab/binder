@@ -44,10 +44,13 @@ var _ IApnSourceService = (*ApnSourceServiceProxy)(nil)
 func (p *ApnSourceServiceProxy) GetApns(
 	ctx context.Context,
 	subId int32,
-) ([]content.ContentValues, error) {
-	var _result []content.ContentValues
+) (_result []content.ContentValues, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApnSourceService+"."+MethodIApnSourceServiceGetApns, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIApnSourceService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApnSourceService, MethodIApnSourceServiceGetApns)
 	_compiledDescs := []string{
@@ -65,16 +68,26 @@ func (p *ApnSourceServiceProxy) GetApns(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApnSourceService, MethodIApnSourceServiceGetApns)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApnSourceService, MethodIApnSourceServiceGetApns, TransactionIApnSourceServiceGetApns)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIApnSourceService, MethodIApnSourceServiceGetApns, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApnSourceService+"."+MethodIApnSourceServiceGetApns, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIApnSourceService+"."+MethodIApnSourceServiceGetApns)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

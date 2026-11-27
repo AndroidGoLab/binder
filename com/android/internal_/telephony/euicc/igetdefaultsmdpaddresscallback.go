@@ -44,9 +44,13 @@ func (p *GetDefaultSmdpAddressCallbackProxy) OnComplete(
 	ctx context.Context,
 	resultCode int32,
 	address string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetDefaultSmdpAddressCallback+"."+MethodIGetDefaultSmdpAddressCallbackOnComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGetDefaultSmdpAddressCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetDefaultSmdpAddressCallback, MethodIGetDefaultSmdpAddressCallbackOnComplete)
 	_compiledDescs := []string{
@@ -68,12 +72,20 @@ func (p *GetDefaultSmdpAddressCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetDefaultSmdpAddressCallback, MethodIGetDefaultSmdpAddressCallbackOnComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetDefaultSmdpAddressCallback, MethodIGetDefaultSmdpAddressCallbackOnComplete, TransactionIGetDefaultSmdpAddressCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetDefaultSmdpAddressCallback, MethodIGetDefaultSmdpAddressCallbackOnComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetDefaultSmdpAddressCallback+"."+MethodIGetDefaultSmdpAddressCallbackOnComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

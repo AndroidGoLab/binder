@@ -77,14 +77,18 @@ func (p *ClipboardProxy) SetPrimaryClip(
 	ctx context.Context,
 	clip ClipData,
 	deviceId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClip, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardSetPrimaryClip)
 	_compiledDescs := []string{
@@ -124,16 +128,26 @@ func (p *ClipboardProxy) SetPrimaryClip(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardSetPrimaryClip)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardSetPrimaryClip, TransactionIClipboardSetPrimaryClip)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardSetPrimaryClip, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClip, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClip)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -152,14 +166,18 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 	clip ClipData,
 	deviceId int32,
 	sourcePackage string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClipAsPackage, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardSetPrimaryClipAsPackage)
 	_compiledDescs := []string{
@@ -203,16 +221,26 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardSetPrimaryClipAsPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardSetPrimaryClipAsPackage, TransactionIClipboardSetPrimaryClipAsPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardSetPrimaryClipAsPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClipAsPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClipAsPackage)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -229,10 +257,14 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 func (p *ClipboardProxy) ClearPrimaryClip(
 	ctx context.Context,
 	deviceId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardClearPrimaryClip, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardClearPrimaryClip)
 	_compiledDescs := []string{
@@ -262,16 +294,26 @@ func (p *ClipboardProxy) ClearPrimaryClip(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardClearPrimaryClip)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardClearPrimaryClip, TransactionIClipboardClearPrimaryClip)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardClearPrimaryClip, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardClearPrimaryClip, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClipboard+"."+MethodIClipboardClearPrimaryClip)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -284,15 +326,18 @@ func (p *ClipboardProxy) GetPrimaryClip(
 	ctx context.Context,
 	pkg string,
 	deviceId int32,
-) (ClipData, error) {
-	var _result ClipData
+) (_result ClipData, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClip)
 	_compiledDescs := []string{
@@ -322,16 +367,26 @@ func (p *ClipboardProxy) GetPrimaryClip(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClip)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardGetPrimaryClip, TransactionIClipboardGetPrimaryClip)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardGetPrimaryClip, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -358,15 +413,18 @@ func (p *ClipboardProxy) GetPrimaryClip(
 func (p *ClipboardProxy) GetPrimaryClipDescription(
 	ctx context.Context,
 	deviceId int32,
-) (ClipDescription, error) {
-	var _result ClipDescription
+) (_result ClipDescription, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClipDescription)
 	_compiledDescs := []string{
@@ -396,16 +454,26 @@ func (p *ClipboardProxy) GetPrimaryClipDescription(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClipDescription)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardGetPrimaryClipDescription, TransactionIClipboardGetPrimaryClipDescription)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardGetPrimaryClipDescription, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -432,11 +500,14 @@ func (p *ClipboardProxy) GetPrimaryClipDescription(
 func (p *ClipboardProxy) HasPrimaryClip(
 	ctx context.Context,
 	deviceId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardHasPrimaryClip, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardHasPrimaryClip)
 	_compiledDescs := []string{
@@ -466,16 +537,26 @@ func (p *ClipboardProxy) HasPrimaryClip(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardHasPrimaryClip)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardHasPrimaryClip, TransactionIClipboardHasPrimaryClip)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardHasPrimaryClip, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardHasPrimaryClip, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClipboard+"."+MethodIClipboardHasPrimaryClip)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -493,14 +574,18 @@ func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 	ctx context.Context,
 	listener IOnPrimaryClipChangedListener,
 	deviceId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardAddPrimaryClipChangedListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardAddPrimaryClipChangedListener)
 	_compiledDescs := []string{
@@ -538,16 +623,26 @@ func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardAddPrimaryClipChangedListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardAddPrimaryClipChangedListener, TransactionIClipboardAddPrimaryClipChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardAddPrimaryClipChangedListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardAddPrimaryClipChangedListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClipboard+"."+MethodIClipboardAddPrimaryClipChangedListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -565,14 +660,18 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 	ctx context.Context,
 	listener IOnPrimaryClipChangedListener,
 	deviceId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardRemovePrimaryClipChangedListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardRemovePrimaryClipChangedListener)
 	_compiledDescs := []string{
@@ -610,16 +709,26 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardRemovePrimaryClipChangedListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardRemovePrimaryClipChangedListener, TransactionIClipboardRemovePrimaryClipChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardRemovePrimaryClipChangedListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardRemovePrimaryClipChangedListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClipboard+"."+MethodIClipboardRemovePrimaryClipChangedListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -636,11 +745,14 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 func (p *ClipboardProxy) HasClipboardText(
 	ctx context.Context,
 	deviceId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardHasClipboardText, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardHasClipboardText)
 	_compiledDescs := []string{
@@ -670,16 +782,26 @@ func (p *ClipboardProxy) HasClipboardText(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardHasClipboardText)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardHasClipboardText, TransactionIClipboardHasClipboardText)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardHasClipboardText, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardHasClipboardText, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClipboard+"."+MethodIClipboardHasClipboardText)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -696,11 +818,14 @@ func (p *ClipboardProxy) HasClipboardText(
 func (p *ClipboardProxy) GetPrimaryClipSource(
 	ctx context.Context,
 	deviceId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipSource, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClipSource)
 	_compiledDescs := []string{
@@ -730,16 +855,26 @@ func (p *ClipboardProxy) GetPrimaryClipSource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClipSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardGetPrimaryClipSource, TransactionIClipboardGetPrimaryClipSource)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardGetPrimaryClipSource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipSource)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -755,11 +890,14 @@ func (p *ClipboardProxy) GetPrimaryClipSource(
 
 func (p *ClipboardProxy) AreClipboardAccessNotificationsEnabledForUser(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardAreClipboardAccessNotificationsEnabledForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardAreClipboardAccessNotificationsEnabledForUser)
 	_compiledDescs := []string{
@@ -777,16 +915,26 @@ func (p *ClipboardProxy) AreClipboardAccessNotificationsEnabledForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardAreClipboardAccessNotificationsEnabledForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardAreClipboardAccessNotificationsEnabledForUser, TransactionIClipboardAreClipboardAccessNotificationsEnabledForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardAreClipboardAccessNotificationsEnabledForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardAreClipboardAccessNotificationsEnabledForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClipboard+"."+MethodIClipboardAreClipboardAccessNotificationsEnabledForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -803,10 +951,14 @@ func (p *ClipboardProxy) AreClipboardAccessNotificationsEnabledForUser(
 func (p *ClipboardProxy) SetClipboardAccessNotificationsEnabledForUser(
 	ctx context.Context,
 	enable bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardSetClipboardAccessNotificationsEnabledForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardSetClipboardAccessNotificationsEnabledForUser)
 	_compiledDescs := []string{
@@ -828,16 +980,26 @@ func (p *ClipboardProxy) SetClipboardAccessNotificationsEnabledForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardSetClipboardAccessNotificationsEnabledForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardSetClipboardAccessNotificationsEnabledForUser, TransactionIClipboardSetClipboardAccessNotificationsEnabledForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardSetClipboardAccessNotificationsEnabledForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardSetClipboardAccessNotificationsEnabledForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClipboard+"."+MethodIClipboardSetClipboardAccessNotificationsEnabledForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

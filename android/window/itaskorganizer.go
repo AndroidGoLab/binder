@@ -69,13 +69,17 @@ var _ ITaskOrganizer = (*TaskOrganizerProxy)(nil)
 func (p *TaskOrganizerProxy) AddStartingWindow(
 	ctx context.Context,
 	info StartingWindowInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerAddStartingWindow, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizer, MethodITaskOrganizerAddStartingWindow)
 	_compiledDescs := []string{
@@ -99,21 +103,33 @@ func (p *TaskOrganizerProxy) AddStartingWindow(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerAddStartingWindow)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerAddStartingWindow, TransactionITaskOrganizerAddStartingWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerAddStartingWindow, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerAddStartingWindow, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskOrganizerProxy) RemoveStartingWindow(
 	ctx context.Context,
 	removalInfo StartingWindowRemovalInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerRemoveStartingWindow, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizer, MethodITaskOrganizerRemoveStartingWindow)
 	_compiledDescs := []string{
@@ -137,21 +153,33 @@ func (p *TaskOrganizerProxy) RemoveStartingWindow(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerRemoveStartingWindow)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerRemoveStartingWindow, TransactionITaskOrganizerRemoveStartingWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerRemoveStartingWindow, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerRemoveStartingWindow, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskOrganizerProxy) CopySplashScreenView(
 	ctx context.Context,
 	taskId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerCopySplashScreenView, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizer, MethodITaskOrganizerCopySplashScreenView)
 	_compiledDescs := []string{
@@ -169,21 +197,33 @@ func (p *TaskOrganizerProxy) CopySplashScreenView(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerCopySplashScreenView)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerCopySplashScreenView, TransactionITaskOrganizerCopySplashScreenView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerCopySplashScreenView, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerCopySplashScreenView, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskOrganizerProxy) OnAppSplashScreenViewRemoved(
 	ctx context.Context,
 	taskId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnAppSplashScreenViewRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnAppSplashScreenViewRemoved)
 	_compiledDescs := []string{
@@ -201,12 +241,20 @@ func (p *TaskOrganizerProxy) OnAppSplashScreenViewRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnAppSplashScreenViewRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerOnAppSplashScreenViewRemoved, TransactionITaskOrganizerOnAppSplashScreenViewRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerOnAppSplashScreenViewRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnAppSplashScreenViewRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -214,9 +262,13 @@ func (p *TaskOrganizerProxy) OnTaskAppeared(
 	ctx context.Context,
 	taskInfo types.ActivityManagerRunningTaskInfo,
 	leash viewTypes.SurfaceControl,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskAppeared, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskAppeared)
 	_compiledDescs := []string{
@@ -250,21 +302,33 @@ func (p *TaskOrganizerProxy) OnTaskAppeared(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskAppeared)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskAppeared, TransactionITaskOrganizerOnTaskAppeared)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskAppeared, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskAppeared, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskOrganizerProxy) OnTaskVanished(
 	ctx context.Context,
 	taskInfo types.ActivityManagerRunningTaskInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskVanished, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskVanished)
 	_compiledDescs := []string{
@@ -288,21 +352,33 @@ func (p *TaskOrganizerProxy) OnTaskVanished(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskVanished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskVanished, TransactionITaskOrganizerOnTaskVanished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskVanished, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskVanished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskOrganizerProxy) OnTaskInfoChanged(
 	ctx context.Context,
 	taskInfo types.ActivityManagerRunningTaskInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskInfoChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskInfoChanged)
 	_compiledDescs := []string{
@@ -326,21 +402,33 @@ func (p *TaskOrganizerProxy) OnTaskInfoChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskInfoChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskInfoChanged, TransactionITaskOrganizerOnTaskInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskInfoChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskInfoChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskOrganizerProxy) OnBackPressedOnTaskRoot(
 	ctx context.Context,
 	taskInfo types.ActivityManagerRunningTaskInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnBackPressedOnTaskRoot, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnBackPressedOnTaskRoot)
 	_compiledDescs := []string{
@@ -364,21 +452,33 @@ func (p *TaskOrganizerProxy) OnBackPressedOnTaskRoot(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnBackPressedOnTaskRoot)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerOnBackPressedOnTaskRoot, TransactionITaskOrganizerOnBackPressedOnTaskRoot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerOnBackPressedOnTaskRoot, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnBackPressedOnTaskRoot, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskOrganizerProxy) OnImeDrawnOnTask(
 	ctx context.Context,
 	taskId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnImeDrawnOnTask, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnImeDrawnOnTask)
 	_compiledDescs := []string{
@@ -396,12 +496,20 @@ func (p *TaskOrganizerProxy) OnImeDrawnOnTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnImeDrawnOnTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerOnImeDrawnOnTask, TransactionITaskOrganizerOnImeDrawnOnTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerOnImeDrawnOnTask, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnImeDrawnOnTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

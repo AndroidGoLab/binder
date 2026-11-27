@@ -43,9 +43,13 @@ var _ INtnSignalStrengthCallback = (*NtnSignalStrengthCallbackProxy)(nil)
 func (p *NtnSignalStrengthCallbackProxy) OnNtnSignalStrengthChanged(
 	ctx context.Context,
 	ntnSignalStrength NtnSignalStrength,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINtnSignalStrengthCallback+"."+MethodINtnSignalStrengthCallbackOnNtnSignalStrengthChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINtnSignalStrengthCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINtnSignalStrengthCallback, MethodINtnSignalStrengthCallbackOnNtnSignalStrengthChanged)
 	_compiledDescs := []string{
@@ -69,12 +73,20 @@ func (p *NtnSignalStrengthCallbackProxy) OnNtnSignalStrengthChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINtnSignalStrengthCallback, MethodINtnSignalStrengthCallbackOnNtnSignalStrengthChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINtnSignalStrengthCallback, MethodINtnSignalStrengthCallbackOnNtnSignalStrengthChanged, TransactionINtnSignalStrengthCallbackOnNtnSignalStrengthChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINtnSignalStrengthCallback, MethodINtnSignalStrengthCallbackOnNtnSignalStrengthChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINtnSignalStrengthCallback+"."+MethodINtnSignalStrengthCallbackOnNtnSignalStrengthChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -45,9 +45,13 @@ func (p *CapturePresetDevicesRoleDispatcherProxy) DispatchDevicesRoleChanged(
 	capturePreset int32,
 	role int32,
 	devices []AudioDeviceAttributes,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapturePresetDevicesRoleDispatcher+"."+MethodICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICapturePresetDevicesRoleDispatcher)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICapturePresetDevicesRoleDispatcher, MethodICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged)
 	_compiledDescs := []string{
@@ -58,9 +62,7 @@ func (p *CapturePresetDevicesRoleDispatcherProxy) DispatchDevicesRoleChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(capturePreset)
 		_data.WriteInt32(role)
-		if devices == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -78,9 +80,7 @@ func (p *CapturePresetDevicesRoleDispatcherProxy) DispatchDevicesRoleChanged(
 			case 1:
 				_data.WriteInt32(role)
 			case 2:
-				if devices == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -93,12 +93,20 @@ func (p *CapturePresetDevicesRoleDispatcherProxy) DispatchDevicesRoleChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICapturePresetDevicesRoleDispatcher, MethodICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICapturePresetDevicesRoleDispatcher, MethodICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged, TransactionICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICapturePresetDevicesRoleDispatcher, MethodICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapturePresetDevicesRoleDispatcher+"."+MethodICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

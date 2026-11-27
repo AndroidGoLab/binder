@@ -23,8 +23,8 @@ const (
 
 type IProcessInfoService interface {
 	AsBinder() binder.IBinder
-	GetProcessStatesFromPids(ctx context.Context, pids []int32, states []int32) error
-	GetProcessStatesAndOomScoresFromPids(ctx context.Context, pids []int32, states []int32, scores []int32) error
+	GetProcessStatesFromPids(ctx context.Context, pids []int32, states *[]int32) error
+	GetProcessStatesAndOomScoresFromPids(ctx context.Context, pids []int32, states *[]int32, scores *[]int32) error
 }
 
 type ProcessInfoServiceProxy struct {
@@ -46,32 +46,36 @@ var _ IProcessInfoService = (*ProcessInfoServiceProxy)(nil)
 func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 	ctx context.Context,
 	pids []int32,
-	states []int32,
-) error {
+	states *[]int32,
+) (_err error) {
+	if states == nil {
+		return fmt.Errorf("%s: nil states destination", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProcessInfoService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesFromPids)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if pids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(pids)))
 			for _, _item := range pids {
 				_data.WriteInt32(_item)
 			}
 		}
+		_data.WriteInt32(int32(len((*states))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if pids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(pids)))
 					for _, _item := range pids {
 						_data.WriteInt32(_item)
@@ -79,18 +83,29 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 				}
 			}
 		}
+		_data.WriteInt32(int32(len((*states))))
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesFromPids)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesFromPids, TransactionIProcessInfoServiceGetProcessStatesFromPids)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesFromPids, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -103,9 +118,9 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 		return fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		states = make([]int32, _outCount0)
+		(*states) = make([]int32, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
-			states[_i], _err = _reply.ReadInt32()
+			(*states)[_i], _err = _reply.ReadInt32()
 			if _err != nil {
 				return _err
 			}
@@ -118,33 +133,41 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 	ctx context.Context,
 	pids []int32,
-	states []int32,
-	scores []int32,
-) error {
+	states *[]int32,
+	scores *[]int32,
+) (_err error) {
+	if states == nil {
+		return fmt.Errorf("%s: nil states destination", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids)
+	}
+	if scores == nil {
+		return fmt.Errorf("%s: nil scores destination", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProcessInfoService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if pids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(pids)))
 			for _, _item := range pids {
 				_data.WriteInt32(_item)
 			}
 		}
+		_data.WriteInt32(int32(len((*states))))
+		_data.WriteInt32(int32(len((*scores))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if pids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(pids)))
 					for _, _item := range pids {
 						_data.WriteInt32(_item)
@@ -152,18 +175,30 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 				}
 			}
 		}
+		_data.WriteInt32(int32(len((*states))))
+		_data.WriteInt32(int32(len((*scores))))
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, TransactionIProcessInfoServiceGetProcessStatesAndOomScoresFromPids)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -176,9 +211,9 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 		return fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		states = make([]int32, _outCount0)
+		(*states) = make([]int32, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
-			states[_i], _err = _reply.ReadInt32()
+			(*states)[_i], _err = _reply.ReadInt32()
 			if _err != nil {
 				return _err
 			}
@@ -192,9 +227,9 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 		return fmt.Errorf("array count too large: %d", _outCount1)
 	}
 	if _outCount1 >= 0 {
-		scores = make([]int32, _outCount1)
+		(*scores) = make([]int32, _outCount1)
 		for _i := int32(0); _i < _outCount1; _i++ {
-			scores[_i], _err = _reply.ReadInt32()
+			(*scores)[_i], _err = _reply.ReadInt32()
 			if _err != nil {
 				return _err
 			}
@@ -248,7 +283,19 @@ func (s *ProcessInfoServiceStub) OnTransaction(
 			}
 		}
 		var _arg_states []int32
-		_err := s.Impl.GetProcessStatesFromPids(ctx, _arg_pids, _arg_states)
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_states = make([]int32, _outLen)
+			}
+		}
+		_err := s.Impl.GetProcessStatesFromPids(ctx, _arg_pids, &_arg_states)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -285,8 +332,32 @@ func (s *ProcessInfoServiceStub) OnTransaction(
 			}
 		}
 		var _arg_states []int32
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_states = make([]int32, _outLen)
+			}
+		}
 		var _arg_scores []int32
-		_err := s.Impl.GetProcessStatesAndOomScoresFromPids(ctx, _arg_pids, _arg_states, _arg_scores)
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_scores = make([]int32, _outLen)
+			}
+		}
+		_err := s.Impl.GetProcessStatesAndOomScoresFromPids(ctx, _arg_pids, &_arg_states, &_arg_scores)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -319,8 +390,8 @@ func (s *ProcessInfoServiceStub) OnTransaction(
 // provide to NewProcessInfoServiceStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IProcessInfoServiceServer interface {
-	GetProcessStatesFromPids(ctx context.Context, pids []int32, states []int32) error
-	GetProcessStatesAndOomScoresFromPids(ctx context.Context, pids []int32, states []int32, scores []int32) error
+	GetProcessStatesFromPids(ctx context.Context, pids []int32, states *[]int32) error
+	GetProcessStatesAndOomScoresFromPids(ctx context.Context, pids []int32, states *[]int32, scores *[]int32) error
 }
 
 type processInfoServiceStubWrapper struct {
@@ -335,7 +406,7 @@ func (w *processInfoServiceStubWrapper) AsBinder() binder.IBinder {
 func (w *processInfoServiceStubWrapper) GetProcessStatesFromPids(
 	ctx context.Context,
 	pids []int32,
-	states []int32,
+	states *[]int32,
 ) error {
 	return w.impl.GetProcessStatesFromPids(ctx, pids, states)
 }
@@ -343,8 +414,8 @@ func (w *processInfoServiceStubWrapper) GetProcessStatesFromPids(
 func (w *processInfoServiceStubWrapper) GetProcessStatesAndOomScoresFromPids(
 	ctx context.Context,
 	pids []int32,
-	states []int32,
-	scores []int32,
+	states *[]int32,
+	scores *[]int32,
 ) error {
 	return w.impl.GetProcessStatesAndOomScoresFromPids(ctx, pids, states, scores)
 }

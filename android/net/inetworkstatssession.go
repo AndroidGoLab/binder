@@ -72,13 +72,16 @@ func (p *NetworkStatsSessionProxy) GetDeviceSummaryForNetwork(
 	template *NetworkTemplate,
 	start int64,
 	end int64,
-) (*NetworkStats, error) {
-	var _result *NetworkStats
+) (_result *NetworkStats, _err error) {
 	if template != nil {
 		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetDeviceSummaryForNetwork, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetDeviceSummaryForNetwork)
 	_compiledDescs := []string{
@@ -104,16 +107,26 @@ func (p *NetworkStatsSessionProxy) GetDeviceSummaryForNetwork(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetDeviceSummaryForNetwork)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetDeviceSummaryForNetwork, TransactionINetworkStatsSessionGetDeviceSummaryForNetwork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetDeviceSummaryForNetwork, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetDeviceSummaryForNetwork, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetDeviceSummaryForNetwork)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -137,13 +150,16 @@ func (p *NetworkStatsSessionProxy) GetSummaryForNetwork(
 	template *NetworkTemplate,
 	start int64,
 	end int64,
-) (*NetworkStats, error) {
-	var _result *NetworkStats
+) (_result *NetworkStats, _err error) {
 	if template != nil {
 		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForNetwork, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForNetwork)
 	_compiledDescs := []string{
@@ -169,16 +185,26 @@ func (p *NetworkStatsSessionProxy) GetSummaryForNetwork(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForNetwork)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForNetwork, TransactionINetworkStatsSessionGetSummaryForNetwork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForNetwork, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForNetwork, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForNetwork)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -201,13 +227,16 @@ func (p *NetworkStatsSessionProxy) GetHistoryForNetwork(
 	ctx context.Context,
 	template *NetworkTemplate,
 	fields int32,
-) (*NetworkStatsHistory, error) {
-	var _result *NetworkStatsHistory
+) (_result *NetworkStatsHistory, _err error) {
 	if template != nil {
 		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForNetwork, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForNetwork)
 	_compiledDescs := []string{
@@ -229,16 +258,26 @@ func (p *NetworkStatsSessionProxy) GetHistoryForNetwork(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForNetwork)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForNetwork, TransactionINetworkStatsSessionGetHistoryForNetwork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForNetwork, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForNetwork, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForNetwork)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -263,13 +302,16 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForNetwork(
 	fields int32,
 	start int64,
 	end int64,
-) (*NetworkStatsHistory, error) {
-	var _result *NetworkStatsHistory
+) (_result *NetworkStatsHistory, _err error) {
 	if template != nil {
 		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForNetwork, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForNetwork)
 	_compiledDescs := []string{
@@ -299,16 +341,26 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForNetwork(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForNetwork)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForNetwork, TransactionINetworkStatsSessionGetHistoryIntervalForNetwork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForNetwork, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForNetwork, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForNetwork)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -333,13 +385,16 @@ func (p *NetworkStatsSessionProxy) GetSummaryForAllUid(
 	start int64,
 	end int64,
 	includeTags bool,
-) (*NetworkStats, error) {
-	var _result *NetworkStats
+) (_result *NetworkStats, _err error) {
 	if template != nil {
 		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForAllUid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForAllUid)
 	_compiledDescs := []string{
@@ -369,16 +424,26 @@ func (p *NetworkStatsSessionProxy) GetSummaryForAllUid(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForAllUid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForAllUid, TransactionINetworkStatsSessionGetSummaryForAllUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForAllUid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForAllUid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForAllUid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -402,13 +467,16 @@ func (p *NetworkStatsSessionProxy) GetTaggedSummaryForAllUid(
 	template *NetworkTemplate,
 	start int64,
 	end int64,
-) (*NetworkStats, error) {
-	var _result *NetworkStats
+) (_result *NetworkStats, _err error) {
 	if template != nil {
 		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetTaggedSummaryForAllUid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetTaggedSummaryForAllUid)
 	_compiledDescs := []string{
@@ -434,16 +502,26 @@ func (p *NetworkStatsSessionProxy) GetTaggedSummaryForAllUid(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetTaggedSummaryForAllUid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetTaggedSummaryForAllUid, TransactionINetworkStatsSessionGetTaggedSummaryForAllUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetTaggedSummaryForAllUid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetTaggedSummaryForAllUid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetTaggedSummaryForAllUid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -469,13 +547,16 @@ func (p *NetworkStatsSessionProxy) GetHistoryForUid(
 	set int32,
 	tag int32,
 	fields int32,
-) (*NetworkStatsHistory, error) {
-	var _result *NetworkStatsHistory
+) (_result *NetworkStatsHistory, _err error) {
 	if template != nil {
 		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForUid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForUid)
 	_compiledDescs := []string{
@@ -509,16 +590,26 @@ func (p *NetworkStatsSessionProxy) GetHistoryForUid(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForUid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForUid, TransactionINetworkStatsSessionGetHistoryForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForUid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForUid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForUid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -546,13 +637,16 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForUid(
 	fields int32,
 	start int64,
 	end int64,
-) (*NetworkStatsHistory, error) {
-	var _result *NetworkStatsHistory
+) (_result *NetworkStatsHistory, _err error) {
 	if template != nil {
 		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForUid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForUid)
 	_compiledDescs := []string{
@@ -594,16 +688,26 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForUid(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForUid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForUid, TransactionINetworkStatsSessionGetHistoryIntervalForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForUid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForUid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForUid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -624,22 +728,35 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForUid(
 
 func (p *NetworkStatsSessionProxy) GetRelevantUids(
 	ctx context.Context,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetRelevantUids, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetRelevantUids)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetRelevantUids, TransactionINetworkStatsSessionGetRelevantUids)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetRelevantUids, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetRelevantUids, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetRelevantUids)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -668,21 +785,35 @@ func (p *NetworkStatsSessionProxy) GetRelevantUids(
 
 func (p *NetworkStatsSessionProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionClose, TransactionINetworkStatsSessionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionClose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionClose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -55,9 +55,13 @@ var _ ICarrierMessagingCallback = (*CarrierMessagingCallbackProxy)(nil)
 func (p *CarrierMessagingCallbackProxy) OnFilterComplete(
 	ctx context.Context,
 	result int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnFilterComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnFilterComplete)
 	_compiledDescs := []string{
@@ -75,12 +79,20 @@ func (p *CarrierMessagingCallbackProxy) OnFilterComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnFilterComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnFilterComplete, TransactionICarrierMessagingCallbackOnFilterComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnFilterComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnFilterComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -88,9 +100,13 @@ func (p *CarrierMessagingCallbackProxy) OnSendSmsComplete(
 	ctx context.Context,
 	result int32,
 	messageRef int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendSmsComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendSmsComplete)
 	_compiledDescs := []string{
@@ -112,12 +128,20 @@ func (p *CarrierMessagingCallbackProxy) OnSendSmsComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendSmsComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendSmsComplete, TransactionICarrierMessagingCallbackOnSendSmsComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendSmsComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendSmsComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -125,9 +149,13 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 	ctx context.Context,
 	result int32,
 	messageRefs []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMultipartSmsComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMultipartSmsComplete)
 	_compiledDescs := []string{
@@ -136,9 +164,7 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
-		if messageRefs == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(messageRefs)))
 			for _, _item := range messageRefs {
 				_data.WriteInt32(_item)
@@ -151,9 +177,7 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 			case 0:
 				_data.WriteInt32(result)
 			case 1:
-				if messageRefs == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(messageRefs)))
 					for _, _item := range messageRefs {
 						_data.WriteInt32(_item)
@@ -163,12 +187,20 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMultipartSmsComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMultipartSmsComplete, TransactionICarrierMessagingCallbackOnSendMultipartSmsComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMultipartSmsComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMultipartSmsComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -176,9 +208,13 @@ func (p *CarrierMessagingCallbackProxy) OnSendMmsComplete(
 	ctx context.Context,
 	result int32,
 	sendConfPdu []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMmsComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMmsComplete)
 	_compiledDescs := []string{
@@ -187,7 +223,11 @@ func (p *CarrierMessagingCallbackProxy) OnSendMmsComplete(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
-		_data.WriteByteArray(sendConfPdu)
+		if sendConfPdu == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(sendConfPdu)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -195,26 +235,42 @@ func (p *CarrierMessagingCallbackProxy) OnSendMmsComplete(
 			case 0:
 				_data.WriteInt32(result)
 			case 1:
-				_data.WriteByteArray(sendConfPdu)
+				if sendConfPdu == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(sendConfPdu)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMmsComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMmsComplete, TransactionICarrierMessagingCallbackOnSendMmsComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMmsComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMmsComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *CarrierMessagingCallbackProxy) OnDownloadMmsComplete(
 	ctx context.Context,
 	result int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnDownloadMmsComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnDownloadMmsComplete)
 	_compiledDescs := []string{
@@ -232,12 +288,20 @@ func (p *CarrierMessagingCallbackProxy) OnDownloadMmsComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnDownloadMmsComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnDownloadMmsComplete, TransactionICarrierMessagingCallbackOnDownloadMmsComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnDownloadMmsComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnDownloadMmsComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

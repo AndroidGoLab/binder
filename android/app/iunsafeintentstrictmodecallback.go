@@ -44,13 +44,17 @@ var _ IUnsafeIntentStrictModeCallback = (*UnsafeIntentStrictModeCallbackProxy)(n
 func (p *UnsafeIntentStrictModeCallbackProxy) OnImplicitIntentMatchedInternalComponent(
 	ctx context.Context,
 	intent content.Intent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUnsafeIntentStrictModeCallback+"."+MethodIUnsafeIntentStrictModeCallbackOnImplicitIntentMatchedInternalComponent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUnsafeIntentStrictModeCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUnsafeIntentStrictModeCallback, MethodIUnsafeIntentStrictModeCallbackOnImplicitIntentMatchedInternalComponent)
 	_compiledDescs := []string{
@@ -74,12 +78,20 @@ func (p *UnsafeIntentStrictModeCallbackProxy) OnImplicitIntentMatchedInternalCom
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUnsafeIntentStrictModeCallback, MethodIUnsafeIntentStrictModeCallbackOnImplicitIntentMatchedInternalComponent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUnsafeIntentStrictModeCallback, MethodIUnsafeIntentStrictModeCallbackOnImplicitIntentMatchedInternalComponent, TransactionIUnsafeIntentStrictModeCallbackOnImplicitIntentMatchedInternalComponent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUnsafeIntentStrictModeCallback, MethodIUnsafeIntentStrictModeCallbackOnImplicitIntentMatchedInternalComponent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUnsafeIntentStrictModeCallback+"."+MethodIUnsafeIntentStrictModeCallbackOnImplicitIntentMatchedInternalComponent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

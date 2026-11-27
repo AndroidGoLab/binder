@@ -45,22 +45,35 @@ var _ ISerialManager = (*SerialManagerProxy)(nil)
 
 func (p *SerialManagerProxy) GetSerialPorts(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISerialManager+"."+MethodISerialManagerGetSerialPorts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISerialManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISerialManager, MethodISerialManagerGetSerialPorts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISerialManager, MethodISerialManagerGetSerialPorts, TransactionISerialManagerGetSerialPorts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISerialManager, MethodISerialManagerGetSerialPorts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISerialManager+"."+MethodISerialManagerGetSerialPorts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISerialManager+"."+MethodISerialManagerGetSerialPorts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -90,10 +103,13 @@ func (p *SerialManagerProxy) GetSerialPorts(
 func (p *SerialManagerProxy) OpenSerialPort(
 	ctx context.Context,
 	name string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISerialManager+"."+MethodISerialManagerOpenSerialPort, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISerialManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISerialManager, MethodISerialManagerOpenSerialPort)
 	_compiledDescs := []string{
@@ -111,16 +127,26 @@ func (p *SerialManagerProxy) OpenSerialPort(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISerialManager, MethodISerialManagerOpenSerialPort)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISerialManager, MethodISerialManagerOpenSerialPort, TransactionISerialManagerOpenSerialPort)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISerialManager, MethodISerialManagerOpenSerialPort, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISerialManager+"."+MethodISerialManagerOpenSerialPort, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISerialManager+"."+MethodISerialManagerOpenSerialPort)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

@@ -43,9 +43,13 @@ var _ ISatelliteSupportedStateCallback = (*SatelliteSupportedStateCallbackProxy)
 func (p *SatelliteSupportedStateCallbackProxy) OnSatelliteSupportedStateChanged(
 	ctx context.Context,
 	supported bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteSupportedStateCallback+"."+MethodISatelliteSupportedStateCallbackOnSatelliteSupportedStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISatelliteSupportedStateCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatelliteSupportedStateCallback, MethodISatelliteSupportedStateCallbackOnSatelliteSupportedStateChanged)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *SatelliteSupportedStateCallbackProxy) OnSatelliteSupportedStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteSupportedStateCallback, MethodISatelliteSupportedStateCallbackOnSatelliteSupportedStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteSupportedStateCallback, MethodISatelliteSupportedStateCallbackOnSatelliteSupportedStateChanged, TransactionISatelliteSupportedStateCallbackOnSatelliteSupportedStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteSupportedStateCallback, MethodISatelliteSupportedStateCallbackOnSatelliteSupportedStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteSupportedStateCallback+"."+MethodISatelliteSupportedStateCallbackOnSatelliteSupportedStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

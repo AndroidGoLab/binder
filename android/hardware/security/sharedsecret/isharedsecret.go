@@ -50,22 +50,35 @@ var _ ISharedSecret = (*SharedSecretProxy)(nil)
 
 func (p *SharedSecretProxy) GetSharedSecretParameters(
 	ctx context.Context,
-) (SharedSecretParameters, error) {
-	var _result SharedSecretParameters
+) (_result SharedSecretParameters, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedSecret+"."+MethodISharedSecretGetSharedSecretParameters, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISharedSecret)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedSecret, MethodISharedSecretGetSharedSecretParameters)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedSecret, MethodISharedSecretGetSharedSecretParameters, TransactionISharedSecretGetSharedSecretParameters)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISharedSecret, MethodISharedSecretGetSharedSecretParameters, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedSecret+"."+MethodISharedSecretGetSharedSecretParameters, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISharedSecret+"."+MethodISharedSecretGetSharedSecretParameters)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -87,19 +100,20 @@ func (p *SharedSecretProxy) GetSharedSecretParameters(
 func (p *SharedSecretProxy) ComputeSharedSecret(
 	ctx context.Context,
 	params []SharedSecretParameters,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedSecret+"."+MethodISharedSecretComputeSharedSecret, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISharedSecret)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISharedSecret, MethodISharedSecretComputeSharedSecret)
 	_compiledDescs := []string{
 		"[Landroid/hardware/security/sharedsecret/SharedSecretParameters;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if params == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(params)))
 			for _, _item := range params {
 				_data.WriteInt32(1)
@@ -113,9 +127,7 @@ func (p *SharedSecretProxy) ComputeSharedSecret(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if params == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(params)))
 					for _, _item := range params {
 						_data.WriteInt32(1)
@@ -128,16 +140,26 @@ func (p *SharedSecretProxy) ComputeSharedSecret(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedSecret, MethodISharedSecretComputeSharedSecret)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedSecret, MethodISharedSecretComputeSharedSecret, TransactionISharedSecretComputeSharedSecret)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISharedSecret, MethodISharedSecretComputeSharedSecret, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedSecret+"."+MethodISharedSecretComputeSharedSecret, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISharedSecret+"."+MethodISharedSecretComputeSharedSecret)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

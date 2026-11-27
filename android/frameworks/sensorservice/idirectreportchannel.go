@@ -45,10 +45,13 @@ func (p *DirectReportChannelProxy) Configure(
 	ctx context.Context,
 	sensorHandle int32,
 	rate sensors.ISensorsRateLevel,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDirectReportChannel+"."+MethodIDirectReportChannelConfigure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDirectReportChannel)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDirectReportChannel, MethodIDirectReportChannelConfigure)
 	_compiledDescs := []string{
@@ -70,16 +73,26 @@ func (p *DirectReportChannelProxy) Configure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDirectReportChannel, MethodIDirectReportChannelConfigure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDirectReportChannel, MethodIDirectReportChannelConfigure, TransactionIDirectReportChannelConfigure)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDirectReportChannel, MethodIDirectReportChannelConfigure, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDirectReportChannel+"."+MethodIDirectReportChannelConfigure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDirectReportChannel+"."+MethodIDirectReportChannelConfigure)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

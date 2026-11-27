@@ -11108,14 +11108,18 @@ func newCmdAndroidContentPmIPackageManager_QuerySyncProviders() *cobra.Command {
 				}
 			}
 
-			err = svcProxy.QuerySyncProviders(ctx, flagOutNames, flagOutInfo)
+			err = svcProxy.QuerySyncProviders(ctx, &flagOutNames, &flagOutInfo)
 			if err != nil {
 				return fmt.Errorf("android.content.pm.IPackageManager.QuerySyncProviders: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":   "ok",
+				"outNames": flagOutNames,
+				"outInfo":  flagOutInfo,
+			})
 			return nil
 		},
 	}
@@ -12230,14 +12234,18 @@ func newCmdAndroidContentPmIPackageManager_GetPreferredActivities() *cobra.Comma
 				return fmt.Errorf("reading flag packageName: %w", err)
 			}
 
-			result, err := svcProxy.GetPreferredActivities(ctx, flagOutFilters, flagOutActivities, flagPackageName)
+			result, err := svcProxy.GetPreferredActivities(ctx, &flagOutFilters, &flagOutActivities, flagPackageName)
 			if err != nil {
 				return fmt.Errorf("android.content.pm.IPackageManager.GetPreferredActivities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":        result,
+				"outFilters":    flagOutFilters,
+				"outActivities": flagOutActivities,
+			})
 			return nil
 		},
 	}
@@ -13372,14 +13380,17 @@ func newCmdAndroidContentPmIPackageManager_GetHomeActivities() *cobra.Command {
 			svcProxy := pm.NewPackageManagerProxy(svc)
 
 			var flagOutHomeCandidates []pm.ResolveInfo
-			result, err := svcProxy.GetHomeActivities(ctx, flagOutHomeCandidates)
+			result, err := svcProxy.GetHomeActivities(ctx, &flagOutHomeCandidates)
 			if err != nil {
 				return fmt.Errorf("android.content.pm.IPackageManager.GetHomeActivities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":            result,
+				"outHomeCandidates": flagOutHomeCandidates,
+			})
 			return nil
 		},
 	}

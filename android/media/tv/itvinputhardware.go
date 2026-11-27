@@ -51,10 +51,13 @@ func (p *TvInputHardwareProxy) SetSurface(
 	ctx context.Context,
 	surface view.Surface,
 	config TvStreamConfig,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputHardware+"."+MethodITvInputHardwareSetSurface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputHardware, MethodITvInputHardwareSetSurface)
 	_compiledDescs := []string{
@@ -88,16 +91,26 @@ func (p *TvInputHardwareProxy) SetSurface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputHardware, MethodITvInputHardwareSetSurface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputHardware, MethodITvInputHardwareSetSurface, TransactionITvInputHardwareSetSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputHardware, MethodITvInputHardwareSetSurface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputHardware+"."+MethodITvInputHardwareSetSurface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInputHardware+"."+MethodITvInputHardwareSetSurface)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -114,9 +127,13 @@ func (p *TvInputHardwareProxy) SetSurface(
 func (p *TvInputHardwareProxy) SetStreamVolume(
 	ctx context.Context,
 	volume float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputHardware+"."+MethodITvInputHardwareSetStreamVolume, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputHardware, MethodITvInputHardwareSetStreamVolume)
 	_compiledDescs := []string{
@@ -134,16 +151,26 @@ func (p *TvInputHardwareProxy) SetStreamVolume(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputHardware, MethodITvInputHardwareSetStreamVolume)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputHardware, MethodITvInputHardwareSetStreamVolume, TransactionITvInputHardwareSetStreamVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputHardware, MethodITvInputHardwareSetStreamVolume, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputHardware+"."+MethodITvInputHardwareSetStreamVolume, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInputHardware+"."+MethodITvInputHardwareSetStreamVolume)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -159,9 +186,13 @@ func (p *TvInputHardwareProxy) OverrideAudioSink(
 	samplingRate int32,
 	channelMask int32,
 	format int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputHardware+"."+MethodITvInputHardwareOverrideAudioSink, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputHardware, MethodITvInputHardwareOverrideAudioSink)
 	_compiledDescs := []string{
@@ -195,16 +226,26 @@ func (p *TvInputHardwareProxy) OverrideAudioSink(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputHardware, MethodITvInputHardwareOverrideAudioSink)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputHardware, MethodITvInputHardwareOverrideAudioSink, TransactionITvInputHardwareOverrideAudioSink)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputHardware, MethodITvInputHardwareOverrideAudioSink, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputHardware+"."+MethodITvInputHardwareOverrideAudioSink, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInputHardware+"."+MethodITvInputHardwareOverrideAudioSink)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

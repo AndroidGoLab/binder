@@ -46,9 +46,13 @@ var _ INetworkInterfaceOutcomeReceiver = (*NetworkInterfaceOutcomeReceiverProxy)
 func (p *NetworkInterfaceOutcomeReceiverProxy) OnResult(
 	ctx context.Context,
 	iface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkInterfaceOutcomeReceiver+"."+MethodINetworkInterfaceOutcomeReceiverOnResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkInterfaceOutcomeReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkInterfaceOutcomeReceiver, MethodINetworkInterfaceOutcomeReceiverOnResult)
 	_compiledDescs := []string{
@@ -66,24 +70,36 @@ func (p *NetworkInterfaceOutcomeReceiverProxy) OnResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkInterfaceOutcomeReceiver, MethodINetworkInterfaceOutcomeReceiverOnResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkInterfaceOutcomeReceiver, MethodINetworkInterfaceOutcomeReceiverOnResult, TransactionINetworkInterfaceOutcomeReceiverOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkInterfaceOutcomeReceiver, MethodINetworkInterfaceOutcomeReceiverOnResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkInterfaceOutcomeReceiver+"."+MethodINetworkInterfaceOutcomeReceiverOnResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NetworkInterfaceOutcomeReceiverProxy) OnError(
 	ctx context.Context,
 	e *EthernetNetworkManagementException,
-) error {
+) (_err error) {
 	if e != nil {
 		return fmt.Errorf("android.net.EthernetNetworkManagementException e: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkInterfaceOutcomeReceiver+"."+MethodINetworkInterfaceOutcomeReceiverOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkInterfaceOutcomeReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkInterfaceOutcomeReceiver, MethodINetworkInterfaceOutcomeReceiverOnError)
 	_compiledDescs := []string{
@@ -101,12 +117,20 @@ func (p *NetworkInterfaceOutcomeReceiverProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkInterfaceOutcomeReceiver, MethodINetworkInterfaceOutcomeReceiverOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkInterfaceOutcomeReceiver, MethodINetworkInterfaceOutcomeReceiverOnError, TransactionINetworkInterfaceOutcomeReceiverOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkInterfaceOutcomeReceiver, MethodINetworkInterfaceOutcomeReceiverOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkInterfaceOutcomeReceiver+"."+MethodINetworkInterfaceOutcomeReceiverOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

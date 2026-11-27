@@ -49,10 +49,13 @@ var _ IGraphicBufferAllocator = (*GraphicBufferAllocatorProxy)(nil)
 func (p *GraphicBufferAllocatorProxy) Allocate(
 	ctx context.Context,
 	desc IGraphicBufferAllocatorDescription,
-) (IGraphicBufferAllocatorAllocation, error) {
-	var _result IGraphicBufferAllocatorAllocation
+) (_result IGraphicBufferAllocatorAllocation, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferAllocator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorAllocate)
 	_compiledDescs := []string{
@@ -76,16 +79,26 @@ func (p *GraphicBufferAllocatorProxy) Allocate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorAllocate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorAllocate, TransactionIGraphicBufferAllocatorAllocate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorAllocate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -107,10 +120,13 @@ func (p *GraphicBufferAllocatorProxy) Allocate(
 func (p *GraphicBufferAllocatorProxy) Deallocate(
 	ctx context.Context,
 	id int64,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorDeallocate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferAllocator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorDeallocate)
 	_compiledDescs := []string{
@@ -128,16 +144,26 @@ func (p *GraphicBufferAllocatorProxy) Deallocate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorDeallocate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorDeallocate, TransactionIGraphicBufferAllocatorDeallocate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorDeallocate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorDeallocate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorDeallocate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -153,22 +179,35 @@ func (p *GraphicBufferAllocatorProxy) Deallocate(
 
 func (p *GraphicBufferAllocatorProxy) GetWaitableFd(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferAllocator)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorGetWaitableFd)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorGetWaitableFd, TransactionIGraphicBufferAllocatorGetWaitableFd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorGetWaitableFd, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

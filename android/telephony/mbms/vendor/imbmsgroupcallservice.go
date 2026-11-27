@@ -57,14 +57,17 @@ func (p *MbmsGroupCallServiceProxy) Initialize(
 	ctx context.Context,
 	callback mbms.IMbmsGroupCallSessionCallback,
 	subId int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceInitialize, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceInitialize)
 	_compiledDescs := []string{
@@ -90,16 +93,26 @@ func (p *MbmsGroupCallServiceProxy) Initialize(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceInitialize)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceInitialize, TransactionIMbmsGroupCallServiceInitialize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceInitialize, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceInitialize, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceInitialize)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -122,9 +135,13 @@ func (p *MbmsGroupCallServiceProxy) StopGroupCall(
 	ctx context.Context,
 	subId int32,
 	tmgi int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStopGroupCall, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStopGroupCall)
 	_compiledDescs := []string{
@@ -146,16 +163,26 @@ func (p *MbmsGroupCallServiceProxy) StopGroupCall(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStopGroupCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStopGroupCall, TransactionIMbmsGroupCallServiceStopGroupCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStopGroupCall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStopGroupCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStopGroupCall)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -170,9 +197,13 @@ func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 	tmgi int64,
 	saiList []any,
 	frequencyList []any,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceUpdateGroupCall, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceUpdateGroupCall)
 	_compiledDescs := []string{
@@ -184,14 +215,10 @@ func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subscriptionId)
 		_data.WriteInt64(tmgi)
-		if saiList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(saiList)))
 		}
-		if frequencyList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(frequencyList)))
 		}
 	} else {
@@ -203,31 +230,37 @@ func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 			case 1:
 				_data.WriteInt64(tmgi)
 			case 2:
-				if saiList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(saiList)))
 				}
 			case 3:
-				if frequencyList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(frequencyList)))
 				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceUpdateGroupCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceUpdateGroupCall, TransactionIMbmsGroupCallServiceUpdateGroupCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceUpdateGroupCall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceUpdateGroupCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceUpdateGroupCall)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -243,14 +276,17 @@ func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 	saiList []any,
 	frequencyList []any,
 	callback mbms.IGroupCallCallback,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStartGroupCall, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStartGroupCall)
 	_compiledDescs := []string{
@@ -263,14 +299,10 @@ func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subscriptionId)
 		_data.WriteInt64(tmgi)
-		if saiList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(saiList)))
 		}
-		if frequencyList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(frequencyList)))
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
@@ -285,15 +317,11 @@ func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 			case 1:
 				_data.WriteInt64(tmgi)
 			case 2:
-				if saiList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(saiList)))
 				}
 			case 3:
-				if frequencyList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(frequencyList)))
 				}
 			case 4:
@@ -304,16 +332,26 @@ func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStartGroupCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStartGroupCall, TransactionIMbmsGroupCallServiceStartGroupCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStartGroupCall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStartGroupCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStartGroupCall)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -335,9 +373,13 @@ func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 func (p *MbmsGroupCallServiceProxy) Dispose(
 	ctx context.Context,
 	subId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceDispose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceDispose)
 	_compiledDescs := []string{
@@ -355,16 +397,26 @@ func (p *MbmsGroupCallServiceProxy) Dispose(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceDispose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceDispose, TransactionIMbmsGroupCallServiceDispose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceDispose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceDispose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceDispose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

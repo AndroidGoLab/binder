@@ -46,9 +46,13 @@ func (p *SystemGestureExclusionListenerProxy) OnSystemGestureExclusionChanged(
 	displayId int32,
 	systemGestureExclusion graphics.Region,
 	systemGestureExclusionUnrestricted graphics.Region,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemGestureExclusionListener+"."+MethodISystemGestureExclusionListenerOnSystemGestureExclusionChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemGestureExclusionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemGestureExclusionListener, MethodISystemGestureExclusionListenerOnSystemGestureExclusionChanged)
 	_compiledDescs := []string{
@@ -86,12 +90,20 @@ func (p *SystemGestureExclusionListenerProxy) OnSystemGestureExclusionChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemGestureExclusionListener, MethodISystemGestureExclusionListenerOnSystemGestureExclusionChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemGestureExclusionListener, MethodISystemGestureExclusionListenerOnSystemGestureExclusionChanged, TransactionISystemGestureExclusionListenerOnSystemGestureExclusionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemGestureExclusionListener, MethodISystemGestureExclusionListenerOnSystemGestureExclusionChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemGestureExclusionListener+"."+MethodISystemGestureExclusionListenerOnSystemGestureExclusionChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

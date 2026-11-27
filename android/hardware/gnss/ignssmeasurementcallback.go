@@ -43,9 +43,13 @@ var _ IGnssMeasurementCallback = (*GnssMeasurementCallbackProxy)(nil)
 func (p *GnssMeasurementCallbackProxy) GnssMeasurementCb(
 	ctx context.Context,
 	data GnssData,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementCallback+"."+MethodIGnssMeasurementCallbackGnssMeasurementCb, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssMeasurementCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssMeasurementCallback, MethodIGnssMeasurementCallbackGnssMeasurementCb)
 	_compiledDescs := []string{
@@ -69,16 +73,26 @@ func (p *GnssMeasurementCallbackProxy) GnssMeasurementCb(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssMeasurementCallback, MethodIGnssMeasurementCallbackGnssMeasurementCb)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssMeasurementCallback, MethodIGnssMeasurementCallbackGnssMeasurementCb, TransactionIGnssMeasurementCallbackGnssMeasurementCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssMeasurementCallback, MethodIGnssMeasurementCallbackGnssMeasurementCb, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementCallback+"."+MethodIGnssMeasurementCallbackGnssMeasurementCb, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssMeasurementCallback+"."+MethodIGnssMeasurementCallbackGnssMeasurementCb)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

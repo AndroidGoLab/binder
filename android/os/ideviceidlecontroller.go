@@ -106,9 +106,13 @@ var _ IDeviceIdleController = (*DeviceIdleControllerProxy)(nil)
 func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApp(
 	ctx context.Context,
 	name string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApp)
 	_compiledDescs := []string{
@@ -126,16 +130,26 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApp, TransactionIDeviceIdleControllerAddPowerSaveWhitelistApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -147,19 +161,20 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApp(
 func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 	ctx context.Context,
 	packageNames []string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApps)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -170,9 +185,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -182,16 +195,26 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApps, TransactionIDeviceIdleControllerAddPowerSaveWhitelistApps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApps, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApps)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -208,9 +231,13 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 func (p *DeviceIdleControllerProxy) RemovePowerSaveWhitelistApp(
 	ctx context.Context,
 	name string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp)
 	_compiledDescs := []string{
@@ -228,16 +255,26 @@ func (p *DeviceIdleControllerProxy) RemovePowerSaveWhitelistApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp, TransactionIDeviceIdleControllerRemovePowerSaveWhitelistApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -249,9 +286,13 @@ func (p *DeviceIdleControllerProxy) RemovePowerSaveWhitelistApp(
 func (p *DeviceIdleControllerProxy) RemoveSystemPowerWhitelistApp(
 	ctx context.Context,
 	name string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp)
 	_compiledDescs := []string{
@@ -269,16 +310,26 @@ func (p *DeviceIdleControllerProxy) RemoveSystemPowerWhitelistApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp, TransactionIDeviceIdleControllerRemoveSystemPowerWhitelistApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -290,9 +341,13 @@ func (p *DeviceIdleControllerProxy) RemoveSystemPowerWhitelistApp(
 func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 	ctx context.Context,
 	name string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp)
 	_compiledDescs := []string{
@@ -310,16 +365,26 @@ func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp, TransactionIDeviceIdleControllerRestoreSystemPowerWhitelistApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -330,22 +395,35 @@ func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 
 func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, TransactionIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -374,22 +452,35 @@ func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 
 func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, TransactionIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -418,22 +509,35 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 
 func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelist, TransactionIDeviceIdleControllerGetSystemPowerWhitelist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelist, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -462,22 +566,35 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 
 func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetUserPowerWhitelist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetUserPowerWhitelist, TransactionIDeviceIdleControllerGetUserPowerWhitelist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetUserPowerWhitelist, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -506,22 +623,35 @@ func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 
 func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, TransactionIDeviceIdleControllerGetFullPowerWhitelistExceptIdle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -550,22 +680,35 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 
 func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelist, TransactionIDeviceIdleControllerGetFullPowerWhitelist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelist, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -594,22 +737,35 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 
 func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 	ctx context.Context,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, TransactionIDeviceIdleControllerGetAppIdWhitelistExceptIdle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -638,22 +794,35 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 
 func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 	ctx context.Context,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelist, TransactionIDeviceIdleControllerGetAppIdWhitelist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelist, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -682,22 +851,35 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 
 func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 	ctx context.Context,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdUserWhitelist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdUserWhitelist, TransactionIDeviceIdleControllerGetAppIdUserWhitelist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdUserWhitelist, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -726,22 +908,35 @@ func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 
 func (p *DeviceIdleControllerProxy) GetAppIdTempWhitelist(
 	ctx context.Context,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdTempWhitelist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdTempWhitelist, TransactionIDeviceIdleControllerGetAppIdTempWhitelist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdTempWhitelist, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -771,10 +966,13 @@ func (p *DeviceIdleControllerProxy) GetAppIdTempWhitelist(
 func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistExceptIdleApp(
 	ctx context.Context,
 	name string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp)
 	_compiledDescs := []string{
@@ -792,16 +990,26 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistExceptIdleApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp, TransactionIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -818,10 +1026,13 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistExceptIdleApp(
 func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistApp(
 	ctx context.Context,
 	name string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistApp)
 	_compiledDescs := []string{
@@ -839,16 +1050,26 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistApp, TransactionIDeviceIdleControllerIsPowerSaveWhitelistApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -868,10 +1089,14 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistApp(
 	duration int64,
 	reasonCode int32,
 	reason string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp)
 	_compiledDescs := []string{
@@ -905,16 +1130,26 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp, TransactionIDeviceIdleControllerAddPowerSaveTempWhitelistApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -928,11 +1163,14 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForMms(
 	name string,
 	reasonCode int32,
 	reason string,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms)
 	_compiledDescs := []string{
@@ -962,16 +1200,26 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForMms(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms, TransactionIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -990,11 +1238,14 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForSms(
 	name string,
 	reasonCode int32,
 	reason string,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms)
 	_compiledDescs := []string{
@@ -1024,16 +1275,26 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForSms(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms, TransactionIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1052,11 +1313,14 @@ func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 	name string,
 	reasonCode int32,
 	reason string,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerWhitelistAppTemporarily, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerWhitelistAppTemporarily)
 	_compiledDescs := []string{
@@ -1086,16 +1350,26 @@ func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerWhitelistAppTemporarily)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerWhitelistAppTemporarily, TransactionIDeviceIdleControllerWhitelistAppTemporarily)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerWhitelistAppTemporarily, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerWhitelistAppTemporarily, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerWhitelistAppTemporarily)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1112,9 +1386,13 @@ func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 func (p *DeviceIdleControllerProxy) ExitIdle(
 	ctx context.Context,
 	reason string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerExitIdle, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerExitIdle)
 	_compiledDescs := []string{
@@ -1132,16 +1410,26 @@ func (p *DeviceIdleControllerProxy) ExitIdle(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerExitIdle)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerExitIdle, TransactionIDeviceIdleControllerExitIdle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerExitIdle, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerExitIdle, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerExitIdle)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

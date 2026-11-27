@@ -42,10 +42,14 @@ var _ IMusicRecognitionAttributionTagCallback = (*MusicRecognitionAttributionTag
 
 func (p *MusicRecognitionAttributionTagCallbackProxy) OnAttributionTag(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionAttributionTagCallback+"."+MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMusicRecognitionAttributionTagCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMusicRecognitionAttributionTagCallback, MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *MusicRecognitionAttributionTagCallbackProxy) OnAttributionTag(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMusicRecognitionAttributionTagCallback, MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMusicRecognitionAttributionTagCallback, MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag, TransactionIMusicRecognitionAttributionTagCallbackOnAttributionTag)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMusicRecognitionAttributionTagCallback, MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionAttributionTagCallback+"."+MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

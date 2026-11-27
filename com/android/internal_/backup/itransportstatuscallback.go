@@ -46,9 +46,13 @@ var _ ITransportStatusCallback = (*TransportStatusCallbackProxy)(nil)
 func (p *TransportStatusCallbackProxy) OnOperationCompleteWithStatus(
 	ctx context.Context,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportStatusCallback+"."+MethodITransportStatusCallbackOnOperationCompleteWithStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITransportStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransportStatusCallback, MethodITransportStatusCallbackOnOperationCompleteWithStatus)
 	_compiledDescs := []string{
@@ -66,28 +70,48 @@ func (p *TransportStatusCallbackProxy) OnOperationCompleteWithStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransportStatusCallback, MethodITransportStatusCallbackOnOperationCompleteWithStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransportStatusCallback, MethodITransportStatusCallbackOnOperationCompleteWithStatus, TransactionITransportStatusCallbackOnOperationCompleteWithStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransportStatusCallback, MethodITransportStatusCallbackOnOperationCompleteWithStatus, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportStatusCallback+"."+MethodITransportStatusCallbackOnOperationCompleteWithStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TransportStatusCallbackProxy) OnOperationComplete(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportStatusCallback+"."+MethodITransportStatusCallbackOnOperationComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITransportStatusCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransportStatusCallback, MethodITransportStatusCallbackOnOperationComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransportStatusCallback, MethodITransportStatusCallbackOnOperationComplete, TransactionITransportStatusCallbackOnOperationComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransportStatusCallback, MethodITransportStatusCallbackOnOperationComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportStatusCallback+"."+MethodITransportStatusCallbackOnOperationComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

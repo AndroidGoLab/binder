@@ -60,58 +60,98 @@ var _ IPlayer = (*PlayerProxy)(nil)
 
 func (p *PlayerProxy) Start(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerStart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlayer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayer, MethodIPlayerStart, TransactionIPlayerStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerStart, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PlayerProxy) Pause(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerPause, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlayer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerPause)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayer, MethodIPlayerPause, TransactionIPlayerPause)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerPause, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerPause, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PlayerProxy) Stop(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerStop, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlayer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerStop)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayer, MethodIPlayerStop, TransactionIPlayerStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerStop, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerStop, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PlayerProxy) SetVolume(
 	ctx context.Context,
 	vol float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerSetVolume, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayer, MethodIPlayerSetVolume)
 	_compiledDescs := []string{
@@ -129,21 +169,33 @@ func (p *PlayerProxy) SetVolume(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerSetVolume)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayer, MethodIPlayerSetVolume, TransactionIPlayerSetVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerSetVolume, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerSetVolume, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PlayerProxy) SetPan(
 	ctx context.Context,
 	pan float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerSetPan, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayer, MethodIPlayerSetPan)
 	_compiledDescs := []string{
@@ -161,21 +213,33 @@ func (p *PlayerProxy) SetPan(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerSetPan)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayer, MethodIPlayerSetPan, TransactionIPlayerSetPan)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerSetPan, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerSetPan, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PlayerProxy) SetStartDelayMs(
 	ctx context.Context,
 	delayMs int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerSetStartDelayMs, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayer, MethodIPlayerSetStartDelayMs)
 	_compiledDescs := []string{
@@ -193,12 +257,20 @@ func (p *PlayerProxy) SetStartDelayMs(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerSetStartDelayMs)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayer, MethodIPlayerSetStartDelayMs, TransactionIPlayerSetStartDelayMs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerSetStartDelayMs, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerSetStartDelayMs, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -206,9 +278,13 @@ func (p *PlayerProxy) ApplyVolumeShaper(
 	ctx context.Context,
 	configuration VolumeShaperConfiguration,
 	operation VolumeShaperOperation,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerApplyVolumeShaper, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayer, MethodIPlayerApplyVolumeShaper)
 	_compiledDescs := []string{
@@ -242,12 +318,20 @@ func (p *PlayerProxy) ApplyVolumeShaper(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerApplyVolumeShaper)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayer, MethodIPlayerApplyVolumeShaper, TransactionIPlayerApplyVolumeShaper)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerApplyVolumeShaper, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerApplyVolumeShaper, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

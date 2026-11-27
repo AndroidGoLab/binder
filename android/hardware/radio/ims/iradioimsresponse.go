@@ -62,9 +62,13 @@ var _ IRadioImsResponse = (*RadioImsResponseProxy)(nil)
 func (p *RadioImsResponseProxy) SetSrvccCallInfoResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsResponse+"."+MethodIRadioImsResponseSetSrvccCallInfoResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRadioImsResponse)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioImsResponse, MethodIRadioImsResponseSetSrvccCallInfoResponse)
 	_compiledDescs := []string{
@@ -88,21 +92,33 @@ func (p *RadioImsResponseProxy) SetSrvccCallInfoResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRadioImsResponse, MethodIRadioImsResponseSetSrvccCallInfoResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseSetSrvccCallInfoResponse, TransactionIRadioImsResponseSetSrvccCallInfoResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioImsResponse, MethodIRadioImsResponseSetSrvccCallInfoResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsResponse+"."+MethodIRadioImsResponseSetSrvccCallInfoResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RadioImsResponseProxy) UpdateImsRegistrationInfoResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsResponse+"."+MethodIRadioImsResponseUpdateImsRegistrationInfoResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRadioImsResponse)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioImsResponse, MethodIRadioImsResponseUpdateImsRegistrationInfoResponse)
 	_compiledDescs := []string{
@@ -126,12 +142,20 @@ func (p *RadioImsResponseProxy) UpdateImsRegistrationInfoResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRadioImsResponse, MethodIRadioImsResponseUpdateImsRegistrationInfoResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseUpdateImsRegistrationInfoResponse, TransactionIRadioImsResponseUpdateImsRegistrationInfoResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioImsResponse, MethodIRadioImsResponseUpdateImsRegistrationInfoResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsResponse+"."+MethodIRadioImsResponseUpdateImsRegistrationInfoResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -139,9 +163,13 @@ func (p *RadioImsResponseProxy) StartImsTrafficResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
 	failureInfo *ConnectionFailureInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsResponse+"."+MethodIRadioImsResponseStartImsTrafficResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRadioImsResponse)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioImsResponse, MethodIRadioImsResponseStartImsTrafficResponse)
 	_compiledDescs := []string{
@@ -183,21 +211,33 @@ func (p *RadioImsResponseProxy) StartImsTrafficResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRadioImsResponse, MethodIRadioImsResponseStartImsTrafficResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseStartImsTrafficResponse, TransactionIRadioImsResponseStartImsTrafficResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioImsResponse, MethodIRadioImsResponseStartImsTrafficResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsResponse+"."+MethodIRadioImsResponseStartImsTrafficResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RadioImsResponseProxy) StopImsTrafficResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsResponse+"."+MethodIRadioImsResponseStopImsTrafficResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRadioImsResponse)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioImsResponse, MethodIRadioImsResponseStopImsTrafficResponse)
 	_compiledDescs := []string{
@@ -221,21 +261,33 @@ func (p *RadioImsResponseProxy) StopImsTrafficResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRadioImsResponse, MethodIRadioImsResponseStopImsTrafficResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseStopImsTrafficResponse, TransactionIRadioImsResponseStopImsTrafficResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioImsResponse, MethodIRadioImsResponseStopImsTrafficResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsResponse+"."+MethodIRadioImsResponseStopImsTrafficResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RadioImsResponseProxy) TriggerEpsFallbackResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsResponse+"."+MethodIRadioImsResponseTriggerEpsFallbackResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRadioImsResponse)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioImsResponse, MethodIRadioImsResponseTriggerEpsFallbackResponse)
 	_compiledDescs := []string{
@@ -259,21 +311,33 @@ func (p *RadioImsResponseProxy) TriggerEpsFallbackResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRadioImsResponse, MethodIRadioImsResponseTriggerEpsFallbackResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseTriggerEpsFallbackResponse, TransactionIRadioImsResponseTriggerEpsFallbackResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioImsResponse, MethodIRadioImsResponseTriggerEpsFallbackResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsResponse+"."+MethodIRadioImsResponseTriggerEpsFallbackResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RadioImsResponseProxy) SendAnbrQueryResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsResponse+"."+MethodIRadioImsResponseSendAnbrQueryResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRadioImsResponse)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioImsResponse, MethodIRadioImsResponseSendAnbrQueryResponse)
 	_compiledDescs := []string{
@@ -297,21 +361,33 @@ func (p *RadioImsResponseProxy) SendAnbrQueryResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRadioImsResponse, MethodIRadioImsResponseSendAnbrQueryResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseSendAnbrQueryResponse, TransactionIRadioImsResponseSendAnbrQueryResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioImsResponse, MethodIRadioImsResponseSendAnbrQueryResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsResponse+"."+MethodIRadioImsResponseSendAnbrQueryResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RadioImsResponseProxy) UpdateImsCallStatusResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsResponse+"."+MethodIRadioImsResponseUpdateImsCallStatusResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRadioImsResponse)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioImsResponse, MethodIRadioImsResponseUpdateImsCallStatusResponse)
 	_compiledDescs := []string{
@@ -335,12 +411,20 @@ func (p *RadioImsResponseProxy) UpdateImsCallStatusResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRadioImsResponse, MethodIRadioImsResponseUpdateImsCallStatusResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseUpdateImsCallStatusResponse, TransactionIRadioImsResponseUpdateImsCallStatusResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioImsResponse, MethodIRadioImsResponseUpdateImsCallStatusResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioImsResponse+"."+MethodIRadioImsResponseUpdateImsCallStatusResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

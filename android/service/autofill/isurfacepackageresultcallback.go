@@ -44,9 +44,13 @@ var _ ISurfacePackageResultCallback = (*SurfacePackageResultCallbackProxy)(nil)
 func (p *SurfacePackageResultCallbackProxy) OnResult(
 	ctx context.Context,
 	result view.SurfaceControlViewHostSurfacePackage,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfacePackageResultCallback+"."+MethodISurfacePackageResultCallbackOnResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISurfacePackageResultCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfacePackageResultCallback, MethodISurfacePackageResultCallbackOnResult)
 	_compiledDescs := []string{
@@ -70,12 +74,20 @@ func (p *SurfacePackageResultCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfacePackageResultCallback, MethodISurfacePackageResultCallbackOnResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfacePackageResultCallback, MethodISurfacePackageResultCallbackOnResult, TransactionISurfacePackageResultCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfacePackageResultCallback, MethodISurfacePackageResultCallbackOnResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfacePackageResultCallback+"."+MethodISurfacePackageResultCallbackOnResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -47,13 +47,17 @@ func (p *ResolverRankerServiceProxy) Predict(
 	ctx context.Context,
 	targets []ResolverTarget,
 	result IResolverRankerResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResolverRankerService+"."+MethodIResolverRankerServicePredict, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIResolverRankerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResolverRankerService, MethodIResolverRankerServicePredict)
 	_compiledDescs := []string{
@@ -61,9 +65,7 @@ func (p *ResolverRankerServiceProxy) Predict(
 		"Landroid/service/resolver/IResolverRankerResult;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if targets == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(targets)))
 			for _, _item := range targets {
 				_data.WriteInt32(1)
@@ -80,9 +82,7 @@ func (p *ResolverRankerServiceProxy) Predict(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if targets == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(targets)))
 					for _, _item := range targets {
 						_data.WriteInt32(1)
@@ -99,12 +99,20 @@ func (p *ResolverRankerServiceProxy) Predict(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResolverRankerService, MethodIResolverRankerServicePredict)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResolverRankerService, MethodIResolverRankerServicePredict, TransactionIResolverRankerServicePredict)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResolverRankerService, MethodIResolverRankerServicePredict, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResolverRankerService+"."+MethodIResolverRankerServicePredict, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -112,9 +120,13 @@ func (p *ResolverRankerServiceProxy) Train(
 	ctx context.Context,
 	targets []ResolverTarget,
 	selectedPosition int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResolverRankerService+"."+MethodIResolverRankerServiceTrain, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIResolverRankerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResolverRankerService, MethodIResolverRankerServiceTrain)
 	_compiledDescs := []string{
@@ -122,9 +134,7 @@ func (p *ResolverRankerServiceProxy) Train(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if targets == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(targets)))
 			for _, _item := range targets {
 				_data.WriteInt32(1)
@@ -139,9 +149,7 @@ func (p *ResolverRankerServiceProxy) Train(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if targets == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(targets)))
 					for _, _item := range targets {
 						_data.WriteInt32(1)
@@ -156,12 +164,20 @@ func (p *ResolverRankerServiceProxy) Train(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResolverRankerService, MethodIResolverRankerServiceTrain)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResolverRankerService, MethodIResolverRankerServiceTrain, TransactionIResolverRankerServiceTrain)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResolverRankerService, MethodIResolverRankerServiceTrain, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResolverRankerService+"."+MethodIResolverRankerServiceTrain, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

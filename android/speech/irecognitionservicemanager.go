@@ -50,13 +50,17 @@ func (p *RecognitionServiceManagerProxy) CreateSession(
 	clientToken binder.IBinder,
 	onDevice bool,
 	callback IRecognitionServiceManagerCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionServiceManager+"."+MethodIRecognitionServiceManagerCreateSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecognitionServiceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionServiceManager, MethodIRecognitionServiceManagerCreateSession)
 	_compiledDescs := []string{
@@ -100,21 +104,33 @@ func (p *RecognitionServiceManagerProxy) CreateSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionServiceManager, MethodIRecognitionServiceManagerCreateSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionServiceManager, MethodIRecognitionServiceManagerCreateSession, TransactionIRecognitionServiceManagerCreateSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionServiceManager, MethodIRecognitionServiceManagerCreateSession, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionServiceManager+"."+MethodIRecognitionServiceManagerCreateSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RecognitionServiceManagerProxy) SetTemporaryComponent(
 	ctx context.Context,
 	componentName content.ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionServiceManager+"."+MethodIRecognitionServiceManagerSetTemporaryComponent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionServiceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionServiceManager, MethodIRecognitionServiceManagerSetTemporaryComponent)
 	_compiledDescs := []string{
@@ -138,12 +154,20 @@ func (p *RecognitionServiceManagerProxy) SetTemporaryComponent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionServiceManager, MethodIRecognitionServiceManagerSetTemporaryComponent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionServiceManager, MethodIRecognitionServiceManagerSetTemporaryComponent, TransactionIRecognitionServiceManagerSetTemporaryComponent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionServiceManager, MethodIRecognitionServiceManagerSetTemporaryComponent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionServiceManager+"."+MethodIRecognitionServiceManagerSetTemporaryComponent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

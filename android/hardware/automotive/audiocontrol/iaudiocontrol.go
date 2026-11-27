@@ -76,9 +76,13 @@ func (p *AudioControlProxy) OnAudioFocusChange(
 	usage string,
 	zoneId int32,
 	focusChange AudioFocusChange,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlOnAudioFocusChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioControl, MethodIAudioControlOnAudioFocusChange)
 	_compiledDescs := []string{
@@ -104,30 +108,40 @@ func (p *AudioControlProxy) OnAudioFocusChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioControl, MethodIAudioControlOnAudioFocusChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlOnAudioFocusChange, TransactionIAudioControlOnAudioFocusChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlOnAudioFocusChange, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlOnAudioFocusChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AudioControlProxy) OnDevicesToDuckChange(
 	ctx context.Context,
 	duckingInfos []DuckingInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlOnDevicesToDuckChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioControl, MethodIAudioControlOnDevicesToDuckChange)
 	_compiledDescs := []string{
 		"[Landroid/hardware/automotive/audiocontrol/DuckingInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if duckingInfos == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(duckingInfos)))
 			for _, _item := range duckingInfos {
 				_data.WriteInt32(1)
@@ -141,9 +155,7 @@ func (p *AudioControlProxy) OnDevicesToDuckChange(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if duckingInfos == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(duckingInfos)))
 					for _, _item := range duckingInfos {
 						_data.WriteInt32(1)
@@ -156,30 +168,40 @@ func (p *AudioControlProxy) OnDevicesToDuckChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioControl, MethodIAudioControlOnDevicesToDuckChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlOnDevicesToDuckChange, TransactionIAudioControlOnDevicesToDuckChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlOnDevicesToDuckChange, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlOnDevicesToDuckChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AudioControlProxy) OnDevicesToMuteChange(
 	ctx context.Context,
 	mutingInfos []MutingInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlOnDevicesToMuteChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioControl, MethodIAudioControlOnDevicesToMuteChange)
 	_compiledDescs := []string{
 		"[Landroid/hardware/automotive/audiocontrol/MutingInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if mutingInfos == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(mutingInfos)))
 			for _, _item := range mutingInfos {
 				_data.WriteInt32(1)
@@ -193,9 +215,7 @@ func (p *AudioControlProxy) OnDevicesToMuteChange(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if mutingInfos == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(mutingInfos)))
 					for _, _item := range mutingInfos {
 						_data.WriteInt32(1)
@@ -208,25 +228,37 @@ func (p *AudioControlProxy) OnDevicesToMuteChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioControl, MethodIAudioControlOnDevicesToMuteChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlOnDevicesToMuteChange, TransactionIAudioControlOnDevicesToMuteChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlOnDevicesToMuteChange, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlOnDevicesToMuteChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AudioControlProxy) RegisterFocusListener(
 	ctx context.Context,
 	listener IFocusListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlRegisterFocusListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioControl, MethodIAudioControlRegisterFocusListener)
 	_compiledDescs := []string{
@@ -248,21 +280,33 @@ func (p *AudioControlProxy) RegisterFocusListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioControl, MethodIAudioControlRegisterFocusListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlRegisterFocusListener, TransactionIAudioControlRegisterFocusListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlRegisterFocusListener, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlRegisterFocusListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AudioControlProxy) SetBalanceTowardRight(
 	ctx context.Context,
 	value float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlSetBalanceTowardRight, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioControl, MethodIAudioControlSetBalanceTowardRight)
 	_compiledDescs := []string{
@@ -280,21 +324,33 @@ func (p *AudioControlProxy) SetBalanceTowardRight(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioControl, MethodIAudioControlSetBalanceTowardRight)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlSetBalanceTowardRight, TransactionIAudioControlSetBalanceTowardRight)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlSetBalanceTowardRight, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlSetBalanceTowardRight, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AudioControlProxy) SetFadeTowardFront(
 	ctx context.Context,
 	value float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlSetFadeTowardFront, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioControl, MethodIAudioControlSetFadeTowardFront)
 	_compiledDescs := []string{
@@ -312,12 +368,20 @@ func (p *AudioControlProxy) SetFadeTowardFront(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioControl, MethodIAudioControlSetFadeTowardFront)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlSetFadeTowardFront, TransactionIAudioControlSetFadeTowardFront)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlSetFadeTowardFront, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlSetFadeTowardFront, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -326,9 +390,13 @@ func (p *AudioControlProxy) OnAudioFocusChangeWithMetaData(
 	playbackMetaData common.PlaybackTrackMetadata,
 	zoneId int32,
 	focusChange AudioFocusChange,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlOnAudioFocusChangeWithMetaData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioControl, MethodIAudioControlOnAudioFocusChangeWithMetaData)
 	_compiledDescs := []string{
@@ -360,12 +428,20 @@ func (p *AudioControlProxy) OnAudioFocusChangeWithMetaData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioControl, MethodIAudioControlOnAudioFocusChangeWithMetaData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlOnAudioFocusChangeWithMetaData, TransactionIAudioControlOnAudioFocusChangeWithMetaData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlOnAudioFocusChangeWithMetaData, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlOnAudioFocusChangeWithMetaData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -373,9 +449,13 @@ func (p *AudioControlProxy) SetAudioDeviceGainsChanged(
 	ctx context.Context,
 	reasons []Reasons,
 	gains []AudioGainConfigInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlSetAudioDeviceGainsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioControl, MethodIAudioControlSetAudioDeviceGainsChanged)
 	_compiledDescs := []string{
@@ -383,17 +463,13 @@ func (p *AudioControlProxy) SetAudioDeviceGainsChanged(
 		"[Landroid/hardware/automotive/audiocontrol/AudioGainConfigInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if reasons == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(reasons)))
 			for _, _item := range reasons {
 				_data.WriteInt32(int32(_item))
 			}
 		}
-		if gains == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(gains)))
 			for _, _item := range gains {
 				_data.WriteInt32(1)
@@ -407,18 +483,14 @@ func (p *AudioControlProxy) SetAudioDeviceGainsChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if reasons == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(reasons)))
 					for _, _item := range reasons {
 						_data.WriteInt32(int32(_item))
 					}
 				}
 			case 1:
-				if gains == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(gains)))
 					for _, _item := range gains {
 						_data.WriteInt32(1)
@@ -431,25 +503,37 @@ func (p *AudioControlProxy) SetAudioDeviceGainsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioControl, MethodIAudioControlSetAudioDeviceGainsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlSetAudioDeviceGainsChanged, TransactionIAudioControlSetAudioDeviceGainsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlSetAudioDeviceGainsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlSetAudioDeviceGainsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AudioControlProxy) RegisterGainCallback(
 	ctx context.Context,
 	callback IAudioGainCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlRegisterGainCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioControl, MethodIAudioControlRegisterGainCallback)
 	_compiledDescs := []string{
@@ -471,25 +555,37 @@ func (p *AudioControlProxy) RegisterGainCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioControl, MethodIAudioControlRegisterGainCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlRegisterGainCallback, TransactionIAudioControlRegisterGainCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlRegisterGainCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlRegisterGainCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AudioControlProxy) SetModuleChangeCallback(
 	ctx context.Context,
 	callback IModuleChangeCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlSetModuleChangeCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioControl, MethodIAudioControlSetModuleChangeCallback)
 	_compiledDescs := []string{
@@ -511,16 +607,26 @@ func (p *AudioControlProxy) SetModuleChangeCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioControl, MethodIAudioControlSetModuleChangeCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlSetModuleChangeCallback, TransactionIAudioControlSetModuleChangeCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlSetModuleChangeCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlSetModuleChangeCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioControl+"."+MethodIAudioControlSetModuleChangeCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -536,21 +642,35 @@ func (p *AudioControlProxy) SetModuleChangeCallback(
 
 func (p *AudioControlProxy) ClearModuleChangeCallback(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlClearModuleChangeCallback, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioControl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioControl, MethodIAudioControlClearModuleChangeCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlClearModuleChangeCallback, TransactionIAudioControlClearModuleChangeCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlClearModuleChangeCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioControl+"."+MethodIAudioControlClearModuleChangeCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioControl+"."+MethodIAudioControlClearModuleChangeCallback)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

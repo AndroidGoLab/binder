@@ -64,9 +64,13 @@ var _ IContextHubClientCallback = (*ContextHubClientCallbackProxy)(nil)
 func (p *ContextHubClientCallbackProxy) OnMessageFromNanoApp(
 	ctx context.Context,
 	message NanoAppMessage,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnMessageFromNanoApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubClientCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnMessageFromNanoApp)
 	_compiledDescs := []string{
@@ -90,28 +94,48 @@ func (p *ContextHubClientCallbackProxy) OnMessageFromNanoApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnMessageFromNanoApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnMessageFromNanoApp, TransactionIContextHubClientCallbackOnMessageFromNanoApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnMessageFromNanoApp, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnMessageFromNanoApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContextHubClientCallbackProxy) OnHubReset(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnHubReset, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubClientCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnHubReset)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnHubReset, TransactionIContextHubClientCallbackOnHubReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnHubReset, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnHubReset, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -119,9 +143,13 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppAborted(
 	ctx context.Context,
 	nanoAppId int64,
 	abortCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppAborted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubClientCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppAborted)
 	_compiledDescs := []string{
@@ -143,21 +171,33 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppAborted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppAborted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppAborted, TransactionIContextHubClientCallbackOnNanoAppAborted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppAborted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppAborted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContextHubClientCallbackProxy) OnNanoAppLoaded(
 	ctx context.Context,
 	nanoAppId int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppLoaded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubClientCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppLoaded)
 	_compiledDescs := []string{
@@ -175,21 +215,33 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppLoaded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppLoaded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppLoaded, TransactionIContextHubClientCallbackOnNanoAppLoaded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppLoaded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppLoaded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContextHubClientCallbackProxy) OnNanoAppUnloaded(
 	ctx context.Context,
 	nanoAppId int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppUnloaded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubClientCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppUnloaded)
 	_compiledDescs := []string{
@@ -207,21 +259,33 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppUnloaded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppUnloaded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppUnloaded, TransactionIContextHubClientCallbackOnNanoAppUnloaded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppUnloaded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppUnloaded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContextHubClientCallbackProxy) OnNanoAppEnabled(
 	ctx context.Context,
 	nanoAppId int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubClientCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppEnabled)
 	_compiledDescs := []string{
@@ -239,21 +303,33 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppEnabled, TransactionIContextHubClientCallbackOnNanoAppEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppEnabled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContextHubClientCallbackProxy) OnNanoAppDisabled(
 	ctx context.Context,
 	nanoAppId int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppDisabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubClientCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppDisabled)
 	_compiledDescs := []string{
@@ -271,12 +347,20 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppDisabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppDisabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppDisabled, TransactionIContextHubClientCallbackOnNanoAppDisabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnNanoAppDisabled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppDisabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -284,9 +368,13 @@ func (p *ContextHubClientCallbackProxy) OnClientAuthorizationChanged(
 	ctx context.Context,
 	nanoAppId int64,
 	authorization int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnClientAuthorizationChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubClientCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnClientAuthorizationChanged)
 	_compiledDescs := []string{
@@ -308,12 +396,20 @@ func (p *ContextHubClientCallbackProxy) OnClientAuthorizationChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnClientAuthorizationChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnClientAuthorizationChanged, TransactionIContextHubClientCallbackOnClientAuthorizationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubClientCallback, MethodIContextHubClientCallbackOnClientAuthorizationChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnClientAuthorizationChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

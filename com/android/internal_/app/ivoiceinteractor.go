@@ -68,15 +68,18 @@ func (p *VoiceInteractorProxy) StartConfirmation(
 	callback IVoiceInteractorCallback,
 	prompt types.VoiceInteractorPrompt,
 	extras os.Bundle,
-) (IVoiceInteractorRequest, error) {
-	var _result IVoiceInteractorRequest
+) (_result IVoiceInteractorRequest, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartConfirmation, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartConfirmation)
 	_compiledDescs := []string{
@@ -122,16 +125,26 @@ func (p *VoiceInteractorProxy) StartConfirmation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartConfirmation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartConfirmation, TransactionIVoiceInteractorStartConfirmation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractor, MethodIVoiceInteractorStartConfirmation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartConfirmation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartConfirmation)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -159,15 +172,18 @@ func (p *VoiceInteractorProxy) StartPickOption(
 	prompt types.VoiceInteractorPrompt,
 	options []types.VoiceInteractorPickOptionRequestOption,
 	extras os.Bundle,
-) (IVoiceInteractorRequest, error) {
-	var _result IVoiceInteractorRequest
+) (_result IVoiceInteractorRequest, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartPickOption, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartPickOption)
 	_compiledDescs := []string{
@@ -186,9 +202,7 @@ func (p *VoiceInteractorProxy) StartPickOption(
 		if _err := prompt.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		if options == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(options)))
 			for _, _item := range options {
 				_data.WriteInt32(1)
@@ -217,9 +231,7 @@ func (p *VoiceInteractorProxy) StartPickOption(
 					return _result, _err
 				}
 			case 3:
-				if options == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(options)))
 					for _, _item := range options {
 						_data.WriteInt32(1)
@@ -237,16 +249,26 @@ func (p *VoiceInteractorProxy) StartPickOption(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartPickOption)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartPickOption, TransactionIVoiceInteractorStartPickOption)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractor, MethodIVoiceInteractorStartPickOption, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartPickOption, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartPickOption)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -273,15 +295,18 @@ func (p *VoiceInteractorProxy) StartCompleteVoice(
 	callback IVoiceInteractorCallback,
 	prompt types.VoiceInteractorPrompt,
 	extras os.Bundle,
-) (IVoiceInteractorRequest, error) {
-	var _result IVoiceInteractorRequest
+) (_result IVoiceInteractorRequest, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCompleteVoice, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartCompleteVoice)
 	_compiledDescs := []string{
@@ -327,16 +352,26 @@ func (p *VoiceInteractorProxy) StartCompleteVoice(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartCompleteVoice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartCompleteVoice, TransactionIVoiceInteractorStartCompleteVoice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractor, MethodIVoiceInteractorStartCompleteVoice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCompleteVoice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCompleteVoice)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -363,15 +398,18 @@ func (p *VoiceInteractorProxy) StartAbortVoice(
 	callback IVoiceInteractorCallback,
 	prompt types.VoiceInteractorPrompt,
 	extras os.Bundle,
-) (IVoiceInteractorRequest, error) {
-	var _result IVoiceInteractorRequest
+) (_result IVoiceInteractorRequest, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartAbortVoice, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartAbortVoice)
 	_compiledDescs := []string{
@@ -417,16 +455,26 @@ func (p *VoiceInteractorProxy) StartAbortVoice(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartAbortVoice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartAbortVoice, TransactionIVoiceInteractorStartAbortVoice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractor, MethodIVoiceInteractorStartAbortVoice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartAbortVoice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartAbortVoice)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -453,15 +501,18 @@ func (p *VoiceInteractorProxy) StartCommand(
 	callback IVoiceInteractorCallback,
 	command string,
 	extras os.Bundle,
-) (IVoiceInteractorRequest, error) {
-	var _result IVoiceInteractorRequest
+) (_result IVoiceInteractorRequest, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCommand, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartCommand)
 	_compiledDescs := []string{
@@ -501,16 +552,26 @@ func (p *VoiceInteractorProxy) StartCommand(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartCommand)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractor, MethodIVoiceInteractorStartCommand, TransactionIVoiceInteractorStartCommand)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractor, MethodIVoiceInteractorStartCommand, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCommand, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCommand)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -535,11 +596,14 @@ func (p *VoiceInteractorProxy) StartCommand(
 func (p *VoiceInteractorProxy) SupportsCommands(
 	ctx context.Context,
 	commands []string,
-) ([]bool, error) {
-	var _result []bool
+) (_result []bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSupportsCommands, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorSupportsCommands)
 	_compiledDescs := []string{
@@ -548,9 +612,7 @@ func (p *VoiceInteractorProxy) SupportsCommands(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
-		if commands == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(commands)))
 			for _, _item := range commands {
 				_data.WriteString16(_item)
@@ -563,9 +625,7 @@ func (p *VoiceInteractorProxy) SupportsCommands(
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
-				if commands == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(commands)))
 					for _, _item := range commands {
 						_data.WriteString16(_item)
@@ -575,16 +635,26 @@ func (p *VoiceInteractorProxy) SupportsCommands(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorSupportsCommands)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractor, MethodIVoiceInteractorSupportsCommands, TransactionIVoiceInteractorSupportsCommands)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractor, MethodIVoiceInteractorSupportsCommands, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSupportsCommands, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSupportsCommands)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -615,13 +685,17 @@ func (p *VoiceInteractorProxy) NotifyDirectActionsChanged(
 	ctx context.Context,
 	taskId int32,
 	assistToken binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorNotifyDirectActionsChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorNotifyDirectActionsChanged)
 	_compiledDescs := []string{
@@ -647,16 +721,26 @@ func (p *VoiceInteractorProxy) NotifyDirectActionsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorNotifyDirectActionsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractor, MethodIVoiceInteractorNotifyDirectActionsChanged, TransactionIVoiceInteractorNotifyDirectActionsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractor, MethodIVoiceInteractorNotifyDirectActionsChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorNotifyDirectActionsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorNotifyDirectActionsChanged)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -673,13 +757,17 @@ func (p *VoiceInteractorProxy) NotifyDirectActionsChanged(
 func (p *VoiceInteractorProxy) SetKillCallback(
 	ctx context.Context,
 	callback os.ICancellationSignal,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSetKillCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorSetKillCallback)
 	_compiledDescs := []string{
@@ -701,16 +789,26 @@ func (p *VoiceInteractorProxy) SetKillCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractor, MethodIVoiceInteractorSetKillCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractor, MethodIVoiceInteractorSetKillCallback, TransactionIVoiceInteractorSetKillCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractor, MethodIVoiceInteractorSetKillCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSetKillCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSetKillCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

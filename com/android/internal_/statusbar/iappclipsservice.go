@@ -46,10 +46,13 @@ var _ IAppClipsService = (*AppClipsServiceProxy)(nil)
 func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNote(
 	ctx context.Context,
 	taskId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppClipsService+"."+MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppClipsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote)
 	_compiledDescs := []string{
@@ -67,16 +70,26 @@ func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNote(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote, TransactionIAppClipsServiceCanLaunchCaptureContentActivityForNote)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppClipsService+"."+MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppClipsService+"."+MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -93,10 +106,13 @@ func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNote(
 func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNoteInternal(
 	ctx context.Context,
 	taskId int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppClipsService+"."+MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppClipsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal)
 	_compiledDescs := []string{
@@ -114,16 +130,26 @@ func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNoteInternal(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal, TransactionIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppClipsService+"."+MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppClipsService+"."+MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

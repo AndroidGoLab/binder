@@ -46,9 +46,13 @@ var _ IVcnStatusCallback = (*VcnStatusCallbackProxy)(nil)
 func (p *VcnStatusCallbackProxy) OnVcnStatusChanged(
 	ctx context.Context,
 	statusCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnVcnStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVcnStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnVcnStatusChanged)
 	_compiledDescs := []string{
@@ -66,12 +70,20 @@ func (p *VcnStatusCallbackProxy) OnVcnStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnVcnStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnVcnStatusChanged, TransactionIVcnStatusCallbackOnVcnStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnVcnStatusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnVcnStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -81,9 +93,13 @@ func (p *VcnStatusCallbackProxy) OnGatewayConnectionError(
 	errorCode int32,
 	exceptionClass string,
 	exceptionMessage string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnGatewayConnectionError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVcnStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnGatewayConnectionError)
 	_compiledDescs := []string{
@@ -113,12 +129,20 @@ func (p *VcnStatusCallbackProxy) OnGatewayConnectionError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnGatewayConnectionError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnGatewayConnectionError, TransactionIVcnStatusCallbackOnGatewayConnectionError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnGatewayConnectionError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnGatewayConnectionError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

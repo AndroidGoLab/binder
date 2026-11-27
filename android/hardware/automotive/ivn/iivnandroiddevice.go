@@ -57,22 +57,35 @@ var _ IIvnAndroidDevice = (*IvnAndroidDeviceProxy)(nil)
 
 func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyDeviceId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyDeviceId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyDeviceId, TransactionIIvnAndroidDeviceGetMyDeviceId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyDeviceId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyDeviceId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyDeviceId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -88,22 +101,35 @@ func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 
 func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 	ctx context.Context,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOtherDeviceIds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOtherDeviceIds, TransactionIIvnAndroidDeviceGetOtherDeviceIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOtherDeviceIds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -133,10 +159,13 @@ func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 	ctx context.Context,
 	zoneId int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone)
 	_compiledDescs := []string{
@@ -154,16 +183,26 @@ func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, TransactionIIvnAndroidDeviceGetDeviceIdForOccupantZone)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -180,10 +219,13 @@ func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 	ctx context.Context,
 	androidDeviceId int32,
-) ([]OccupantZoneInfo, error) {
-	var _result []OccupantZoneInfo
+) (_result []OccupantZoneInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOccupantZonesForDevice)
 	_compiledDescs := []string{
@@ -201,16 +243,26 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOccupantZonesForDevice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOccupantZonesForDevice, TransactionIIvnAndroidDeviceGetOccupantZonesForDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOccupantZonesForDevice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -244,22 +296,35 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 
 func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 	ctx context.Context,
-) (EndpointInfo, error) {
-	var _result EndpointInfo
+) (_result EndpointInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyEndpointInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyEndpointInfo, TransactionIIvnAndroidDeviceGetMyEndpointInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyEndpointInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -281,10 +346,13 @@ func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 func (p *IvnAndroidDeviceProxy) GetEndpointInfoForDevice(
 	ctx context.Context,
 	androidDeviceId int32,
-) (EndpointInfo, error) {
-	var _result EndpointInfo
+) (_result EndpointInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetEndpointInfoForDevice)
 	_compiledDescs := []string{
@@ -302,16 +370,26 @@ func (p *IvnAndroidDeviceProxy) GetEndpointInfoForDevice(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetEndpointInfoForDevice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetEndpointInfoForDevice, TransactionIIvnAndroidDeviceGetEndpointInfoForDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetEndpointInfoForDevice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

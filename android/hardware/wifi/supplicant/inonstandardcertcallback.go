@@ -46,10 +46,13 @@ var _ INonStandardCertCallback = (*NonStandardCertCallbackProxy)(nil)
 func (p *NonStandardCertCallbackProxy) GetBlob(
 	ctx context.Context,
 	alias string,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackGetBlob, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINonStandardCertCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINonStandardCertCallback, MethodINonStandardCertCallbackGetBlob)
 	_compiledDescs := []string{
@@ -67,16 +70,26 @@ func (p *NonStandardCertCallbackProxy) GetBlob(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINonStandardCertCallback, MethodINonStandardCertCallbackGetBlob)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINonStandardCertCallback, MethodINonStandardCertCallbackGetBlob, TransactionINonStandardCertCallbackGetBlob)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINonStandardCertCallback, MethodINonStandardCertCallbackGetBlob, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackGetBlob, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackGetBlob)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -93,10 +106,13 @@ func (p *NonStandardCertCallbackProxy) GetBlob(
 func (p *NonStandardCertCallbackProxy) ListAliases(
 	ctx context.Context,
 	prefix string,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackListAliases, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINonStandardCertCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINonStandardCertCallback, MethodINonStandardCertCallbackListAliases)
 	_compiledDescs := []string{
@@ -114,16 +130,26 @@ func (p *NonStandardCertCallbackProxy) ListAliases(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINonStandardCertCallback, MethodINonStandardCertCallbackListAliases)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINonStandardCertCallback, MethodINonStandardCertCallbackListAliases, TransactionINonStandardCertCallbackListAliases)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINonStandardCertCallback, MethodINonStandardCertCallbackListAliases, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackListAliases, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINonStandardCertCallback+"."+MethodINonStandardCertCallbackListAliases)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

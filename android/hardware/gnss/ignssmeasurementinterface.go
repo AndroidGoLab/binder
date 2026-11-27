@@ -51,13 +51,17 @@ func (p *GnssMeasurementInterfaceProxy) SetCallback(
 	callback IGnssMeasurementCallback,
 	enableFullTracking bool,
 	enableCorrVecOutputs bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnssMeasurementInterface)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallback)
 	_compiledDescs := []string{
@@ -87,16 +91,26 @@ func (p *GnssMeasurementInterfaceProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallback, TransactionIGnssMeasurementInterfaceSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -112,21 +126,35 @@ func (p *GnssMeasurementInterfaceProxy) SetCallback(
 
 func (p *GnssMeasurementInterfaceProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssMeasurementInterface)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceClose, TransactionIGnssMeasurementInterfaceClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceClose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceClose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -139,13 +167,17 @@ func (p *GnssMeasurementInterfaceProxy) SetCallbackWithOptions(
 	ctx context.Context,
 	callback IGnssMeasurementCallback,
 	options IGnssMeasurementInterfaceOptions,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallbackWithOptions, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnssMeasurementInterface)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallbackWithOptions)
 	_compiledDescs := []string{
@@ -177,16 +209,26 @@ func (p *GnssMeasurementInterfaceProxy) SetCallbackWithOptions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallbackWithOptions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallbackWithOptions, TransactionIGnssMeasurementInterfaceSetCallbackWithOptions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallbackWithOptions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallbackWithOptions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallbackWithOptions)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

@@ -49,13 +49,17 @@ var _ IDragAndDropPermissions = (*DragAndDropPermissionsProxy)(nil)
 func (p *DragAndDropPermissionsProxy) Take(
 	ctx context.Context,
 	activityToken binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDragAndDropPermissions+"."+MethodIDragAndDropPermissionsTake, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDragAndDropPermissions)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsTake)
 	_compiledDescs := []string{
@@ -77,16 +81,26 @@ func (p *DragAndDropPermissionsProxy) Take(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsTake)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsTake, TransactionIDragAndDropPermissionsTake)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsTake, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDragAndDropPermissions+"."+MethodIDragAndDropPermissionsTake, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDragAndDropPermissions+"."+MethodIDragAndDropPermissionsTake)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -102,21 +116,35 @@ func (p *DragAndDropPermissionsProxy) Take(
 
 func (p *DragAndDropPermissionsProxy) TakeTransient(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDragAndDropPermissions+"."+MethodIDragAndDropPermissionsTakeTransient, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDragAndDropPermissions)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsTakeTransient)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsTakeTransient, TransactionIDragAndDropPermissionsTakeTransient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsTakeTransient, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDragAndDropPermissions+"."+MethodIDragAndDropPermissionsTakeTransient, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDragAndDropPermissions+"."+MethodIDragAndDropPermissionsTakeTransient)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -127,21 +155,35 @@ func (p *DragAndDropPermissionsProxy) TakeTransient(
 
 func (p *DragAndDropPermissionsProxy) Release(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDragAndDropPermissions+"."+MethodIDragAndDropPermissionsRelease, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDragAndDropPermissions)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsRelease)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsRelease, TransactionIDragAndDropPermissionsRelease)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsRelease, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDragAndDropPermissions+"."+MethodIDragAndDropPermissionsRelease, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDragAndDropPermissions+"."+MethodIDragAndDropPermissionsRelease)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

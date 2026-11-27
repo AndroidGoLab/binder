@@ -48,10 +48,14 @@ func (p *VirtualDeviceActivityListenerProxy) OnTopActivityChanged(
 	ctx context.Context,
 	displayId int32,
 	topActivity content.ComponentName,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceActivityListener+"."+MethodIVirtualDeviceActivityListenerOnTopActivityChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceActivityListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnTopActivityChanged)
 	_compiledDescs := []string{
@@ -83,21 +87,33 @@ func (p *VirtualDeviceActivityListenerProxy) OnTopActivityChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnTopActivityChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnTopActivityChanged, TransactionIVirtualDeviceActivityListenerOnTopActivityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnTopActivityChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceActivityListener+"."+MethodIVirtualDeviceActivityListenerOnTopActivityChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VirtualDeviceActivityListenerProxy) OnDisplayEmpty(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceActivityListener+"."+MethodIVirtualDeviceActivityListenerOnDisplayEmpty, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceActivityListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnDisplayEmpty)
 	_compiledDescs := []string{
@@ -115,12 +131,20 @@ func (p *VirtualDeviceActivityListenerProxy) OnDisplayEmpty(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnDisplayEmpty)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnDisplayEmpty, TransactionIVirtualDeviceActivityListenerOnDisplayEmpty)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnDisplayEmpty, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceActivityListener+"."+MethodIVirtualDeviceActivityListenerOnDisplayEmpty, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

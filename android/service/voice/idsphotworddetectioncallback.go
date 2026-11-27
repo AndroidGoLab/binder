@@ -46,9 +46,13 @@ var _ IDspHotwordDetectionCallback = (*DspHotwordDetectionCallbackProxy)(nil)
 func (p *DspHotwordDetectionCallbackProxy) OnDetected(
 	ctx context.Context,
 	hotwordDetectedResult HotwordDetectedResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDspHotwordDetectionCallback+"."+MethodIDspHotwordDetectionCallbackOnDetected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDspHotwordDetectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnDetected)
 	_compiledDescs := []string{
@@ -72,21 +76,33 @@ func (p *DspHotwordDetectionCallbackProxy) OnDetected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnDetected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnDetected, TransactionIDspHotwordDetectionCallbackOnDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnDetected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDspHotwordDetectionCallback+"."+MethodIDspHotwordDetectionCallbackOnDetected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DspHotwordDetectionCallbackProxy) OnRejected(
 	ctx context.Context,
 	result HotwordRejectedResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDspHotwordDetectionCallback+"."+MethodIDspHotwordDetectionCallbackOnRejected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDspHotwordDetectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnRejected)
 	_compiledDescs := []string{
@@ -110,12 +126,20 @@ func (p *DspHotwordDetectionCallbackProxy) OnRejected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnRejected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnRejected, TransactionIDspHotwordDetectionCallbackOnRejected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnRejected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDspHotwordDetectionCallback+"."+MethodIDspHotwordDetectionCallbackOnRejected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

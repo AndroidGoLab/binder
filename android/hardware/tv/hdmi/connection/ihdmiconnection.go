@@ -54,22 +54,35 @@ var _ IHdmiConnection = (*HdmiConnectionProxy)(nil)
 
 func (p *HdmiConnectionProxy) GetPortInfo(
 	ctx context.Context,
-) ([]HdmiPortInfo, error) {
-	var _result []HdmiPortInfo
+) (_result []HdmiPortInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionGetPortInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiConnection, MethodIHdmiConnectionGetPortInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiConnection, MethodIHdmiConnectionGetPortInfo, TransactionIHdmiConnectionGetPortInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiConnection, MethodIHdmiConnectionGetPortInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionGetPortInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHdmiConnection+"."+MethodIHdmiConnectionGetPortInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -104,10 +117,13 @@ func (p *HdmiConnectionProxy) GetPortInfo(
 func (p *HdmiConnectionProxy) IsConnected(
 	ctx context.Context,
 	portId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionIsConnected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiConnection, MethodIHdmiConnectionIsConnected)
 	_compiledDescs := []string{
@@ -125,16 +141,26 @@ func (p *HdmiConnectionProxy) IsConnected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiConnection, MethodIHdmiConnectionIsConnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiConnection, MethodIHdmiConnectionIsConnected, TransactionIHdmiConnectionIsConnected)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiConnection, MethodIHdmiConnectionIsConnected, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionIsConnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHdmiConnection+"."+MethodIHdmiConnectionIsConnected)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -151,13 +177,17 @@ func (p *HdmiConnectionProxy) IsConnected(
 func (p *HdmiConnectionProxy) SetCallback(
 	ctx context.Context,
 	callback IHdmiConnectionCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIHdmiConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiConnection, MethodIHdmiConnectionSetCallback)
 	_compiledDescs := []string{
@@ -179,16 +209,26 @@ func (p *HdmiConnectionProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiConnection, MethodIHdmiConnectionSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiConnection, MethodIHdmiConnectionSetCallback, TransactionIHdmiConnectionSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiConnection, MethodIHdmiConnectionSetCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHdmiConnection+"."+MethodIHdmiConnectionSetCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -206,9 +246,13 @@ func (p *HdmiConnectionProxy) SetHpdSignal(
 	ctx context.Context,
 	signal HpdSignal,
 	portId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionSetHpdSignal, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiConnection, MethodIHdmiConnectionSetHpdSignal)
 	_compiledDescs := []string{
@@ -230,16 +274,26 @@ func (p *HdmiConnectionProxy) SetHpdSignal(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiConnection, MethodIHdmiConnectionSetHpdSignal)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiConnection, MethodIHdmiConnectionSetHpdSignal, TransactionIHdmiConnectionSetHpdSignal)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiConnection, MethodIHdmiConnectionSetHpdSignal, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionSetHpdSignal, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHdmiConnection+"."+MethodIHdmiConnectionSetHpdSignal)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -251,10 +305,13 @@ func (p *HdmiConnectionProxy) SetHpdSignal(
 func (p *HdmiConnectionProxy) GetHpdSignal(
 	ctx context.Context,
 	portId int32,
-) (HpdSignal, error) {
-	var _result HpdSignal
+) (_result HpdSignal, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionGetHpdSignal, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiConnection, MethodIHdmiConnectionGetHpdSignal)
 	_compiledDescs := []string{
@@ -272,16 +329,26 @@ func (p *HdmiConnectionProxy) GetHpdSignal(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiConnection, MethodIHdmiConnectionGetHpdSignal)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiConnection, MethodIHdmiConnectionGetHpdSignal, TransactionIHdmiConnectionGetHpdSignal)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiConnection, MethodIHdmiConnectionGetHpdSignal, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionGetHpdSignal, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHdmiConnection+"."+MethodIHdmiConnectionGetHpdSignal)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

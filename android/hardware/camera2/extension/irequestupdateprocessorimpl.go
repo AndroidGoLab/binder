@@ -55,9 +55,13 @@ func (p *RequestUpdateProcessorImplProxy) OnOutputSurface(
 	ctx context.Context,
 	surface view.Surface,
 	imageFormat int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnOutputSurface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRequestUpdateProcessorImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnOutputSurface)
 	_compiledDescs := []string{
@@ -85,16 +89,26 @@ func (p *RequestUpdateProcessorImplProxy) OnOutputSurface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnOutputSurface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnOutputSurface, TransactionIRequestUpdateProcessorImplOnOutputSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnOutputSurface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnOutputSurface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnOutputSurface)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -106,9 +120,13 @@ func (p *RequestUpdateProcessorImplProxy) OnOutputSurface(
 func (p *RequestUpdateProcessorImplProxy) OnResolutionUpdate(
 	ctx context.Context,
 	size Size,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnResolutionUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRequestUpdateProcessorImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnResolutionUpdate)
 	_compiledDescs := []string{
@@ -132,16 +150,26 @@ func (p *RequestUpdateProcessorImplProxy) OnResolutionUpdate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnResolutionUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnResolutionUpdate, TransactionIRequestUpdateProcessorImplOnResolutionUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnResolutionUpdate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnResolutionUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnResolutionUpdate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -153,9 +181,13 @@ func (p *RequestUpdateProcessorImplProxy) OnResolutionUpdate(
 func (p *RequestUpdateProcessorImplProxy) OnImageFormatUpdate(
 	ctx context.Context,
 	imageFormat int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnImageFormatUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRequestUpdateProcessorImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnImageFormatUpdate)
 	_compiledDescs := []string{
@@ -173,16 +205,26 @@ func (p *RequestUpdateProcessorImplProxy) OnImageFormatUpdate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnImageFormatUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnImageFormatUpdate, TransactionIRequestUpdateProcessorImplOnImageFormatUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnImageFormatUpdate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnImageFormatUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnImageFormatUpdate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -195,10 +237,13 @@ func (p *RequestUpdateProcessorImplProxy) Process(
 	ctx context.Context,
 	result impl.CameraMetadataNative,
 	sequenceId int32,
-) (CaptureStageImpl, error) {
-	var _result CaptureStageImpl
+) (_result CaptureStageImpl, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplProcess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRequestUpdateProcessorImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplProcess)
 	_compiledDescs := []string{
@@ -226,16 +271,26 @@ func (p *RequestUpdateProcessorImplProxy) Process(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplProcess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplProcess, TransactionIRequestUpdateProcessorImplProcess)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplProcess, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplProcess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplProcess)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

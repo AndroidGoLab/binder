@@ -43,9 +43,13 @@ var _ IThermalChangedCallback = (*ThermalChangedCallbackProxy)(nil)
 func (p *ThermalChangedCallbackProxy) NotifyThrottling(
 	ctx context.Context,
 	temperature Temperature,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalChangedCallback+"."+MethodIThermalChangedCallbackNotifyThrottling, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIThermalChangedCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalChangedCallback, MethodIThermalChangedCallbackNotifyThrottling)
 	_compiledDescs := []string{
@@ -69,12 +73,20 @@ func (p *ThermalChangedCallbackProxy) NotifyThrottling(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalChangedCallback, MethodIThermalChangedCallbackNotifyThrottling)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermalChangedCallback, MethodIThermalChangedCallbackNotifyThrottling, TransactionIThermalChangedCallbackNotifyThrottling)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalChangedCallback, MethodIThermalChangedCallbackNotifyThrottling, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalChangedCallback+"."+MethodIThermalChangedCallbackNotifyThrottling, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

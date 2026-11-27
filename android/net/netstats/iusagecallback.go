@@ -47,12 +47,16 @@ var _ IUsageCallback = (*UsageCallbackProxy)(nil)
 func (p *UsageCallbackProxy) OnThresholdReached(
 	ctx context.Context,
 	request *types.DataUsageRequest,
-) error {
+) (_err error) {
 	if request != nil {
 		return fmt.Errorf("android.net.DataUsageRequest request: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageCallback+"."+MethodIUsageCallbackOnThresholdReached, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsageCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageCallback, MethodIUsageCallbackOnThresholdReached)
 	_compiledDescs := []string{
@@ -70,24 +74,36 @@ func (p *UsageCallbackProxy) OnThresholdReached(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageCallback, MethodIUsageCallbackOnThresholdReached)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageCallback, MethodIUsageCallbackOnThresholdReached, TransactionIUsageCallbackOnThresholdReached)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageCallback, MethodIUsageCallbackOnThresholdReached, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageCallback+"."+MethodIUsageCallbackOnThresholdReached, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *UsageCallbackProxy) OnCallbackReleased(
 	ctx context.Context,
 	request *types.DataUsageRequest,
-) error {
+) (_err error) {
 	if request != nil {
 		return fmt.Errorf("android.net.DataUsageRequest request: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageCallback+"."+MethodIUsageCallbackOnCallbackReleased, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsageCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageCallback, MethodIUsageCallbackOnCallbackReleased)
 	_compiledDescs := []string{
@@ -105,12 +121,20 @@ func (p *UsageCallbackProxy) OnCallbackReleased(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageCallback, MethodIUsageCallbackOnCallbackReleased)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageCallback, MethodIUsageCallbackOnCallbackReleased, TransactionIUsageCallbackOnCallbackReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageCallback, MethodIUsageCallbackOnCallbackReleased, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageCallback+"."+MethodIUsageCallbackOnCallbackReleased, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -83,13 +83,17 @@ func (p *TvRemoteServiceInputProxy) OpenInputBridge(
 	width int32,
 	height int32,
 	maxPointers int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenInputBridge, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenInputBridge)
 	_compiledDescs := []string{
@@ -127,25 +131,37 @@ func (p *TvRemoteServiceInputProxy) OpenInputBridge(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenInputBridge)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenInputBridge, TransactionITvRemoteServiceInputOpenInputBridge)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenInputBridge, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenInputBridge, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvRemoteServiceInputProxy) CloseInputBridge(
 	ctx context.Context,
 	token binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputCloseInputBridge, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputCloseInputBridge)
 	_compiledDescs := []string{
@@ -167,25 +183,37 @@ func (p *TvRemoteServiceInputProxy) CloseInputBridge(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputCloseInputBridge)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputCloseInputBridge, TransactionITvRemoteServiceInputCloseInputBridge)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputCloseInputBridge, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputCloseInputBridge, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvRemoteServiceInputProxy) ClearInputBridge(
 	ctx context.Context,
 	token binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputClearInputBridge, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputClearInputBridge)
 	_compiledDescs := []string{
@@ -207,12 +235,20 @@ func (p *TvRemoteServiceInputProxy) ClearInputBridge(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputClearInputBridge)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputClearInputBridge, TransactionITvRemoteServiceInputClearInputBridge)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputClearInputBridge, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputClearInputBridge, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -220,13 +256,17 @@ func (p *TvRemoteServiceInputProxy) SendTimestamp(
 	ctx context.Context,
 	token binder.IBinder,
 	timestamp int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendTimestamp, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendTimestamp)
 	_compiledDescs := []string{
@@ -252,12 +292,20 @@ func (p *TvRemoteServiceInputProxy) SendTimestamp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendTimestamp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendTimestamp, TransactionITvRemoteServiceInputSendTimestamp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendTimestamp, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendTimestamp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -265,13 +313,17 @@ func (p *TvRemoteServiceInputProxy) SendKeyDown(
 	ctx context.Context,
 	token binder.IBinder,
 	keyCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyDown, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyDown)
 	_compiledDescs := []string{
@@ -297,12 +349,20 @@ func (p *TvRemoteServiceInputProxy) SendKeyDown(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyDown)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyDown, TransactionITvRemoteServiceInputSendKeyDown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyDown, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyDown, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -310,13 +370,17 @@ func (p *TvRemoteServiceInputProxy) SendKeyUp(
 	ctx context.Context,
 	token binder.IBinder,
 	keyCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyUp, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyUp)
 	_compiledDescs := []string{
@@ -342,12 +406,20 @@ func (p *TvRemoteServiceInputProxy) SendKeyUp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyUp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyUp, TransactionITvRemoteServiceInputSendKeyUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyUp, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyUp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -357,13 +429,17 @@ func (p *TvRemoteServiceInputProxy) SendPointerDown(
 	pointerId int32,
 	x int32,
 	y int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerDown, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerDown)
 	_compiledDescs := []string{
@@ -397,12 +473,20 @@ func (p *TvRemoteServiceInputProxy) SendPointerDown(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerDown)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerDown, TransactionITvRemoteServiceInputSendPointerDown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerDown, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerDown, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -410,13 +494,17 @@ func (p *TvRemoteServiceInputProxy) SendPointerUp(
 	ctx context.Context,
 	token binder.IBinder,
 	pointerId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerUp, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerUp)
 	_compiledDescs := []string{
@@ -442,25 +530,37 @@ func (p *TvRemoteServiceInputProxy) SendPointerUp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerUp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerUp, TransactionITvRemoteServiceInputSendPointerUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerUp, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerUp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvRemoteServiceInputProxy) SendPointerSync(
 	ctx context.Context,
 	token binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerSync, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerSync)
 	_compiledDescs := []string{
@@ -482,12 +582,20 @@ func (p *TvRemoteServiceInputProxy) SendPointerSync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerSync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerSync, TransactionITvRemoteServiceInputSendPointerSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerSync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerSync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -495,13 +603,17 @@ func (p *TvRemoteServiceInputProxy) OpenGamepadBridge(
 	ctx context.Context,
 	token binder.IBinder,
 	name string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenGamepadBridge, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenGamepadBridge)
 	_compiledDescs := []string{
@@ -527,12 +639,20 @@ func (p *TvRemoteServiceInputProxy) OpenGamepadBridge(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenGamepadBridge)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenGamepadBridge, TransactionITvRemoteServiceInputOpenGamepadBridge)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenGamepadBridge, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenGamepadBridge, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -540,13 +660,17 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyDown(
 	ctx context.Context,
 	token binder.IBinder,
 	keyCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyDown, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyDown)
 	_compiledDescs := []string{
@@ -572,12 +696,20 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyDown(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyDown)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyDown, TransactionITvRemoteServiceInputSendGamepadKeyDown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyDown, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyDown, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -585,13 +717,17 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyUp(
 	ctx context.Context,
 	token binder.IBinder,
 	keyCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyUp, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyUp)
 	_compiledDescs := []string{
@@ -617,12 +753,20 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyUp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyUp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyUp, TransactionITvRemoteServiceInputSendGamepadKeyUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyUp, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyUp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -631,13 +775,17 @@ func (p *TvRemoteServiceInputProxy) SendGamepadAxisValue(
 	token binder.IBinder,
 	axis int32,
 	value float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadAxisValue, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadAxisValue)
 	_compiledDescs := []string{
@@ -667,12 +815,20 @@ func (p *TvRemoteServiceInputProxy) SendGamepadAxisValue(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadAxisValue)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadAxisValue, TransactionITvRemoteServiceInputSendGamepadAxisValue)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadAxisValue, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadAxisValue, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

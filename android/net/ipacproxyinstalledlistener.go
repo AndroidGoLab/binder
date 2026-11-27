@@ -44,12 +44,16 @@ func (p *PacProxyInstalledListenerProxy) OnPacProxyInstalled(
 	ctx context.Context,
 	network Network,
 	proxy *ProxyInfo,
-) error {
+) (_err error) {
 	if proxy != nil {
 		return fmt.Errorf("android.net.ProxyInfo proxy: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyInstalledListener+"."+MethodIPacProxyInstalledListenerOnPacProxyInstalled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPacProxyInstalledListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPacProxyInstalledListener, MethodIPacProxyInstalledListenerOnPacProxyInstalled)
 	_compiledDescs := []string{
@@ -77,12 +81,20 @@ func (p *PacProxyInstalledListenerProxy) OnPacProxyInstalled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPacProxyInstalledListener, MethodIPacProxyInstalledListenerOnPacProxyInstalled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPacProxyInstalledListener, MethodIPacProxyInstalledListenerOnPacProxyInstalled, TransactionIPacProxyInstalledListenerOnPacProxyInstalled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPacProxyInstalledListener, MethodIPacProxyInstalledListenerOnPacProxyInstalled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyInstalledListener+"."+MethodIPacProxyInstalledListenerOnPacProxyInstalled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -37,7 +37,7 @@ const (
 type IOptionsService interface {
 	AsBinder() binder.IBinder
 	GetVersion(ctx context.Context, optionsServiceHandle int32) (common.StatusCode, error)
-	AddListener(ctx context.Context, optionsServiceHandle int32, optionsListener IOptionsListener, optionsServiceListenerHdl common.UceLong) (common.StatusCode, error)
+	AddListener(ctx context.Context, optionsServiceHandle int32, optionsListener IOptionsListener, optionsServiceListenerHdl *common.UceLong) (common.StatusCode, error)
 	RemoveListener(ctx context.Context, optionsServiceHandle int32, optionsServiceListenerHdl common.UceLong) (common.StatusCode, error)
 	SetMyInfo(ctx context.Context, optionsServiceHandle int32, capInfo common.CapInfo, reqUserData int32) (common.StatusCode, error)
 	GetMyInfo(ctx context.Context, optionsServiceHandle int32, reqUserdata int32) (common.StatusCode, error)
@@ -65,10 +65,13 @@ var _ IOptionsService = (*OptionsServiceProxy)(nil)
 func (p *OptionsServiceProxy) GetVersion(
 	ctx context.Context,
 	optionsServiceHandle int32,
-) (common.StatusCode, error) {
-	var _result common.StatusCode
+) (_result common.StatusCode, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsService+"."+MethodIOptionsServiceGetVersion, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsService, MethodIOptionsServiceGetVersion)
 	_compiledDescs := []string{
@@ -86,16 +89,26 @@ func (p *OptionsServiceProxy) GetVersion(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetVersion)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsService, MethodIOptionsServiceGetVersion, TransactionIOptionsServiceGetVersion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceGetVersion, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsService+"."+MethodIOptionsServiceGetVersion, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceGetVersion)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -118,15 +131,21 @@ func (p *OptionsServiceProxy) AddListener(
 	ctx context.Context,
 	optionsServiceHandle int32,
 	optionsListener IOptionsListener,
-	optionsServiceListenerHdl common.UceLong,
-) (common.StatusCode, error) {
-	var _result common.StatusCode
+	optionsServiceListenerHdl *common.UceLong,
+) (_result common.StatusCode, _err error) {
+	if optionsServiceListenerHdl == nil {
+		return _result, fmt.Errorf("%s: nil optionsServiceListenerHdl destination", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener)
+	}
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOptionsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsService, MethodIOptionsServiceAddListener)
 	_compiledDescs := []string{
@@ -140,7 +159,7 @@ func (p *OptionsServiceProxy) AddListener(
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := optionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
+		if _err := (*optionsServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -155,23 +174,33 @@ func (p *OptionsServiceProxy) AddListener(
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := optionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
+				if _err := (*optionsServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceAddListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsService, MethodIOptionsServiceAddListener, TransactionIOptionsServiceAddListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceAddListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -197,7 +226,7 @@ func (p *OptionsServiceProxy) AddListener(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = optionsServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -210,10 +239,13 @@ func (p *OptionsServiceProxy) RemoveListener(
 	ctx context.Context,
 	optionsServiceHandle int32,
 	optionsServiceListenerHdl common.UceLong,
-) (common.StatusCode, error) {
-	var _result common.StatusCode
+) (_result common.StatusCode, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsService+"."+MethodIOptionsServiceRemoveListener, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsService, MethodIOptionsServiceRemoveListener)
 	_compiledDescs := []string{
@@ -241,16 +273,26 @@ func (p *OptionsServiceProxy) RemoveListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceRemoveListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsService, MethodIOptionsServiceRemoveListener, TransactionIOptionsServiceRemoveListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceRemoveListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsService+"."+MethodIOptionsServiceRemoveListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceRemoveListener)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -274,10 +316,13 @@ func (p *OptionsServiceProxy) SetMyInfo(
 	optionsServiceHandle int32,
 	capInfo common.CapInfo,
 	reqUserData int32,
-) (common.StatusCode, error) {
-	var _result common.StatusCode
+) (_result common.StatusCode, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsService+"."+MethodIOptionsServiceSetMyInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsService, MethodIOptionsServiceSetMyInfo)
 	_compiledDescs := []string{
@@ -309,16 +354,26 @@ func (p *OptionsServiceProxy) SetMyInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceSetMyInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsService, MethodIOptionsServiceSetMyInfo, TransactionIOptionsServiceSetMyInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceSetMyInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsService+"."+MethodIOptionsServiceSetMyInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceSetMyInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -341,10 +396,13 @@ func (p *OptionsServiceProxy) GetMyInfo(
 	ctx context.Context,
 	optionsServiceHandle int32,
 	reqUserdata int32,
-) (common.StatusCode, error) {
-	var _result common.StatusCode
+) (_result common.StatusCode, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsService+"."+MethodIOptionsServiceGetMyInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsService, MethodIOptionsServiceGetMyInfo)
 	_compiledDescs := []string{
@@ -366,16 +424,26 @@ func (p *OptionsServiceProxy) GetMyInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetMyInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsService, MethodIOptionsServiceGetMyInfo, TransactionIOptionsServiceGetMyInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceGetMyInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsService+"."+MethodIOptionsServiceGetMyInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceGetMyInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -399,10 +467,13 @@ func (p *OptionsServiceProxy) GetContactCap(
 	optionsServiceHandle int32,
 	remoteURI string,
 	reqUserData int32,
-) (common.StatusCode, error) {
-	var _result common.StatusCode
+) (_result common.StatusCode, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactCap, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsService, MethodIOptionsServiceGetContactCap)
 	_compiledDescs := []string{
@@ -428,16 +499,26 @@ func (p *OptionsServiceProxy) GetContactCap(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetContactCap)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsService, MethodIOptionsServiceGetContactCap, TransactionIOptionsServiceGetContactCap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceGetContactCap, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactCap, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactCap)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -461,10 +542,13 @@ func (p *OptionsServiceProxy) GetContactListCap(
 	optionsServiceHandle int32,
 	remoteURIList []string,
 	reqUserData int32,
-) (common.StatusCode, error) {
-	var _result common.StatusCode
+) (_result common.StatusCode, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactListCap, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsService, MethodIOptionsServiceGetContactListCap)
 	_compiledDescs := []string{
@@ -474,9 +558,7 @@ func (p *OptionsServiceProxy) GetContactListCap(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(optionsServiceHandle)
-		if remoteURIList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(remoteURIList)))
 			for _, _item := range remoteURIList {
 				_data.WriteString16(_item)
@@ -490,9 +572,7 @@ func (p *OptionsServiceProxy) GetContactListCap(
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
 			case 1:
-				if remoteURIList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(remoteURIList)))
 					for _, _item := range remoteURIList {
 						_data.WriteString16(_item)
@@ -504,16 +584,26 @@ func (p *OptionsServiceProxy) GetContactListCap(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetContactListCap)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsService, MethodIOptionsServiceGetContactListCap, TransactionIOptionsServiceGetContactListCap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceGetContactListCap, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactListCap, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactListCap)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -540,10 +630,13 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 	reasonPhrase string,
 	capInfo OptionsCapInfo,
 	bContactInBL bool,
-) (common.StatusCode, error) {
-	var _result common.StatusCode
+) (_result common.StatusCode, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsService+"."+MethodIOptionsServiceResponseIncomingOptions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsService, MethodIOptionsServiceResponseIncomingOptions)
 	_compiledDescs := []string{
@@ -587,16 +680,26 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceResponseIncomingOptions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsService, MethodIOptionsServiceResponseIncomingOptions, TransactionIOptionsServiceResponseIncomingOptions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceResponseIncomingOptions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsService+"."+MethodIOptionsServiceResponseIncomingOptions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceResponseIncomingOptions)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -682,7 +785,7 @@ func (s *OptionsServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AddListener(ctx, _arg_optionsServiceHandle, _arg_optionsListener, _arg_optionsServiceListenerHdl)
+		_result, _err := s.Impl.AddListener(ctx, _arg_optionsServiceHandle, _arg_optionsListener, &_arg_optionsServiceListenerHdl)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -912,7 +1015,7 @@ func (s *OptionsServiceStub) OnTransaction(
 // without AsBinder (which is provided by the stub itself).
 type IOptionsServiceServer interface {
 	GetVersion(ctx context.Context, optionsServiceHandle int32) (common.StatusCode, error)
-	AddListener(ctx context.Context, optionsServiceHandle int32, optionsListener IOptionsListener, optionsServiceListenerHdl common.UceLong) (common.StatusCode, error)
+	AddListener(ctx context.Context, optionsServiceHandle int32, optionsListener IOptionsListener, optionsServiceListenerHdl *common.UceLong) (common.StatusCode, error)
 	RemoveListener(ctx context.Context, optionsServiceHandle int32, optionsServiceListenerHdl common.UceLong) (common.StatusCode, error)
 	SetMyInfo(ctx context.Context, optionsServiceHandle int32, capInfo common.CapInfo, reqUserData int32) (common.StatusCode, error)
 	GetMyInfo(ctx context.Context, optionsServiceHandle int32, reqUserdata int32) (common.StatusCode, error)
@@ -941,7 +1044,7 @@ func (w *optionsServiceStubWrapper) AddListener(
 	ctx context.Context,
 	optionsServiceHandle int32,
 	optionsListener IOptionsListener,
-	optionsServiceListenerHdl common.UceLong,
+	optionsServiceListenerHdl *common.UceLong,
 ) (common.StatusCode, error) {
 	return w.impl.AddListener(ctx, optionsServiceHandle, optionsListener, optionsServiceListenerHdl)
 }

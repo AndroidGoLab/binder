@@ -51,9 +51,13 @@ func (p *AutofillWindowPresenterProxy) Show(
 	transitionEpicenter graphics.Rect,
 	fitsSystemWindows bool,
 	layoutDirection int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutofillWindowPresenter+"."+MethodIAutofillWindowPresenterShow, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAutofillWindowPresenter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutofillWindowPresenter, MethodIAutofillWindowPresenterShow)
 	_compiledDescs := []string{
@@ -95,21 +99,33 @@ func (p *AutofillWindowPresenterProxy) Show(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutofillWindowPresenter, MethodIAutofillWindowPresenterShow)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutofillWindowPresenter, MethodIAutofillWindowPresenterShow, TransactionIAutofillWindowPresenterShow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutofillWindowPresenter, MethodIAutofillWindowPresenterShow, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutofillWindowPresenter+"."+MethodIAutofillWindowPresenterShow, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AutofillWindowPresenterProxy) Hide(
 	ctx context.Context,
 	transitionEpicenter graphics.Rect,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutofillWindowPresenter+"."+MethodIAutofillWindowPresenterHide, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAutofillWindowPresenter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutofillWindowPresenter, MethodIAutofillWindowPresenterHide)
 	_compiledDescs := []string{
@@ -133,12 +149,20 @@ func (p *AutofillWindowPresenterProxy) Hide(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutofillWindowPresenter, MethodIAutofillWindowPresenterHide)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutofillWindowPresenter, MethodIAutofillWindowPresenterHide, TransactionIAutofillWindowPresenterHide)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutofillWindowPresenter, MethodIAutofillWindowPresenterHide, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutofillWindowPresenter+"."+MethodIAutofillWindowPresenterHide, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

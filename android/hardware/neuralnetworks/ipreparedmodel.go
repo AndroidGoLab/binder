@@ -66,10 +66,13 @@ func (p *PreparedModelProxy) ExecuteSynchronously(
 	measureTiming bool,
 	deadlineNs int64,
 	loopTimeoutDurationNs int64,
-) (ExecutionResult, error) {
-	var _result ExecutionResult
+) (_result ExecutionResult, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPreparedModel)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreparedModel, MethodIPreparedModelExecuteSynchronously)
 	_compiledDescs := []string{
@@ -105,16 +108,26 @@ func (p *PreparedModelProxy) ExecuteSynchronously(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreparedModel, MethodIPreparedModelExecuteSynchronously)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelExecuteSynchronously, TransactionIPreparedModelExecuteSynchronously)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreparedModel, MethodIPreparedModelExecuteSynchronously, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -141,14 +154,17 @@ func (p *PreparedModelProxy) ExecuteFenced(
 	deadlineNs int64,
 	loopTimeoutDurationNs int64,
 	durationNs int64,
-) (FencedExecutionResult, error) {
-	var _result FencedExecutionResult
+) (_result FencedExecutionResult, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFenced, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPreparedModel)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreparedModel, MethodIPreparedModelExecuteFenced)
 	_compiledDescs := []string{
@@ -164,9 +180,7 @@ func (p *PreparedModelProxy) ExecuteFenced(
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		if waitFor == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(waitFor)))
 			for _, _item := range waitFor {
 				_data.WriteParcelFileDescriptor(_item)
@@ -186,9 +200,7 @@ func (p *PreparedModelProxy) ExecuteFenced(
 					return _result, _err
 				}
 			case 1:
-				if waitFor == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(waitFor)))
 					for _, _item := range waitFor {
 						_data.WriteParcelFileDescriptor(_item)
@@ -206,16 +218,26 @@ func (p *PreparedModelProxy) ExecuteFenced(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreparedModel, MethodIPreparedModelExecuteFenced)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelExecuteFenced, TransactionIPreparedModelExecuteFenced)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreparedModel, MethodIPreparedModelExecuteFenced, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFenced, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFenced)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -241,26 +263,39 @@ func (p *PreparedModelProxy) ExecuteFenced(
 
 func (p *PreparedModelProxy) ConfigureExecutionBurst(
 	ctx context.Context,
-) (IBurst, error) {
-	var _result IBurst
+) (_result IBurst, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelConfigureExecutionBurst, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPreparedModel)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreparedModel, MethodIPreparedModelConfigureExecutionBurst)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelConfigureExecutionBurst, TransactionIPreparedModelConfigureExecutionBurst)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreparedModel, MethodIPreparedModelConfigureExecutionBurst, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelConfigureExecutionBurst, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelConfigureExecutionBurst)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -286,14 +321,17 @@ func (p *PreparedModelProxy) CreateReusableExecution(
 	ctx context.Context,
 	request Request,
 	config ExecutionConfig,
-) (IExecution, error) {
-	var _result IExecution
+) (_result IExecution, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelCreateReusableExecution, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPreparedModel)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreparedModel, MethodIPreparedModelCreateReusableExecution)
 	_compiledDescs := []string{
@@ -327,16 +365,26 @@ func (p *PreparedModelProxy) CreateReusableExecution(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreparedModel, MethodIPreparedModelCreateReusableExecution)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelCreateReusableExecution, TransactionIPreparedModelCreateReusableExecution)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreparedModel, MethodIPreparedModelCreateReusableExecution, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelCreateReusableExecution, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelCreateReusableExecution)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -363,10 +411,13 @@ func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 	request Request,
 	config ExecutionConfig,
 	deadlineNs int64,
-) (ExecutionResult, error) {
-	var _result ExecutionResult
+) (_result ExecutionResult, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPreparedModel)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreparedModel, MethodIPreparedModelExecuteSynchronouslyWithConfig)
 	_compiledDescs := []string{
@@ -404,16 +455,26 @@ func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreparedModel, MethodIPreparedModelExecuteSynchronouslyWithConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelExecuteSynchronouslyWithConfig, TransactionIPreparedModelExecuteSynchronouslyWithConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreparedModel, MethodIPreparedModelExecuteSynchronouslyWithConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -439,14 +500,17 @@ func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 	config ExecutionConfig,
 	deadlineNs int64,
 	durationNs int64,
-) (FencedExecutionResult, error) {
-	var _result FencedExecutionResult
+) (_result FencedExecutionResult, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFencedWithConfig, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPreparedModel)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreparedModel, MethodIPreparedModelExecuteFencedWithConfig)
 	_compiledDescs := []string{
@@ -461,9 +525,7 @@ func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		if waitFor == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(waitFor)))
 			for _, _item := range waitFor {
 				_data.WriteParcelFileDescriptor(_item)
@@ -485,9 +547,7 @@ func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 					return _result, _err
 				}
 			case 1:
-				if waitFor == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(waitFor)))
 					for _, _item := range waitFor {
 						_data.WriteParcelFileDescriptor(_item)
@@ -506,16 +566,26 @@ func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreparedModel, MethodIPreparedModelExecuteFencedWithConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelExecuteFencedWithConfig, TransactionIPreparedModelExecuteFencedWithConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreparedModel, MethodIPreparedModelExecuteFencedWithConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFencedWithConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFencedWithConfig)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

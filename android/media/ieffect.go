@@ -33,10 +33,10 @@ type IEffect interface {
 	AsBinder() binder.IBinder
 	Enable(ctx context.Context) (int32, error)
 	Disable(ctx context.Context) (int32, error)
-	Command(ctx context.Context, cmdCode int32, cmdData []byte, maxResponseSize int32, response []byte) (int32, error)
+	Command(ctx context.Context, cmdCode int32, cmdData []byte, maxResponseSize int32, response *[]byte) (int32, error)
 	Disconnect(ctx context.Context) error
 	GetCblk(ctx context.Context) (SharedFileRegion, error)
-	GetConfig(ctx context.Context, config EffectConfig) (int32, error)
+	GetConfig(ctx context.Context, config *EffectConfig) (int32, error)
 }
 
 type EffectProxy struct {
@@ -57,22 +57,35 @@ var _ IEffect = (*EffectProxy)(nil)
 
 func (p *EffectProxy) Enable(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectEnable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectEnable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectEnable, TransactionIEffectEnable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectEnable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectEnable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectEnable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -88,22 +101,35 @@ func (p *EffectProxy) Enable(
 
 func (p *EffectProxy) Disable(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectDisable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectDisable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectDisable, TransactionIEffectDisable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectDisable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectDisable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectDisable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -122,11 +148,17 @@ func (p *EffectProxy) Command(
 	cmdCode int32,
 	cmdData []byte,
 	maxResponseSize int32,
-	response []byte,
-) (int32, error) {
-	var _result int32
+	response *[]byte,
+) (_result int32, _err error) {
+	if response == nil {
+		return _result, fmt.Errorf("%s: nil response destination", DescriptorIEffect+"."+MethodIEffectCommand)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectCommand, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEffect, MethodIEffectCommand)
 	_compiledDescs := []string{
@@ -136,8 +168,13 @@ func (p *EffectProxy) Command(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdCode)
-		_data.WriteByteArray(cmdData)
+		if cmdData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(cmdData)
+		}
 		_data.WriteInt32(maxResponseSize)
+		_data.WriteInt32(int32(len((*response))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -145,23 +182,38 @@ func (p *EffectProxy) Command(
 			case 0:
 				_data.WriteInt32(cmdCode)
 			case 1:
-				_data.WriteByteArray(cmdData)
+				if cmdData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(cmdData)
+				}
 			case 2:
 				_data.WriteInt32(maxResponseSize)
 			}
 		}
+		_data.WriteInt32(int32(len((*response))))
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectCommand)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectCommand, TransactionIEffectCommand)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectCommand, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectCommand, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectCommand)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -171,7 +223,7 @@ func (p *EffectProxy) Command(
 	if _err != nil {
 		return _result, _err
 	}
-	response, _err = _reply.ReadByteArray()
+	(*response), _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
@@ -181,21 +233,35 @@ func (p *EffectProxy) Command(
 
 func (p *EffectProxy) Disconnect(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectDisconnect, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectDisconnect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectDisconnect, TransactionIEffectDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectDisconnect, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectDisconnect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectDisconnect)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -206,22 +272,35 @@ func (p *EffectProxy) Disconnect(
 
 func (p *EffectProxy) GetCblk(
 	ctx context.Context,
-) (SharedFileRegion, error) {
-	var _result SharedFileRegion
+) (_result SharedFileRegion, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectGetCblk, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectGetCblk)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectGetCblk, TransactionIEffectGetCblk)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectGetCblk, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectGetCblk, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectGetCblk)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -242,23 +321,39 @@ func (p *EffectProxy) GetCblk(
 
 func (p *EffectProxy) GetConfig(
 	ctx context.Context,
-	config EffectConfig,
-) (int32, error) {
-	var _result int32
+	config *EffectConfig,
+) (_result int32, _err error) {
+	if config == nil {
+		return _result, fmt.Errorf("%s: nil config destination", DescriptorIEffect+"."+MethodIEffectGetConfig)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectGetConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectGetConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectGetConfig, TransactionIEffectGetConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectGetConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectGetConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectGetConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -274,7 +369,7 @@ func (p *EffectProxy) GetConfig(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = config.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*config).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -344,7 +439,19 @@ func (s *EffectStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_response []byte
-		_result, _err := s.Impl.Command(ctx, _arg_cmdCode, _arg_cmdData, _arg_maxResponseSize, _arg_response)
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_response = make([]byte, _outLen)
+			}
+		}
+		_result, _err := s.Impl.Command(ctx, _arg_cmdCode, _arg_cmdData, _arg_maxResponseSize, &_arg_response)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -378,7 +485,7 @@ func (s *EffectStub) OnTransaction(
 		return _reply, nil
 	case TransactionIEffectGetConfig:
 		var _arg_config EffectConfig
-		_result, _err := s.Impl.GetConfig(ctx, _arg_config)
+		_result, _err := s.Impl.GetConfig(ctx, &_arg_config)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -402,10 +509,10 @@ func (s *EffectStub) OnTransaction(
 type IEffectServer interface {
 	Enable(ctx context.Context) (int32, error)
 	Disable(ctx context.Context) (int32, error)
-	Command(ctx context.Context, cmdCode int32, cmdData []byte, maxResponseSize int32, response []byte) (int32, error)
+	Command(ctx context.Context, cmdCode int32, cmdData []byte, maxResponseSize int32, response *[]byte) (int32, error)
 	Disconnect(ctx context.Context) error
 	GetCblk(ctx context.Context) (SharedFileRegion, error)
-	GetConfig(ctx context.Context, config EffectConfig) (int32, error)
+	GetConfig(ctx context.Context, config *EffectConfig) (int32, error)
 }
 
 type effectStubWrapper struct {
@@ -434,7 +541,7 @@ func (w *effectStubWrapper) Command(
 	cmdCode int32,
 	cmdData []byte,
 	maxResponseSize int32,
-	response []byte,
+	response *[]byte,
 ) (int32, error) {
 	return w.impl.Command(ctx, cmdCode, cmdData, maxResponseSize, response)
 }
@@ -453,7 +560,7 @@ func (w *effectStubWrapper) GetCblk(
 
 func (w *effectStubWrapper) GetConfig(
 	ctx context.Context,
-	config EffectConfig,
+	config *EffectConfig,
 ) (int32, error) {
 	return w.impl.GetConfig(ctx, config)
 }

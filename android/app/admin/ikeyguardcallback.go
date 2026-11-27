@@ -47,9 +47,13 @@ var _ IKeyguardCallback = (*KeyguardCallbackProxy)(nil)
 func (p *KeyguardCallbackProxy) OnRemoteContentReady(
 	ctx context.Context,
 	surfacePackage view.SurfaceControlViewHostSurfacePackage,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardCallback+"."+MethodIKeyguardCallbackOnRemoteContentReady, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardCallback, MethodIKeyguardCallbackOnRemoteContentReady)
 	_compiledDescs := []string{
@@ -73,28 +77,48 @@ func (p *KeyguardCallbackProxy) OnRemoteContentReady(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardCallback, MethodIKeyguardCallbackOnRemoteContentReady)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardCallback, MethodIKeyguardCallbackOnRemoteContentReady, TransactionIKeyguardCallbackOnRemoteContentReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardCallback, MethodIKeyguardCallbackOnRemoteContentReady, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardCallback+"."+MethodIKeyguardCallbackOnRemoteContentReady, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardCallbackProxy) OnDismiss(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardCallback+"."+MethodIKeyguardCallbackOnDismiss, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardCallback, MethodIKeyguardCallbackOnDismiss)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardCallback, MethodIKeyguardCallbackOnDismiss, TransactionIKeyguardCallbackOnDismiss)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardCallback, MethodIKeyguardCallbackOnDismiss, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardCallback+"."+MethodIKeyguardCallbackOnDismiss, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

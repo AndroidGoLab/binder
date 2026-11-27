@@ -49,21 +49,35 @@ var _ ICameraOfflineSession = (*CameraOfflineSessionProxy)(nil)
 
 func (p *CameraOfflineSessionProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraOfflineSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraOfflineSession, MethodICameraOfflineSessionClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraOfflineSession, MethodICameraOfflineSessionClose, TransactionICameraOfflineSessionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraOfflineSession, MethodICameraOfflineSessionClose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionClose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -74,22 +88,35 @@ func (p *CameraOfflineSessionProxy) Close(
 
 func (p *CameraOfflineSessionProxy) GetCaptureResultMetadataQueue(
 	ctx context.Context,
-) (fmq.MQDescriptor, error) {
-	var _result fmq.MQDescriptor
+) (_result fmq.MQDescriptor, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraOfflineSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraOfflineSession, MethodICameraOfflineSessionGetCaptureResultMetadataQueue)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraOfflineSession, MethodICameraOfflineSessionGetCaptureResultMetadataQueue, TransactionICameraOfflineSessionGetCaptureResultMetadataQueue)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraOfflineSession, MethodICameraOfflineSessionGetCaptureResultMetadataQueue, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -111,13 +138,17 @@ func (p *CameraOfflineSessionProxy) GetCaptureResultMetadataQueue(
 func (p *CameraOfflineSessionProxy) SetCallback(
 	ctx context.Context,
 	cb ICameraDeviceCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICameraOfflineSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraOfflineSession, MethodICameraOfflineSessionSetCallback)
 	_compiledDescs := []string{
@@ -139,16 +170,26 @@ func (p *CameraOfflineSessionProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraOfflineSession, MethodICameraOfflineSessionSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraOfflineSession, MethodICameraOfflineSessionSetCallback, TransactionICameraOfflineSessionSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraOfflineSession, MethodICameraOfflineSessionSetCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionSetCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

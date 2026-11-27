@@ -57,13 +57,16 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 	disableIpv6ProvisioningDelay bool,
 	addrs []LinkAddress,
 	iface string,
-) (*TestNetworkInterface, error) {
-	var _result *TestNetworkInterface
+) (_result *TestNetworkInterface, _err error) {
 	if len(addrs) != 0 {
 		return _result, fmt.Errorf("android.net.LinkAddress addrs: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITestNetworkManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerCreateInterface)
 	_compiledDescs := []string{
@@ -109,16 +112,26 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerCreateInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestNetworkManager, MethodITestNetworkManagerCreateInterface, TransactionITestNetworkManagerCreateInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITestNetworkManager, MethodITestNetworkManagerCreateInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -141,12 +154,16 @@ func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 	ctx context.Context,
 	iface *TestNetworkInterface,
 	enabled bool,
-) error {
+) (_err error) {
 	if iface != nil {
 		return fmt.Errorf("android.net.TestNetworkInterface iface: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetCarrierEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITestNetworkManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerSetCarrierEnabled)
 	_compiledDescs := []string{
@@ -168,16 +185,26 @@ func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerSetCarrierEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestNetworkManager, MethodITestNetworkManagerSetCarrierEnabled, TransactionITestNetworkManagerSetCarrierEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestNetworkManager, MethodITestNetworkManagerSetCarrierEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetCarrierEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetCarrierEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -193,16 +220,20 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 	isMetered bool,
 	administratorUids []int32,
 	binder_ binder.IBinder,
-) error {
+) (_err error) {
 	if lp != nil {
 		return fmt.Errorf("android.net.LinkProperties lp: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetupTestNetwork, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITestNetworkManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerSetupTestNetwork)
 	_compiledDescs := []string{
@@ -216,9 +247,7 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 		_data.WriteString16(iface)
 		_data.WriteInt32(0)
 		_data.WriteBool(isMetered)
-		if administratorUids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(administratorUids)))
 			for _, _item := range administratorUids {
 				_data.WriteInt32(_item)
@@ -238,9 +267,7 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 			case 2:
 				_data.WriteBool(isMetered)
 			case 3:
-				if administratorUids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(administratorUids)))
 					for _, _item := range administratorUids {
 						_data.WriteInt32(_item)
@@ -254,16 +281,26 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerSetupTestNetwork)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestNetworkManager, MethodITestNetworkManagerSetupTestNetwork, TransactionITestNetworkManagerSetupTestNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestNetworkManager, MethodITestNetworkManagerSetupTestNetwork, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetupTestNetwork, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetupTestNetwork)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -280,9 +317,13 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 func (p *TestNetworkManagerProxy) TeardownTestNetwork(
 	ctx context.Context,
 	netId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerTeardownTestNetwork, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITestNetworkManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerTeardownTestNetwork)
 	_compiledDescs := []string{
@@ -300,16 +341,26 @@ func (p *TestNetworkManagerProxy) TeardownTestNetwork(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerTeardownTestNetwork)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestNetworkManager, MethodITestNetworkManagerTeardownTestNetwork, TransactionITestNetworkManagerTeardownTestNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestNetworkManager, MethodITestNetworkManagerTeardownTestNetwork, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerTeardownTestNetwork, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerTeardownTestNetwork)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

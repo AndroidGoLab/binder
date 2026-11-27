@@ -50,14 +50,17 @@ var _ IBluetoothAvrcpController = (*BluetoothAvrcpControllerProxy)(nil)
 func (p *BluetoothAvrcpControllerProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
-) ([]BluetoothDevice, error) {
-	var _result []BluetoothDevice
+) (_result []BluetoothDevice, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAvrcpController+"."+MethodIBluetoothAvrcpControllerGetConnectedDevices, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAvrcpController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAvrcpController, MethodIBluetoothAvrcpControllerGetConnectedDevices)
 	_compiledDescs := []string{
@@ -81,16 +84,26 @@ func (p *BluetoothAvrcpControllerProxy) GetConnectedDevices(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAvrcpController, MethodIBluetoothAvrcpControllerGetConnectedDevices)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAvrcpController, MethodIBluetoothAvrcpControllerGetConnectedDevices, TransactionIBluetoothAvrcpControllerGetConnectedDevices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAvrcpController, MethodIBluetoothAvrcpControllerGetConnectedDevices, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAvrcpController+"."+MethodIBluetoothAvrcpControllerGetConnectedDevices, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAvrcpController+"."+MethodIBluetoothAvrcpControllerGetConnectedDevices)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -131,14 +144,17 @@ func (p *BluetoothAvrcpControllerProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
 	attributionSource content.AttributionSource,
-) ([]BluetoothDevice, error) {
-	var _result []BluetoothDevice
+) (_result []BluetoothDevice, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAvrcpController+"."+MethodIBluetoothAvrcpControllerGetDevicesMatchingConnectionStates, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAvrcpController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAvrcpController, MethodIBluetoothAvrcpControllerGetDevicesMatchingConnectionStates)
 	_compiledDescs := []string{
@@ -146,9 +162,7 @@ func (p *BluetoothAvrcpControllerProxy) GetDevicesMatchingConnectionStates(
 		"Landroid/content/AttributionSource;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if states == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(states)))
 			for _, _item := range states {
 				_data.WriteInt32(_item)
@@ -163,9 +177,7 @@ func (p *BluetoothAvrcpControllerProxy) GetDevicesMatchingConnectionStates(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if states == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(states)))
 					for _, _item := range states {
 						_data.WriteInt32(_item)
@@ -180,16 +192,26 @@ func (p *BluetoothAvrcpControllerProxy) GetDevicesMatchingConnectionStates(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAvrcpController, MethodIBluetoothAvrcpControllerGetDevicesMatchingConnectionStates)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAvrcpController, MethodIBluetoothAvrcpControllerGetDevicesMatchingConnectionStates, TransactionIBluetoothAvrcpControllerGetDevicesMatchingConnectionStates)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAvrcpController, MethodIBluetoothAvrcpControllerGetDevicesMatchingConnectionStates, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAvrcpController+"."+MethodIBluetoothAvrcpControllerGetDevicesMatchingConnectionStates, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAvrcpController+"."+MethodIBluetoothAvrcpControllerGetDevicesMatchingConnectionStates)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -230,14 +252,17 @@ func (p *BluetoothAvrcpControllerProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAvrcpController+"."+MethodIBluetoothAvrcpControllerGetConnectionState, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAvrcpController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAvrcpController, MethodIBluetoothAvrcpControllerGetConnectionState)
 	_compiledDescs := []string{
@@ -271,16 +296,26 @@ func (p *BluetoothAvrcpControllerProxy) GetConnectionState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAvrcpController, MethodIBluetoothAvrcpControllerGetConnectionState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAvrcpController, MethodIBluetoothAvrcpControllerGetConnectionState, TransactionIBluetoothAvrcpControllerGetConnectionState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAvrcpController, MethodIBluetoothAvrcpControllerGetConnectionState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAvrcpController+"."+MethodIBluetoothAvrcpControllerGetConnectionState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAvrcpController+"."+MethodIBluetoothAvrcpControllerGetConnectionState)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

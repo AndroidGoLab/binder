@@ -45,33 +45,57 @@ var _ ICompatCameraControlCallback = (*CompatCameraControlCallbackProxy)(nil)
 
 func (p *CompatCameraControlCallbackProxy) ApplyCameraCompatTreatment(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompatCameraControlCallback+"."+MethodICompatCameraControlCallbackApplyCameraCompatTreatment, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICompatCameraControlCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompatCameraControlCallback, MethodICompatCameraControlCallbackApplyCameraCompatTreatment)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompatCameraControlCallback, MethodICompatCameraControlCallbackApplyCameraCompatTreatment, TransactionICompatCameraControlCallbackApplyCameraCompatTreatment)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompatCameraControlCallback, MethodICompatCameraControlCallbackApplyCameraCompatTreatment, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompatCameraControlCallback+"."+MethodICompatCameraControlCallbackApplyCameraCompatTreatment, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *CompatCameraControlCallbackProxy) RevertCameraCompatTreatment(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompatCameraControlCallback+"."+MethodICompatCameraControlCallbackRevertCameraCompatTreatment, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICompatCameraControlCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompatCameraControlCallback, MethodICompatCameraControlCallbackRevertCameraCompatTreatment)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompatCameraControlCallback, MethodICompatCameraControlCallbackRevertCameraCompatTreatment, TransactionICompatCameraControlCallbackRevertCameraCompatTreatment)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompatCameraControlCallback, MethodICompatCameraControlCallbackRevertCameraCompatTreatment, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompatCameraControlCallback+"."+MethodICompatCameraControlCallbackRevertCameraCompatTreatment, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -56,9 +56,13 @@ func (p *StreamingServiceCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
 	message string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamingServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnError)
 	_compiledDescs := []string{
@@ -80,12 +84,20 @@ func (p *StreamingServiceCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnError, TransactionIStreamingServiceCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -93,9 +105,13 @@ func (p *StreamingServiceCallbackProxy) OnStreamStateUpdated(
 	ctx context.Context,
 	state int32,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnStreamStateUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamingServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnStreamStateUpdated)
 	_compiledDescs := []string{
@@ -117,37 +133,61 @@ func (p *StreamingServiceCallbackProxy) OnStreamStateUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnStreamStateUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnStreamStateUpdated, TransactionIStreamingServiceCallbackOnStreamStateUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnStreamStateUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnStreamStateUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StreamingServiceCallbackProxy) OnMediaDescriptionUpdated(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnMediaDescriptionUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamingServiceCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnMediaDescriptionUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnMediaDescriptionUpdated, TransactionIStreamingServiceCallbackOnMediaDescriptionUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnMediaDescriptionUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnMediaDescriptionUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StreamingServiceCallbackProxy) OnBroadcastSignalStrengthUpdated(
 	ctx context.Context,
 	signalStrength int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnBroadcastSignalStrengthUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamingServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnBroadcastSignalStrengthUpdated)
 	_compiledDescs := []string{
@@ -165,21 +205,33 @@ func (p *StreamingServiceCallbackProxy) OnBroadcastSignalStrengthUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnBroadcastSignalStrengthUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnBroadcastSignalStrengthUpdated, TransactionIStreamingServiceCallbackOnBroadcastSignalStrengthUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnBroadcastSignalStrengthUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnBroadcastSignalStrengthUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StreamingServiceCallbackProxy) OnStreamMethodUpdated(
 	ctx context.Context,
 	methodType int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnStreamMethodUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamingServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnStreamMethodUpdated)
 	_compiledDescs := []string{
@@ -197,12 +249,20 @@ func (p *StreamingServiceCallbackProxy) OnStreamMethodUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnStreamMethodUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnStreamMethodUpdated, TransactionIStreamingServiceCallbackOnStreamMethodUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnStreamMethodUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnStreamMethodUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

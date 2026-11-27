@@ -56,13 +56,17 @@ var _ IExplicitHealthCheckService = (*ExplicitHealthCheckServiceProxy)(nil)
 func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 	ctx context.Context,
 	callback *os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIExplicitHealthCheckService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceSetCallback)
 	_compiledDescs := []string{
@@ -94,21 +98,33 @@ func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceSetCallback, TransactionIExplicitHealthCheckServiceSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceSetCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ExplicitHealthCheckServiceProxy) Request(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceRequest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIExplicitHealthCheckService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceRequest)
 	_compiledDescs := []string{
@@ -126,21 +142,33 @@ func (p *ExplicitHealthCheckServiceProxy) Request(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceRequest, TransactionIExplicitHealthCheckServiceRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ExplicitHealthCheckServiceProxy) Cancel(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceCancel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIExplicitHealthCheckService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceCancel)
 	_compiledDescs := []string{
@@ -158,25 +186,37 @@ func (p *ExplicitHealthCheckServiceProxy) Cancel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceCancel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceCancel, TransactionIExplicitHealthCheckServiceCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceCancel, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceCancel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ExplicitHealthCheckServiceProxy) GetSupportedPackages(
 	ctx context.Context,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceGetSupportedPackages, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIExplicitHealthCheckService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetSupportedPackages)
 	_compiledDescs := []string{
@@ -200,25 +240,37 @@ func (p *ExplicitHealthCheckServiceProxy) GetSupportedPackages(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetSupportedPackages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetSupportedPackages, TransactionIExplicitHealthCheckServiceGetSupportedPackages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetSupportedPackages, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceGetSupportedPackages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ExplicitHealthCheckServiceProxy) GetRequestedPackages(
 	ctx context.Context,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceGetRequestedPackages, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIExplicitHealthCheckService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetRequestedPackages)
 	_compiledDescs := []string{
@@ -242,12 +294,20 @@ func (p *ExplicitHealthCheckServiceProxy) GetRequestedPackages(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetRequestedPackages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetRequestedPackages, TransactionIExplicitHealthCheckServiceGetRequestedPackages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetRequestedPackages, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceGetRequestedPackages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

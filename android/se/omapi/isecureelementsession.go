@@ -57,22 +57,35 @@ var _ ISecureElementSession = (*SecureElementSessionProxy)(nil)
 
 func (p *SecureElementSessionProxy) GetAtr(
 	ctx context.Context,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionGetAtr, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureElementSession, MethodISecureElementSessionGetAtr)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionGetAtr, TransactionISecureElementSessionGetAtr)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionGetAtr, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionGetAtr, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementSession+"."+MethodISecureElementSessionGetAtr)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -88,21 +101,35 @@ func (p *SecureElementSessionProxy) GetAtr(
 
 func (p *SecureElementSessionProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureElementSession, MethodISecureElementSessionClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionClose, TransactionISecureElementSessionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionClose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementSession+"."+MethodISecureElementSessionClose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -113,21 +140,35 @@ func (p *SecureElementSessionProxy) Close(
 
 func (p *SecureElementSessionProxy) CloseChannels(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionCloseChannels, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureElementSession, MethodISecureElementSessionCloseChannels)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionCloseChannels, TransactionISecureElementSessionCloseChannels)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionCloseChannels, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionCloseChannels, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementSession+"."+MethodISecureElementSessionCloseChannels)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -138,22 +179,35 @@ func (p *SecureElementSessionProxy) CloseChannels(
 
 func (p *SecureElementSessionProxy) IsClosed(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionIsClosed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureElementSession, MethodISecureElementSessionIsClosed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionIsClosed, TransactionISecureElementSessionIsClosed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionIsClosed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionIsClosed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementSession+"."+MethodISecureElementSessionIsClosed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -172,14 +226,17 @@ func (p *SecureElementSessionProxy) OpenBasicChannel(
 	aid []byte,
 	p2 byte,
 	listener ISecureElementListener,
-) (ISecureElementChannel, error) {
-	var _result ISecureElementChannel
+) (_result ISecureElementChannel, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenBasicChannel, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISecureElementSession, MethodISecureElementSessionOpenBasicChannel)
 	_compiledDescs := []string{
@@ -188,7 +245,11 @@ func (p *SecureElementSessionProxy) OpenBasicChannel(
 		"Landroid/se/omapi/ISecureElementListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(aid)
+		if aid == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(aid)
+		}
 		_data.WritePaddedByte(p2)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -198,7 +259,11 @@ func (p *SecureElementSessionProxy) OpenBasicChannel(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(aid)
+				if aid == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(aid)
+				}
 			case 1:
 				_data.WritePaddedByte(p2)
 			case 2:
@@ -209,16 +274,26 @@ func (p *SecureElementSessionProxy) OpenBasicChannel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureElementSession, MethodISecureElementSessionOpenBasicChannel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionOpenBasicChannel, TransactionISecureElementSessionOpenBasicChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionOpenBasicChannel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenBasicChannel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenBasicChannel)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -245,14 +320,17 @@ func (p *SecureElementSessionProxy) OpenLogicalChannel(
 	aid []byte,
 	p2 byte,
 	listener ISecureElementListener,
-) (ISecureElementChannel, error) {
-	var _result ISecureElementChannel
+) (_result ISecureElementChannel, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenLogicalChannel, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISecureElementSession, MethodISecureElementSessionOpenLogicalChannel)
 	_compiledDescs := []string{
@@ -261,7 +339,11 @@ func (p *SecureElementSessionProxy) OpenLogicalChannel(
 		"Landroid/se/omapi/ISecureElementListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(aid)
+		if aid == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(aid)
+		}
 		_data.WritePaddedByte(p2)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -271,7 +353,11 @@ func (p *SecureElementSessionProxy) OpenLogicalChannel(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(aid)
+				if aid == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(aid)
+				}
 			case 1:
 				_data.WritePaddedByte(p2)
 			case 2:
@@ -282,16 +368,26 @@ func (p *SecureElementSessionProxy) OpenLogicalChannel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureElementSession, MethodISecureElementSessionOpenLogicalChannel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionOpenLogicalChannel, TransactionISecureElementSessionOpenLogicalChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionOpenLogicalChannel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenLogicalChannel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenLogicalChannel)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

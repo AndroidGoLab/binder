@@ -50,9 +50,13 @@ var _ ISoundTriggerHwCallback = (*SoundTriggerHwCallbackProxy)(nil)
 func (p *SoundTriggerHwCallbackProxy) ModelUnloaded(
 	ctx context.Context,
 	model int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackModelUnloaded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHwCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackModelUnloaded)
 	_compiledDescs := []string{
@@ -70,16 +74,26 @@ func (p *SoundTriggerHwCallbackProxy) ModelUnloaded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackModelUnloaded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackModelUnloaded, TransactionISoundTriggerHwCallbackModelUnloaded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackModelUnloaded, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackModelUnloaded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackModelUnloaded)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -92,9 +106,13 @@ func (p *SoundTriggerHwCallbackProxy) PhraseRecognitionCallback(
 	ctx context.Context,
 	model int32,
 	event soundtrigger.PhraseRecognitionEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackPhraseRecognitionCallback, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHwCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackPhraseRecognitionCallback)
 	_compiledDescs := []string{
@@ -122,16 +140,26 @@ func (p *SoundTriggerHwCallbackProxy) PhraseRecognitionCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackPhraseRecognitionCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackPhraseRecognitionCallback, TransactionISoundTriggerHwCallbackPhraseRecognitionCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackPhraseRecognitionCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackPhraseRecognitionCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackPhraseRecognitionCallback)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -144,9 +172,13 @@ func (p *SoundTriggerHwCallbackProxy) RecognitionCallback(
 	ctx context.Context,
 	model int32,
 	event soundtrigger.RecognitionEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackRecognitionCallback, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHwCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackRecognitionCallback)
 	_compiledDescs := []string{
@@ -174,16 +206,26 @@ func (p *SoundTriggerHwCallbackProxy) RecognitionCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackRecognitionCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackRecognitionCallback, TransactionISoundTriggerHwCallbackRecognitionCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackRecognitionCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackRecognitionCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackRecognitionCallback)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

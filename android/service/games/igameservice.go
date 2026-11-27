@@ -49,13 +49,17 @@ var _ IGameService = (*GameServiceProxy)(nil)
 func (p *GameServiceProxy) Connected(
 	ctx context.Context,
 	gameServiceController IGameServiceController,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameService+"."+MethodIGameServiceConnected, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGameService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameService, MethodIGameServiceConnected)
 	_compiledDescs := []string{
@@ -77,37 +81,61 @@ func (p *GameServiceProxy) Connected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameService, MethodIGameServiceConnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameService, MethodIGameServiceConnected, TransactionIGameServiceConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameService, MethodIGameServiceConnected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameService+"."+MethodIGameServiceConnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *GameServiceProxy) Disconnected(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameService+"."+MethodIGameServiceDisconnected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGameService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameService, MethodIGameServiceDisconnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameService, MethodIGameServiceDisconnected, TransactionIGameServiceDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameService, MethodIGameServiceDisconnected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameService+"."+MethodIGameServiceDisconnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *GameServiceProxy) GameStarted(
 	ctx context.Context,
 	gameStartedEvent GameStartedEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameService+"."+MethodIGameServiceGameStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGameService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameService, MethodIGameServiceGameStarted)
 	_compiledDescs := []string{
@@ -131,12 +159,20 @@ func (p *GameServiceProxy) GameStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameService, MethodIGameServiceGameStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameService, MethodIGameServiceGameStarted, TransactionIGameServiceGameStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameService, MethodIGameServiceGameStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameService+"."+MethodIGameServiceGameStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

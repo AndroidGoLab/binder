@@ -76,14 +76,17 @@ var _ IThermalService = (*ThermalServiceProxy)(nil)
 func (p *ThermalServiceProxy) RegisterThermalEventListener(
 	ctx context.Context,
 	listener IThermalEventListener,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalService, MethodIThermalServiceRegisterThermalEventListener)
 	_compiledDescs := []string{
@@ -105,16 +108,26 @@ func (p *ThermalServiceProxy) RegisterThermalEventListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceRegisterThermalEventListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermalService, MethodIThermalServiceRegisterThermalEventListener, TransactionIThermalServiceRegisterThermalEventListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceRegisterThermalEventListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -137,14 +150,17 @@ func (p *ThermalServiceProxy) RegisterThermalEventListenerWithType(
 	ctx context.Context,
 	listener IThermalEventListener,
 	type_ int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListenerWithType, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalService, MethodIThermalServiceRegisterThermalEventListenerWithType)
 	_compiledDescs := []string{
@@ -170,16 +186,26 @@ func (p *ThermalServiceProxy) RegisterThermalEventListenerWithType(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceRegisterThermalEventListenerWithType)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermalService, MethodIThermalServiceRegisterThermalEventListenerWithType, TransactionIThermalServiceRegisterThermalEventListenerWithType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceRegisterThermalEventListenerWithType, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListenerWithType, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListenerWithType)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -201,14 +227,17 @@ func (p *ThermalServiceProxy) RegisterThermalEventListenerWithType(
 func (p *ThermalServiceProxy) UnregisterThermalEventListener(
 	ctx context.Context,
 	listener IThermalEventListener,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalEventListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalService, MethodIThermalServiceUnregisterThermalEventListener)
 	_compiledDescs := []string{
@@ -230,16 +259,26 @@ func (p *ThermalServiceProxy) UnregisterThermalEventListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceUnregisterThermalEventListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermalService, MethodIThermalServiceUnregisterThermalEventListener, TransactionIThermalServiceUnregisterThermalEventListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceUnregisterThermalEventListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalEventListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalEventListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -260,22 +299,35 @@ func (p *ThermalServiceProxy) UnregisterThermalEventListener(
 
 func (p *ThermalServiceProxy) GetCurrentTemperatures(
 	ctx context.Context,
-) ([]Temperature, error) {
-	var _result []Temperature
+) (_result []Temperature, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentTemperatures, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentTemperatures)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermalService, MethodIThermalServiceGetCurrentTemperatures, TransactionIThermalServiceGetCurrentTemperatures)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceGetCurrentTemperatures, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentTemperatures, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentTemperatures)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -310,10 +362,13 @@ func (p *ThermalServiceProxy) GetCurrentTemperatures(
 func (p *ThermalServiceProxy) GetCurrentTemperaturesWithType(
 	ctx context.Context,
 	type_ int32,
-) ([]Temperature, error) {
-	var _result []Temperature
+) (_result []Temperature, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentTemperaturesWithType, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentTemperaturesWithType)
 	_compiledDescs := []string{
@@ -331,16 +386,26 @@ func (p *ThermalServiceProxy) GetCurrentTemperaturesWithType(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentTemperaturesWithType)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermalService, MethodIThermalServiceGetCurrentTemperaturesWithType, TransactionIThermalServiceGetCurrentTemperaturesWithType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceGetCurrentTemperaturesWithType, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentTemperaturesWithType, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentTemperaturesWithType)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -375,14 +440,17 @@ func (p *ThermalServiceProxy) GetCurrentTemperaturesWithType(
 func (p *ThermalServiceProxy) RegisterThermalStatusListener(
 	ctx context.Context,
 	listener IThermalStatusListener,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalStatusListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalService, MethodIThermalServiceRegisterThermalStatusListener)
 	_compiledDescs := []string{
@@ -404,16 +472,26 @@ func (p *ThermalServiceProxy) RegisterThermalStatusListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceRegisterThermalStatusListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermalService, MethodIThermalServiceRegisterThermalStatusListener, TransactionIThermalServiceRegisterThermalStatusListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceRegisterThermalStatusListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalStatusListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalStatusListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -435,14 +513,17 @@ func (p *ThermalServiceProxy) RegisterThermalStatusListener(
 func (p *ThermalServiceProxy) UnregisterThermalStatusListener(
 	ctx context.Context,
 	listener IThermalStatusListener,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalStatusListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalService, MethodIThermalServiceUnregisterThermalStatusListener)
 	_compiledDescs := []string{
@@ -464,16 +545,26 @@ func (p *ThermalServiceProxy) UnregisterThermalStatusListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceUnregisterThermalStatusListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermalService, MethodIThermalServiceUnregisterThermalStatusListener, TransactionIThermalServiceUnregisterThermalStatusListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceUnregisterThermalStatusListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalStatusListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalStatusListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -494,22 +585,35 @@ func (p *ThermalServiceProxy) UnregisterThermalStatusListener(
 
 func (p *ThermalServiceProxy) GetCurrentThermalStatus(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentThermalStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentThermalStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermalService, MethodIThermalServiceGetCurrentThermalStatus, TransactionIThermalServiceGetCurrentThermalStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceGetCurrentThermalStatus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentThermalStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentThermalStatus)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -525,22 +629,35 @@ func (p *ThermalServiceProxy) GetCurrentThermalStatus(
 
 func (p *ThermalServiceProxy) GetCurrentCoolingDevices(
 	ctx context.Context,
-) ([]CoolingDevice, error) {
-	var _result []CoolingDevice
+) (_result []CoolingDevice, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentCoolingDevices, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentCoolingDevices)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermalService, MethodIThermalServiceGetCurrentCoolingDevices, TransactionIThermalServiceGetCurrentCoolingDevices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceGetCurrentCoolingDevices, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentCoolingDevices, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentCoolingDevices)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -575,10 +692,13 @@ func (p *ThermalServiceProxy) GetCurrentCoolingDevices(
 func (p *ThermalServiceProxy) GetCurrentCoolingDevicesWithType(
 	ctx context.Context,
 	type_ int32,
-) ([]CoolingDevice, error) {
-	var _result []CoolingDevice
+) (_result []CoolingDevice, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentCoolingDevicesWithType, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentCoolingDevicesWithType)
 	_compiledDescs := []string{
@@ -596,16 +716,26 @@ func (p *ThermalServiceProxy) GetCurrentCoolingDevicesWithType(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentCoolingDevicesWithType)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermalService, MethodIThermalServiceGetCurrentCoolingDevicesWithType, TransactionIThermalServiceGetCurrentCoolingDevicesWithType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceGetCurrentCoolingDevicesWithType, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentCoolingDevicesWithType, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentCoolingDevicesWithType)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -640,10 +770,13 @@ func (p *ThermalServiceProxy) GetCurrentCoolingDevicesWithType(
 func (p *ThermalServiceProxy) GetThermalHeadroom(
 	ctx context.Context,
 	forecastSeconds int32,
-) (float32, error) {
-	var _result float32
+) (_result float32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetThermalHeadroom, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalService, MethodIThermalServiceGetThermalHeadroom)
 	_compiledDescs := []string{
@@ -661,16 +794,26 @@ func (p *ThermalServiceProxy) GetThermalHeadroom(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceGetThermalHeadroom)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermalService, MethodIThermalServiceGetThermalHeadroom, TransactionIThermalServiceGetThermalHeadroom)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceGetThermalHeadroom, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetThermalHeadroom, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermalService+"."+MethodIThermalServiceGetThermalHeadroom)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -686,22 +829,35 @@ func (p *ThermalServiceProxy) GetThermalHeadroom(
 
 func (p *ThermalServiceProxy) GetThermalHeadroomThresholds(
 	ctx context.Context,
-) ([]float32, error) {
-	var _result []float32
+) (_result []float32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetThermalHeadroomThresholds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceGetThermalHeadroomThresholds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermalService, MethodIThermalServiceGetThermalHeadroomThresholds, TransactionIThermalServiceGetThermalHeadroomThresholds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceGetThermalHeadroomThresholds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceGetThermalHeadroomThresholds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThermalService+"."+MethodIThermalServiceGetThermalHeadroomThresholds)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

@@ -73,13 +73,17 @@ func (p *TextClassifierServiceProxy) OnSuggestSelection(
 	sessionId viewTextclassifier.TextClassificationSessionId,
 	request viewTextclassifier.TextSelectionRequest,
 	callback ITextClassifierCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnSuggestSelection, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnSuggestSelection)
 	_compiledDescs := []string{
@@ -121,12 +125,20 @@ func (p *TextClassifierServiceProxy) OnSuggestSelection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnSuggestSelection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnSuggestSelection, TransactionITextClassifierServiceOnSuggestSelection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnSuggestSelection, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnSuggestSelection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -135,13 +147,17 @@ func (p *TextClassifierServiceProxy) OnClassifyText(
 	sessionId viewTextclassifier.TextClassificationSessionId,
 	request viewTextclassifier.TextClassificationRequest,
 	callback ITextClassifierCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnClassifyText, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnClassifyText)
 	_compiledDescs := []string{
@@ -183,12 +199,20 @@ func (p *TextClassifierServiceProxy) OnClassifyText(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnClassifyText)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnClassifyText, TransactionITextClassifierServiceOnClassifyText)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnClassifyText, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnClassifyText, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -197,13 +221,17 @@ func (p *TextClassifierServiceProxy) OnGenerateLinks(
 	sessionId viewTextclassifier.TextClassificationSessionId,
 	request viewTextclassifier.TextLinksRequest,
 	callback ITextClassifierCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnGenerateLinks, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnGenerateLinks)
 	_compiledDescs := []string{
@@ -245,12 +273,20 @@ func (p *TextClassifierServiceProxy) OnGenerateLinks(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnGenerateLinks)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnGenerateLinks, TransactionITextClassifierServiceOnGenerateLinks)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnGenerateLinks, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnGenerateLinks, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -258,13 +294,17 @@ func (p *TextClassifierServiceProxy) OnSelectionEvent(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
 	event viewTextclassifier.SelectionEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnSelectionEvent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnSelectionEvent)
 	_compiledDescs := []string{
@@ -298,12 +338,20 @@ func (p *TextClassifierServiceProxy) OnSelectionEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnSelectionEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnSelectionEvent, TransactionITextClassifierServiceOnSelectionEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnSelectionEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnSelectionEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -311,13 +359,17 @@ func (p *TextClassifierServiceProxy) OnTextClassifierEvent(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
 	event viewTextclassifier.TextClassifierEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnTextClassifierEvent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnTextClassifierEvent)
 	_compiledDescs := []string{
@@ -351,12 +403,20 @@ func (p *TextClassifierServiceProxy) OnTextClassifierEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnTextClassifierEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnTextClassifierEvent, TransactionITextClassifierServiceOnTextClassifierEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnTextClassifierEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnTextClassifierEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -364,13 +424,17 @@ func (p *TextClassifierServiceProxy) OnCreateTextClassificationSession(
 	ctx context.Context,
 	context_ viewTextclassifier.TextClassificationContext,
 	sessionId viewTextclassifier.TextClassificationSessionId,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnCreateTextClassificationSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnCreateTextClassificationSession)
 	_compiledDescs := []string{
@@ -404,25 +468,37 @@ func (p *TextClassifierServiceProxy) OnCreateTextClassificationSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnCreateTextClassificationSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnCreateTextClassificationSession, TransactionITextClassifierServiceOnCreateTextClassificationSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnCreateTextClassificationSession, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnCreateTextClassificationSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TextClassifierServiceProxy) OnDestroyTextClassificationSession(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnDestroyTextClassificationSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnDestroyTextClassificationSession)
 	_compiledDescs := []string{
@@ -446,12 +522,20 @@ func (p *TextClassifierServiceProxy) OnDestroyTextClassificationSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnDestroyTextClassificationSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnDestroyTextClassificationSession, TransactionITextClassifierServiceOnDestroyTextClassificationSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnDestroyTextClassificationSession, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnDestroyTextClassificationSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -460,13 +544,17 @@ func (p *TextClassifierServiceProxy) OnDetectLanguage(
 	sessionId viewTextclassifier.TextClassificationSessionId,
 	request viewTextclassifier.TextLanguageRequest,
 	callback ITextClassifierCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnDetectLanguage, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnDetectLanguage)
 	_compiledDescs := []string{
@@ -508,12 +596,20 @@ func (p *TextClassifierServiceProxy) OnDetectLanguage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnDetectLanguage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnDetectLanguage, TransactionITextClassifierServiceOnDetectLanguage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnDetectLanguage, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnDetectLanguage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -522,13 +618,17 @@ func (p *TextClassifierServiceProxy) OnSuggestConversationActions(
 	sessionId viewTextclassifier.TextClassificationSessionId,
 	request viewTextclassifier.ConversationActionsRequest,
 	callback ITextClassifierCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnSuggestConversationActions, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnSuggestConversationActions)
 	_compiledDescs := []string{
@@ -570,21 +670,33 @@ func (p *TextClassifierServiceProxy) OnSuggestConversationActions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnSuggestConversationActions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnSuggestConversationActions, TransactionITextClassifierServiceOnSuggestConversationActions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnSuggestConversationActions, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnSuggestConversationActions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TextClassifierServiceProxy) OnConnectedStateChanged(
 	ctx context.Context,
 	connected int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnConnectedStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnConnectedStateChanged)
 	_compiledDescs := []string{
@@ -602,12 +714,20 @@ func (p *TextClassifierServiceProxy) OnConnectedStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnConnectedStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnConnectedStateChanged, TransactionITextClassifierServiceOnConnectedStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnConnectedStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnConnectedStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

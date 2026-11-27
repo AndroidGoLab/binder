@@ -69,22 +69,35 @@ var _ ISupplicantP2pNetwork = (*SupplicantP2pNetworkProxy)(nil)
 
 func (p *SupplicantP2pNetworkProxy) GetBssid(
 	ctx context.Context,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetBssid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetBssid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetBssid, TransactionISupplicantP2pNetworkGetBssid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetBssid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetBssid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetBssid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -100,22 +113,35 @@ func (p *SupplicantP2pNetworkProxy) GetBssid(
 
 func (p *SupplicantP2pNetworkProxy) GetClientList(
 	ctx context.Context,
-) ([]MacAddress, error) {
-	var _result []MacAddress
+) (_result []MacAddress, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetClientList, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetClientList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetClientList, TransactionISupplicantP2pNetworkGetClientList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetClientList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetClientList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetClientList)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -149,22 +175,35 @@ func (p *SupplicantP2pNetworkProxy) GetClientList(
 
 func (p *SupplicantP2pNetworkProxy) GetId(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetId, TransactionISupplicantP2pNetworkGetId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -180,22 +219,35 @@ func (p *SupplicantP2pNetworkProxy) GetId(
 
 func (p *SupplicantP2pNetworkProxy) GetInterfaceName(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetInterfaceName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetInterfaceName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetInterfaceName, TransactionISupplicantP2pNetworkGetInterfaceName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetInterfaceName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetInterfaceName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetInterfaceName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -211,22 +263,35 @@ func (p *SupplicantP2pNetworkProxy) GetInterfaceName(
 
 func (p *SupplicantP2pNetworkProxy) GetSsid(
 	ctx context.Context,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetSsid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetSsid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetSsid, TransactionISupplicantP2pNetworkGetSsid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetSsid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetSsid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetSsid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -242,22 +307,35 @@ func (p *SupplicantP2pNetworkProxy) GetSsid(
 
 func (p *SupplicantP2pNetworkProxy) GetType(
 	ctx context.Context,
-) (IfaceType, error) {
-	var _result IfaceType
+) (_result IfaceType, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetType, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetType)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetType, TransactionISupplicantP2pNetworkGetType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetType, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetType, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetType)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -274,22 +352,35 @@ func (p *SupplicantP2pNetworkProxy) GetType(
 
 func (p *SupplicantP2pNetworkProxy) IsCurrent(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsCurrent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsCurrent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsCurrent, TransactionISupplicantP2pNetworkIsCurrent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsCurrent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsCurrent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsCurrent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -305,22 +396,35 @@ func (p *SupplicantP2pNetworkProxy) IsCurrent(
 
 func (p *SupplicantP2pNetworkProxy) IsGroupOwner(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsGroupOwner, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsGroupOwner)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsGroupOwner, TransactionISupplicantP2pNetworkIsGroupOwner)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsGroupOwner, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsGroupOwner, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsGroupOwner)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -336,22 +440,35 @@ func (p *SupplicantP2pNetworkProxy) IsGroupOwner(
 
 func (p *SupplicantP2pNetworkProxy) IsPersistent(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsPersistent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsPersistent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsPersistent, TransactionISupplicantP2pNetworkIsPersistent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsPersistent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsPersistent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsPersistent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -368,18 +485,20 @@ func (p *SupplicantP2pNetworkProxy) IsPersistent(
 func (p *SupplicantP2pNetworkProxy) SetClientList(
 	ctx context.Context,
 	clients []MacAddress,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkSetClientList, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkSetClientList)
 	_compiledDescs := []string{
 		"[Landroid/hardware/wifi/supplicant/MacAddress;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if clients == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(clients)))
 			for _, _item := range clients {
 				_data.WriteInt32(1)
@@ -393,9 +512,7 @@ func (p *SupplicantP2pNetworkProxy) SetClientList(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if clients == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(clients)))
 					for _, _item := range clients {
 						_data.WriteInt32(1)
@@ -408,16 +525,26 @@ func (p *SupplicantP2pNetworkProxy) SetClientList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkSetClientList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkSetClientList, TransactionISupplicantP2pNetworkSetClientList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkSetClientList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkSetClientList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkSetClientList)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

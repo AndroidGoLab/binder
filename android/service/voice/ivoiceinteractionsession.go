@@ -77,13 +77,17 @@ func (p *VoiceInteractionSessionProxy) Show(
 	sessionArgs os.Bundle,
 	flags int32,
 	showCallback app.IVoiceInteractionSessionShowCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionShow, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionShow)
 	_compiledDescs := []string{
@@ -119,28 +123,48 @@ func (p *VoiceInteractionSessionProxy) Show(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionShow)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionShow, TransactionIVoiceInteractionSessionShow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionShow, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionShow, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VoiceInteractionSessionProxy) Hide(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHide, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionHide)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionHide, TransactionIVoiceInteractionSessionHide)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionHide, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHide, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -153,13 +177,17 @@ func (p *VoiceInteractionSessionProxy) HandleAssist(
 	content assist.AssistContent,
 	index int32,
 	count int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHandleAssist, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionHandleAssist)
 	_compiledDescs := []string{
@@ -223,21 +251,33 @@ func (p *VoiceInteractionSessionProxy) HandleAssist(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionHandleAssist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionHandleAssist, TransactionIVoiceInteractionSessionHandleAssist)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionHandleAssist, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHandleAssist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VoiceInteractionSessionProxy) HandleScreenshot(
 	ctx context.Context,
 	screenshot graphics.Bitmap,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHandleScreenshot, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionHandleScreenshot)
 	_compiledDescs := []string{
@@ -261,12 +301,20 @@ func (p *VoiceInteractionSessionProxy) HandleScreenshot(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionHandleScreenshot)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionHandleScreenshot, TransactionIVoiceInteractionSessionHandleScreenshot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionHandleScreenshot, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHandleScreenshot, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -274,13 +322,17 @@ func (p *VoiceInteractionSessionProxy) TaskStarted(
 	ctx context.Context,
 	intent androidContent.Intent,
 	taskId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionTaskStarted, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionTaskStarted)
 	_compiledDescs := []string{
@@ -308,12 +360,20 @@ func (p *VoiceInteractionSessionProxy) TaskStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionTaskStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionTaskStarted, TransactionIVoiceInteractionSessionTaskStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionTaskStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionTaskStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -321,13 +381,17 @@ func (p *VoiceInteractionSessionProxy) TaskFinished(
 	ctx context.Context,
 	intent androidContent.Intent,
 	taskId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionTaskFinished, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionTaskFinished)
 	_compiledDescs := []string{
@@ -355,60 +419,104 @@ func (p *VoiceInteractionSessionProxy) TaskFinished(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionTaskFinished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionTaskFinished, TransactionIVoiceInteractionSessionTaskFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionTaskFinished, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionTaskFinished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VoiceInteractionSessionProxy) CloseSystemDialogs(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionCloseSystemDialogs, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionCloseSystemDialogs)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionCloseSystemDialogs, TransactionIVoiceInteractionSessionCloseSystemDialogs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionCloseSystemDialogs, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionCloseSystemDialogs, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VoiceInteractionSessionProxy) OnLockscreenShown(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionOnLockscreenShown, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionOnLockscreenShown)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionOnLockscreenShown, TransactionIVoiceInteractionSessionOnLockscreenShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionOnLockscreenShown, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionOnLockscreenShown, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VoiceInteractionSessionProxy) Destroy(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionDestroy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionDestroy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionDestroy, TransactionIVoiceInteractionSessionDestroy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionDestroy, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionDestroy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -416,13 +524,17 @@ func (p *VoiceInteractionSessionProxy) NotifyVisibleActivityInfoChanged(
 	ctx context.Context,
 	visibleActivityInfo VisibleActivityInfo,
 	type_ int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionNotifyVisibleActivityInfoChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionNotifyVisibleActivityInfoChanged)
 	_compiledDescs := []string{
@@ -450,12 +562,20 @@ func (p *VoiceInteractionSessionProxy) NotifyVisibleActivityInfoChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionNotifyVisibleActivityInfoChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionNotifyVisibleActivityInfoChanged, TransactionIVoiceInteractionSessionNotifyVisibleActivityInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionNotifyVisibleActivityInfoChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionNotifyVisibleActivityInfoChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

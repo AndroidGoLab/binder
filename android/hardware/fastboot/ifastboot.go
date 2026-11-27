@@ -62,10 +62,13 @@ var _ IFastboot = (*FastbootProxy)(nil)
 func (p *FastbootProxy) DoOemCommand(
 	ctx context.Context,
 	oemCmd string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootDoOemCommand, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFastboot)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFastboot, MethodIFastbootDoOemCommand)
 	_compiledDescs := []string{
@@ -83,16 +86,26 @@ func (p *FastbootProxy) DoOemCommand(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFastboot, MethodIFastbootDoOemCommand)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootDoOemCommand, TransactionIFastbootDoOemCommand)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFastboot, MethodIFastbootDoOemCommand, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootDoOemCommand, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFastboot+"."+MethodIFastbootDoOemCommand)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -108,21 +121,35 @@ func (p *FastbootProxy) DoOemCommand(
 
 func (p *FastbootProxy) DoOemSpecificErase(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootDoOemSpecificErase, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFastboot)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFastboot, MethodIFastbootDoOemSpecificErase)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootDoOemSpecificErase, TransactionIFastbootDoOemSpecificErase)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFastboot, MethodIFastbootDoOemSpecificErase, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootDoOemSpecificErase, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFastboot+"."+MethodIFastbootDoOemSpecificErase)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -133,22 +160,35 @@ func (p *FastbootProxy) DoOemSpecificErase(
 
 func (p *FastbootProxy) GetBatteryVoltageFlashingThreshold(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetBatteryVoltageFlashingThreshold, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFastboot)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFastboot, MethodIFastbootGetBatteryVoltageFlashingThreshold)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootGetBatteryVoltageFlashingThreshold, TransactionIFastbootGetBatteryVoltageFlashingThreshold)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFastboot, MethodIFastbootGetBatteryVoltageFlashingThreshold, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetBatteryVoltageFlashingThreshold, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFastboot+"."+MethodIFastbootGetBatteryVoltageFlashingThreshold)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -164,22 +204,35 @@ func (p *FastbootProxy) GetBatteryVoltageFlashingThreshold(
 
 func (p *FastbootProxy) GetOffModeChargeState(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetOffModeChargeState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFastboot)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFastboot, MethodIFastbootGetOffModeChargeState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootGetOffModeChargeState, TransactionIFastbootGetOffModeChargeState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFastboot, MethodIFastbootGetOffModeChargeState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetOffModeChargeState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFastboot+"."+MethodIFastbootGetOffModeChargeState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -196,10 +249,13 @@ func (p *FastbootProxy) GetOffModeChargeState(
 func (p *FastbootProxy) GetPartitionType(
 	ctx context.Context,
 	partitionName string,
-) (FileSystemType, error) {
-	var _result FileSystemType
+) (_result FileSystemType, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetPartitionType, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFastboot)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFastboot, MethodIFastbootGetPartitionType)
 	_compiledDescs := []string{
@@ -217,16 +273,26 @@ func (p *FastbootProxy) GetPartitionType(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFastboot, MethodIFastbootGetPartitionType)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootGetPartitionType, TransactionIFastbootGetPartitionType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFastboot, MethodIFastbootGetPartitionType, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetPartitionType, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFastboot+"."+MethodIFastbootGetPartitionType)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -243,22 +309,35 @@ func (p *FastbootProxy) GetPartitionType(
 
 func (p *FastbootProxy) GetVariant(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetVariant, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFastboot)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFastboot, MethodIFastbootGetVariant)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootGetVariant, TransactionIFastbootGetVariant)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFastboot, MethodIFastbootGetVariant, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetVariant, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFastboot+"."+MethodIFastbootGetVariant)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

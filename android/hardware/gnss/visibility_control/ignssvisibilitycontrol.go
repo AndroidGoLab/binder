@@ -46,18 +46,20 @@ var _ IGnssVisibilityControl = (*GnssVisibilityControlProxy)(nil)
 func (p *GnssVisibilityControlProxy) EnableNfwLocationAccess(
 	ctx context.Context,
 	proxyApps []string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssVisibilityControl+"."+MethodIGnssVisibilityControlEnableNfwLocationAccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssVisibilityControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssVisibilityControl, MethodIGnssVisibilityControlEnableNfwLocationAccess)
 	_compiledDescs := []string{
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if proxyApps == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(proxyApps)))
 			for _, _item := range proxyApps {
 				_data.WriteString16(_item)
@@ -68,9 +70,7 @@ func (p *GnssVisibilityControlProxy) EnableNfwLocationAccess(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if proxyApps == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(proxyApps)))
 					for _, _item := range proxyApps {
 						_data.WriteString16(_item)
@@ -80,16 +80,26 @@ func (p *GnssVisibilityControlProxy) EnableNfwLocationAccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssVisibilityControl, MethodIGnssVisibilityControlEnableNfwLocationAccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssVisibilityControl, MethodIGnssVisibilityControlEnableNfwLocationAccess, TransactionIGnssVisibilityControlEnableNfwLocationAccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssVisibilityControl, MethodIGnssVisibilityControlEnableNfwLocationAccess, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssVisibilityControl+"."+MethodIGnssVisibilityControlEnableNfwLocationAccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssVisibilityControl+"."+MethodIGnssVisibilityControlEnableNfwLocationAccess)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -101,13 +111,17 @@ func (p *GnssVisibilityControlProxy) EnableNfwLocationAccess(
 func (p *GnssVisibilityControlProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssVisibilityControlCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssVisibilityControl+"."+MethodIGnssVisibilityControlSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnssVisibilityControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssVisibilityControl, MethodIGnssVisibilityControlSetCallback)
 	_compiledDescs := []string{
@@ -129,16 +143,26 @@ func (p *GnssVisibilityControlProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssVisibilityControl, MethodIGnssVisibilityControlSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssVisibilityControl, MethodIGnssVisibilityControlSetCallback, TransactionIGnssVisibilityControlSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssVisibilityControl, MethodIGnssVisibilityControlSetCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssVisibilityControl+"."+MethodIGnssVisibilityControlSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssVisibilityControl+"."+MethodIGnssVisibilityControlSetCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

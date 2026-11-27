@@ -42,17 +42,29 @@ var _ ISurfaceSyncGroupCompletedListener = (*SurfaceSyncGroupCompletedListenerPr
 
 func (p *SurfaceSyncGroupCompletedListenerProxy) OnSurfaceSyncGroupComplete(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceSyncGroupCompletedListener+"."+MethodISurfaceSyncGroupCompletedListenerOnSurfaceSyncGroupComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceSyncGroupCompletedListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceSyncGroupCompletedListener, MethodISurfaceSyncGroupCompletedListenerOnSurfaceSyncGroupComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceSyncGroupCompletedListener, MethodISurfaceSyncGroupCompletedListenerOnSurfaceSyncGroupComplete, TransactionISurfaceSyncGroupCompletedListenerOnSurfaceSyncGroupComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceSyncGroupCompletedListener, MethodISurfaceSyncGroupCompletedListenerOnSurfaceSyncGroupComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceSyncGroupCompletedListener+"."+MethodISurfaceSyncGroupCompletedListenerOnSurfaceSyncGroupComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

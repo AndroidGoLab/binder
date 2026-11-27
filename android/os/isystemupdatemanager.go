@@ -45,22 +45,44 @@ var _ ISystemUpdateManager = (*SystemUpdateManagerProxy)(nil)
 
 func (p *SystemUpdateManagerProxy) RetrieveSystemUpdateInfo(
 	ctx context.Context,
-) (Bundle, error) {
-	var _result Bundle
+) (_result Bundle, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUpdateManager+"."+MethodISystemUpdateManagerRetrieveSystemUpdateInfo, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISystemUpdateManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUpdateManager, MethodISystemUpdateManagerRetrieveSystemUpdateInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUpdateManager, MethodISystemUpdateManagerRetrieveSystemUpdateInfo, TransactionISystemUpdateManagerRetrieveSystemUpdateInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUpdateManager, MethodISystemUpdateManagerRetrieveSystemUpdateInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUpdateManager+"."+MethodISystemUpdateManagerRetrieveSystemUpdateInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemUpdateManager+"."+MethodISystemUpdateManagerRetrieveSystemUpdateInfo)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -82,9 +104,13 @@ func (p *SystemUpdateManagerProxy) RetrieveSystemUpdateInfo(
 func (p *SystemUpdateManagerProxy) UpdateSystemUpdateInfo(
 	ctx context.Context,
 	data PersistableBundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUpdateManager+"."+MethodISystemUpdateManagerUpdateSystemUpdateInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUpdateManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUpdateManager, MethodISystemUpdateManagerUpdateSystemUpdateInfo)
 	_compiledDescs := []string{
@@ -108,16 +134,26 @@ func (p *SystemUpdateManagerProxy) UpdateSystemUpdateInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUpdateManager, MethodISystemUpdateManagerUpdateSystemUpdateInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUpdateManager, MethodISystemUpdateManagerUpdateSystemUpdateInfo, TransactionISystemUpdateManagerUpdateSystemUpdateInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUpdateManager, MethodISystemUpdateManagerUpdateSystemUpdateInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUpdateManager+"."+MethodISystemUpdateManagerUpdateSystemUpdateInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemUpdateManager+"."+MethodISystemUpdateManagerUpdateSystemUpdateInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -152,8 +188,18 @@ func (s *SystemUpdateManagerStub) OnTransaction(
 	case TransactionISystemUpdateManagerRetrieveSystemUpdateInfo:
 		_result, _err := s.Impl.RetrieveSystemUpdateInfo(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -161,6 +207,7 @@ func (s *SystemUpdateManagerStub) OnTransaction(
 		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISystemUpdateManagerUpdateSystemUpdateInfo:
 		var _arg_data PersistableBundle

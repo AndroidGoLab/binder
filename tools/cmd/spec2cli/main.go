@@ -97,6 +97,7 @@ type paramInfo struct {
 	Type                    string
 	Ref                     *spec.TypeRef
 	IsOut                   bool // true for "out" params — passed as zero values, no CLI flag
+	IsDestination           bool // true for "out" and "inout" params — passed by pointer
 	RequiredScannerSettings bool
 }
 
@@ -1248,10 +1249,11 @@ func convertMethodSpec(
 		// the generated Go proxy method signatures. The Go proxy uses
 		// lowercase camelCase param names, not PascalCase.
 		mi.Params = append(mi.Params, paramInfo{
-			Name:  names[len(mi.Params)],
-			Type:  goType,
-			Ref:   &p.Type,
-			IsOut: p.Direction == spec.DirectionOut,
+			Name:          names[len(mi.Params)],
+			Type:          goType,
+			Ref:           &p.Type,
+			IsOut:         p.Direction == spec.DirectionOut,
+			IsDestination: p.Direction == spec.DirectionOut || p.Direction == spec.DirectionInOut,
 		})
 	}
 
@@ -2698,6 +2700,10 @@ func writeMethodCmd(
 		fmt.Fprintf(buf, "\t\t\terr = svcProxy.%s(ctx", m.Name)
 	}
 	for _, p := range m.Params {
+		if p.IsDestination {
+			fmt.Fprintf(buf, ", &%s", paramVarName(p))
+			continue
+		}
 		fmt.Fprintf(buf, ", %s", paramVarName(p))
 	}
 	buf.WriteString(")\n")
@@ -2707,9 +2713,27 @@ func writeMethodCmd(
 
 	buf.WriteString("\t\t\tmode, _ := cmd.Root().PersistentFlags().GetString(\"format\")\n")
 	buf.WriteString("\t\t\tf := output.NewFormatter(mode, cmd.OutOrStdout())\n")
+	var destinations []paramInfo
+	for _, p := range m.Params {
+		if p.IsDestination {
+			destinations = append(destinations, p)
+		}
+	}
 	switch {
 	case m.DisplayModePresence:
 		buf.WriteString("\t\t\tf.Value(\"present\", result != nil)\n")
+	case len(destinations) > 0:
+		// Out and inout values are part of the reply; print them with the result.
+		buf.WriteString("\t\t\tf.Result(map[string]any{\n")
+		if m.ReturnType != "" {
+			buf.WriteString("\t\t\t\t\"result\": result,\n")
+		} else {
+			buf.WriteString("\t\t\t\t\"status\": \"ok\",\n")
+		}
+		for _, p := range destinations {
+			fmt.Fprintf(buf, "\t\t\t\t%q: %s,\n", p.Name, paramVarName(p))
+		}
+		buf.WriteString("\t\t\t})\n")
 	case m.ReturnType != "":
 		buf.WriteString("\t\t\tf.Value(\"result\", result)\n")
 	default:

@@ -48,9 +48,13 @@ func (p *ProcessResultImplProxy) OnCaptureCompleted(
 	ctx context.Context,
 	shutterTimestamp int64,
 	results impl.CameraMetadataNative,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessResultImpl+"."+MethodIProcessResultImplOnCaptureCompleted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProcessResultImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessResultImpl, MethodIProcessResultImplOnCaptureCompleted)
 	_compiledDescs := []string{
@@ -78,16 +82,26 @@ func (p *ProcessResultImplProxy) OnCaptureCompleted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessResultImpl, MethodIProcessResultImplOnCaptureCompleted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessResultImpl, MethodIProcessResultImplOnCaptureCompleted, TransactionIProcessResultImplOnCaptureCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessResultImpl, MethodIProcessResultImplOnCaptureCompleted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessResultImpl+"."+MethodIProcessResultImplOnCaptureCompleted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessResultImpl+"."+MethodIProcessResultImplOnCaptureCompleted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -99,9 +113,13 @@ func (p *ProcessResultImplProxy) OnCaptureCompleted(
 func (p *ProcessResultImplProxy) OnCaptureProcessProgressed(
 	ctx context.Context,
 	progress int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessResultImpl+"."+MethodIProcessResultImplOnCaptureProcessProgressed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProcessResultImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessResultImpl, MethodIProcessResultImplOnCaptureProcessProgressed)
 	_compiledDescs := []string{
@@ -119,16 +137,26 @@ func (p *ProcessResultImplProxy) OnCaptureProcessProgressed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessResultImpl, MethodIProcessResultImplOnCaptureProcessProgressed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessResultImpl, MethodIProcessResultImplOnCaptureProcessProgressed, TransactionIProcessResultImplOnCaptureProcessProgressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessResultImpl, MethodIProcessResultImplOnCaptureProcessProgressed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessResultImpl+"."+MethodIProcessResultImplOnCaptureProcessProgressed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessResultImpl+"."+MethodIProcessResultImplOnCaptureProcessProgressed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

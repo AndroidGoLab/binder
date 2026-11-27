@@ -46,9 +46,13 @@ var _ ITetheredInterfaceCallback = (*TetheredInterfaceCallbackProxy)(nil)
 func (p *TetheredInterfaceCallbackProxy) OnAvailable(
 	ctx context.Context,
 	iface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITetheredInterfaceCallback+"."+MethodITetheredInterfaceCallbackOnAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITetheredInterfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITetheredInterfaceCallback, MethodITetheredInterfaceCallbackOnAvailable)
 	_compiledDescs := []string{
@@ -66,28 +70,48 @@ func (p *TetheredInterfaceCallbackProxy) OnAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITetheredInterfaceCallback, MethodITetheredInterfaceCallbackOnAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITetheredInterfaceCallback, MethodITetheredInterfaceCallbackOnAvailable, TransactionITetheredInterfaceCallbackOnAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITetheredInterfaceCallback, MethodITetheredInterfaceCallbackOnAvailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITetheredInterfaceCallback+"."+MethodITetheredInterfaceCallbackOnAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TetheredInterfaceCallbackProxy) OnUnavailable(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITetheredInterfaceCallback+"."+MethodITetheredInterfaceCallbackOnUnavailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITetheredInterfaceCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITetheredInterfaceCallback, MethodITetheredInterfaceCallbackOnUnavailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITetheredInterfaceCallback, MethodITetheredInterfaceCallbackOnUnavailable, TransactionITetheredInterfaceCallbackOnUnavailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITetheredInterfaceCallback, MethodITetheredInterfaceCallbackOnUnavailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITetheredInterfaceCallback+"."+MethodITetheredInterfaceCallbackOnUnavailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -43,9 +43,13 @@ var _ IHomeTransitionListener = (*HomeTransitionListenerProxy)(nil)
 func (p *HomeTransitionListenerProxy) OnHomeVisibilityChanged(
 	ctx context.Context,
 	isVisible bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHomeTransitionListener+"."+MethodIHomeTransitionListenerOnHomeVisibilityChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHomeTransitionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHomeTransitionListener, MethodIHomeTransitionListenerOnHomeVisibilityChanged)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *HomeTransitionListenerProxy) OnHomeVisibilityChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHomeTransitionListener, MethodIHomeTransitionListenerOnHomeVisibilityChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHomeTransitionListener, MethodIHomeTransitionListenerOnHomeVisibilityChanged, TransactionIHomeTransitionListenerOnHomeVisibilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHomeTransitionListener, MethodIHomeTransitionListenerOnHomeVisibilityChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHomeTransitionListener+"."+MethodIHomeTransitionListenerOnHomeVisibilityChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -54,22 +54,35 @@ var _ IEvsDisplay = (*EvsDisplayProxy)(nil)
 
 func (p *EvsDisplayProxy) GetDisplayInfo(
 	ctx context.Context,
-) (DisplayDesc, error) {
-	var _result DisplayDesc
+) (_result DisplayDesc, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEvsDisplay)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayInfo, TransactionIEvsDisplayGetDisplayInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -90,22 +103,35 @@ func (p *EvsDisplayProxy) GetDisplayInfo(
 
 func (p *EvsDisplayProxy) GetDisplayState(
 	ctx context.Context,
-) (DisplayState, error) {
-	var _result DisplayState
+) (_result DisplayState, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEvsDisplay)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayState, TransactionIEvsDisplayGetDisplayState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -122,22 +148,35 @@ func (p *EvsDisplayProxy) GetDisplayState(
 
 func (p *EvsDisplayProxy) GetTargetBuffer(
 	ctx context.Context,
-) (BufferDesc, error) {
-	var _result BufferDesc
+) (_result BufferDesc, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEvsDisplay)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEvsDisplay, MethodIEvsDisplayGetTargetBuffer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetTargetBuffer, TransactionIEvsDisplayGetTargetBuffer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsDisplay, MethodIEvsDisplayGetTargetBuffer, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -159,9 +198,13 @@ func (p *EvsDisplayProxy) GetTargetBuffer(
 func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 	ctx context.Context,
 	buffer BufferDesc,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplayReturnTargetBufferForDisplay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEvsDisplay)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsDisplay, MethodIEvsDisplayReturnTargetBufferForDisplay)
 	_compiledDescs := []string{
@@ -185,16 +228,26 @@ func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEvsDisplay, MethodIEvsDisplayReturnTargetBufferForDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayReturnTargetBufferForDisplay, TransactionIEvsDisplayReturnTargetBufferForDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsDisplay, MethodIEvsDisplayReturnTargetBufferForDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplayReturnTargetBufferForDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsDisplay+"."+MethodIEvsDisplayReturnTargetBufferForDisplay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -206,9 +259,13 @@ func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 func (p *EvsDisplayProxy) SetDisplayState(
 	ctx context.Context,
 	state DisplayState,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplaySetDisplayState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEvsDisplay)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsDisplay, MethodIEvsDisplaySetDisplayState)
 	_compiledDescs := []string{
@@ -226,16 +283,26 @@ func (p *EvsDisplayProxy) SetDisplayState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEvsDisplay, MethodIEvsDisplaySetDisplayState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplaySetDisplayState, TransactionIEvsDisplaySetDisplayState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsDisplay, MethodIEvsDisplaySetDisplayState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsDisplay+"."+MethodIEvsDisplaySetDisplayState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsDisplay+"."+MethodIEvsDisplaySetDisplayState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -74,12 +74,16 @@ func (p *NsdServiceConnectorProxy) RegisterService(
 	ctx context.Context,
 	listenerKey int32,
 	advertisingRequest *AdvertisingRequest,
-) error {
+) (_err error) {
 	if advertisingRequest != nil {
 		return fmt.Errorf("android.net.nsd.AdvertisingRequest advertisingRequest: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorRegisterService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINsdServiceConnector)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterService)
 	_compiledDescs := []string{
@@ -101,16 +105,26 @@ func (p *NsdServiceConnectorProxy) RegisterService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterService, TransactionINsdServiceConnectorRegisterService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorRegisterService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorRegisterService)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -122,9 +136,13 @@ func (p *NsdServiceConnectorProxy) RegisterService(
 func (p *NsdServiceConnectorProxy) UnregisterService(
 	ctx context.Context,
 	listenerKey int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorUnregisterService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINsdServiceConnector)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterService)
 	_compiledDescs := []string{
@@ -142,16 +160,26 @@ func (p *NsdServiceConnectorProxy) UnregisterService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterService, TransactionINsdServiceConnectorUnregisterService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorUnregisterService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorUnregisterService)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -164,12 +192,16 @@ func (p *NsdServiceConnectorProxy) DiscoverServices(
 	ctx context.Context,
 	listenerKey int32,
 	discoveryRequest *DiscoveryRequest,
-) error {
+) (_err error) {
 	if discoveryRequest != nil {
 		return fmt.Errorf("android.net.nsd.DiscoveryRequest discoveryRequest: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorDiscoverServices, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINsdServiceConnector)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorDiscoverServices)
 	_compiledDescs := []string{
@@ -191,16 +223,26 @@ func (p *NsdServiceConnectorProxy) DiscoverServices(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorDiscoverServices)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorDiscoverServices, TransactionINsdServiceConnectorDiscoverServices)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorDiscoverServices, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorDiscoverServices, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorDiscoverServices)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -212,9 +254,13 @@ func (p *NsdServiceConnectorProxy) DiscoverServices(
 func (p *NsdServiceConnectorProxy) StopDiscovery(
 	ctx context.Context,
 	listenerKey int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorStopDiscovery, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINsdServiceConnector)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorStopDiscovery)
 	_compiledDescs := []string{
@@ -232,16 +278,26 @@ func (p *NsdServiceConnectorProxy) StopDiscovery(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorStopDiscovery)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorStopDiscovery, TransactionINsdServiceConnectorStopDiscovery)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorStopDiscovery, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorStopDiscovery, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorStopDiscovery)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -254,12 +310,16 @@ func (p *NsdServiceConnectorProxy) ResolveService(
 	ctx context.Context,
 	listenerKey int32,
 	serviceInfo *NsdServiceInfo,
-) error {
+) (_err error) {
 	if serviceInfo != nil {
 		return fmt.Errorf("android.net.nsd.NsdServiceInfo serviceInfo: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorResolveService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINsdServiceConnector)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorResolveService)
 	_compiledDescs := []string{
@@ -281,16 +341,26 @@ func (p *NsdServiceConnectorProxy) ResolveService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorResolveService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorResolveService, TransactionINsdServiceConnectorResolveService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorResolveService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorResolveService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorResolveService)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -301,21 +371,35 @@ func (p *NsdServiceConnectorProxy) ResolveService(
 
 func (p *NsdServiceConnectorProxy) StartDaemon(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorStartDaemon, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINsdServiceConnector)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorStartDaemon)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorStartDaemon, TransactionINsdServiceConnectorStartDaemon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorStartDaemon, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorStartDaemon, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorStartDaemon)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -327,9 +411,13 @@ func (p *NsdServiceConnectorProxy) StartDaemon(
 func (p *NsdServiceConnectorProxy) StopResolution(
 	ctx context.Context,
 	listenerKey int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorStopResolution, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINsdServiceConnector)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorStopResolution)
 	_compiledDescs := []string{
@@ -347,16 +435,26 @@ func (p *NsdServiceConnectorProxy) StopResolution(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorStopResolution)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorStopResolution, TransactionINsdServiceConnectorStopResolution)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorStopResolution, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorStopResolution, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorStopResolution)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -369,12 +467,16 @@ func (p *NsdServiceConnectorProxy) RegisterServiceInfoCallback(
 	ctx context.Context,
 	listenerKey int32,
 	serviceInfo *NsdServiceInfo,
-) error {
+) (_err error) {
 	if serviceInfo != nil {
 		return fmt.Errorf("android.net.nsd.NsdServiceInfo serviceInfo: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorRegisterServiceInfoCallback, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINsdServiceConnector)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterServiceInfoCallback)
 	_compiledDescs := []string{
@@ -396,16 +498,26 @@ func (p *NsdServiceConnectorProxy) RegisterServiceInfoCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterServiceInfoCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterServiceInfoCallback, TransactionINsdServiceConnectorRegisterServiceInfoCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterServiceInfoCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorRegisterServiceInfoCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorRegisterServiceInfoCallback)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -417,9 +529,13 @@ func (p *NsdServiceConnectorProxy) RegisterServiceInfoCallback(
 func (p *NsdServiceConnectorProxy) UnregisterServiceInfoCallback(
 	ctx context.Context,
 	listenerKey int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorUnregisterServiceInfoCallback, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINsdServiceConnector)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterServiceInfoCallback)
 	_compiledDescs := []string{
@@ -437,16 +553,26 @@ func (p *NsdServiceConnectorProxy) UnregisterServiceInfoCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterServiceInfoCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterServiceInfoCallback, TransactionINsdServiceConnectorUnregisterServiceInfoCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterServiceInfoCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorUnregisterServiceInfoCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorUnregisterServiceInfoCallback)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -461,13 +587,17 @@ func (p *NsdServiceConnectorProxy) RegisterOffloadEngine(
 	cb IOffloadEngine,
 	offloadCapabilities int64,
 	offloadType int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorRegisterOffloadEngine, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINsdServiceConnector)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterOffloadEngine)
 	_compiledDescs := []string{
@@ -501,16 +631,26 @@ func (p *NsdServiceConnectorProxy) RegisterOffloadEngine(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterOffloadEngine)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterOffloadEngine, TransactionINsdServiceConnectorRegisterOffloadEngine)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterOffloadEngine, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorRegisterOffloadEngine, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorRegisterOffloadEngine)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -527,13 +667,17 @@ func (p *NsdServiceConnectorProxy) RegisterOffloadEngine(
 func (p *NsdServiceConnectorProxy) UnregisterOffloadEngine(
 	ctx context.Context,
 	cb IOffloadEngine,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorUnregisterOffloadEngine, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINsdServiceConnector)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterOffloadEngine)
 	_compiledDescs := []string{
@@ -555,16 +699,26 @@ func (p *NsdServiceConnectorProxy) UnregisterOffloadEngine(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterOffloadEngine)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterOffloadEngine, TransactionINsdServiceConnectorUnregisterOffloadEngine)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterOffloadEngine, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorUnregisterOffloadEngine, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINsdServiceConnector+"."+MethodINsdServiceConnectorUnregisterOffloadEngine)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

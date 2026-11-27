@@ -1269,14 +1269,17 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_ParseA2dpConfigu
 			}
 
 			var flagCodecParameters audio.CodecParameters
-			result, err := svcProxy.ParseA2dpConfiguration(ctx, flagCodecId, flagConfiguration, flagCodecParameters)
+			result, err := svcProxy.ParseA2dpConfiguration(ctx, flagCodecId, flagConfiguration, &flagCodecParameters)
 			if err != nil {
 				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.ParseA2dpConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":          result,
+				"codecParameters": flagCodecParameters,
+			})
 			return nil
 		},
 	}

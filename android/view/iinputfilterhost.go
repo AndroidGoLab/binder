@@ -44,9 +44,13 @@ func (p *InputFilterHostProxy) SendInputEvent(
 	ctx context.Context,
 	event InputEvent,
 	policyFlags int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilterHost+"."+MethodIInputFilterHostSendInputEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputFilterHost)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFilterHost, MethodIInputFilterHostSendInputEvent)
 	_compiledDescs := []string{
@@ -74,12 +78,20 @@ func (p *InputFilterHostProxy) SendInputEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilterHost, MethodIInputFilterHostSendInputEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilterHost, MethodIInputFilterHostSendInputEvent, TransactionIInputFilterHostSendInputEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilterHost, MethodIInputFilterHostSendInputEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilterHost+"."+MethodIInputFilterHostSendInputEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

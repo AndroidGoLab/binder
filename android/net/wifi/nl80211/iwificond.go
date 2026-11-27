@@ -94,14 +94,17 @@ var _ IWificond = (*WificondProxy)(nil)
 func (p *WificondProxy) CreateApInterface(
 	ctx context.Context,
 	iface_name string,
-) (IApInterface, error) {
-	var _result IApInterface
+) (_result IApInterface, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondCreateApInterface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWificond, MethodIWificondCreateApInterface)
 	_compiledDescs := []string{
@@ -119,16 +122,26 @@ func (p *WificondProxy) CreateApInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondCreateApInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondCreateApInterface, TransactionIWificondCreateApInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondCreateApInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondCreateApInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondCreateApInterface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -153,14 +166,17 @@ func (p *WificondProxy) CreateApInterface(
 func (p *WificondProxy) CreateClientInterface(
 	ctx context.Context,
 	iface_name string,
-) (IClientInterface, error) {
-	var _result IClientInterface
+) (_result IClientInterface, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondCreateClientInterface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWificond, MethodIWificondCreateClientInterface)
 	_compiledDescs := []string{
@@ -178,16 +194,26 @@ func (p *WificondProxy) CreateClientInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondCreateClientInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondCreateClientInterface, TransactionIWificondCreateClientInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondCreateClientInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondCreateClientInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondCreateClientInterface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -212,10 +238,13 @@ func (p *WificondProxy) CreateClientInterface(
 func (p *WificondProxy) TearDownApInterface(
 	ctx context.Context,
 	iface_name string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondTearDownApInterface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWificond, MethodIWificondTearDownApInterface)
 	_compiledDescs := []string{
@@ -233,16 +262,26 @@ func (p *WificondProxy) TearDownApInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondTearDownApInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondTearDownApInterface, TransactionIWificondTearDownApInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondTearDownApInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondTearDownApInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondTearDownApInterface)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -259,10 +298,13 @@ func (p *WificondProxy) TearDownApInterface(
 func (p *WificondProxy) TearDownClientInterface(
 	ctx context.Context,
 	iface_name string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondTearDownClientInterface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWificond, MethodIWificondTearDownClientInterface)
 	_compiledDescs := []string{
@@ -280,16 +322,26 @@ func (p *WificondProxy) TearDownClientInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondTearDownClientInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondTearDownClientInterface, TransactionIWificondTearDownClientInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondTearDownClientInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondTearDownClientInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondTearDownClientInterface)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -305,21 +357,35 @@ func (p *WificondProxy) TearDownClientInterface(
 
 func (p *WificondProxy) TearDownInterfaces(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondTearDownInterfaces, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondTearDownInterfaces)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondTearDownInterfaces, TransactionIWificondTearDownInterfaces)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondTearDownInterfaces, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondTearDownInterfaces, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondTearDownInterfaces)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -330,26 +396,39 @@ func (p *WificondProxy) TearDownInterfaces(
 
 func (p *WificondProxy) GetClientInterfaces(
 	ctx context.Context,
-) ([]binder.IBinder, error) {
-	var _result []binder.IBinder
+) (_result []binder.IBinder, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondGetClientInterfaces, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondGetClientInterfaces)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondGetClientInterfaces, TransactionIWificondGetClientInterfaces)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondGetClientInterfaces, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondGetClientInterfaces, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetClientInterfaces)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -384,26 +463,39 @@ func (p *WificondProxy) GetClientInterfaces(
 
 func (p *WificondProxy) GetApInterfaces(
 	ctx context.Context,
-) ([]binder.IBinder, error) {
-	var _result []binder.IBinder
+) (_result []binder.IBinder, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondGetApInterfaces, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondGetApInterfaces)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondGetApInterfaces, TransactionIWificondGetApInterfaces)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondGetApInterfaces, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondGetApInterfaces, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetApInterfaces)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -438,22 +530,35 @@ func (p *WificondProxy) GetApInterfaces(
 
 func (p *WificondProxy) GetAvailable2gChannels(
 	ctx context.Context,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondGetAvailable2gChannels, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondGetAvailable2gChannels)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondGetAvailable2gChannels, TransactionIWificondGetAvailable2gChannels)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondGetAvailable2gChannels, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondGetAvailable2gChannels, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetAvailable2gChannels)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -482,22 +587,35 @@ func (p *WificondProxy) GetAvailable2gChannels(
 
 func (p *WificondProxy) GetAvailable5gNonDFSChannels(
 	ctx context.Context,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondGetAvailable5gNonDFSChannels, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondGetAvailable5gNonDFSChannels)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondGetAvailable5gNonDFSChannels, TransactionIWificondGetAvailable5gNonDFSChannels)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondGetAvailable5gNonDFSChannels, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondGetAvailable5gNonDFSChannels, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetAvailable5gNonDFSChannels)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -526,22 +644,35 @@ func (p *WificondProxy) GetAvailable5gNonDFSChannels(
 
 func (p *WificondProxy) GetAvailableDFSChannels(
 	ctx context.Context,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondGetAvailableDFSChannels, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondGetAvailableDFSChannels)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondGetAvailableDFSChannels, TransactionIWificondGetAvailableDFSChannels)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondGetAvailableDFSChannels, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondGetAvailableDFSChannels, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetAvailableDFSChannels)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -570,22 +701,35 @@ func (p *WificondProxy) GetAvailableDFSChannels(
 
 func (p *WificondProxy) GetAvailable6gChannels(
 	ctx context.Context,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondGetAvailable6gChannels, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondGetAvailable6gChannels)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondGetAvailable6gChannels, TransactionIWificondGetAvailable6gChannels)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondGetAvailable6gChannels, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondGetAvailable6gChannels, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetAvailable6gChannels)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -614,22 +758,35 @@ func (p *WificondProxy) GetAvailable6gChannels(
 
 func (p *WificondProxy) GetAvailable60gChannels(
 	ctx context.Context,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondGetAvailable60gChannels, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondGetAvailable60gChannels)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondGetAvailable60gChannels, TransactionIWificondGetAvailable60gChannels)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondGetAvailable60gChannels, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondGetAvailable60gChannels, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetAvailable60gChannels)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -659,13 +816,17 @@ func (p *WificondProxy) GetAvailable60gChannels(
 func (p *WificondProxy) RegisterCallback(
 	ctx context.Context,
 	callback IInterfaceEventCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondRegisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWificond, MethodIWificondRegisterCallback)
 	_compiledDescs := []string{
@@ -687,25 +848,37 @@ func (p *WificondProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondRegisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondRegisterCallback, TransactionIWificondRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondRegisterCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondRegisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WificondProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IInterfaceEventCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondUnregisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWificond, MethodIWificondUnregisterCallback)
 	_compiledDescs := []string{
@@ -727,25 +900,37 @@ func (p *WificondProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondUnregisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondUnregisterCallback, TransactionIWificondUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondUnregisterCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondUnregisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WificondProxy) RegisterWificondEventCallback(
 	ctx context.Context,
 	callback IWificondEventCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondRegisterWificondEventCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWificond, MethodIWificondRegisterWificondEventCallback)
 	_compiledDescs := []string{
@@ -767,25 +952,37 @@ func (p *WificondProxy) RegisterWificondEventCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondRegisterWificondEventCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondRegisterWificondEventCallback, TransactionIWificondRegisterWificondEventCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondRegisterWificondEventCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondRegisterWificondEventCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WificondProxy) UnregisterWificondEventCallback(
 	ctx context.Context,
 	callback IWificondEventCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondUnregisterWificondEventCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWificond, MethodIWificondUnregisterWificondEventCallback)
 	_compiledDescs := []string{
@@ -807,22 +1004,33 @@ func (p *WificondProxy) UnregisterWificondEventCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondUnregisterWificondEventCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondUnregisterWificondEventCallback, TransactionIWificondUnregisterWificondEventCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondUnregisterWificondEventCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondUnregisterWificondEventCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WificondProxy) GetDeviceWiphyCapabilities(
 	ctx context.Context,
 	iface_name string,
-) (DeviceWiphyCapabilities, error) {
-	var _result DeviceWiphyCapabilities
+) (_result DeviceWiphyCapabilities, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondGetDeviceWiphyCapabilities, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWificond, MethodIWificondGetDeviceWiphyCapabilities)
 	_compiledDescs := []string{
@@ -840,16 +1048,26 @@ func (p *WificondProxy) GetDeviceWiphyCapabilities(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondGetDeviceWiphyCapabilities)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondGetDeviceWiphyCapabilities, TransactionIWificondGetDeviceWiphyCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondGetDeviceWiphyCapabilities, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondGetDeviceWiphyCapabilities, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWificond+"."+MethodIWificondGetDeviceWiphyCapabilities)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -870,17 +1088,29 @@ func (p *WificondProxy) GetDeviceWiphyCapabilities(
 
 func (p *WificondProxy) NotifyCountryCodeChanged(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondNotifyCountryCodeChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondNotifyCountryCodeChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondNotifyCountryCodeChanged, TransactionIWificondNotifyCountryCodeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondNotifyCountryCodeChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWificond+"."+MethodIWificondNotifyCountryCodeChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

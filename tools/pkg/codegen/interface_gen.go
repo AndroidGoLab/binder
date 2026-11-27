@@ -256,7 +256,7 @@ func writeStubConstructor(
 		f.P("func (w *%s) %s(", wrapperName, goName)
 		f.P("\tctx context.Context,")
 		for _, param := range regular {
-			goType := interfaceWireType(typeRef, param.Type, methodOpts)
+			goType := paramGoType(typeRef, param, methodOpts)
 			f.P("\t%s %s,", wrapNameMap[param], goType)
 		}
 		if hasReturn {
@@ -334,11 +334,14 @@ func writeStubCase(
 
 	for _, param := range m.Params {
 		if param.Direction == parser.DirectionOut {
-			// Out-only params are not read from data; declare a zero
-			// value to pass to the implementation.
+			// Out-only params carry no value, but AIDL clients send the
+			// requested length of an out array; allocate that many elements.
 			varName := "_arg_" + allNameMap[param]
 			goType := interfaceWireType(typeRef, param.Type, opts)
 			f.P("\t\tvar %s %s", varName, goType)
+			if param.Type.IsArray {
+				writeStubReadOutArrayLength(f, varName, goType)
+			}
 			paramVarNames = append(paramVarNames, varName)
 			continue
 		}
@@ -369,7 +372,11 @@ func writeStubCase(
 			continue
 		}
 		if paramIdx < len(paramVarNames) {
-			callArgs = append(callArgs, paramVarNames[paramIdx])
+			arg := paramVarNames[paramIdx]
+			if isOutOrInOut(param) {
+				arg = "&" + arg
+			}
+			callArgs = append(callArgs, arg)
 			paramIdx++
 		}
 	}
@@ -430,6 +437,62 @@ func writeStubCase(
 		}
 		f.P("\t\treturn _reply, nil")
 	}
+}
+
+// writeStubReadOutArrayLength reads the requested length of an out array
+// from the data parcel and allocates it, as AIDL stubs do.
+func writeStubReadOutArrayLength(
+	f *GoFile,
+	varName string,
+	goType string,
+) {
+	f.AddImport("fmt", "")
+	f.P("\t\t{")
+	f.P("\t\t\t_outLen, _err := _data.ReadInt32()")
+	f.P("\t\t\tif _err != nil {")
+	f.P("\t\t\t\treturn nil, _err")
+	f.P("\t\t\t}")
+	f.P("\t\t\tif _outLen > 1000000 {")
+	f.P("\t\t\t\treturn nil, fmt.Errorf(\"out array length too large: %%d\", _outLen)")
+	f.P("\t\t\t}")
+	f.P("\t\t\tif _outLen >= 0 {")
+	f.P("\t\t\t\t%s = make(%s, _outLen)", varName, goType)
+	f.P("\t\t\t}")
+	f.P("\t\t}")
+}
+
+// isOutOrInOut reports whether the callee writes the parameter back to the reply.
+func isOutOrInOut(param *parser.ParamDecl) bool {
+	return param.Direction == parser.DirectionOut || param.Direction == parser.DirectionInOut
+}
+
+// paramGoType returns the Go type of a method parameter in interface and proxy
+// signatures; out and inout parameters are pointers so callers receive the reply values.
+func paramGoType(
+	typeRef *TypeRefResolver,
+	param *parser.ParamDecl,
+	opts GenOptions,
+) string {
+	goType := interfaceWireType(typeRef, param.Type, opts)
+	if isOutOrInOut(param) {
+		return "*" + goType
+	}
+	return goType
+}
+
+// writeOutArrayLength writes the requested length of an out array, which AIDL
+// clients send in place of the value; other out params write nothing.
+// A nil slice requests zero elements: native servers reject the -1 null length.
+func writeOutArrayLength(
+	f *GoFile,
+	param *parser.ParamDecl,
+	varName string,
+	indent string,
+) {
+	if !param.Type.IsArray {
+		return
+	}
+	f.P("%s_data.WriteInt32(int32(len(%s)))", indent, varName)
 }
 
 // writeStubOutParam writes a single out/inout parameter value to the
@@ -1173,6 +1236,18 @@ type wireParam struct {
 	index         int    // index into m.Params
 	identityField string // non-empty for identity-auto-filled params
 	dexDesc       string // DEX type descriptor for signature matching
+	outArray      bool   // out array: only its requested length is written
+}
+
+// signatureParams returns the wire params that carry values and take part in signature matching.
+func signatureParams(wireParams []wireParam) []wireParam {
+	var result []wireParam
+	for _, wp := range wireParams {
+		if !wp.outArray {
+			result = append(result, wp)
+		}
+	}
+	return result
 }
 
 // writeProxyMethod writes a single proxy method implementation.
@@ -1204,7 +1279,7 @@ func writeProxyMethod(
 	f.P("func (p *%s) %s(", proxyName, goName)
 	f.P("\tctx context.Context,")
 	for _, param := range regularParams {
-		goType := interfaceWireType(typeRef, param.Type, opts)
+		goType := paramGoType(typeRef, param, opts)
 		f.P("\t%s %s,", nameMap[param], goType)
 	}
 	// Name the results so deferred cleanup can preserve or augment the returned error.
@@ -1214,6 +1289,21 @@ func writeProxyMethod(
 	} else {
 		f.P(") (_err error) {")
 	}
+	// Out and inout params are pointer destinations; the body uses their pointees.
+	valueMap := make(map[*parser.ParamDecl]string, len(nameMap))
+	for _, param := range regularParams {
+		name := nameMap[param]
+		if !isOutOrInOut(param) {
+			valueMap[param] = name
+			continue
+		}
+		valueMap[param] = "(*" + name + ")"
+		f.AddImport("fmt", "")
+		f.P("\tif %s == nil {", name)
+		f.P("\t\treturn %sfmt.Errorf(\"%%s: nil %s destination\", %s)", codecErrorPrefix(hasReturn), name, operation)
+		f.P("\t}")
+	}
+	nameMap = valueMap
 	for _, param := range regularParams {
 		if param.Direction == parser.DirectionOut {
 			continue
@@ -1241,13 +1331,14 @@ func writeProxyMethod(
 	}
 	f.P("\t_data.WriteInterfaceToken(%s)", descriptorConst)
 
-	// Collect "wire params" — input parameters that are serialized
-	// to the data parcel (excluding DirectionOut params).
+	// Collect "wire params" — parameters serialized to the data parcel.
+	// Out params carry no value, but AIDL clients write an out array's length.
 	var wireParams []wireParam
 	for i, param := range m.Params {
 		if param.Direction == parser.DirectionOut {
-			// TODO: send the requested array length and allocate that many
-			// elements in the stub once out arrays become pointer destinations.
+			if param.Type.IsArray {
+				wireParams = append(wireParams, wireParam{index: i, outArray: true})
+			}
 			continue
 		}
 		wp := wireParam{index: i}
@@ -1259,9 +1350,10 @@ func writeProxyMethod(
 	}
 
 	// Determine whether signature-aware marshaling is possible.
-	// Requires all wire params to have resolvable DEX descriptors.
-	allResolvable := len(wireParams) > 0
-	for _, wp := range wireParams {
+	// Requires all value-carrying wire params to have resolvable DEX descriptors.
+	sigParams := signatureParams(wireParams)
+	allResolvable := len(sigParams) > 0
+	for _, wp := range sigParams {
 		if wp.dexDesc == "" {
 			allResolvable = false
 			break
@@ -1284,10 +1376,11 @@ func writeProxyMethod(
 	// Transact call and reply handling.
 	// Use ResolveCode so the proxy asks the transport for the correct
 	// transaction code. The proxy returns an error if the method cannot
-	// be resolved, instead of silently falling back to a compiled constant.
+	// be resolved; only a descriptor the device has no table for at all
+	// (a native or stable AIDL interface such as a HAL) uses the compiled code.
 	f.AddImport("fmt", "")
 	f.P("")
-	f.P("\t_code, _err := p.Remote.ResolveCode(ctx, %s, %s)", descriptorConst, methodConst)
+	f.P("\t_code, _err := binder.ResolveCode(ctx, p.Remote, %s, %s, %s)", descriptorConst, methodConst, "Transaction"+interfaceName+goName)
 	f.P("\tif _err != nil {")
 	if hasReturn {
 		f.P("\t\treturn _result, fmt.Errorf(\"resolving %%s.%%s: %%w\", %s, %s, _err)", descriptorConst, methodConst)
@@ -1333,8 +1426,7 @@ func writeProxyMethod(
 			readReturnValue(f, m.ReturnType, opts, typeRef)
 		}
 
-		// TODO: use pointer destinations across proxy, stub, interface and
-		// CLI so values decoded here and populated by the stub reach callers.
+		// Out/inout params are pointer destinations, so decoded values reach callers.
 		outArrayCounter := 0
 		for _, param := range m.Params {
 			if param.Direction == parser.DirectionOut || param.Direction == parser.DirectionInOut {
@@ -1386,6 +1478,10 @@ func writeAllParamsNormally(
 ) {
 	for _, wp := range wireParams {
 		param := m.Params[wp.index]
+		if wp.outArray {
+			writeOutArrayLength(f, param, nameMap[param], "\t")
+			continue
+		}
 		if wp.identityField != "" {
 			expr := fmt.Sprintf(identityWriteExpr[typeIdentityName(param.Type)], "_identity."+wp.identityField)
 			f.P("\t%s", expr)
@@ -1419,8 +1515,9 @@ func writeSignatureAwareParams(
 
 	// Emit _compiledDescs as a var rather than a string slice literal
 	// so the compiler can optimize the common case where _sig is nil.
+	sigParams := signatureParams(wireParams)
 	f.P("\t_compiledDescs := []string{")
-	for _, wp := range wireParams {
+	for _, wp := range sigParams {
 		f.P("\t\t%q,", wp.dexDesc)
 	}
 	f.P("\t}")
@@ -1440,6 +1537,10 @@ func writeSignatureAwareParams(
 	// Normal path: write all params in compiled order.
 	for _, wp := range wireParams {
 		param := m.Params[wp.index]
+		if wp.outArray {
+			writeOutArrayLength(f, param, nameMap[param], "\t\t")
+			continue
+		}
 		if wp.identityField != "" {
 			expr := fmt.Sprintf(identityWriteExpr[typeIdentityName(param.Type)], "_identity."+wp.identityField)
 			f.P("\t\t%s", expr)
@@ -1456,7 +1557,7 @@ func writeSignatureAwareParams(
 	f.P("\t\t_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)")
 	f.P("\t\tfor _, _pi := range _paramMap {")
 	f.P("\t\t\tswitch _pi {")
-	for wi, wp := range wireParams {
+	for wi, wp := range sigParams {
 		param := m.Params[wp.index]
 		f.P("\t\t\tcase %d:", wi)
 		if wp.identityField != "" {
@@ -1468,6 +1569,13 @@ func writeSignatureAwareParams(
 	}
 	f.P("\t\t\t}")
 	f.P("\t\t}")
+	// The device signature omits out params; their array lengths follow in compiled order.
+	for _, wp := range wireParams {
+		if wp.outArray {
+			param := m.Params[wp.index]
+			writeOutArrayLength(f, param, nameMap[param], "\t\t")
+		}
+	}
 
 	f.P("\t}")
 }
@@ -1576,16 +1684,31 @@ func writeArrayToParcelWithIndent(
 ) {
 	elemType := elementTypeSpec(ts)
 
+	// Only @nullable arrays may be null on the wire; native servers reject
+	// a null non-nullable array with UNEXPECTED_NULL, so nil sends empty.
+	nullable := hasAnnotation(ts.Annots, "nullable")
 	if typeIdentityName(elemType) == "byte" {
-		f.P("%s_data.WriteByteArray(%s)", indent, varName)
+		if nullable {
+			f.P("%s_data.WriteByteArray(%s)", indent, varName)
+			return
+		}
+		f.P("%sif %s == nil {", indent, varName)
+		f.P("%s\t_data.WriteInt32(0)", indent)
+		f.P("%s} else {", indent)
+		f.P("%s\t_data.WriteByteArray(%s)", indent, varName)
+		f.P("%s}", indent)
 		return
 	}
 
 	elemInfo := marshalForTypeWithCycleCheck(elemType, opts, typeRef)
 
-	f.P("%sif %s == nil {", indent, varName)
-	f.P("%s\t_data.WriteInt32(-1)", indent)
-	f.P("%s} else {", indent)
+	if nullable {
+		f.P("%sif %s == nil {", indent, varName)
+		f.P("%s\t_data.WriteInt32(-1)", indent)
+		f.P("%s} else {", indent)
+	} else {
+		f.P("%s{", indent)
+	}
 	f.P("%s\t_data.WriteInt32(int32(len(%s)))", indent, varName)
 
 	if elemInfo.WriteExpr != "" {
@@ -2612,7 +2735,7 @@ func methodSignature(
 	var params []string
 	params = append(params, "ctx context.Context")
 	for _, p := range regularParams {
-		goType := interfaceWireType(typeRef, p.Type, opts)
+		goType := paramGoType(typeRef, p, opts)
 		params = append(params, nameMap[p]+" "+goType)
 	}
 

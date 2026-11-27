@@ -43,9 +43,13 @@ var _ IProxyPortListener = (*ProxyPortListenerProxy)(nil)
 func (p *ProxyPortListenerProxy) SetProxyPort(
 	ctx context.Context,
 	port int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProxyPortListener+"."+MethodIProxyPortListenerSetProxyPort, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProxyPortListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProxyPortListener, MethodIProxyPortListenerSetProxyPort)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *ProxyPortListenerProxy) SetProxyPort(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProxyPortListener, MethodIProxyPortListenerSetProxyPort)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProxyPortListener, MethodIProxyPortListenerSetProxyPort, TransactionIProxyPortListenerSetProxyPort)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProxyPortListener, MethodIProxyPortListenerSetProxyPort, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProxyPortListener+"."+MethodIProxyPortListenerSetProxyPort, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

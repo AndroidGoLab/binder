@@ -47,13 +47,17 @@ func (p *UpdateLockProxy) AcquireUpdateLock(
 	ctx context.Context,
 	token binder.IBinder,
 	tag string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUpdateLock+"."+MethodIUpdateLockAcquireUpdateLock, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUpdateLock)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUpdateLock, MethodIUpdateLockAcquireUpdateLock)
 	_compiledDescs := []string{
@@ -79,16 +83,26 @@ func (p *UpdateLockProxy) AcquireUpdateLock(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUpdateLock, MethodIUpdateLockAcquireUpdateLock)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUpdateLock, MethodIUpdateLockAcquireUpdateLock, TransactionIUpdateLockAcquireUpdateLock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUpdateLock, MethodIUpdateLockAcquireUpdateLock, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUpdateLock+"."+MethodIUpdateLockAcquireUpdateLock, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUpdateLock+"."+MethodIUpdateLockAcquireUpdateLock)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -105,13 +119,17 @@ func (p *UpdateLockProxy) AcquireUpdateLock(
 func (p *UpdateLockProxy) ReleaseUpdateLock(
 	ctx context.Context,
 	token binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUpdateLock+"."+MethodIUpdateLockReleaseUpdateLock, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUpdateLock)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUpdateLock, MethodIUpdateLockReleaseUpdateLock)
 	_compiledDescs := []string{
@@ -133,16 +151,26 @@ func (p *UpdateLockProxy) ReleaseUpdateLock(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUpdateLock, MethodIUpdateLockReleaseUpdateLock)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUpdateLock, MethodIUpdateLockReleaseUpdateLock, TransactionIUpdateLockReleaseUpdateLock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUpdateLock, MethodIUpdateLockReleaseUpdateLock, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUpdateLock+"."+MethodIUpdateLockReleaseUpdateLock, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUpdateLock+"."+MethodIUpdateLockReleaseUpdateLock)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

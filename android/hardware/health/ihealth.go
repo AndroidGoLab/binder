@@ -90,13 +90,17 @@ var _ IHealth = (*HealthProxy)(nil)
 func (p *HealthProxy) RegisterCallback(
 	ctx context.Context,
 	callback IHealthInfoCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthRegisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHealth, MethodIHealthRegisterCallback)
 	_compiledDescs := []string{
@@ -118,16 +122,26 @@ func (p *HealthProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHealth, MethodIHealthRegisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthRegisterCallback, TransactionIHealthRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthRegisterCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthRegisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthRegisterCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -144,13 +158,17 @@ func (p *HealthProxy) RegisterCallback(
 func (p *HealthProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IHealthInfoCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthUnregisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHealth, MethodIHealthUnregisterCallback)
 	_compiledDescs := []string{
@@ -172,16 +190,26 @@ func (p *HealthProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHealth, MethodIHealthUnregisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthUnregisterCallback, TransactionIHealthUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthUnregisterCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthUnregisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthUnregisterCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -197,21 +225,35 @@ func (p *HealthProxy) UnregisterCallback(
 
 func (p *HealthProxy) Update(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHealth, MethodIHealthUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthUpdate, TransactionIHealthUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthUpdate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthUpdate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -222,22 +264,35 @@ func (p *HealthProxy) Update(
 
 func (p *HealthProxy) GetChargeCounterUah(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetChargeCounterUah, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHealth, MethodIHealthGetChargeCounterUah)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetChargeCounterUah, TransactionIHealthGetChargeCounterUah)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetChargeCounterUah, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetChargeCounterUah, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetChargeCounterUah)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -253,22 +308,35 @@ func (p *HealthProxy) GetChargeCounterUah(
 
 func (p *HealthProxy) GetCurrentNowMicroamps(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetCurrentNowMicroamps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHealth, MethodIHealthGetCurrentNowMicroamps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetCurrentNowMicroamps, TransactionIHealthGetCurrentNowMicroamps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetCurrentNowMicroamps, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetCurrentNowMicroamps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetCurrentNowMicroamps)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -284,22 +352,35 @@ func (p *HealthProxy) GetCurrentNowMicroamps(
 
 func (p *HealthProxy) GetCurrentAverageMicroamps(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetCurrentAverageMicroamps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHealth, MethodIHealthGetCurrentAverageMicroamps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetCurrentAverageMicroamps, TransactionIHealthGetCurrentAverageMicroamps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetCurrentAverageMicroamps, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetCurrentAverageMicroamps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetCurrentAverageMicroamps)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -315,22 +396,35 @@ func (p *HealthProxy) GetCurrentAverageMicroamps(
 
 func (p *HealthProxy) GetCapacity(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetCapacity, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHealth, MethodIHealthGetCapacity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetCapacity, TransactionIHealthGetCapacity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetCapacity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetCapacity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetCapacity)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -346,22 +440,35 @@ func (p *HealthProxy) GetCapacity(
 
 func (p *HealthProxy) GetEnergyCounterNwh(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetEnergyCounterNwh, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHealth, MethodIHealthGetEnergyCounterNwh)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetEnergyCounterNwh, TransactionIHealthGetEnergyCounterNwh)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetEnergyCounterNwh, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetEnergyCounterNwh, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetEnergyCounterNwh)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -377,22 +484,35 @@ func (p *HealthProxy) GetEnergyCounterNwh(
 
 func (p *HealthProxy) GetChargeStatus(
 	ctx context.Context,
-) (BatteryStatus, error) {
-	var _result BatteryStatus
+) (_result BatteryStatus, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetChargeStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHealth, MethodIHealthGetChargeStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetChargeStatus, TransactionIHealthGetChargeStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetChargeStatus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetChargeStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetChargeStatus)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -409,22 +529,35 @@ func (p *HealthProxy) GetChargeStatus(
 
 func (p *HealthProxy) GetStorageInfo(
 	ctx context.Context,
-) ([]StorageInfo, error) {
-	var _result []StorageInfo
+) (_result []StorageInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetStorageInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHealth, MethodIHealthGetStorageInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetStorageInfo, TransactionIHealthGetStorageInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetStorageInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetStorageInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetStorageInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -458,22 +591,35 @@ func (p *HealthProxy) GetStorageInfo(
 
 func (p *HealthProxy) GetDiskStats(
 	ctx context.Context,
-) ([]DiskStats, error) {
-	var _result []DiskStats
+) (_result []DiskStats, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetDiskStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHealth, MethodIHealthGetDiskStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetDiskStats, TransactionIHealthGetDiskStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetDiskStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetDiskStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetDiskStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -507,22 +653,35 @@ func (p *HealthProxy) GetDiskStats(
 
 func (p *HealthProxy) GetHealthInfo(
 	ctx context.Context,
-) (HealthInfo, error) {
-	var _result HealthInfo
+) (_result HealthInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetHealthInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHealth, MethodIHealthGetHealthInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetHealthInfo, TransactionIHealthGetHealthInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetHealthInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetHealthInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetHealthInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -544,9 +703,13 @@ func (p *HealthProxy) GetHealthInfo(
 func (p *HealthProxy) SetChargingPolicy(
 	ctx context.Context,
 	in_value BatteryChargingPolicy,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthSetChargingPolicy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHealth, MethodIHealthSetChargingPolicy)
 	_compiledDescs := []string{
@@ -564,16 +727,26 @@ func (p *HealthProxy) SetChargingPolicy(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHealth, MethodIHealthSetChargingPolicy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthSetChargingPolicy, TransactionIHealthSetChargingPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthSetChargingPolicy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthSetChargingPolicy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthSetChargingPolicy)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -584,22 +757,35 @@ func (p *HealthProxy) SetChargingPolicy(
 
 func (p *HealthProxy) GetChargingPolicy(
 	ctx context.Context,
-) (BatteryChargingPolicy, error) {
-	var _result BatteryChargingPolicy
+) (_result BatteryChargingPolicy, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetChargingPolicy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHealth, MethodIHealthGetChargingPolicy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetChargingPolicy, TransactionIHealthGetChargingPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetChargingPolicy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetChargingPolicy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetChargingPolicy)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -616,22 +802,35 @@ func (p *HealthProxy) GetChargingPolicy(
 
 func (p *HealthProxy) GetBatteryHealthData(
 	ctx context.Context,
-) (BatteryHealthData, error) {
-	var _result BatteryHealthData
+) (_result BatteryHealthData, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHealth, MethodIHealthGetBatteryHealthData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetBatteryHealthData, TransactionIHealthGetBatteryHealthData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetBatteryHealthData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

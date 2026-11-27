@@ -136,10 +136,13 @@ var _ IPermissionManager = (*PermissionManagerProxy)(nil)
 func (p *PermissionManagerProxy) GetAllPermissionGroups(
 	ctx context.Context,
 	flags int32,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionGroups)
 	_compiledDescs := []string{
@@ -157,16 +160,26 @@ func (p *PermissionManagerProxy) GetAllPermissionGroups(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionGroups)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionGroups, TransactionIPermissionManagerGetAllPermissionGroups)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionGroups, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -189,14 +202,17 @@ func (p *PermissionManagerProxy) GetPermissionGroupInfo(
 	ctx context.Context,
 	groupName string,
 	flags int32,
-) (pm.PermissionGroupInfo, error) {
-	var _result pm.PermissionGroupInfo
+) (_result pm.PermissionGroupInfo, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionGroupInfo)
 	_compiledDescs := []string{
@@ -218,16 +234,26 @@ func (p *PermissionManagerProxy) GetPermissionGroupInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionGroupInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionGroupInfo, TransactionIPermissionManagerGetPermissionGroupInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionGroupInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -256,14 +282,17 @@ func (p *PermissionManagerProxy) GetPermissionInfo(
 	permissionName string,
 	packageName string,
 	flags int32,
-) (pm.PermissionInfo, error) {
-	var _result pm.PermissionInfo
+) (_result pm.PermissionInfo, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionInfo)
 	_compiledDescs := []string{
@@ -289,16 +318,26 @@ func (p *PermissionManagerProxy) GetPermissionInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionInfo, TransactionIPermissionManagerGetPermissionInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -326,10 +365,13 @@ func (p *PermissionManagerProxy) QueryPermissionsByGroup(
 	ctx context.Context,
 	groupName string,
 	flags int32,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerQueryPermissionsByGroup)
 	_compiledDescs := []string{
@@ -351,16 +393,26 @@ func (p *PermissionManagerProxy) QueryPermissionsByGroup(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerQueryPermissionsByGroup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerQueryPermissionsByGroup, TransactionIPermissionManagerQueryPermissionsByGroup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerQueryPermissionsByGroup, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -383,14 +435,17 @@ func (p *PermissionManagerProxy) AddPermission(
 	ctx context.Context,
 	permissionInfo pm.PermissionInfo,
 	async bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerAddPermission, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerAddPermission)
 	_compiledDescs := []string{
@@ -418,16 +473,26 @@ func (p *PermissionManagerProxy) AddPermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerAddPermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerAddPermission, TransactionIPermissionManagerAddPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerAddPermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerAddPermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerAddPermission)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -449,9 +514,13 @@ func (p *PermissionManagerProxy) AddPermission(
 func (p *PermissionManagerProxy) RemovePermission(
 	ctx context.Context,
 	permissionName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRemovePermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerRemovePermission)
 	_compiledDescs := []string{
@@ -469,16 +538,26 @@ func (p *PermissionManagerProxy) RemovePermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRemovePermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerRemovePermission, TransactionIPermissionManagerRemovePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerRemovePermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRemovePermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerRemovePermission)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -492,11 +571,14 @@ func (p *PermissionManagerProxy) GetPermissionFlags(
 	packageName string,
 	permissionName string,
 	persistentDeviceId string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionFlags, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionFlags)
 	_compiledDescs := []string{
@@ -526,16 +608,26 @@ func (p *PermissionManagerProxy) GetPermissionFlags(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionFlags)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionFlags, TransactionIPermissionManagerGetPermissionFlags)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionFlags, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionFlags, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionFlags)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -557,10 +649,14 @@ func (p *PermissionManagerProxy) UpdatePermissionFlags(
 	flagValues int32,
 	checkAdjustPolicyFlagPermission bool,
 	persistentDeviceId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerUpdatePermissionFlags, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerUpdatePermissionFlags)
 	_compiledDescs := []string{
@@ -602,16 +698,26 @@ func (p *PermissionManagerProxy) UpdatePermissionFlags(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerUpdatePermissionFlags)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerUpdatePermissionFlags, TransactionIPermissionManagerUpdatePermissionFlags)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerUpdatePermissionFlags, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerUpdatePermissionFlags, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerUpdatePermissionFlags)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -624,10 +730,14 @@ func (p *PermissionManagerProxy) UpdatePermissionFlagsForAllApps(
 	ctx context.Context,
 	flagMask int32,
 	flagValues int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerUpdatePermissionFlagsForAllApps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerUpdatePermissionFlagsForAllApps)
 	_compiledDescs := []string{
@@ -653,16 +763,26 @@ func (p *PermissionManagerProxy) UpdatePermissionFlagsForAllApps(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerUpdatePermissionFlagsForAllApps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerUpdatePermissionFlagsForAllApps, TransactionIPermissionManagerUpdatePermissionFlagsForAllApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerUpdatePermissionFlagsForAllApps, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerUpdatePermissionFlagsForAllApps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerUpdatePermissionFlagsForAllApps)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -674,13 +794,17 @@ func (p *PermissionManagerProxy) UpdatePermissionFlagsForAllApps(
 func (p *PermissionManagerProxy) AddOnPermissionsChangeListener(
 	ctx context.Context,
 	listener IOnPermissionsChangeListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerAddOnPermissionsChangeListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerAddOnPermissionsChangeListener)
 	_compiledDescs := []string{
@@ -702,16 +826,26 @@ func (p *PermissionManagerProxy) AddOnPermissionsChangeListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerAddOnPermissionsChangeListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerAddOnPermissionsChangeListener, TransactionIPermissionManagerAddOnPermissionsChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerAddOnPermissionsChangeListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerAddOnPermissionsChangeListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerAddOnPermissionsChangeListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -728,13 +862,17 @@ func (p *PermissionManagerProxy) AddOnPermissionsChangeListener(
 func (p *PermissionManagerProxy) RemoveOnPermissionsChangeListener(
 	ctx context.Context,
 	listener IOnPermissionsChangeListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRemoveOnPermissionsChangeListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerRemoveOnPermissionsChangeListener)
 	_compiledDescs := []string{
@@ -756,16 +894,26 @@ func (p *PermissionManagerProxy) RemoveOnPermissionsChangeListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRemoveOnPermissionsChangeListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerRemoveOnPermissionsChangeListener, TransactionIPermissionManagerRemoveOnPermissionsChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerRemoveOnPermissionsChangeListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRemoveOnPermissionsChangeListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerRemoveOnPermissionsChangeListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -783,11 +931,14 @@ func (p *PermissionManagerProxy) GetAllowlistedRestrictedPermissions(
 	ctx context.Context,
 	packageName string,
 	flags int32,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllowlistedRestrictedPermissions)
 	_compiledDescs := []string{
@@ -813,16 +964,26 @@ func (p *PermissionManagerProxy) GetAllowlistedRestrictedPermissions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllowlistedRestrictedPermissions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerGetAllowlistedRestrictedPermissions, TransactionIPermissionManagerGetAllowlistedRestrictedPermissions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetAllowlistedRestrictedPermissions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -854,11 +1015,14 @@ func (p *PermissionManagerProxy) AddAllowlistedRestrictedPermission(
 	packageName string,
 	permissionName string,
 	flags int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerAddAllowlistedRestrictedPermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerAddAllowlistedRestrictedPermission)
 	_compiledDescs := []string{
@@ -888,16 +1052,26 @@ func (p *PermissionManagerProxy) AddAllowlistedRestrictedPermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerAddAllowlistedRestrictedPermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerAddAllowlistedRestrictedPermission, TransactionIPermissionManagerAddAllowlistedRestrictedPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerAddAllowlistedRestrictedPermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerAddAllowlistedRestrictedPermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerAddAllowlistedRestrictedPermission)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -916,11 +1090,14 @@ func (p *PermissionManagerProxy) RemoveAllowlistedRestrictedPermission(
 	packageName string,
 	permissionName string,
 	flags int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRemoveAllowlistedRestrictedPermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerRemoveAllowlistedRestrictedPermission)
 	_compiledDescs := []string{
@@ -950,16 +1127,26 @@ func (p *PermissionManagerProxy) RemoveAllowlistedRestrictedPermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRemoveAllowlistedRestrictedPermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerRemoveAllowlistedRestrictedPermission, TransactionIPermissionManagerRemoveAllowlistedRestrictedPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerRemoveAllowlistedRestrictedPermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRemoveAllowlistedRestrictedPermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerRemoveAllowlistedRestrictedPermission)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -978,10 +1165,14 @@ func (p *PermissionManagerProxy) GrantRuntimePermission(
 	packageName string,
 	permissionName string,
 	persistentDeviceId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGrantRuntimePermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGrantRuntimePermission)
 	_compiledDescs := []string{
@@ -1011,16 +1202,26 @@ func (p *PermissionManagerProxy) GrantRuntimePermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGrantRuntimePermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerGrantRuntimePermission, TransactionIPermissionManagerGrantRuntimePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGrantRuntimePermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGrantRuntimePermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGrantRuntimePermission)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1035,10 +1236,14 @@ func (p *PermissionManagerProxy) RevokeRuntimePermission(
 	permissionName string,
 	persistentDeviceId string,
 	reason string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRevokeRuntimePermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerRevokeRuntimePermission)
 	_compiledDescs := []string{
@@ -1072,16 +1277,26 @@ func (p *PermissionManagerProxy) RevokeRuntimePermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRevokeRuntimePermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerRevokeRuntimePermission, TransactionIPermissionManagerRevokeRuntimePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerRevokeRuntimePermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRevokeRuntimePermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerRevokeRuntimePermission)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1093,10 +1308,14 @@ func (p *PermissionManagerProxy) RevokeRuntimePermission(
 func (p *PermissionManagerProxy) RevokePostNotificationPermissionWithoutKillForTest(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest)
 	_compiledDescs := []string{
@@ -1118,16 +1337,26 @@ func (p *PermissionManagerProxy) RevokePostNotificationPermissionWithoutKillForT
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest, TransactionIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1141,11 +1370,14 @@ func (p *PermissionManagerProxy) ShouldShowRequestPermissionRationale(
 	packageName string,
 	permissionName string,
 	deviceId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerShouldShowRequestPermissionRationale, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerShouldShowRequestPermissionRationale)
 	_compiledDescs := []string{
@@ -1175,16 +1407,26 @@ func (p *PermissionManagerProxy) ShouldShowRequestPermissionRationale(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerShouldShowRequestPermissionRationale)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerShouldShowRequestPermissionRationale, TransactionIPermissionManagerShouldShowRequestPermissionRationale)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerShouldShowRequestPermissionRationale, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerShouldShowRequestPermissionRationale, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerShouldShowRequestPermissionRationale)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1203,11 +1445,14 @@ func (p *PermissionManagerProxy) IsPermissionRevokedByPolicy(
 	packageName string,
 	permissionName string,
 	deviceId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerIsPermissionRevokedByPolicy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerIsPermissionRevokedByPolicy)
 	_compiledDescs := []string{
@@ -1237,16 +1482,26 @@ func (p *PermissionManagerProxy) IsPermissionRevokedByPolicy(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerIsPermissionRevokedByPolicy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerIsPermissionRevokedByPolicy, TransactionIPermissionManagerIsPermissionRevokedByPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerIsPermissionRevokedByPolicy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerIsPermissionRevokedByPolicy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerIsPermissionRevokedByPolicy)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1262,22 +1517,35 @@ func (p *PermissionManagerProxy) IsPermissionRevokedByPolicy(
 
 func (p *PermissionManagerProxy) GetSplitPermissions(
 	ctx context.Context,
-) ([]pmPermission.SplitPermissionInfoParcelable, error) {
-	var _result []pmPermission.SplitPermissionInfoParcelable
+) (_result []pmPermission.SplitPermissionInfoParcelable, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetSplitPermissions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerGetSplitPermissions, TransactionIPermissionManagerGetSplitPermissions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetSplitPermissions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1315,10 +1583,14 @@ func (p *PermissionManagerProxy) StartOneTimePermissionSession(
 	deviceId int32,
 	timeout int64,
 	revokeAfterKilledDelay int64,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerStartOneTimePermissionSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerStartOneTimePermissionSession)
 	_compiledDescs := []string{
@@ -1352,16 +1624,26 @@ func (p *PermissionManagerProxy) StartOneTimePermissionSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerStartOneTimePermissionSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerStartOneTimePermissionSession, TransactionIPermissionManagerStartOneTimePermissionSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerStartOneTimePermissionSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerStartOneTimePermissionSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerStartOneTimePermissionSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1373,10 +1655,14 @@ func (p *PermissionManagerProxy) StartOneTimePermissionSession(
 func (p *PermissionManagerProxy) StopOneTimePermissionSession(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerStopOneTimePermissionSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerStopOneTimePermissionSession)
 	_compiledDescs := []string{
@@ -1398,16 +1684,26 @@ func (p *PermissionManagerProxy) StopOneTimePermissionSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerStopOneTimePermissionSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerStopOneTimePermissionSession, TransactionIPermissionManagerStopOneTimePermissionSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerStopOneTimePermissionSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerStopOneTimePermissionSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerStopOneTimePermissionSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1418,11 +1714,14 @@ func (p *PermissionManagerProxy) StopOneTimePermissionSession(
 
 func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages)
 	_compiledDescs := []string{
@@ -1440,16 +1739,26 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, TransactionIPermissionManagerGetAutoRevokeExemptionRequestedPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1478,11 +1787,14 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 
 func (p *PermissionManagerProxy) GetAutoRevokeExemptionGrantedPackages(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages)
 	_compiledDescs := []string{
@@ -1500,16 +1812,26 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionGrantedPackages(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, TransactionIPermissionManagerGetAutoRevokeExemptionGrantedPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1540,11 +1862,14 @@ func (p *PermissionManagerProxy) SetAutoRevokeExempted(
 	ctx context.Context,
 	packageName string,
 	exempted bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerSetAutoRevokeExempted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerSetAutoRevokeExempted)
 	_compiledDescs := []string{
@@ -1570,16 +1895,26 @@ func (p *PermissionManagerProxy) SetAutoRevokeExempted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerSetAutoRevokeExempted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerSetAutoRevokeExempted, TransactionIPermissionManagerSetAutoRevokeExempted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerSetAutoRevokeExempted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerSetAutoRevokeExempted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerSetAutoRevokeExempted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1596,11 +1931,14 @@ func (p *PermissionManagerProxy) SetAutoRevokeExempted(
 func (p *PermissionManagerProxy) IsAutoRevokeExempted(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerIsAutoRevokeExempted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerIsAutoRevokeExempted)
 	_compiledDescs := []string{
@@ -1622,16 +1960,26 @@ func (p *PermissionManagerProxy) IsAutoRevokeExempted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerIsAutoRevokeExempted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerIsAutoRevokeExempted, TransactionIPermissionManagerIsAutoRevokeExempted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerIsAutoRevokeExempted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerIsAutoRevokeExempted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerIsAutoRevokeExempted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1648,14 +1996,17 @@ func (p *PermissionManagerProxy) IsAutoRevokeExempted(
 func (p *PermissionManagerProxy) RegisterAttributionSource(
 	ctx context.Context,
 	source content.AttributionSourceState,
-) (binder.IBinder, error) {
-	var _result binder.IBinder
+) (_result binder.IBinder, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRegisterAttributionSource, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerRegisterAttributionSource)
 	_compiledDescs := []string{
@@ -1679,16 +2030,26 @@ func (p *PermissionManagerProxy) RegisterAttributionSource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRegisterAttributionSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerRegisterAttributionSource, TransactionIPermissionManagerRegisterAttributionSource)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerRegisterAttributionSource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRegisterAttributionSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerRegisterAttributionSource)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1711,14 +2072,17 @@ func (p *PermissionManagerProxy) RegisterAttributionSource(
 func (p *PermissionManagerProxy) IsRegisteredAttributionSource(
 	ctx context.Context,
 	source content.AttributionSourceState,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerIsRegisteredAttributionSource, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerIsRegisteredAttributionSource)
 	_compiledDescs := []string{
@@ -1742,16 +2106,26 @@ func (p *PermissionManagerProxy) IsRegisteredAttributionSource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerIsRegisteredAttributionSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerIsRegisteredAttributionSource, TransactionIPermissionManagerIsRegisteredAttributionSource)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerIsRegisteredAttributionSource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerIsRegisteredAttributionSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerIsRegisteredAttributionSource)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1775,11 +2149,14 @@ func (p *PermissionManagerProxy) CheckPermission(
 	packageName string,
 	permissionName string,
 	persistentDeviceId string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerCheckPermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerCheckPermission)
 	_compiledDescs := []string{
@@ -1809,16 +2186,26 @@ func (p *PermissionManagerProxy) CheckPermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerCheckPermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerCheckPermission, TransactionIPermissionManagerCheckPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerCheckPermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerCheckPermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerCheckPermission)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1837,10 +2224,13 @@ func (p *PermissionManagerProxy) CheckUidPermission(
 	uid int32,
 	permissionName string,
 	deviceId int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerCheckUidPermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerCheckUidPermission)
 	_compiledDescs := []string{
@@ -1866,16 +2256,26 @@ func (p *PermissionManagerProxy) CheckUidPermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerCheckUidPermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerCheckUidPermission, TransactionIPermissionManagerCheckUidPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerCheckUidPermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerCheckUidPermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerCheckUidPermission)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1893,11 +2293,14 @@ func (p *PermissionManagerProxy) GetAllPermissionStates(
 	ctx context.Context,
 	packageName string,
 	persistentDeviceId string,
-) (map[string]PermissionManagerPermissionState, error) {
-	var _result map[string]PermissionManagerPermissionState
+) (_result map[string]PermissionManagerPermissionState, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionStates)
 	_compiledDescs := []string{
@@ -1923,16 +2326,26 @@ func (p *PermissionManagerProxy) GetAllPermissionStates(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionStates)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionStates, TransactionIPermissionManagerGetAllPermissionStates)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionStates, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

@@ -31,11 +31,11 @@ const (
 
 type IProcessStats interface {
 	AsBinder() binder.IBinder
-	GetCurrentStats(ctx context.Context, historic []int32) ([]byte, error)
+	GetCurrentStats(ctx context.Context, historic *[]int32) ([]byte, error)
 	GetStatsOverTime(ctx context.Context, minTime int64) (int32, error)
 	GetCurrentMemoryState(ctx context.Context) (int32, error)
-	GetCommittedStats(ctx context.Context, highWaterMarkMs int64, section int32, doAggregate bool, committedStats []int32) (int64, error)
-	GetCommittedStatsMerged(ctx context.Context, highWaterMarkMs int64, section int32, doAggregate bool, committedStats []int32, mergedStats ProcessStats) (int64, error)
+	GetCommittedStats(ctx context.Context, highWaterMarkMs int64, section int32, doAggregate bool, committedStats *[]int32) (int64, error)
+	GetCommittedStatsMerged(ctx context.Context, highWaterMarkMs int64, section int32, doAggregate bool, committedStats *[]int32, mergedStats *ProcessStats) (int64, error)
 	GetMinAssociationDumpDuration(ctx context.Context) (int64, error)
 }
 
@@ -57,23 +57,39 @@ var _ IProcessStats = (*ProcessStatsProxy)(nil)
 
 func (p *ProcessStatsProxy) GetCurrentStats(
 	ctx context.Context,
-	historic []int32,
-) ([]byte, error) {
-	var _result []byte
+	historic *[]int32,
+) (_result []byte, _err error) {
+	if historic == nil {
+		return _result, fmt.Errorf("%s: nil historic destination", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCurrentStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessStats, MethodIProcessStatsGetCurrentStats, TransactionIProcessStatsGetCurrentStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCurrentStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -91,9 +107,9 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 		return _result, fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		historic = make([]int32, _outCount0)
+		(*historic) = make([]int32, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
-			historic[_i], _err = _reply.ReadParcelFileDescriptor()
+			(*historic)[_i], _err = _reply.ReadParcelFileDescriptor()
 			if _err != nil {
 				return _result, _err
 			}
@@ -106,10 +122,13 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 func (p *ProcessStatsProxy) GetStatsOverTime(
 	ctx context.Context,
 	minTime int64,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessStats, MethodIProcessStatsGetStatsOverTime)
 	_compiledDescs := []string{
@@ -127,16 +146,26 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetStatsOverTime)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessStats, MethodIProcessStatsGetStatsOverTime, TransactionIProcessStatsGetStatsOverTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetStatsOverTime, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -152,22 +181,35 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 
 func (p *ProcessStatsProxy) GetCurrentMemoryState(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentMemoryState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCurrentMemoryState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessStats, MethodIProcessStatsGetCurrentMemoryState, TransactionIProcessStatsGetCurrentMemoryState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCurrentMemoryState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentMemoryState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentMemoryState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -186,11 +228,17 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 	highWaterMarkMs int64,
 	section int32,
 	doAggregate bool,
-	committedStats []int32,
-) (int64, error) {
-	var _result int64
+	committedStats *[]int32,
+) (_result int64, _err error) {
+	if committedStats == nil {
+		return _result, fmt.Errorf("%s: nil committedStats destination", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStats)
 	_compiledDescs := []string{
@@ -216,16 +264,26 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStats, TransactionIProcessStatsGetCommittedStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCommittedStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -243,9 +301,9 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 		return _result, fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		committedStats = make([]int32, _outCount0)
+		(*committedStats) = make([]int32, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
-			committedStats[_i], _err = _reply.ReadParcelFileDescriptor()
+			(*committedStats)[_i], _err = _reply.ReadParcelFileDescriptor()
 			if _err != nil {
 				return _result, _err
 			}
@@ -260,12 +318,21 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 	highWaterMarkMs int64,
 	section int32,
 	doAggregate bool,
-	committedStats []int32,
-	mergedStats ProcessStats,
-) (int64, error) {
-	var _result int64
+	committedStats *[]int32,
+	mergedStats *ProcessStats,
+) (_result int64, _err error) {
+	if committedStats == nil {
+		return _result, fmt.Errorf("%s: nil committedStats destination", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged)
+	}
+	if mergedStats == nil {
+		return _result, fmt.Errorf("%s: nil mergedStats destination", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStatsMerged)
 	_compiledDescs := []string{
@@ -291,16 +358,26 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStatsMerged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStatsMerged, TransactionIProcessStatsGetCommittedStatsMerged)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCommittedStatsMerged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -318,9 +395,9 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 		return _result, fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		committedStats = make([]int32, _outCount0)
+		(*committedStats) = make([]int32, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
-			committedStats[_i], _err = _reply.ReadParcelFileDescriptor()
+			(*committedStats)[_i], _err = _reply.ReadParcelFileDescriptor()
 			if _err != nil {
 				return _result, _err
 			}
@@ -332,7 +409,7 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = mergedStats.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*mergedStats).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -343,22 +420,35 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 
 func (p *ProcessStatsProxy) GetMinAssociationDumpDuration(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetMinAssociationDumpDuration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetMinAssociationDumpDuration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessStats, MethodIProcessStatsGetMinAssociationDumpDuration, TransactionIProcessStatsGetMinAssociationDumpDuration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetMinAssociationDumpDuration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetMinAssociationDumpDuration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetMinAssociationDumpDuration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -397,7 +487,7 @@ func (s *ProcessStatsStub) OnTransaction(
 	switch code {
 	case TransactionIProcessStatsGetCurrentStats:
 		var _arg_historic []int32
-		_result, _err := s.Impl.GetCurrentStats(ctx, _arg_historic)
+		_result, _err := s.Impl.GetCurrentStats(ctx, &_arg_historic)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -452,7 +542,7 @@ func (s *ProcessStatsStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_committedStats []int32
-		_result, _err := s.Impl.GetCommittedStats(ctx, _arg_highWaterMarkMs, _arg_section, _arg_doAggregate, _arg_committedStats)
+		_result, _err := s.Impl.GetCommittedStats(ctx, _arg_highWaterMarkMs, _arg_section, _arg_doAggregate, &_arg_committedStats)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -484,7 +574,7 @@ func (s *ProcessStatsStub) OnTransaction(
 		}
 		var _arg_committedStats []int32
 		var _arg_mergedStats ProcessStats
-		_result, _err := s.Impl.GetCommittedStatsMerged(ctx, _arg_highWaterMarkMs, _arg_section, _arg_doAggregate, _arg_committedStats, _arg_mergedStats)
+		_result, _err := s.Impl.GetCommittedStatsMerged(ctx, _arg_highWaterMarkMs, _arg_section, _arg_doAggregate, &_arg_committedStats, &_arg_mergedStats)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -524,11 +614,11 @@ func (s *ProcessStatsStub) OnTransaction(
 // provide to NewProcessStatsStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IProcessStatsServer interface {
-	GetCurrentStats(ctx context.Context, historic []int32) ([]byte, error)
+	GetCurrentStats(ctx context.Context, historic *[]int32) ([]byte, error)
 	GetStatsOverTime(ctx context.Context, minTime int64) (int32, error)
 	GetCurrentMemoryState(ctx context.Context) (int32, error)
-	GetCommittedStats(ctx context.Context, highWaterMarkMs int64, section int32, doAggregate bool, committedStats []int32) (int64, error)
-	GetCommittedStatsMerged(ctx context.Context, highWaterMarkMs int64, section int32, doAggregate bool, committedStats []int32, mergedStats ProcessStats) (int64, error)
+	GetCommittedStats(ctx context.Context, highWaterMarkMs int64, section int32, doAggregate bool, committedStats *[]int32) (int64, error)
+	GetCommittedStatsMerged(ctx context.Context, highWaterMarkMs int64, section int32, doAggregate bool, committedStats *[]int32, mergedStats *ProcessStats) (int64, error)
 	GetMinAssociationDumpDuration(ctx context.Context) (int64, error)
 }
 
@@ -543,7 +633,7 @@ func (w *processStatsStubWrapper) AsBinder() binder.IBinder {
 
 func (w *processStatsStubWrapper) GetCurrentStats(
 	ctx context.Context,
-	historic []int32,
+	historic *[]int32,
 ) ([]byte, error) {
 	return w.impl.GetCurrentStats(ctx, historic)
 }
@@ -566,7 +656,7 @@ func (w *processStatsStubWrapper) GetCommittedStats(
 	highWaterMarkMs int64,
 	section int32,
 	doAggregate bool,
-	committedStats []int32,
+	committedStats *[]int32,
 ) (int64, error) {
 	return w.impl.GetCommittedStats(ctx, highWaterMarkMs, section, doAggregate, committedStats)
 }
@@ -576,8 +666,8 @@ func (w *processStatsStubWrapper) GetCommittedStatsMerged(
 	highWaterMarkMs int64,
 	section int32,
 	doAggregate bool,
-	committedStats []int32,
-	mergedStats ProcessStats,
+	committedStats *[]int32,
+	mergedStats *ProcessStats,
 ) (int64, error) {
 	return w.impl.GetCommittedStatsMerged(ctx, highWaterMarkMs, section, doAggregate, committedStats, mergedStats)
 }

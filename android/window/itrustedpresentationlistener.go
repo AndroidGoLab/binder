@@ -44,9 +44,13 @@ func (p *TrustedPresentationListenerProxy) OnTrustedPresentationChanged(
 	ctx context.Context,
 	enteredTrustedStateIds []int32,
 	exitedTrustedStateIds []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustedPresentationListener+"."+MethodITrustedPresentationListenerOnTrustedPresentationChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustedPresentationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustedPresentationListener, MethodITrustedPresentationListenerOnTrustedPresentationChanged)
 	_compiledDescs := []string{
@@ -54,17 +58,13 @@ func (p *TrustedPresentationListenerProxy) OnTrustedPresentationChanged(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if enteredTrustedStateIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(enteredTrustedStateIds)))
 			for _, _item := range enteredTrustedStateIds {
 				_data.WriteInt32(_item)
 			}
 		}
-		if exitedTrustedStateIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(exitedTrustedStateIds)))
 			for _, _item := range exitedTrustedStateIds {
 				_data.WriteInt32(_item)
@@ -75,18 +75,14 @@ func (p *TrustedPresentationListenerProxy) OnTrustedPresentationChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if enteredTrustedStateIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(enteredTrustedStateIds)))
 					for _, _item := range enteredTrustedStateIds {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 1:
-				if exitedTrustedStateIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(exitedTrustedStateIds)))
 					for _, _item := range exitedTrustedStateIds {
 						_data.WriteInt32(_item)
@@ -96,12 +92,20 @@ func (p *TrustedPresentationListenerProxy) OnTrustedPresentationChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustedPresentationListener, MethodITrustedPresentationListenerOnTrustedPresentationChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustedPresentationListener, MethodITrustedPresentationListenerOnTrustedPresentationChanged, TransactionITrustedPresentationListenerOnTrustedPresentationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustedPresentationListener, MethodITrustedPresentationListenerOnTrustedPresentationChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustedPresentationListener+"."+MethodITrustedPresentationListenerOnTrustedPresentationChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

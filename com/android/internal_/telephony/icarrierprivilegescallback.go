@@ -47,9 +47,13 @@ func (p *CarrierPrivilegesCallbackProxy) OnCarrierPrivilegesChanged(
 	ctx context.Context,
 	privilegedPackageNames []string,
 	privilegedUids []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierPrivilegesCallback+"."+MethodICarrierPrivilegesCallbackOnCarrierPrivilegesChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarrierPrivilegesCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierPrivilegesCallback, MethodICarrierPrivilegesCallbackOnCarrierPrivilegesChanged)
 	_compiledDescs := []string{
@@ -57,17 +61,13 @@ func (p *CarrierPrivilegesCallbackProxy) OnCarrierPrivilegesChanged(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if privilegedPackageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(privilegedPackageNames)))
 			for _, _item := range privilegedPackageNames {
 				_data.WriteString16(_item)
 			}
 		}
-		if privilegedUids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(privilegedUids)))
 			for _, _item := range privilegedUids {
 				_data.WriteInt32(_item)
@@ -78,18 +78,14 @@ func (p *CarrierPrivilegesCallbackProxy) OnCarrierPrivilegesChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if privilegedPackageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(privilegedPackageNames)))
 					for _, _item := range privilegedPackageNames {
 						_data.WriteString16(_item)
 					}
 				}
 			case 1:
-				if privilegedUids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(privilegedUids)))
 					for _, _item := range privilegedUids {
 						_data.WriteInt32(_item)
@@ -99,12 +95,20 @@ func (p *CarrierPrivilegesCallbackProxy) OnCarrierPrivilegesChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierPrivilegesCallback, MethodICarrierPrivilegesCallbackOnCarrierPrivilegesChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierPrivilegesCallback, MethodICarrierPrivilegesCallbackOnCarrierPrivilegesChanged, TransactionICarrierPrivilegesCallbackOnCarrierPrivilegesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierPrivilegesCallback, MethodICarrierPrivilegesCallbackOnCarrierPrivilegesChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierPrivilegesCallback+"."+MethodICarrierPrivilegesCallbackOnCarrierPrivilegesChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -112,9 +116,13 @@ func (p *CarrierPrivilegesCallbackProxy) OnCarrierServiceChanged(
 	ctx context.Context,
 	carrierServicePackageName string,
 	carrierServiceUid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierPrivilegesCallback+"."+MethodICarrierPrivilegesCallbackOnCarrierServiceChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarrierPrivilegesCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierPrivilegesCallback, MethodICarrierPrivilegesCallbackOnCarrierServiceChanged)
 	_compiledDescs := []string{
@@ -136,12 +144,20 @@ func (p *CarrierPrivilegesCallbackProxy) OnCarrierServiceChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierPrivilegesCallback, MethodICarrierPrivilegesCallbackOnCarrierServiceChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierPrivilegesCallback, MethodICarrierPrivilegesCallbackOnCarrierServiceChanged, TransactionICarrierPrivilegesCallbackOnCarrierServiceChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierPrivilegesCallback, MethodICarrierPrivilegesCallbackOnCarrierServiceChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierPrivilegesCallback+"."+MethodICarrierPrivilegesCallbackOnCarrierServiceChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

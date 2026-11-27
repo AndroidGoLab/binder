@@ -43,10 +43,14 @@ var _ IWeakEscrowTokenRemovedListener = (*WeakEscrowTokenRemovedListenerProxy)(n
 func (p *WeakEscrowTokenRemovedListenerProxy) OnWeakEscrowTokenRemoved(
 	ctx context.Context,
 	handle int64,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWeakEscrowTokenRemovedListener+"."+MethodIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWeakEscrowTokenRemovedListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWeakEscrowTokenRemovedListener, MethodIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved)
 	_compiledDescs := []string{
@@ -68,12 +72,20 @@ func (p *WeakEscrowTokenRemovedListenerProxy) OnWeakEscrowTokenRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWeakEscrowTokenRemovedListener, MethodIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWeakEscrowTokenRemovedListener, MethodIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved, TransactionIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWeakEscrowTokenRemovedListener, MethodIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWeakEscrowTokenRemovedListener+"."+MethodIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

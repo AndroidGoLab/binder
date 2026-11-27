@@ -43,18 +43,20 @@ var _ IActiveSessionsListener = (*ActiveSessionsListenerProxy)(nil)
 func (p *ActiveSessionsListenerProxy) OnActiveSessionsChanged(
 	ctx context.Context,
 	sessions []MediaSessionToken,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActiveSessionsListener+"."+MethodIActiveSessionsListenerOnActiveSessionsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActiveSessionsListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActiveSessionsListener, MethodIActiveSessionsListenerOnActiveSessionsChanged)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if sessions == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(sessions)))
 			for _, _item := range sessions {
 				_data.WriteInt32(1)
@@ -68,9 +70,7 @@ func (p *ActiveSessionsListenerProxy) OnActiveSessionsChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if sessions == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(sessions)))
 					for _, _item := range sessions {
 						_data.WriteInt32(1)
@@ -83,12 +83,20 @@ func (p *ActiveSessionsListenerProxy) OnActiveSessionsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActiveSessionsListener, MethodIActiveSessionsListenerOnActiveSessionsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActiveSessionsListener, MethodIActiveSessionsListenerOnActiveSessionsChanged, TransactionIActiveSessionsListenerOnActiveSessionsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActiveSessionsListener, MethodIActiveSessionsListenerOnActiveSessionsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActiveSessionsListener+"."+MethodIActiveSessionsListenerOnActiveSessionsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

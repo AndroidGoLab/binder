@@ -71,9 +71,13 @@ var _ IGnssConfiguration = (*GnssConfigurationProxy)(nil)
 func (p *GnssConfigurationProxy) SetSuplVersion(
 	ctx context.Context,
 	version int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplVersion, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplVersion)
 	_compiledDescs := []string{
@@ -91,16 +95,26 @@ func (p *GnssConfigurationProxy) SetSuplVersion(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplVersion)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplVersion, TransactionIGnssConfigurationSetSuplVersion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplVersion, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplVersion, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplVersion)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -112,9 +126,13 @@ func (p *GnssConfigurationProxy) SetSuplVersion(
 func (p *GnssConfigurationProxy) SetSuplMode(
 	ctx context.Context,
 	mode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplMode)
 	_compiledDescs := []string{
@@ -132,16 +150,26 @@ func (p *GnssConfigurationProxy) SetSuplMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplMode, TransactionIGnssConfigurationSetSuplMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -153,9 +181,13 @@ func (p *GnssConfigurationProxy) SetSuplMode(
 func (p *GnssConfigurationProxy) SetLppProfile(
 	ctx context.Context,
 	lppProfile int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetLppProfile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetLppProfile)
 	_compiledDescs := []string{
@@ -173,16 +205,26 @@ func (p *GnssConfigurationProxy) SetLppProfile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetLppProfile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetLppProfile, TransactionIGnssConfigurationSetLppProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetLppProfile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetLppProfile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetLppProfile)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -194,9 +236,13 @@ func (p *GnssConfigurationProxy) SetLppProfile(
 func (p *GnssConfigurationProxy) SetGlonassPositioningProtocol(
 	ctx context.Context,
 	protocol int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetGlonassPositioningProtocol, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetGlonassPositioningProtocol)
 	_compiledDescs := []string{
@@ -214,16 +260,26 @@ func (p *GnssConfigurationProxy) SetGlonassPositioningProtocol(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetGlonassPositioningProtocol)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetGlonassPositioningProtocol, TransactionIGnssConfigurationSetGlonassPositioningProtocol)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetGlonassPositioningProtocol, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetGlonassPositioningProtocol, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetGlonassPositioningProtocol)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -235,9 +291,13 @@ func (p *GnssConfigurationProxy) SetGlonassPositioningProtocol(
 func (p *GnssConfigurationProxy) SetEmergencySuplPdn(
 	ctx context.Context,
 	enable bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEmergencySuplPdn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEmergencySuplPdn)
 	_compiledDescs := []string{
@@ -255,16 +315,26 @@ func (p *GnssConfigurationProxy) SetEmergencySuplPdn(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEmergencySuplPdn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEmergencySuplPdn, TransactionIGnssConfigurationSetEmergencySuplPdn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEmergencySuplPdn, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEmergencySuplPdn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEmergencySuplPdn)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -276,9 +346,13 @@ func (p *GnssConfigurationProxy) SetEmergencySuplPdn(
 func (p *GnssConfigurationProxy) SetEsExtensionSec(
 	ctx context.Context,
 	emergencyExtensionSeconds int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEsExtensionSec, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEsExtensionSec)
 	_compiledDescs := []string{
@@ -296,16 +370,26 @@ func (p *GnssConfigurationProxy) SetEsExtensionSec(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEsExtensionSec)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEsExtensionSec, TransactionIGnssConfigurationSetEsExtensionSec)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEsExtensionSec, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEsExtensionSec, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEsExtensionSec)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -317,18 +401,20 @@ func (p *GnssConfigurationProxy) SetEsExtensionSec(
 func (p *GnssConfigurationProxy) SetBlocklist(
 	ctx context.Context,
 	blocklist []BlocklistedSource,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetBlocklist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetBlocklist)
 	_compiledDescs := []string{
 		"[Landroid/hardware/gnss/BlocklistedSource;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if blocklist == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(blocklist)))
 			for _, _item := range blocklist {
 				_data.WriteInt32(1)
@@ -342,9 +428,7 @@ func (p *GnssConfigurationProxy) SetBlocklist(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if blocklist == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(blocklist)))
 					for _, _item := range blocklist {
 						_data.WriteInt32(1)
@@ -357,16 +441,26 @@ func (p *GnssConfigurationProxy) SetBlocklist(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetBlocklist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetBlocklist, TransactionIGnssConfigurationSetBlocklist)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetBlocklist, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetBlocklist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetBlocklist)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -66,9 +66,13 @@ func (p *ComposerCallbackProxy) OnHotplug(
 	ctx context.Context,
 	display int64,
 	connected bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplug, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnHotplug)
 	_compiledDescs := []string{
@@ -90,16 +94,26 @@ func (p *ComposerCallbackProxy) OnHotplug(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnHotplug)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnHotplug, TransactionIComposerCallbackOnHotplug)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnHotplug, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplug, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplug)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -111,9 +125,13 @@ func (p *ComposerCallbackProxy) OnHotplug(
 func (p *ComposerCallbackProxy) OnRefresh(
 	ctx context.Context,
 	display int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefresh, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnRefresh)
 	_compiledDescs := []string{
@@ -131,21 +149,33 @@ func (p *ComposerCallbackProxy) OnRefresh(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnRefresh)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnRefresh, TransactionIComposerCallbackOnRefresh)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnRefresh, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefresh, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ComposerCallbackProxy) OnSeamlessPossible(
 	ctx context.Context,
 	display int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnSeamlessPossible, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnSeamlessPossible)
 	_compiledDescs := []string{
@@ -163,12 +193,20 @@ func (p *ComposerCallbackProxy) OnSeamlessPossible(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnSeamlessPossible)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnSeamlessPossible, TransactionIComposerCallbackOnSeamlessPossible)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnSeamlessPossible, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnSeamlessPossible, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -177,9 +215,13 @@ func (p *ComposerCallbackProxy) OnVsync(
 	display int64,
 	timestamp int64,
 	vsyncPeriodNanos int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsync, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnVsync)
 	_compiledDescs := []string{
@@ -205,12 +247,20 @@ func (p *ComposerCallbackProxy) OnVsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnVsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnVsync, TransactionIComposerCallbackOnVsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnVsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -218,9 +268,13 @@ func (p *ComposerCallbackProxy) OnVsyncPeriodTimingChanged(
 	ctx context.Context,
 	display int64,
 	updatedTimeline VsyncPeriodChangeTimeline,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncPeriodTimingChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncPeriodTimingChanged)
 	_compiledDescs := []string{
@@ -248,21 +302,33 @@ func (p *ComposerCallbackProxy) OnVsyncPeriodTimingChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncPeriodTimingChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncPeriodTimingChanged, TransactionIComposerCallbackOnVsyncPeriodTimingChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncPeriodTimingChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncPeriodTimingChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ComposerCallbackProxy) OnVsyncIdle(
 	ctx context.Context,
 	display int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncIdle, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncIdle)
 	_compiledDescs := []string{
@@ -280,21 +346,33 @@ func (p *ComposerCallbackProxy) OnVsyncIdle(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncIdle)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncIdle, TransactionIComposerCallbackOnVsyncIdle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncIdle, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncIdle, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ComposerCallbackProxy) OnRefreshRateChangedDebug(
 	ctx context.Context,
 	data RefreshRateChangedDebugData,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefreshRateChangedDebug, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnRefreshRateChangedDebug)
 	_compiledDescs := []string{
@@ -318,12 +396,20 @@ func (p *ComposerCallbackProxy) OnRefreshRateChangedDebug(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnRefreshRateChangedDebug)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnRefreshRateChangedDebug, TransactionIComposerCallbackOnRefreshRateChangedDebug)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnRefreshRateChangedDebug, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefreshRateChangedDebug, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -331,9 +417,13 @@ func (p *ComposerCallbackProxy) OnHotplugEvent(
 	ctx context.Context,
 	display int64,
 	event common.DisplayHotplugEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplugEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnHotplugEvent)
 	_compiledDescs := []string{
@@ -355,16 +445,26 @@ func (p *ComposerCallbackProxy) OnHotplugEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnHotplugEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnHotplugEvent, TransactionIComposerCallbackOnHotplugEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnHotplugEvent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplugEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplugEvent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

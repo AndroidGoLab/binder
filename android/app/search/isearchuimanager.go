@@ -60,13 +60,17 @@ func (p *SearchUiManagerProxy) CreateSearchSession(
 	context_ SearchContext,
 	sessionId SearchSessionId,
 	token binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiManager+"."+MethodISearchUiManagerCreateSearchSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISearchUiManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchUiManager, MethodISearchUiManagerCreateSearchSession)
 	_compiledDescs := []string{
@@ -108,16 +112,26 @@ func (p *SearchUiManagerProxy) CreateSearchSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerCreateSearchSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchUiManager, MethodISearchUiManagerCreateSearchSession, TransactionISearchUiManagerCreateSearchSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerCreateSearchSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiManager+"."+MethodISearchUiManagerCreateSearchSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISearchUiManager+"."+MethodISearchUiManagerCreateSearchSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -136,13 +150,17 @@ func (p *SearchUiManagerProxy) Query(
 	sessionId SearchSessionId,
 	input Query,
 	callback ISearchCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiManager+"."+MethodISearchUiManagerQuery, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISearchUiManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchUiManager, MethodISearchUiManagerQuery)
 	_compiledDescs := []string{
@@ -184,16 +202,26 @@ func (p *SearchUiManagerProxy) Query(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerQuery)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchUiManager, MethodISearchUiManagerQuery, TransactionISearchUiManagerQuery)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerQuery, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiManager+"."+MethodISearchUiManagerQuery, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISearchUiManager+"."+MethodISearchUiManagerQuery)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -212,9 +240,13 @@ func (p *SearchUiManagerProxy) NotifyEvent(
 	sessionId SearchSessionId,
 	input Query,
 	event SearchTargetEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiManager+"."+MethodISearchUiManagerNotifyEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISearchUiManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchUiManager, MethodISearchUiManagerNotifyEvent)
 	_compiledDescs := []string{
@@ -258,16 +290,26 @@ func (p *SearchUiManagerProxy) NotifyEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerNotifyEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchUiManager, MethodISearchUiManagerNotifyEvent, TransactionISearchUiManagerNotifyEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerNotifyEvent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiManager+"."+MethodISearchUiManagerNotifyEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISearchUiManager+"."+MethodISearchUiManagerNotifyEvent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -280,13 +322,17 @@ func (p *SearchUiManagerProxy) RegisterEmptyQueryResultUpdateCallback(
 	ctx context.Context,
 	sessionId SearchSessionId,
 	callback ISearchCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiManager+"."+MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISearchUiManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchUiManager, MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback)
 	_compiledDescs := []string{
@@ -318,16 +364,26 @@ func (p *SearchUiManagerProxy) RegisterEmptyQueryResultUpdateCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchUiManager, MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback, TransactionISearchUiManagerRegisterEmptyQueryResultUpdateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiManager+"."+MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISearchUiManager+"."+MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -345,13 +401,17 @@ func (p *SearchUiManagerProxy) UnregisterEmptyQueryResultUpdateCallback(
 	ctx context.Context,
 	sessionId SearchSessionId,
 	callback ISearchCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiManager+"."+MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISearchUiManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchUiManager, MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback)
 	_compiledDescs := []string{
@@ -383,16 +443,26 @@ func (p *SearchUiManagerProxy) UnregisterEmptyQueryResultUpdateCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchUiManager, MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback, TransactionISearchUiManagerUnregisterEmptyQueryResultUpdateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiManager+"."+MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISearchUiManager+"."+MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -409,9 +479,13 @@ func (p *SearchUiManagerProxy) UnregisterEmptyQueryResultUpdateCallback(
 func (p *SearchUiManagerProxy) DestroySearchSession(
 	ctx context.Context,
 	sessionId SearchSessionId,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiManager+"."+MethodISearchUiManagerDestroySearchSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISearchUiManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchUiManager, MethodISearchUiManagerDestroySearchSession)
 	_compiledDescs := []string{
@@ -435,16 +509,26 @@ func (p *SearchUiManagerProxy) DestroySearchSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerDestroySearchSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchUiManager, MethodISearchUiManagerDestroySearchSession, TransactionISearchUiManagerDestroySearchSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerDestroySearchSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiManager+"."+MethodISearchUiManagerDestroySearchSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISearchUiManager+"."+MethodISearchUiManagerDestroySearchSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

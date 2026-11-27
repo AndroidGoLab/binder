@@ -49,18 +49,20 @@ var _ ICarTelemetry = (*CarTelemetryProxy)(nil)
 func (p *CarTelemetryProxy) Write(
 	ctx context.Context,
 	dataList []CarData,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarTelemetry+"."+MethodICarTelemetryWrite, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarTelemetry)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarTelemetry, MethodICarTelemetryWrite)
 	_compiledDescs := []string{
 		"[Landroid/frameworks/automotive/telemetry/CarData;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if dataList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(dataList)))
 			for _, _item := range dataList {
 				_data.WriteInt32(1)
@@ -74,9 +76,7 @@ func (p *CarTelemetryProxy) Write(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if dataList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(dataList)))
 					for _, _item := range dataList {
 						_data.WriteInt32(1)
@@ -89,16 +89,26 @@ func (p *CarTelemetryProxy) Write(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarTelemetry, MethodICarTelemetryWrite)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarTelemetry, MethodICarTelemetryWrite, TransactionICarTelemetryWrite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarTelemetry, MethodICarTelemetryWrite, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarTelemetry+"."+MethodICarTelemetryWrite, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarTelemetry+"."+MethodICarTelemetryWrite)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -111,13 +121,17 @@ func (p *CarTelemetryProxy) AddCallback(
 	ctx context.Context,
 	config CallbackConfig,
 	callback ICarTelemetryCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarTelemetry+"."+MethodICarTelemetryAddCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarTelemetry)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarTelemetry, MethodICarTelemetryAddCallback)
 	_compiledDescs := []string{
@@ -149,16 +163,26 @@ func (p *CarTelemetryProxy) AddCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarTelemetry, MethodICarTelemetryAddCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarTelemetry, MethodICarTelemetryAddCallback, TransactionICarTelemetryAddCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarTelemetry, MethodICarTelemetryAddCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarTelemetry+"."+MethodICarTelemetryAddCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarTelemetry+"."+MethodICarTelemetryAddCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -175,13 +199,17 @@ func (p *CarTelemetryProxy) AddCallback(
 func (p *CarTelemetryProxy) RemoveCallback(
 	ctx context.Context,
 	callback ICarTelemetryCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarTelemetry+"."+MethodICarTelemetryRemoveCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarTelemetry)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarTelemetry, MethodICarTelemetryRemoveCallback)
 	_compiledDescs := []string{
@@ -203,16 +231,26 @@ func (p *CarTelemetryProxy) RemoveCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarTelemetry, MethodICarTelemetryRemoveCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarTelemetry, MethodICarTelemetryRemoveCallback, TransactionICarTelemetryRemoveCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarTelemetry, MethodICarTelemetryRemoveCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarTelemetry+"."+MethodICarTelemetryRemoveCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarTelemetry+"."+MethodICarTelemetryRemoveCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

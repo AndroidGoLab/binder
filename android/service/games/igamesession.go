@@ -48,26 +48,42 @@ var _ IGameSession = (*GameSessionProxy)(nil)
 
 func (p *GameSessionProxy) OnDestroyed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSession+"."+MethodIGameSessionOnDestroyed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGameSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameSession, MethodIGameSessionOnDestroyed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameSession, MethodIGameSessionOnDestroyed, TransactionIGameSessionOnDestroyed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameSession, MethodIGameSessionOnDestroyed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSession+"."+MethodIGameSessionOnDestroyed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *GameSessionProxy) OnTransientSystemBarVisibilityFromRevealGestureChanged(
 	ctx context.Context,
 	visibleDueToGesture bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSession+"."+MethodIGameSessionOnTransientSystemBarVisibilityFromRevealGestureChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGameSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameSession, MethodIGameSessionOnTransientSystemBarVisibilityFromRevealGestureChanged)
 	_compiledDescs := []string{
@@ -85,21 +101,33 @@ func (p *GameSessionProxy) OnTransientSystemBarVisibilityFromRevealGestureChange
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameSession, MethodIGameSessionOnTransientSystemBarVisibilityFromRevealGestureChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameSession, MethodIGameSessionOnTransientSystemBarVisibilityFromRevealGestureChanged, TransactionIGameSessionOnTransientSystemBarVisibilityFromRevealGestureChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameSession, MethodIGameSessionOnTransientSystemBarVisibilityFromRevealGestureChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSession+"."+MethodIGameSessionOnTransientSystemBarVisibilityFromRevealGestureChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *GameSessionProxy) OnTaskFocusChanged(
 	ctx context.Context,
 	focused bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSession+"."+MethodIGameSessionOnTaskFocusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGameSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameSession, MethodIGameSessionOnTaskFocusChanged)
 	_compiledDescs := []string{
@@ -117,12 +145,20 @@ func (p *GameSessionProxy) OnTaskFocusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameSession, MethodIGameSessionOnTaskFocusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameSession, MethodIGameSessionOnTaskFocusChanged, TransactionIGameSessionOnTaskFocusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameSession, MethodIGameSessionOnTaskFocusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSession+"."+MethodIGameSessionOnTaskFocusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -45,9 +45,13 @@ func (p *DevicesForAttributesCallbackProxy) OnDevicesForAttributesChanged(
 	attributes AudioAttributes,
 	forVolume bool,
 	devices []AudioDeviceAttributes,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicesForAttributesCallback+"."+MethodIDevicesForAttributesCallbackOnDevicesForAttributesChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDevicesForAttributesCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicesForAttributesCallback, MethodIDevicesForAttributesCallbackOnDevicesForAttributesChanged)
 	_compiledDescs := []string{
@@ -61,9 +65,7 @@ func (p *DevicesForAttributesCallbackProxy) OnDevicesForAttributesChanged(
 			return _err
 		}
 		_data.WriteBool(forVolume)
-		if devices == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -84,9 +86,7 @@ func (p *DevicesForAttributesCallbackProxy) OnDevicesForAttributesChanged(
 			case 1:
 				_data.WriteBool(forVolume)
 			case 2:
-				if devices == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -99,12 +99,20 @@ func (p *DevicesForAttributesCallbackProxy) OnDevicesForAttributesChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicesForAttributesCallback, MethodIDevicesForAttributesCallbackOnDevicesForAttributesChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicesForAttributesCallback, MethodIDevicesForAttributesCallbackOnDevicesForAttributesChanged, TransactionIDevicesForAttributesCallbackOnDevicesForAttributesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicesForAttributesCallback, MethodIDevicesForAttributesCallbackOnDevicesForAttributesChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicesForAttributesCallback+"."+MethodIDevicesForAttributesCallbackOnDevicesForAttributesChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -121,17 +121,29 @@ var _ ITaskStackListener = (*TaskStackListenerProxy)(nil)
 
 func (p *TaskStackListenerProxy) OnTaskStackChanged(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskStackChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskStackChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskStackChanged, TransactionITaskStackListenerOnTaskStackChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskStackChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskStackChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -140,10 +152,14 @@ func (p *TaskStackListenerProxy) OnActivityPinned(
 	packageName string,
 	taskId int32,
 	stackId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityPinned, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityPinned)
 	_compiledDescs := []string{
@@ -173,28 +189,48 @@ func (p *TaskStackListenerProxy) OnActivityPinned(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityPinned)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityPinned, TransactionITaskStackListenerOnActivityPinned)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityPinned, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityPinned, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskStackListenerProxy) OnActivityUnpinned(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityUnpinned, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityUnpinned)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityUnpinned, TransactionITaskStackListenerOnActivityUnpinned)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityUnpinned, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityUnpinned, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -204,9 +240,13 @@ func (p *TaskStackListenerProxy) OnActivityRestartAttempt(
 	homeTaskVisible bool,
 	clearedTask bool,
 	wasVisible bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityRestartAttempt, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRestartAttempt)
 	_compiledDescs := []string{
@@ -242,12 +282,20 @@ func (p *TaskStackListenerProxy) OnActivityRestartAttempt(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRestartAttempt)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRestartAttempt, TransactionITaskStackListenerOnActivityRestartAttempt)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRestartAttempt, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityRestartAttempt, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -256,9 +304,13 @@ func (p *TaskStackListenerProxy) OnActivityForcedResizable(
 	packageName string,
 	taskId int32,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityForcedResizable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityForcedResizable)
 	_compiledDescs := []string{
@@ -284,28 +336,48 @@ func (p *TaskStackListenerProxy) OnActivityForcedResizable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityForcedResizable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityForcedResizable, TransactionITaskStackListenerOnActivityForcedResizable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityForcedResizable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityForcedResizable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskStackListenerProxy) OnActivityDismissingDockedTask(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityDismissingDockedTask, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityDismissingDockedTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityDismissingDockedTask, TransactionITaskStackListenerOnActivityDismissingDockedTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityDismissingDockedTask, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityDismissingDockedTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -313,9 +385,13 @@ func (p *TaskStackListenerProxy) OnActivityLaunchOnSecondaryDisplayFailed(
 	ctx context.Context,
 	taskInfo ActivityManagerRunningTaskInfo,
 	requestedDisplayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayFailed)
 	_compiledDescs := []string{
@@ -343,12 +419,20 @@ func (p *TaskStackListenerProxy) OnActivityLaunchOnSecondaryDisplayFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayFailed, TransactionITaskStackListenerOnActivityLaunchOnSecondaryDisplayFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -356,9 +440,13 @@ func (p *TaskStackListenerProxy) OnActivityLaunchOnSecondaryDisplayRerouted(
 	ctx context.Context,
 	taskInfo ActivityManagerRunningTaskInfo,
 	requestedDisplayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayRerouted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayRerouted)
 	_compiledDescs := []string{
@@ -386,12 +474,20 @@ func (p *TaskStackListenerProxy) OnActivityLaunchOnSecondaryDisplayRerouted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayRerouted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayRerouted, TransactionITaskStackListenerOnActivityLaunchOnSecondaryDisplayRerouted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayRerouted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayRerouted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -399,9 +495,13 @@ func (p *TaskStackListenerProxy) OnTaskCreated(
 	ctx context.Context,
 	taskId int32,
 	componentName content.ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskCreated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskCreated)
 	_compiledDescs := []string{
@@ -429,21 +529,33 @@ func (p *TaskStackListenerProxy) OnTaskCreated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskCreated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskCreated, TransactionITaskStackListenerOnTaskCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskCreated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskCreated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskStackListenerProxy) OnTaskRemoved(
 	ctx context.Context,
 	taskId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRemoved)
 	_compiledDescs := []string{
@@ -461,21 +573,33 @@ func (p *TaskStackListenerProxy) OnTaskRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRemoved, TransactionITaskStackListenerOnTaskRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskStackListenerProxy) OnTaskMovedToFront(
 	ctx context.Context,
 	taskInfo ActivityManagerRunningTaskInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskMovedToFront, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskMovedToFront)
 	_compiledDescs := []string{
@@ -499,21 +623,33 @@ func (p *TaskStackListenerProxy) OnTaskMovedToFront(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskMovedToFront)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskMovedToFront, TransactionITaskStackListenerOnTaskMovedToFront)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskMovedToFront, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskMovedToFront, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskStackListenerProxy) OnTaskDescriptionChanged(
 	ctx context.Context,
 	taskInfo ActivityManagerRunningTaskInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskDescriptionChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskDescriptionChanged)
 	_compiledDescs := []string{
@@ -537,12 +673,20 @@ func (p *TaskStackListenerProxy) OnTaskDescriptionChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskDescriptionChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskDescriptionChanged, TransactionITaskStackListenerOnTaskDescriptionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskDescriptionChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskDescriptionChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -550,9 +694,13 @@ func (p *TaskStackListenerProxy) OnActivityRequestedOrientationChanged(
 	ctx context.Context,
 	taskId int32,
 	requestedOrientation int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityRequestedOrientationChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRequestedOrientationChanged)
 	_compiledDescs := []string{
@@ -574,21 +722,33 @@ func (p *TaskStackListenerProxy) OnActivityRequestedOrientationChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRequestedOrientationChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRequestedOrientationChanged, TransactionITaskStackListenerOnActivityRequestedOrientationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRequestedOrientationChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityRequestedOrientationChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskStackListenerProxy) OnTaskRemovalStarted(
 	ctx context.Context,
 	taskInfo ActivityManagerRunningTaskInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskRemovalStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRemovalStarted)
 	_compiledDescs := []string{
@@ -612,22 +772,34 @@ func (p *TaskStackListenerProxy) OnTaskRemovalStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRemovalStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRemovalStarted, TransactionITaskStackListenerOnTaskRemovalStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRemovalStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskRemovalStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskStackListenerProxy) OnTaskProfileLocked(
 	ctx context.Context,
 	taskInfo ActivityManagerRunningTaskInfo,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskProfileLocked, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskProfileLocked)
 	_compiledDescs := []string{
@@ -655,12 +827,20 @@ func (p *TaskStackListenerProxy) OnTaskProfileLocked(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskProfileLocked)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskProfileLocked, TransactionITaskStackListenerOnTaskProfileLocked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskProfileLocked, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskProfileLocked, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -668,9 +848,13 @@ func (p *TaskStackListenerProxy) OnTaskSnapshotChanged(
 	ctx context.Context,
 	taskId int32,
 	snapshot window.TaskSnapshot,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskSnapshotChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskSnapshotChanged)
 	_compiledDescs := []string{
@@ -698,21 +882,33 @@ func (p *TaskStackListenerProxy) OnTaskSnapshotChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskSnapshotChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskSnapshotChanged, TransactionITaskStackListenerOnTaskSnapshotChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskSnapshotChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskSnapshotChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskStackListenerProxy) OnBackPressedOnTaskRoot(
 	ctx context.Context,
 	taskInfo ActivityManagerRunningTaskInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnBackPressedOnTaskRoot, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnBackPressedOnTaskRoot)
 	_compiledDescs := []string{
@@ -736,12 +932,20 @@ func (p *TaskStackListenerProxy) OnBackPressedOnTaskRoot(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnBackPressedOnTaskRoot)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnBackPressedOnTaskRoot, TransactionITaskStackListenerOnBackPressedOnTaskRoot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnBackPressedOnTaskRoot, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnBackPressedOnTaskRoot, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -749,9 +953,13 @@ func (p *TaskStackListenerProxy) OnTaskDisplayChanged(
 	ctx context.Context,
 	taskId int32,
 	newDisplayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskDisplayChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskDisplayChanged)
 	_compiledDescs := []string{
@@ -773,37 +981,61 @@ func (p *TaskStackListenerProxy) OnTaskDisplayChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskDisplayChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskDisplayChanged, TransactionITaskStackListenerOnTaskDisplayChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskDisplayChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskDisplayChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskStackListenerProxy) OnRecentTaskListUpdated(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnRecentTaskListUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnRecentTaskListUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnRecentTaskListUpdated, TransactionITaskStackListenerOnRecentTaskListUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnRecentTaskListUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnRecentTaskListUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskStackListenerProxy) OnRecentTaskListFrozenChanged(
 	ctx context.Context,
 	frozen bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnRecentTaskListFrozenChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnRecentTaskListFrozenChanged)
 	_compiledDescs := []string{
@@ -821,12 +1053,20 @@ func (p *TaskStackListenerProxy) OnRecentTaskListFrozenChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnRecentTaskListFrozenChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnRecentTaskListFrozenChanged, TransactionITaskStackListenerOnRecentTaskListFrozenChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnRecentTaskListFrozenChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnRecentTaskListFrozenChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -834,9 +1074,13 @@ func (p *TaskStackListenerProxy) OnTaskFocusChanged(
 	ctx context.Context,
 	taskId int32,
 	focused bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskFocusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskFocusChanged)
 	_compiledDescs := []string{
@@ -858,12 +1102,20 @@ func (p *TaskStackListenerProxy) OnTaskFocusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskFocusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskFocusChanged, TransactionITaskStackListenerOnTaskFocusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskFocusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskFocusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -871,9 +1123,13 @@ func (p *TaskStackListenerProxy) OnTaskRequestedOrientationChanged(
 	ctx context.Context,
 	taskId int32,
 	requestedOrientation int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskRequestedOrientationChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRequestedOrientationChanged)
 	_compiledDescs := []string{
@@ -895,21 +1151,33 @@ func (p *TaskStackListenerProxy) OnTaskRequestedOrientationChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRequestedOrientationChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRequestedOrientationChanged, TransactionITaskStackListenerOnTaskRequestedOrientationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRequestedOrientationChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskRequestedOrientationChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskStackListenerProxy) OnActivityRotation(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityRotation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRotation)
 	_compiledDescs := []string{
@@ -927,21 +1195,33 @@ func (p *TaskStackListenerProxy) OnActivityRotation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRotation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRotation, TransactionITaskStackListenerOnActivityRotation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRotation, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnActivityRotation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskStackListenerProxy) OnTaskMovedToBack(
 	ctx context.Context,
 	taskInfo ActivityManagerRunningTaskInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskMovedToBack, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskMovedToBack)
 	_compiledDescs := []string{
@@ -965,21 +1245,33 @@ func (p *TaskStackListenerProxy) OnTaskMovedToBack(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskMovedToBack)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskMovedToBack, TransactionITaskStackListenerOnTaskMovedToBack)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskMovedToBack, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnTaskMovedToBack, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TaskStackListenerProxy) OnLockTaskModeChanged(
 	ctx context.Context,
 	mode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnLockTaskModeChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnLockTaskModeChanged)
 	_compiledDescs := []string{
@@ -997,12 +1289,20 @@ func (p *TaskStackListenerProxy) OnLockTaskModeChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnLockTaskModeChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnLockTaskModeChanged, TransactionITaskStackListenerOnLockTaskModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnLockTaskModeChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskStackListener+"."+MethodITaskStackListenerOnLockTaskModeChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

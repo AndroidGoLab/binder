@@ -70,21 +70,35 @@ var _ IWebViewUpdateService = (*WebViewUpdateServiceProxy)(nil)
 
 func (p *WebViewUpdateServiceProxy) NotifyRelroCreationCompleted(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceNotifyRelroCreationCompleted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceNotifyRelroCreationCompleted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceNotifyRelroCreationCompleted, TransactionIWebViewUpdateServiceNotifyRelroCreationCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceNotifyRelroCreationCompleted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceNotifyRelroCreationCompleted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceNotifyRelroCreationCompleted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -95,22 +109,35 @@ func (p *WebViewUpdateServiceProxy) NotifyRelroCreationCompleted(
 
 func (p *WebViewUpdateServiceProxy) WaitForAndGetProvider(
 	ctx context.Context,
-) (WebViewProviderResponse, error) {
-	var _result WebViewProviderResponse
+) (_result WebViewProviderResponse, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceWaitForAndGetProvider, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceWaitForAndGetProvider)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceWaitForAndGetProvider, TransactionIWebViewUpdateServiceWaitForAndGetProvider)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceWaitForAndGetProvider, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceWaitForAndGetProvider, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceWaitForAndGetProvider)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -132,10 +159,13 @@ func (p *WebViewUpdateServiceProxy) WaitForAndGetProvider(
 func (p *WebViewUpdateServiceProxy) ChangeProviderAndSetting(
 	ctx context.Context,
 	newProvider string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceChangeProviderAndSetting, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceChangeProviderAndSetting)
 	_compiledDescs := []string{
@@ -153,16 +183,26 @@ func (p *WebViewUpdateServiceProxy) ChangeProviderAndSetting(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceChangeProviderAndSetting)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceChangeProviderAndSetting, TransactionIWebViewUpdateServiceChangeProviderAndSetting)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceChangeProviderAndSetting, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceChangeProviderAndSetting, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceChangeProviderAndSetting)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -178,22 +218,35 @@ func (p *WebViewUpdateServiceProxy) ChangeProviderAndSetting(
 
 func (p *WebViewUpdateServiceProxy) GetValidWebViewPackages(
 	ctx context.Context,
-) ([]WebViewProviderInfo, error) {
-	var _result []WebViewProviderInfo
+) (_result []WebViewProviderInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetValidWebViewPackages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetValidWebViewPackages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetValidWebViewPackages, TransactionIWebViewUpdateServiceGetValidWebViewPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetValidWebViewPackages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetValidWebViewPackages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetValidWebViewPackages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -227,22 +280,35 @@ func (p *WebViewUpdateServiceProxy) GetValidWebViewPackages(
 
 func (p *WebViewUpdateServiceProxy) GetAllWebViewPackages(
 	ctx context.Context,
-) ([]WebViewProviderInfo, error) {
-	var _result []WebViewProviderInfo
+) (_result []WebViewProviderInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetAllWebViewPackages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetAllWebViewPackages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetAllWebViewPackages, TransactionIWebViewUpdateServiceGetAllWebViewPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetAllWebViewPackages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetAllWebViewPackages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetAllWebViewPackages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -276,22 +342,35 @@ func (p *WebViewUpdateServiceProxy) GetAllWebViewPackages(
 
 func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackageName(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackageName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackageName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackageName, TransactionIWebViewUpdateServiceGetCurrentWebViewPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackageName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackageName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackageName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -307,22 +386,35 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackageName(
 
 func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackage(
 	ctx context.Context,
-) (pm.PackageInfo, error) {
-	var _result pm.PackageInfo
+) (_result pm.PackageInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackage, TransactionIWebViewUpdateServiceGetCurrentWebViewPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -343,22 +435,35 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackage(
 
 func (p *WebViewUpdateServiceProxy) IsMultiProcessEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceIsMultiProcessEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceIsMultiProcessEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceIsMultiProcessEnabled, TransactionIWebViewUpdateServiceIsMultiProcessEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceIsMultiProcessEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceIsMultiProcessEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceIsMultiProcessEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -375,9 +480,13 @@ func (p *WebViewUpdateServiceProxy) IsMultiProcessEnabled(
 func (p *WebViewUpdateServiceProxy) EnableMultiProcess(
 	ctx context.Context,
 	enable bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceEnableMultiProcess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceEnableMultiProcess)
 	_compiledDescs := []string{
@@ -395,16 +504,26 @@ func (p *WebViewUpdateServiceProxy) EnableMultiProcess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceEnableMultiProcess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceEnableMultiProcess, TransactionIWebViewUpdateServiceEnableMultiProcess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceEnableMultiProcess, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceEnableMultiProcess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceEnableMultiProcess)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -415,22 +534,35 @@ func (p *WebViewUpdateServiceProxy) EnableMultiProcess(
 
 func (p *WebViewUpdateServiceProxy) GetDefaultWebViewPackage(
 	ctx context.Context,
-) (WebViewProviderInfo, error) {
-	var _result WebViewProviderInfo
+) (_result WebViewProviderInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetDefaultWebViewPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetDefaultWebViewPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetDefaultWebViewPackage, TransactionIWebViewUpdateServiceGetDefaultWebViewPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetDefaultWebViewPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetDefaultWebViewPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetDefaultWebViewPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

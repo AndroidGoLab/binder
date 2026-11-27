@@ -56,10 +56,13 @@ var _ IPdfEditor = (*PdfEditorProxy)(nil)
 func (p *PdfEditorProxy) OpenDocument(
 	ctx context.Context,
 	source int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorOpenDocument, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPdfEditor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPdfEditor, MethodIPdfEditorOpenDocument)
 	_compiledDescs := []string{
@@ -77,16 +80,26 @@ func (p *PdfEditorProxy) OpenDocument(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfEditor, MethodIPdfEditorOpenDocument)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPdfEditor, MethodIPdfEditorOpenDocument, TransactionIPdfEditorOpenDocument)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfEditor, MethodIPdfEditorOpenDocument, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorOpenDocument, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPdfEditor+"."+MethodIPdfEditorOpenDocument)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -103,18 +116,20 @@ func (p *PdfEditorProxy) OpenDocument(
 func (p *PdfEditorProxy) RemovePages(
 	ctx context.Context,
 	pages []print.PageRange,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorRemovePages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPdfEditor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPdfEditor, MethodIPdfEditorRemovePages)
 	_compiledDescs := []string{
 		"[Landroid/print/PageRange;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if pages == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(pages)))
 			for _, _item := range pages {
 				_data.WriteInt32(1)
@@ -128,9 +143,7 @@ func (p *PdfEditorProxy) RemovePages(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if pages == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(pages)))
 					for _, _item := range pages {
 						_data.WriteInt32(1)
@@ -143,16 +156,26 @@ func (p *PdfEditorProxy) RemovePages(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfEditor, MethodIPdfEditorRemovePages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPdfEditor, MethodIPdfEditorRemovePages, TransactionIPdfEditorRemovePages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfEditor, MethodIPdfEditorRemovePages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorRemovePages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPdfEditor+"."+MethodIPdfEditorRemovePages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -164,9 +187,13 @@ func (p *PdfEditorProxy) RemovePages(
 func (p *PdfEditorProxy) ApplyPrintAttributes(
 	ctx context.Context,
 	attributes print.PrintAttributes,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorApplyPrintAttributes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPdfEditor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPdfEditor, MethodIPdfEditorApplyPrintAttributes)
 	_compiledDescs := []string{
@@ -190,16 +217,26 @@ func (p *PdfEditorProxy) ApplyPrintAttributes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfEditor, MethodIPdfEditorApplyPrintAttributes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPdfEditor, MethodIPdfEditorApplyPrintAttributes, TransactionIPdfEditorApplyPrintAttributes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfEditor, MethodIPdfEditorApplyPrintAttributes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorApplyPrintAttributes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPdfEditor+"."+MethodIPdfEditorApplyPrintAttributes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -211,9 +248,13 @@ func (p *PdfEditorProxy) ApplyPrintAttributes(
 func (p *PdfEditorProxy) Write(
 	ctx context.Context,
 	destination int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorWrite, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPdfEditor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPdfEditor, MethodIPdfEditorWrite)
 	_compiledDescs := []string{
@@ -231,16 +272,26 @@ func (p *PdfEditorProxy) Write(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfEditor, MethodIPdfEditorWrite)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPdfEditor, MethodIPdfEditorWrite, TransactionIPdfEditorWrite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfEditor, MethodIPdfEditorWrite, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorWrite, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPdfEditor+"."+MethodIPdfEditorWrite)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -251,21 +302,35 @@ func (p *PdfEditorProxy) Write(
 
 func (p *PdfEditorProxy) CloseDocument(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorCloseDocument, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPdfEditor)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfEditor, MethodIPdfEditorCloseDocument)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPdfEditor, MethodIPdfEditorCloseDocument, TransactionIPdfEditorCloseDocument)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfEditor, MethodIPdfEditorCloseDocument, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfEditor+"."+MethodIPdfEditorCloseDocument, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPdfEditor+"."+MethodIPdfEditorCloseDocument)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -43,9 +43,13 @@ var _ IScrollCaptureResponseListener = (*ScrollCaptureResponseListenerProxy)(nil
 func (p *ScrollCaptureResponseListenerProxy) OnScrollCaptureResponse(
 	ctx context.Context,
 	response ScrollCaptureResponse,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureResponseListener+"."+MethodIScrollCaptureResponseListenerOnScrollCaptureResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIScrollCaptureResponseListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScrollCaptureResponseListener, MethodIScrollCaptureResponseListenerOnScrollCaptureResponse)
 	_compiledDescs := []string{
@@ -69,12 +73,20 @@ func (p *ScrollCaptureResponseListenerProxy) OnScrollCaptureResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScrollCaptureResponseListener, MethodIScrollCaptureResponseListenerOnScrollCaptureResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScrollCaptureResponseListener, MethodIScrollCaptureResponseListenerOnScrollCaptureResponse, TransactionIScrollCaptureResponseListenerOnScrollCaptureResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScrollCaptureResponseListener, MethodIScrollCaptureResponseListenerOnScrollCaptureResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureResponseListener+"."+MethodIScrollCaptureResponseListenerOnScrollCaptureResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

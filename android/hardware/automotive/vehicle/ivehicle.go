@@ -65,22 +65,35 @@ var _ IVehicle = (*VehicleProxy)(nil)
 
 func (p *VehicleProxy) GetAllPropConfigs(
 	ctx context.Context,
-) (VehiclePropConfigs, error) {
-	var _result VehiclePropConfigs
+) (_result VehiclePropConfigs, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVehicle)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVehicle, MethodIVehicleGetAllPropConfigs)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleGetAllPropConfigs, TransactionIVehicleGetAllPropConfigs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicle, MethodIVehicleGetAllPropConfigs, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -102,19 +115,20 @@ func (p *VehicleProxy) GetAllPropConfigs(
 func (p *VehicleProxy) GetPropConfigs(
 	ctx context.Context,
 	props []int32,
-) (VehiclePropConfigs, error) {
-	var _result VehiclePropConfigs
+) (_result VehiclePropConfigs, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVehicle)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVehicle, MethodIVehicleGetPropConfigs)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if props == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(props)))
 			for _, _item := range props {
 				_data.WriteInt32(_item)
@@ -125,9 +139,7 @@ func (p *VehicleProxy) GetPropConfigs(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if props == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(props)))
 					for _, _item := range props {
 						_data.WriteInt32(_item)
@@ -137,16 +149,26 @@ func (p *VehicleProxy) GetPropConfigs(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVehicle, MethodIVehicleGetPropConfigs)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleGetPropConfigs, TransactionIVehicleGetPropConfigs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicle, MethodIVehicleGetPropConfigs, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -169,13 +191,17 @@ func (p *VehicleProxy) GetValues(
 	ctx context.Context,
 	callback IVehicleCallback,
 	requests GetValueRequests,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleGetValues, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVehicle)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVehicle, MethodIVehicleGetValues)
 	_compiledDescs := []string{
@@ -207,16 +233,26 @@ func (p *VehicleProxy) GetValues(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVehicle, MethodIVehicleGetValues)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleGetValues, TransactionIVehicleGetValues)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicle, MethodIVehicleGetValues, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleGetValues, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVehicle+"."+MethodIVehicleGetValues)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -234,13 +270,17 @@ func (p *VehicleProxy) SetValues(
 	ctx context.Context,
 	callback IVehicleCallback,
 	requests SetValueRequests,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleSetValues, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVehicle)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVehicle, MethodIVehicleSetValues)
 	_compiledDescs := []string{
@@ -272,16 +312,26 @@ func (p *VehicleProxy) SetValues(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVehicle, MethodIVehicleSetValues)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleSetValues, TransactionIVehicleSetValues)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicle, MethodIVehicleSetValues, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleSetValues, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVehicle+"."+MethodIVehicleSetValues)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -300,13 +350,17 @@ func (p *VehicleProxy) Subscribe(
 	callback IVehicleCallback,
 	options []SubscribeOptions,
 	maxSharedMemoryFileCount int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleSubscribe, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVehicle)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVehicle, MethodIVehicleSubscribe)
 	_compiledDescs := []string{
@@ -318,9 +372,7 @@ func (p *VehicleProxy) Subscribe(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if options == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(options)))
 			for _, _item := range options {
 				_data.WriteInt32(1)
@@ -339,9 +391,7 @@ func (p *VehicleProxy) Subscribe(
 					return _err
 				}
 			case 1:
-				if options == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(options)))
 					for _, _item := range options {
 						_data.WriteInt32(1)
@@ -356,16 +406,26 @@ func (p *VehicleProxy) Subscribe(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVehicle, MethodIVehicleSubscribe)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleSubscribe, TransactionIVehicleSubscribe)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicle, MethodIVehicleSubscribe, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleSubscribe, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVehicle+"."+MethodIVehicleSubscribe)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -383,13 +443,17 @@ func (p *VehicleProxy) Unsubscribe(
 	ctx context.Context,
 	callback IVehicleCallback,
 	propIds []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleUnsubscribe, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVehicle)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVehicle, MethodIVehicleUnsubscribe)
 	_compiledDescs := []string{
@@ -400,9 +464,7 @@ func (p *VehicleProxy) Unsubscribe(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if propIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(propIds)))
 			for _, _item := range propIds {
 				_data.WriteInt32(_item)
@@ -417,9 +479,7 @@ func (p *VehicleProxy) Unsubscribe(
 					return _err
 				}
 			case 1:
-				if propIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(propIds)))
 					for _, _item := range propIds {
 						_data.WriteInt32(_item)
@@ -429,16 +489,26 @@ func (p *VehicleProxy) Unsubscribe(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVehicle, MethodIVehicleUnsubscribe)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleUnsubscribe, TransactionIVehicleUnsubscribe)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicle, MethodIVehicleUnsubscribe, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleUnsubscribe, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVehicle+"."+MethodIVehicleUnsubscribe)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -456,13 +526,17 @@ func (p *VehicleProxy) ReturnSharedMemory(
 	ctx context.Context,
 	callback IVehicleCallback,
 	sharedMemoryId int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleReturnSharedMemory, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVehicle)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVehicle, MethodIVehicleReturnSharedMemory)
 	_compiledDescs := []string{
@@ -488,16 +562,26 @@ func (p *VehicleProxy) ReturnSharedMemory(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVehicle, MethodIVehicleReturnSharedMemory)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleReturnSharedMemory, TransactionIVehicleReturnSharedMemory)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicle, MethodIVehicleReturnSharedMemory, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleReturnSharedMemory, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVehicle+"."+MethodIVehicleReturnSharedMemory)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

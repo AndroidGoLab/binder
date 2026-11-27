@@ -55,9 +55,13 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 	ctx context.Context,
 	packages []string,
 	activities []content.ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist)
 	_compiledDescs := []string{
@@ -65,17 +69,13 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if packages == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
 			}
 		}
-		if activities == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(activities)))
 			for _, _item := range activities {
 				_data.WriteInt32(1)
@@ -89,18 +89,14 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if packages == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
 					}
 				}
 			case 1:
-				if activities == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(activities)))
 					for _, _item := range activities {
 						_data.WriteInt32(1)
@@ -113,12 +109,20 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist, TransactionIContentCaptureServiceCallbackSetContentCaptureWhitelist)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -126,9 +130,13 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 	ctx context.Context,
 	packageName string,
 	conditions []viewContentcapture.ContentCaptureCondition,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackSetContentCaptureConditions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureConditions)
 	_compiledDescs := []string{
@@ -137,9 +145,7 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if conditions == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(conditions)))
 			for _, _item := range conditions {
 				_data.WriteInt32(1)
@@ -155,9 +161,7 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if conditions == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(conditions)))
 					for _, _item := range conditions {
 						_data.WriteInt32(1)
@@ -170,28 +174,48 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureConditions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureConditions, TransactionIContentCaptureServiceCallbackSetContentCaptureConditions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureConditions, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackSetContentCaptureConditions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContentCaptureServiceCallbackProxy) DisableSelf(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackDisableSelf, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureServiceCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackDisableSelf)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackDisableSelf, TransactionIContentCaptureServiceCallbackDisableSelf)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackDisableSelf, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackDisableSelf, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -202,9 +226,13 @@ func (p *ContentCaptureServiceCallbackProxy) WriteSessionFlush(
 	flushMetrics FlushMetrics,
 	options content.ContentCaptureOptions,
 	flushReason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackWriteSessionFlush, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackWriteSessionFlush)
 	_compiledDescs := []string{
@@ -256,12 +284,20 @@ func (p *ContentCaptureServiceCallbackProxy) WriteSessionFlush(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackWriteSessionFlush)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackWriteSessionFlush, TransactionIContentCaptureServiceCallbackWriteSessionFlush)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackWriteSessionFlush, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackWriteSessionFlush, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

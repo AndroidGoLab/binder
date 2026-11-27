@@ -66,9 +66,13 @@ func (p *ComponentStoreProxy) CopyBuffer(
 	ctx context.Context,
 	src Buffer,
 	dst Buffer,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCopyBuffer, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComponentStore, MethodIComponentStoreCopyBuffer)
 	_compiledDescs := []string{
@@ -102,16 +106,26 @@ func (p *ComponentStoreProxy) CopyBuffer(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComponentStore, MethodIComponentStoreCopyBuffer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCopyBuffer, TransactionIComponentStoreCopyBuffer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreCopyBuffer, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCopyBuffer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponentStore+"."+MethodIComponentStoreCopyBuffer)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -125,14 +139,17 @@ func (p *ComponentStoreProxy) CreateComponent(
 	name string,
 	listener IComponentListener,
 	pool bufferpool2.IClientManager,
-) (IComponent, error) {
-	var _result IComponent
+) (_result IComponent, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCreateComponent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComponentStore, MethodIComponentStoreCreateComponent)
 	_compiledDescs := []string{
@@ -166,16 +183,26 @@ func (p *ComponentStoreProxy) CreateComponent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComponentStore, MethodIComponentStoreCreateComponent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCreateComponent, TransactionIComponentStoreCreateComponent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreCreateComponent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCreateComponent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponentStore+"."+MethodIComponentStoreCreateComponent)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -200,14 +227,17 @@ func (p *ComponentStoreProxy) CreateComponent(
 func (p *ComponentStoreProxy) CreateInterface(
 	ctx context.Context,
 	name string,
-) (IComponentInterface, error) {
-	var _result IComponentInterface
+) (_result IComponentInterface, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCreateInterface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComponentStore, MethodIComponentStoreCreateInterface)
 	_compiledDescs := []string{
@@ -225,16 +255,26 @@ func (p *ComponentStoreProxy) CreateInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComponentStore, MethodIComponentStoreCreateInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCreateInterface, TransactionIComponentStoreCreateInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreCreateInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCreateInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponentStore+"."+MethodIComponentStoreCreateInterface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -258,26 +298,39 @@ func (p *ComponentStoreProxy) CreateInterface(
 
 func (p *ComponentStoreProxy) GetConfigurable(
 	ctx context.Context,
-) (IConfigurable, error) {
-	var _result IConfigurable
+) (_result IConfigurable, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreGetConfigurable, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComponentStore, MethodIComponentStoreGetConfigurable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreGetConfigurable, TransactionIComponentStoreGetConfigurable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreGetConfigurable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreGetConfigurable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponentStore+"."+MethodIComponentStoreGetConfigurable)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -301,26 +354,39 @@ func (p *ComponentStoreProxy) GetConfigurable(
 
 func (p *ComponentStoreProxy) GetPoolClientManager(
 	ctx context.Context,
-) (bufferpool2.IClientManager, error) {
-	var _result bufferpool2.IClientManager
+) (_result bufferpool2.IClientManager, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreGetPoolClientManager, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComponentStore, MethodIComponentStoreGetPoolClientManager)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreGetPoolClientManager, TransactionIComponentStoreGetPoolClientManager)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreGetPoolClientManager, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreGetPoolClientManager, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponentStore+"."+MethodIComponentStoreGetPoolClientManager)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -345,19 +411,20 @@ func (p *ComponentStoreProxy) GetPoolClientManager(
 func (p *ComponentStoreProxy) GetStructDescriptors(
 	ctx context.Context,
 	indices []int32,
-) ([]StructDescriptor, error) {
-	var _result []StructDescriptor
+) (_result []StructDescriptor, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreGetStructDescriptors, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComponentStore, MethodIComponentStoreGetStructDescriptors)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if indices == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(indices)))
 			for _, _item := range indices {
 				_data.WriteInt32(_item)
@@ -368,9 +435,7 @@ func (p *ComponentStoreProxy) GetStructDescriptors(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if indices == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(indices)))
 					for _, _item := range indices {
 						_data.WriteInt32(_item)
@@ -380,16 +445,26 @@ func (p *ComponentStoreProxy) GetStructDescriptors(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComponentStore, MethodIComponentStoreGetStructDescriptors)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreGetStructDescriptors, TransactionIComponentStoreGetStructDescriptors)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreGetStructDescriptors, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreGetStructDescriptors, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponentStore+"."+MethodIComponentStoreGetStructDescriptors)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -423,22 +498,35 @@ func (p *ComponentStoreProxy) GetStructDescriptors(
 
 func (p *ComponentStoreProxy) ListComponents(
 	ctx context.Context,
-) ([]IComponentStoreComponentTraits, error) {
-	var _result []IComponentStoreComponentTraits
+) (_result []IComponentStoreComponentTraits, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreListComponents, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComponentStore, MethodIComponentStoreListComponents)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreListComponents, TransactionIComponentStoreListComponents)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreListComponents, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreListComponents, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponentStore+"."+MethodIComponentStoreListComponents)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -472,26 +560,39 @@ func (p *ComponentStoreProxy) ListComponents(
 
 func (p *ComponentStoreProxy) CreateInputSurface(
 	ctx context.Context,
-) (IInputSurface, error) {
-	var _result IInputSurface
+) (_result IInputSurface, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCreateInputSurface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComponentStore, MethodIComponentStoreCreateInputSurface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCreateInputSurface, TransactionIComponentStoreCreateInputSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreCreateInputSurface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCreateInputSurface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComponentStore+"."+MethodIComponentStoreCreateInputSurface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

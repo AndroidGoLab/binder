@@ -89,10 +89,13 @@ func (p *SensorPrivacyManagerProxy) SupportsSensorToggle(
 	ctx context.Context,
 	toggleType int32,
 	sensor int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSupportsSensorToggle, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSupportsSensorToggle)
 	_compiledDescs := []string{
@@ -114,16 +117,26 @@ func (p *SensorPrivacyManagerProxy) SupportsSensorToggle(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSupportsSensorToggle)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSupportsSensorToggle, TransactionISensorPrivacyManagerSupportsSensorToggle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSupportsSensorToggle, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSupportsSensorToggle, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSupportsSensorToggle)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -140,13 +153,17 @@ func (p *SensorPrivacyManagerProxy) SupportsSensorToggle(
 func (p *SensorPrivacyManagerProxy) AddSensorPrivacyListener(
 	ctx context.Context,
 	listener ISensorPrivacyListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddSensorPrivacyListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddSensorPrivacyListener)
 	_compiledDescs := []string{
@@ -168,16 +185,26 @@ func (p *SensorPrivacyManagerProxy) AddSensorPrivacyListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddSensorPrivacyListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddSensorPrivacyListener, TransactionISensorPrivacyManagerAddSensorPrivacyListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddSensorPrivacyListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddSensorPrivacyListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddSensorPrivacyListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -194,13 +221,17 @@ func (p *SensorPrivacyManagerProxy) AddSensorPrivacyListener(
 func (p *SensorPrivacyManagerProxy) AddToggleSensorPrivacyListener(
 	ctx context.Context,
 	listener ISensorPrivacyListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddToggleSensorPrivacyListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddToggleSensorPrivacyListener)
 	_compiledDescs := []string{
@@ -222,16 +253,26 @@ func (p *SensorPrivacyManagerProxy) AddToggleSensorPrivacyListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddToggleSensorPrivacyListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddToggleSensorPrivacyListener, TransactionISensorPrivacyManagerAddToggleSensorPrivacyListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddToggleSensorPrivacyListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddToggleSensorPrivacyListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddToggleSensorPrivacyListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -248,13 +289,17 @@ func (p *SensorPrivacyManagerProxy) AddToggleSensorPrivacyListener(
 func (p *SensorPrivacyManagerProxy) RemoveSensorPrivacyListener(
 	ctx context.Context,
 	listener ISensorPrivacyListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveSensorPrivacyListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveSensorPrivacyListener)
 	_compiledDescs := []string{
@@ -276,16 +321,26 @@ func (p *SensorPrivacyManagerProxy) RemoveSensorPrivacyListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveSensorPrivacyListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveSensorPrivacyListener, TransactionISensorPrivacyManagerRemoveSensorPrivacyListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveSensorPrivacyListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveSensorPrivacyListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveSensorPrivacyListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -302,13 +357,17 @@ func (p *SensorPrivacyManagerProxy) RemoveSensorPrivacyListener(
 func (p *SensorPrivacyManagerProxy) RemoveToggleSensorPrivacyListener(
 	ctx context.Context,
 	listener ISensorPrivacyListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener)
 	_compiledDescs := []string{
@@ -330,16 +389,26 @@ func (p *SensorPrivacyManagerProxy) RemoveToggleSensorPrivacyListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener, TransactionISensorPrivacyManagerRemoveToggleSensorPrivacyListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -355,22 +424,35 @@ func (p *SensorPrivacyManagerProxy) RemoveToggleSensorPrivacyListener(
 
 func (p *SensorPrivacyManagerProxy) IsSensorPrivacyEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsSensorPrivacyEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsSensorPrivacyEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsSensorPrivacyEnabled, TransactionISensorPrivacyManagerIsSensorPrivacyEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsSensorPrivacyEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsSensorPrivacyEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsSensorPrivacyEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -387,10 +469,13 @@ func (p *SensorPrivacyManagerProxy) IsSensorPrivacyEnabled(
 func (p *SensorPrivacyManagerProxy) IsCombinedToggleSensorPrivacyEnabled(
 	ctx context.Context,
 	sensor int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled)
 	_compiledDescs := []string{
@@ -408,16 +493,26 @@ func (p *SensorPrivacyManagerProxy) IsCombinedToggleSensorPrivacyEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled, TransactionISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -435,10 +530,13 @@ func (p *SensorPrivacyManagerProxy) IsToggleSensorPrivacyEnabled(
 	ctx context.Context,
 	toggleType int32,
 	sensor int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled)
 	_compiledDescs := []string{
@@ -460,16 +558,26 @@ func (p *SensorPrivacyManagerProxy) IsToggleSensorPrivacyEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled, TransactionISensorPrivacyManagerIsToggleSensorPrivacyEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -486,9 +594,13 @@ func (p *SensorPrivacyManagerProxy) IsToggleSensorPrivacyEnabled(
 func (p *SensorPrivacyManagerProxy) SetSensorPrivacy(
 	ctx context.Context,
 	enable bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetSensorPrivacy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetSensorPrivacy)
 	_compiledDescs := []string{
@@ -506,16 +618,26 @@ func (p *SensorPrivacyManagerProxy) SetSensorPrivacy(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetSensorPrivacy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetSensorPrivacy, TransactionISensorPrivacyManagerSetSensorPrivacy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetSensorPrivacy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetSensorPrivacy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetSensorPrivacy)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -529,10 +651,14 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacy(
 	source int32,
 	sensor int32,
 	enable bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacy)
 	_compiledDescs := []string{
@@ -562,16 +688,26 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacy(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacy, TransactionISensorPrivacyManagerSetToggleSensorPrivacy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacy)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -585,10 +721,14 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 	source int32,
 	sensor int32,
 	enable bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup)
 	_compiledDescs := []string{
@@ -618,16 +758,26 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup, TransactionISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -638,22 +788,35 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 
 func (p *SensorPrivacyManagerProxy) GetCameraPrivacyAllowlist(
 	ctx context.Context,
-) ([]CameraPrivacyAllowlistEntry, error) {
-	var _result []CameraPrivacyAllowlistEntry
+) (_result []CameraPrivacyAllowlistEntry, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetCameraPrivacyAllowlist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, TransactionISensorPrivacyManagerGetCameraPrivacyAllowlist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -689,10 +852,13 @@ func (p *SensorPrivacyManagerProxy) GetToggleSensorPrivacyState(
 	ctx context.Context,
 	toggleType int32,
 	sensor int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetToggleSensorPrivacyState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetToggleSensorPrivacyState)
 	_compiledDescs := []string{
@@ -714,16 +880,26 @@ func (p *SensorPrivacyManagerProxy) GetToggleSensorPrivacyState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetToggleSensorPrivacyState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetToggleSensorPrivacyState, TransactionISensorPrivacyManagerGetToggleSensorPrivacyState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetToggleSensorPrivacyState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetToggleSensorPrivacyState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetToggleSensorPrivacyState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -742,10 +918,14 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyState(
 	source int32,
 	sensor int32,
 	state int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyState)
 	_compiledDescs := []string{
@@ -775,16 +955,26 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyState, TransactionISensorPrivacyManagerSetToggleSensorPrivacyState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -798,10 +988,14 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyStateForProfileGroup(
 	source int32,
 	sensor int32,
 	state int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup)
 	_compiledDescs := []string{
@@ -831,16 +1025,26 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyStateForProfileGroup(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup, TransactionISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -852,10 +1056,13 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyStateForProfileGroup(
 func (p *SensorPrivacyManagerProxy) IsCameraPrivacyEnabled(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCameraPrivacyEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCameraPrivacyEnabled)
 	_compiledDescs := []string{
@@ -873,16 +1080,26 @@ func (p *SensorPrivacyManagerProxy) IsCameraPrivacyEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCameraPrivacyEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCameraPrivacyEnabled, TransactionISensorPrivacyManagerIsCameraPrivacyEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCameraPrivacyEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCameraPrivacyEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCameraPrivacyEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

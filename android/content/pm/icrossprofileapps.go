@@ -77,14 +77,18 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 	launchMainActivity bool,
 	task binder.IBinder,
 	options os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUser)
 	_compiledDescs := []string{
@@ -150,16 +154,26 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUser, TransactionICrossProfileAppsStartActivityAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -179,14 +193,18 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 	intent content.Intent,
 	callingActivity binder.IBinder,
 	options os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUserByIntent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUserByIntent)
 	_compiledDescs := []string{
@@ -248,16 +266,26 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUserByIntent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUserByIntent, TransactionICrossProfileAppsStartActivityAsUserByIntent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUserByIntent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUserByIntent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUserByIntent)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -273,11 +301,14 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 
 func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 	ctx context.Context,
-) ([]os.UserHandle, error) {
-	var _result []os.UserHandle
+) (_result []os.UserHandle, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsGetTargetUserProfiles)
 	_compiledDescs := []string{
@@ -295,16 +326,26 @@ func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsGetTargetUserProfiles)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsGetTargetUserProfiles, TransactionICrossProfileAppsGetTargetUserProfiles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsGetTargetUserProfiles, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -338,11 +379,14 @@ func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 
 func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanInteractAcrossProfiles, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanInteractAcrossProfiles)
 	_compiledDescs := []string{
@@ -360,16 +404,26 @@ func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanInteractAcrossProfiles)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsCanInteractAcrossProfiles, TransactionICrossProfileAppsCanInteractAcrossProfiles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsCanInteractAcrossProfiles, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanInteractAcrossProfiles, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanInteractAcrossProfiles)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -385,11 +439,14 @@ func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 
 func (p *CrossProfileAppsProxy) CanRequestInteractAcrossProfiles(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanRequestInteractAcrossProfiles, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanRequestInteractAcrossProfiles)
 	_compiledDescs := []string{
@@ -407,16 +464,26 @@ func (p *CrossProfileAppsProxy) CanRequestInteractAcrossProfiles(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanRequestInteractAcrossProfiles)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsCanRequestInteractAcrossProfiles, TransactionICrossProfileAppsCanRequestInteractAcrossProfiles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsCanRequestInteractAcrossProfiles, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanRequestInteractAcrossProfiles, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanRequestInteractAcrossProfiles)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -434,10 +501,14 @@ func (p *CrossProfileAppsProxy) SetInteractAcrossProfilesAppOp(
 	ctx context.Context,
 	packageName string,
 	newMode int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsSetInteractAcrossProfilesAppOp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsSetInteractAcrossProfilesAppOp)
 	_compiledDescs := []string{
@@ -463,16 +534,26 @@ func (p *CrossProfileAppsProxy) SetInteractAcrossProfilesAppOp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsSetInteractAcrossProfilesAppOp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsSetInteractAcrossProfilesAppOp, TransactionICrossProfileAppsSetInteractAcrossProfilesAppOp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsSetInteractAcrossProfilesAppOp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsSetInteractAcrossProfilesAppOp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsSetInteractAcrossProfilesAppOp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -484,11 +565,14 @@ func (p *CrossProfileAppsProxy) SetInteractAcrossProfilesAppOp(
 func (p *CrossProfileAppsProxy) CanConfigureInteractAcrossProfiles(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanConfigureInteractAcrossProfiles, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanConfigureInteractAcrossProfiles)
 	_compiledDescs := []string{
@@ -510,16 +594,26 @@ func (p *CrossProfileAppsProxy) CanConfigureInteractAcrossProfiles(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanConfigureInteractAcrossProfiles)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsCanConfigureInteractAcrossProfiles, TransactionICrossProfileAppsCanConfigureInteractAcrossProfiles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsCanConfigureInteractAcrossProfiles, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanConfigureInteractAcrossProfiles, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanConfigureInteractAcrossProfiles)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -536,11 +630,14 @@ func (p *CrossProfileAppsProxy) CanConfigureInteractAcrossProfiles(
 func (p *CrossProfileAppsProxy) CanUserAttemptToConfigureInteractAcrossProfiles(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles)
 	_compiledDescs := []string{
@@ -562,16 +659,26 @@ func (p *CrossProfileAppsProxy) CanUserAttemptToConfigureInteractAcrossProfiles(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles, TransactionICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -588,10 +695,14 @@ func (p *CrossProfileAppsProxy) CanUserAttemptToConfigureInteractAcrossProfiles(
 func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 	ctx context.Context,
 	packageNames []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsResetInteractAcrossProfilesAppOps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsResetInteractAcrossProfilesAppOps)
 	_compiledDescs := []string{
@@ -600,9 +711,7 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -615,9 +724,7 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -627,16 +734,26 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsResetInteractAcrossProfilesAppOps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsResetInteractAcrossProfilesAppOps, TransactionICrossProfileAppsResetInteractAcrossProfilesAppOps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsResetInteractAcrossProfilesAppOps, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsResetInteractAcrossProfilesAppOps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsResetInteractAcrossProfilesAppOps)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -647,10 +764,14 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 
 func (p *CrossProfileAppsProxy) ClearInteractAcrossProfilesAppOps(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsClearInteractAcrossProfilesAppOps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsClearInteractAcrossProfilesAppOps)
 	_compiledDescs := []string{
@@ -668,16 +789,26 @@ func (p *CrossProfileAppsProxy) ClearInteractAcrossProfilesAppOps(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsClearInteractAcrossProfilesAppOps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsClearInteractAcrossProfilesAppOps, TransactionICrossProfileAppsClearInteractAcrossProfilesAppOps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsClearInteractAcrossProfilesAppOps, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsClearInteractAcrossProfilesAppOps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsClearInteractAcrossProfilesAppOps)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

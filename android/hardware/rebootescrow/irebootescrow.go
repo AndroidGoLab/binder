@@ -46,36 +46,58 @@ var _ IRebootEscrow = (*RebootEscrowProxy)(nil)
 func (p *RebootEscrowProxy) StoreKey(
 	ctx context.Context,
 	kek []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRebootEscrow+"."+MethodIRebootEscrowStoreKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRebootEscrow)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRebootEscrow, MethodIRebootEscrowStoreKey)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(kek)
+		if kek == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(kek)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(kek)
+				if kek == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(kek)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRebootEscrow, MethodIRebootEscrowStoreKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRebootEscrow, MethodIRebootEscrowStoreKey, TransactionIRebootEscrowStoreKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRebootEscrow, MethodIRebootEscrowStoreKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRebootEscrow+"."+MethodIRebootEscrowStoreKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRebootEscrow+"."+MethodIRebootEscrowStoreKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -86,22 +108,35 @@ func (p *RebootEscrowProxy) StoreKey(
 
 func (p *RebootEscrowProxy) RetrieveKey(
 	ctx context.Context,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRebootEscrow+"."+MethodIRebootEscrowRetrieveKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRebootEscrow)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRebootEscrow, MethodIRebootEscrowRetrieveKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRebootEscrow, MethodIRebootEscrowRetrieveKey, TransactionIRebootEscrowRetrieveKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRebootEscrow, MethodIRebootEscrowRetrieveKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRebootEscrow+"."+MethodIRebootEscrowRetrieveKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRebootEscrow+"."+MethodIRebootEscrowRetrieveKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

@@ -882,14 +882,17 @@ func newCmdAndroidHardwareTvTunerIDvr_GetQueueDesc() *cobra.Command {
 			svcProxy := tuner.NewDvrProxy(svc)
 
 			var flagQueue fmq.MQDescriptor
-			err = svcProxy.GetQueueDesc(ctx, flagQueue)
+			err = svcProxy.GetQueueDesc(ctx, &flagQueue)
 			if err != nil {
 				return fmt.Errorf("android.hardware.tv.tuner.IDvr.GetQueueDesc: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status": "ok",
+				"queue":  flagQueue,
+			})
 			return nil
 		},
 	}
@@ -1467,14 +1470,17 @@ func newCmdAndroidHardwareTvTunerIFilter_GetQueueDesc() *cobra.Command {
 			svcProxy := tuner.NewFilterProxy(svc)
 
 			var flagQueue fmq.MQDescriptor
-			err = svcProxy.GetQueueDesc(ctx, flagQueue)
+			err = svcProxy.GetQueueDesc(ctx, &flagQueue)
 			if err != nil {
 				return fmt.Errorf("android.hardware.tv.tuner.IFilter.GetQueueDesc: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status": "ok",
+				"queue":  flagQueue,
+			})
 			return nil
 		},
 	}
@@ -2081,14 +2087,17 @@ func newCmdAndroidHardwareTvTunerIFilter_GetAvSharedHandle() *cobra.Command {
 			svcProxy := tuner.NewFilterProxy(svc)
 
 			var flagAvMemory common.NativeHandle
-			result, err := svcProxy.GetAvSharedHandle(ctx, flagAvMemory)
+			result, err := svcProxy.GetAvSharedHandle(ctx, &flagAvMemory)
 			if err != nil {
 				return fmt.Errorf("android.hardware.tv.tuner.IFilter.GetAvSharedHandle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":   result,
+				"avMemory": flagAvMemory,
+			})
 			return nil
 		},
 	}
@@ -4821,14 +4830,17 @@ func newCmdAndroidHardwareTvTunerITuner_OpenDemux() *cobra.Command {
 			svcProxy := tuner.NewTunerProxy(svc)
 
 			var flagDemuxId []int32
-			result, err := svcProxy.OpenDemux(ctx, flagDemuxId)
+			result, err := svcProxy.OpenDemux(ctx, &flagDemuxId)
 			if err != nil {
 				return fmt.Errorf("android.hardware.tv.tuner.ITuner.OpenDemux: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":  result,
+				"demuxId": flagDemuxId,
+			})
 			return nil
 		},
 	}
@@ -5099,14 +5111,17 @@ func newCmdAndroidHardwareTvTunerITuner_OpenLnbByName() *cobra.Command {
 			}
 
 			var flagLnbId []int32
-			result, err := svcProxy.OpenLnbByName(ctx, flagLnbName, flagLnbId)
+			result, err := svcProxy.OpenLnbByName(ctx, flagLnbName, &flagLnbId)
 			if err != nil {
 				return fmt.Errorf("android.hardware.tv.tuner.ITuner.OpenLnbByName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"lnbId":  flagLnbId,
+			})
 			return nil
 		},
 	}

@@ -48,9 +48,13 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnMomentaryExposureWarning(
 	ctx context.Context,
 	currentDbA float32,
 	audioDevice common.AudioDevice,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISoundDoseIHalSoundDoseCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning)
 	_compiledDescs := []string{
@@ -78,12 +82,20 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnMomentaryExposureWarning(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, TransactionISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -91,9 +103,13 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnNewMelValues(
 	ctx context.Context,
 	melRecord ISoundDoseIHalSoundDoseCallbackMelRecord,
 	audioDevice common.AudioDevice,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISoundDoseIHalSoundDoseCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues)
 	_compiledDescs := []string{
@@ -127,12 +143,20 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnNewMelValues(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, TransactionISoundDoseIHalSoundDoseCallbackOnNewMelValues)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

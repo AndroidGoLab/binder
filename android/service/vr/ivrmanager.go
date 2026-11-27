@@ -74,13 +74,17 @@ var _ IVrManager = (*VrManagerProxy)(nil)
 func (p *VrManagerProxy) RegisterListener(
 	ctx context.Context,
 	cb IVrStateCallbacks,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerRegisterListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVrManager, MethodIVrManagerRegisterListener)
 	_compiledDescs := []string{
@@ -102,16 +106,26 @@ func (p *VrManagerProxy) RegisterListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerRegisterListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerRegisterListener, TransactionIVrManagerRegisterListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerRegisterListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerRegisterListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVrManager+"."+MethodIVrManagerRegisterListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -128,13 +142,17 @@ func (p *VrManagerProxy) RegisterListener(
 func (p *VrManagerProxy) UnregisterListener(
 	ctx context.Context,
 	cb IVrStateCallbacks,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerUnregisterListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVrManager, MethodIVrManagerUnregisterListener)
 	_compiledDescs := []string{
@@ -156,16 +174,26 @@ func (p *VrManagerProxy) UnregisterListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerUnregisterListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerUnregisterListener, TransactionIVrManagerUnregisterListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerUnregisterListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerUnregisterListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVrManager+"."+MethodIVrManagerUnregisterListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -182,13 +210,17 @@ func (p *VrManagerProxy) UnregisterListener(
 func (p *VrManagerProxy) RegisterPersistentVrStateListener(
 	ctx context.Context,
 	cb IPersistentVrStateCallbacks,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerRegisterPersistentVrStateListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVrManager, MethodIVrManagerRegisterPersistentVrStateListener)
 	_compiledDescs := []string{
@@ -210,16 +242,26 @@ func (p *VrManagerProxy) RegisterPersistentVrStateListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerRegisterPersistentVrStateListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerRegisterPersistentVrStateListener, TransactionIVrManagerRegisterPersistentVrStateListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerRegisterPersistentVrStateListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerRegisterPersistentVrStateListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVrManager+"."+MethodIVrManagerRegisterPersistentVrStateListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -236,13 +278,17 @@ func (p *VrManagerProxy) RegisterPersistentVrStateListener(
 func (p *VrManagerProxy) UnregisterPersistentVrStateListener(
 	ctx context.Context,
 	cb IPersistentVrStateCallbacks,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerUnregisterPersistentVrStateListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVrManager, MethodIVrManagerUnregisterPersistentVrStateListener)
 	_compiledDescs := []string{
@@ -264,16 +310,26 @@ func (p *VrManagerProxy) UnregisterPersistentVrStateListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerUnregisterPersistentVrStateListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerUnregisterPersistentVrStateListener, TransactionIVrManagerUnregisterPersistentVrStateListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerUnregisterPersistentVrStateListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerUnregisterPersistentVrStateListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVrManager+"."+MethodIVrManagerUnregisterPersistentVrStateListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -289,22 +345,35 @@ func (p *VrManagerProxy) UnregisterPersistentVrStateListener(
 
 func (p *VrManagerProxy) GetVrModeState(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerGetVrModeState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerGetVrModeState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerGetVrModeState, TransactionIVrManagerGetVrModeState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerGetVrModeState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerGetVrModeState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVrManager+"."+MethodIVrManagerGetVrModeState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -320,22 +389,35 @@ func (p *VrManagerProxy) GetVrModeState(
 
 func (p *VrManagerProxy) GetPersistentVrModeEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerGetPersistentVrModeEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerGetPersistentVrModeEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerGetPersistentVrModeEnabled, TransactionIVrManagerGetPersistentVrModeEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerGetPersistentVrModeEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerGetPersistentVrModeEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVrManager+"."+MethodIVrManagerGetPersistentVrModeEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -352,9 +434,13 @@ func (p *VrManagerProxy) GetPersistentVrModeEnabled(
 func (p *VrManagerProxy) SetPersistentVrModeEnabled(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetPersistentVrModeEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVrManager, MethodIVrManagerSetPersistentVrModeEnabled)
 	_compiledDescs := []string{
@@ -372,16 +458,26 @@ func (p *VrManagerProxy) SetPersistentVrModeEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerSetPersistentVrModeEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerSetPersistentVrModeEnabled, TransactionIVrManagerSetPersistentVrModeEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerSetPersistentVrModeEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetPersistentVrModeEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVrManager+"."+MethodIVrManagerSetPersistentVrModeEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -393,9 +489,13 @@ func (p *VrManagerProxy) SetPersistentVrModeEnabled(
 func (p *VrManagerProxy) SetVr2dDisplayProperties(
 	ctx context.Context,
 	vr2dDisplayProperties app.Vr2dDisplayProperties,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetVr2dDisplayProperties, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVrManager, MethodIVrManagerSetVr2dDisplayProperties)
 	_compiledDescs := []string{
@@ -419,16 +519,26 @@ func (p *VrManagerProxy) SetVr2dDisplayProperties(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerSetVr2dDisplayProperties)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerSetVr2dDisplayProperties, TransactionIVrManagerSetVr2dDisplayProperties)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerSetVr2dDisplayProperties, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetVr2dDisplayProperties, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVrManager+"."+MethodIVrManagerSetVr2dDisplayProperties)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -439,22 +549,35 @@ func (p *VrManagerProxy) SetVr2dDisplayProperties(
 
 func (p *VrManagerProxy) GetVr2dDisplayId(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerGetVr2dDisplayId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerGetVr2dDisplayId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerGetVr2dDisplayId, TransactionIVrManagerGetVr2dDisplayId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerGetVr2dDisplayId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerGetVr2dDisplayId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVrManager+"."+MethodIVrManagerGetVr2dDisplayId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -471,9 +594,13 @@ func (p *VrManagerProxy) GetVr2dDisplayId(
 func (p *VrManagerProxy) SetAndBindCompositor(
 	ctx context.Context,
 	componentName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetAndBindCompositor, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVrManager, MethodIVrManagerSetAndBindCompositor)
 	_compiledDescs := []string{
@@ -491,16 +618,26 @@ func (p *VrManagerProxy) SetAndBindCompositor(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerSetAndBindCompositor)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerSetAndBindCompositor, TransactionIVrManagerSetAndBindCompositor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerSetAndBindCompositor, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetAndBindCompositor, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVrManager+"."+MethodIVrManagerSetAndBindCompositor)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -512,9 +649,13 @@ func (p *VrManagerProxy) SetAndBindCompositor(
 func (p *VrManagerProxy) SetStandbyEnabled(
 	ctx context.Context,
 	standby bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetStandbyEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVrManager, MethodIVrManagerSetStandbyEnabled)
 	_compiledDescs := []string{
@@ -532,16 +673,26 @@ func (p *VrManagerProxy) SetStandbyEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerSetStandbyEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerSetStandbyEnabled, TransactionIVrManagerSetStandbyEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerSetStandbyEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetStandbyEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVrManager+"."+MethodIVrManagerSetStandbyEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

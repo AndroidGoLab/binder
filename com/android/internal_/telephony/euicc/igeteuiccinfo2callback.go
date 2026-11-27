@@ -44,9 +44,13 @@ func (p *GetEuiccInfo2CallbackProxy) OnComplete(
 	ctx context.Context,
 	resultCode int32,
 	info []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetEuiccInfo2Callback+"."+MethodIGetEuiccInfo2CallbackOnComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGetEuiccInfo2Callback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetEuiccInfo2Callback, MethodIGetEuiccInfo2CallbackOnComplete)
 	_compiledDescs := []string{
@@ -55,7 +59,11 @@ func (p *GetEuiccInfo2CallbackProxy) OnComplete(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(resultCode)
-		_data.WriteByteArray(info)
+		if info == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(info)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -63,17 +71,29 @@ func (p *GetEuiccInfo2CallbackProxy) OnComplete(
 			case 0:
 				_data.WriteInt32(resultCode)
 			case 1:
-				_data.WriteByteArray(info)
+				if info == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(info)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetEuiccInfo2Callback, MethodIGetEuiccInfo2CallbackOnComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetEuiccInfo2Callback, MethodIGetEuiccInfo2CallbackOnComplete, TransactionIGetEuiccInfo2CallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetEuiccInfo2Callback, MethodIGetEuiccInfo2CallbackOnComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetEuiccInfo2Callback+"."+MethodIGetEuiccInfo2CallbackOnComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

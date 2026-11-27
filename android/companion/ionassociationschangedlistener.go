@@ -43,18 +43,20 @@ var _ IOnAssociationsChangedListener = (*OnAssociationsChangedListenerProxy)(nil
 func (p *OnAssociationsChangedListenerProxy) OnAssociationsChanged(
 	ctx context.Context,
 	associations []AssociationInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAssociationsChangedListener+"."+MethodIOnAssociationsChangedListenerOnAssociationsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOnAssociationsChangedListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAssociationsChangedListener, MethodIOnAssociationsChangedListenerOnAssociationsChanged)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if associations == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(associations)))
 			for _, _item := range associations {
 				_data.WriteInt32(1)
@@ -68,9 +70,7 @@ func (p *OnAssociationsChangedListenerProxy) OnAssociationsChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if associations == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(associations)))
 					for _, _item := range associations {
 						_data.WriteInt32(1)
@@ -83,16 +83,26 @@ func (p *OnAssociationsChangedListenerProxy) OnAssociationsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAssociationsChangedListener, MethodIOnAssociationsChangedListenerOnAssociationsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAssociationsChangedListener, MethodIOnAssociationsChangedListenerOnAssociationsChanged, TransactionIOnAssociationsChangedListenerOnAssociationsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAssociationsChangedListener, MethodIOnAssociationsChangedListenerOnAssociationsChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAssociationsChangedListener+"."+MethodIOnAssociationsChangedListenerOnAssociationsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOnAssociationsChangedListener+"."+MethodIOnAssociationsChangedListenerOnAssociationsChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

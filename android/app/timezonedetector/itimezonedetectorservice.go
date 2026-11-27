@@ -67,22 +67,35 @@ var _ ITimeZoneDetectorService = (*TimeZoneDetectorServiceProxy)(nil)
 
 func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 	ctx context.Context,
-) (time.TimeZoneCapabilitiesAndConfig, error) {
-	var _result time.TimeZoneCapabilitiesAndConfig
+) (_result time.TimeZoneCapabilitiesAndConfig, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, TransactionITimeZoneDetectorServiceGetCapabilitiesAndConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -104,13 +117,17 @@ func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 func (p *TimeZoneDetectorServiceProxy) AddListener(
 	ctx context.Context,
 	listener time.ITimeZoneDetectorListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceAddListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceAddListener)
 	_compiledDescs := []string{
@@ -132,16 +149,26 @@ func (p *TimeZoneDetectorServiceProxy) AddListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceAddListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceAddListener, TransactionITimeZoneDetectorServiceAddListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceAddListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceAddListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceAddListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -158,13 +185,17 @@ func (p *TimeZoneDetectorServiceProxy) AddListener(
 func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 	ctx context.Context,
 	listener time.ITimeZoneDetectorListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceRemoveListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceRemoveListener)
 	_compiledDescs := []string{
@@ -186,16 +217,26 @@ func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceRemoveListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceRemoveListener, TransactionITimeZoneDetectorServiceRemoveListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceRemoveListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceRemoveListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceRemoveListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -212,10 +253,13 @@ func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 	ctx context.Context,
 	configuration time.TimeZoneConfiguration,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceUpdateConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceUpdateConfiguration)
 	_compiledDescs := []string{
@@ -239,16 +283,26 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceUpdateConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceUpdateConfiguration, TransactionITimeZoneDetectorServiceUpdateConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceUpdateConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceUpdateConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceUpdateConfiguration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -264,22 +318,35 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 
 func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 	ctx context.Context,
-) (time.TimeZoneState, error) {
-	var _result time.TimeZoneState
+) (_result time.TimeZoneState, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetTimeZoneState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetTimeZoneState, TransactionITimeZoneDetectorServiceGetTimeZoneState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetTimeZoneState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -301,10 +368,13 @@ func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 	ctx context.Context,
 	timeZoneId string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceConfirmTimeZone, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceConfirmTimeZone)
 	_compiledDescs := []string{
@@ -322,16 +392,26 @@ func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceConfirmTimeZone)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceConfirmTimeZone, TransactionITimeZoneDetectorServiceConfirmTimeZone)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceConfirmTimeZone, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceConfirmTimeZone, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceConfirmTimeZone)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -348,10 +428,13 @@ func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 	ctx context.Context,
 	timeZoneSuggestion ManualTimeZoneSuggestion,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSetManualTimeZone, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSetManualTimeZone)
 	_compiledDescs := []string{
@@ -375,16 +458,26 @@ func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSetManualTimeZone)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSetManualTimeZone, TransactionITimeZoneDetectorServiceSetManualTimeZone)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSetManualTimeZone, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSetManualTimeZone, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSetManualTimeZone)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -401,10 +494,13 @@ func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 	ctx context.Context,
 	timeZoneSuggestion ManualTimeZoneSuggestion,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestManualTimeZone, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestManualTimeZone)
 	_compiledDescs := []string{
@@ -428,16 +524,26 @@ func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestManualTimeZone)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestManualTimeZone, TransactionITimeZoneDetectorServiceSuggestManualTimeZone)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestManualTimeZone, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestManualTimeZone, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestManualTimeZone)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -454,9 +560,13 @@ func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 func (p *TimeZoneDetectorServiceProxy) SuggestTelephonyTimeZone(
 	ctx context.Context,
 	timeZoneSuggestion TelephonyTimeZoneSuggestion,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone)
 	_compiledDescs := []string{
@@ -480,16 +590,26 @@ func (p *TimeZoneDetectorServiceProxy) SuggestTelephonyTimeZone(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone, TransactionITimeZoneDetectorServiceSuggestTelephonyTimeZone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

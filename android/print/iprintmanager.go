@@ -120,11 +120,14 @@ var _ IPrintManager = (*PrintManagerProxy)(nil)
 func (p *PrintManagerProxy) GetPrintJobInfos(
 	ctx context.Context,
 	appId int32,
-) ([]PrintJobInfo, error) {
-	var _result []PrintJobInfo
+) (_result []PrintJobInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfos)
 	_compiledDescs := []string{
@@ -146,16 +149,26 @@ func (p *PrintManagerProxy) GetPrintJobInfos(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfos)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfos, TransactionIPrintManagerGetPrintJobInfos)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfos, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -191,11 +204,14 @@ func (p *PrintManagerProxy) GetPrintJobInfo(
 	ctx context.Context,
 	printJobId PrintJobId,
 	appId int32,
-) (PrintJobInfo, error) {
-	var _result PrintJobInfo
+) (_result PrintJobInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfo)
 	_compiledDescs := []string{
@@ -227,16 +243,26 @@ func (p *PrintManagerProxy) GetPrintJobInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfo, TransactionIPrintManagerGetPrintJobInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -262,15 +288,18 @@ func (p *PrintManagerProxy) Print(
 	attributes PrintAttributes,
 	packageName string,
 	appId int32,
-) (os.Bundle, error) {
-	var _result os.Bundle
+) (_result os.Bundle, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerPrint, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerPrint)
 	_compiledDescs := []string{
@@ -318,16 +347,26 @@ func (p *PrintManagerProxy) Print(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerPrint)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerPrint, TransactionIPrintManagerPrint)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerPrint, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerPrint, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerPrint)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -355,10 +394,14 @@ func (p *PrintManagerProxy) CancelPrintJob(
 	ctx context.Context,
 	printJobId PrintJobId,
 	appId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerCancelPrintJob, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerCancelPrintJob)
 	_compiledDescs := []string{
@@ -390,16 +433,26 @@ func (p *PrintManagerProxy) CancelPrintJob(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerCancelPrintJob)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerCancelPrintJob, TransactionIPrintManagerCancelPrintJob)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerCancelPrintJob, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerCancelPrintJob, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerCancelPrintJob)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -412,10 +465,14 @@ func (p *PrintManagerProxy) RestartPrintJob(
 	ctx context.Context,
 	printJobId PrintJobId,
 	appId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRestartPrintJob, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerRestartPrintJob)
 	_compiledDescs := []string{
@@ -447,16 +504,26 @@ func (p *PrintManagerProxy) RestartPrintJob(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerRestartPrintJob)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerRestartPrintJob, TransactionIPrintManagerRestartPrintJob)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerRestartPrintJob, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRestartPrintJob, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerRestartPrintJob)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -469,14 +536,18 @@ func (p *PrintManagerProxy) AddPrintJobStateChangeListener(
 	ctx context.Context,
 	listener IPrintJobStateChangeListener,
 	appId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintJobStateChangeListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerAddPrintJobStateChangeListener)
 	_compiledDescs := []string{
@@ -506,16 +577,26 @@ func (p *PrintManagerProxy) AddPrintJobStateChangeListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerAddPrintJobStateChangeListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerAddPrintJobStateChangeListener, TransactionIPrintManagerAddPrintJobStateChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerAddPrintJobStateChangeListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintJobStateChangeListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintJobStateChangeListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -532,14 +613,18 @@ func (p *PrintManagerProxy) AddPrintJobStateChangeListener(
 func (p *PrintManagerProxy) RemovePrintJobStateChangeListener(
 	ctx context.Context,
 	listener IPrintJobStateChangeListener,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintJobStateChangeListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerRemovePrintJobStateChangeListener)
 	_compiledDescs := []string{
@@ -565,16 +650,26 @@ func (p *PrintManagerProxy) RemovePrintJobStateChangeListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerRemovePrintJobStateChangeListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerRemovePrintJobStateChangeListener, TransactionIPrintManagerRemovePrintJobStateChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerRemovePrintJobStateChangeListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintJobStateChangeListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintJobStateChangeListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -591,14 +686,18 @@ func (p *PrintManagerProxy) RemovePrintJobStateChangeListener(
 func (p *PrintManagerProxy) AddPrintServicesChangeListener(
 	ctx context.Context,
 	listener IPrintServicesChangeListener,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServicesChangeListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerAddPrintServicesChangeListener)
 	_compiledDescs := []string{
@@ -624,16 +723,26 @@ func (p *PrintManagerProxy) AddPrintServicesChangeListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerAddPrintServicesChangeListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerAddPrintServicesChangeListener, TransactionIPrintManagerAddPrintServicesChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerAddPrintServicesChangeListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServicesChangeListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServicesChangeListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -650,14 +759,18 @@ func (p *PrintManagerProxy) AddPrintServicesChangeListener(
 func (p *PrintManagerProxy) RemovePrintServicesChangeListener(
 	ctx context.Context,
 	listener IPrintServicesChangeListener,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServicesChangeListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerRemovePrintServicesChangeListener)
 	_compiledDescs := []string{
@@ -683,16 +796,26 @@ func (p *PrintManagerProxy) RemovePrintServicesChangeListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerRemovePrintServicesChangeListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerRemovePrintServicesChangeListener, TransactionIPrintManagerRemovePrintServicesChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerRemovePrintServicesChangeListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServicesChangeListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServicesChangeListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -709,15 +832,18 @@ func (p *PrintManagerProxy) RemovePrintServicesChangeListener(
 func (p *PrintManagerProxy) GetPrintServices(
 	ctx context.Context,
 	selectionFlags int32,
-) ([]printservice.PrintServiceInfo, error) {
-	var _result []printservice.PrintServiceInfo
+) (_result []printservice.PrintServiceInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintServices)
 	_compiledDescs := []string{
@@ -739,16 +865,26 @@ func (p *PrintManagerProxy) GetPrintServices(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintServices)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerGetPrintServices, TransactionIPrintManagerGetPrintServices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerGetPrintServices, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -789,10 +925,14 @@ func (p *PrintManagerProxy) SetPrintServiceEnabled(
 	ctx context.Context,
 	service content.ComponentName,
 	isEnabled bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerSetPrintServiceEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerSetPrintServiceEnabled)
 	_compiledDescs := []string{
@@ -824,16 +964,26 @@ func (p *PrintManagerProxy) SetPrintServiceEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerSetPrintServiceEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerSetPrintServiceEnabled, TransactionIPrintManagerSetPrintServiceEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerSetPrintServiceEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerSetPrintServiceEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerSetPrintServiceEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -845,11 +995,14 @@ func (p *PrintManagerProxy) SetPrintServiceEnabled(
 func (p *PrintManagerProxy) IsPrintServiceEnabled(
 	ctx context.Context,
 	service content.ComponentName,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerIsPrintServiceEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerIsPrintServiceEnabled)
 	_compiledDescs := []string{
@@ -877,16 +1030,26 @@ func (p *PrintManagerProxy) IsPrintServiceEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerIsPrintServiceEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerIsPrintServiceEnabled, TransactionIPrintManagerIsPrintServiceEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerIsPrintServiceEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerIsPrintServiceEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerIsPrintServiceEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -903,14 +1066,18 @@ func (p *PrintManagerProxy) IsPrintServiceEnabled(
 func (p *PrintManagerProxy) AddPrintServiceRecommendationsChangeListener(
 	ctx context.Context,
 	listener recommendation.IRecommendationsChangeListener,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServiceRecommendationsChangeListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerAddPrintServiceRecommendationsChangeListener)
 	_compiledDescs := []string{
@@ -936,16 +1103,26 @@ func (p *PrintManagerProxy) AddPrintServiceRecommendationsChangeListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerAddPrintServiceRecommendationsChangeListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerAddPrintServiceRecommendationsChangeListener, TransactionIPrintManagerAddPrintServiceRecommendationsChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerAddPrintServiceRecommendationsChangeListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServiceRecommendationsChangeListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServiceRecommendationsChangeListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -962,14 +1139,18 @@ func (p *PrintManagerProxy) AddPrintServiceRecommendationsChangeListener(
 func (p *PrintManagerProxy) RemovePrintServiceRecommendationsChangeListener(
 	ctx context.Context,
 	listener recommendation.IRecommendationsChangeListener,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener)
 	_compiledDescs := []string{
@@ -995,16 +1176,26 @@ func (p *PrintManagerProxy) RemovePrintServiceRecommendationsChangeListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener, TransactionIPrintManagerRemovePrintServiceRecommendationsChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1020,11 +1211,14 @@ func (p *PrintManagerProxy) RemovePrintServiceRecommendationsChangeListener(
 
 func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 	ctx context.Context,
-) ([]recommendation.RecommendationInfo, error) {
-	var _result []recommendation.RecommendationInfo
+) (_result []recommendation.RecommendationInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintServiceRecommendations)
 	_compiledDescs := []string{
@@ -1042,16 +1236,26 @@ func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintServiceRecommendations)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerGetPrintServiceRecommendations, TransactionIPrintManagerGetPrintServiceRecommendations)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerGetPrintServiceRecommendations, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1086,14 +1290,18 @@ func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 func (p *PrintManagerProxy) CreatePrinterDiscoverySession(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerCreatePrinterDiscoverySession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerCreatePrinterDiscoverySession)
 	_compiledDescs := []string{
@@ -1119,16 +1327,26 @@ func (p *PrintManagerProxy) CreatePrinterDiscoverySession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerCreatePrinterDiscoverySession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerCreatePrinterDiscoverySession, TransactionIPrintManagerCreatePrinterDiscoverySession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerCreatePrinterDiscoverySession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerCreatePrinterDiscoverySession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerCreatePrinterDiscoverySession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1146,14 +1364,18 @@ func (p *PrintManagerProxy) StartPrinterDiscovery(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
 	priorityList []PrinterId,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStartPrinterDiscovery, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerStartPrinterDiscovery)
 	_compiledDescs := []string{
@@ -1165,9 +1387,7 @@ func (p *PrintManagerProxy) StartPrinterDiscovery(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if priorityList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(priorityList)))
 			for _, _item := range priorityList {
 				_data.WriteInt32(1)
@@ -1186,9 +1406,7 @@ func (p *PrintManagerProxy) StartPrinterDiscovery(
 					return _err
 				}
 			case 1:
-				if priorityList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(priorityList)))
 					for _, _item := range priorityList {
 						_data.WriteInt32(1)
@@ -1203,16 +1421,26 @@ func (p *PrintManagerProxy) StartPrinterDiscovery(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerStartPrinterDiscovery)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerStartPrinterDiscovery, TransactionIPrintManagerStartPrinterDiscovery)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerStartPrinterDiscovery, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStartPrinterDiscovery, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerStartPrinterDiscovery)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1229,14 +1457,18 @@ func (p *PrintManagerProxy) StartPrinterDiscovery(
 func (p *PrintManagerProxy) StopPrinterDiscovery(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStopPrinterDiscovery, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerStopPrinterDiscovery)
 	_compiledDescs := []string{
@@ -1262,16 +1494,26 @@ func (p *PrintManagerProxy) StopPrinterDiscovery(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerStopPrinterDiscovery)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerStopPrinterDiscovery, TransactionIPrintManagerStopPrinterDiscovery)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerStopPrinterDiscovery, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStopPrinterDiscovery, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerStopPrinterDiscovery)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1288,10 +1530,14 @@ func (p *PrintManagerProxy) StopPrinterDiscovery(
 func (p *PrintManagerProxy) ValidatePrinters(
 	ctx context.Context,
 	printerIds []PrinterId,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerValidatePrinters, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerValidatePrinters)
 	_compiledDescs := []string{
@@ -1299,9 +1545,7 @@ func (p *PrintManagerProxy) ValidatePrinters(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if printerIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(printerIds)))
 			for _, _item := range printerIds {
 				_data.WriteInt32(1)
@@ -1316,9 +1560,7 @@ func (p *PrintManagerProxy) ValidatePrinters(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if printerIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(printerIds)))
 					for _, _item := range printerIds {
 						_data.WriteInt32(1)
@@ -1333,16 +1575,26 @@ func (p *PrintManagerProxy) ValidatePrinters(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerValidatePrinters)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerValidatePrinters, TransactionIPrintManagerValidatePrinters)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerValidatePrinters, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerValidatePrinters, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerValidatePrinters)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1354,10 +1606,14 @@ func (p *PrintManagerProxy) ValidatePrinters(
 func (p *PrintManagerProxy) StartPrinterStateTracking(
 	ctx context.Context,
 	printerId PrinterId,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStartPrinterStateTracking, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerStartPrinterStateTracking)
 	_compiledDescs := []string{
@@ -1385,16 +1641,26 @@ func (p *PrintManagerProxy) StartPrinterStateTracking(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerStartPrinterStateTracking)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerStartPrinterStateTracking, TransactionIPrintManagerStartPrinterStateTracking)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerStartPrinterStateTracking, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStartPrinterStateTracking, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerStartPrinterStateTracking)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1406,11 +1672,14 @@ func (p *PrintManagerProxy) StartPrinterStateTracking(
 func (p *PrintManagerProxy) GetCustomPrinterIcon(
 	ctx context.Context,
 	printerId PrinterId,
-) (drawable.Icon, error) {
-	var _result drawable.Icon
+) (_result drawable.Icon, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerGetCustomPrinterIcon)
 	_compiledDescs := []string{
@@ -1438,16 +1707,26 @@ func (p *PrintManagerProxy) GetCustomPrinterIcon(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerGetCustomPrinterIcon)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerGetCustomPrinterIcon, TransactionIPrintManagerGetCustomPrinterIcon)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerGetCustomPrinterIcon, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1469,10 +1748,14 @@ func (p *PrintManagerProxy) GetCustomPrinterIcon(
 func (p *PrintManagerProxy) StopPrinterStateTracking(
 	ctx context.Context,
 	printerId PrinterId,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStopPrinterStateTracking, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerStopPrinterStateTracking)
 	_compiledDescs := []string{
@@ -1500,16 +1783,26 @@ func (p *PrintManagerProxy) StopPrinterStateTracking(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerStopPrinterStateTracking)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerStopPrinterStateTracking, TransactionIPrintManagerStopPrinterStateTracking)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerStopPrinterStateTracking, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStopPrinterStateTracking, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerStopPrinterStateTracking)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1521,14 +1814,18 @@ func (p *PrintManagerProxy) StopPrinterStateTracking(
 func (p *PrintManagerProxy) DestroyPrinterDiscoverySession(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerDestroyPrinterDiscoverySession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerDestroyPrinterDiscoverySession)
 	_compiledDescs := []string{
@@ -1554,16 +1851,26 @@ func (p *PrintManagerProxy) DestroyPrinterDiscoverySession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerDestroyPrinterDiscoverySession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerDestroyPrinterDiscoverySession, TransactionIPrintManagerDestroyPrinterDiscoverySession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerDestroyPrinterDiscoverySession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerDestroyPrinterDiscoverySession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerDestroyPrinterDiscoverySession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1579,11 +1886,14 @@ func (p *PrintManagerProxy) DestroyPrinterDiscoverySession(
 
 func (p *PrintManagerProxy) GetBindInstantServiceAllowed(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetBindInstantServiceAllowed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerGetBindInstantServiceAllowed)
 	_compiledDescs := []string{
@@ -1601,16 +1911,26 @@ func (p *PrintManagerProxy) GetBindInstantServiceAllowed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerGetBindInstantServiceAllowed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerGetBindInstantServiceAllowed, TransactionIPrintManagerGetBindInstantServiceAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerGetBindInstantServiceAllowed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetBindInstantServiceAllowed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerGetBindInstantServiceAllowed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1627,10 +1947,14 @@ func (p *PrintManagerProxy) GetBindInstantServiceAllowed(
 func (p *PrintManagerProxy) SetBindInstantServiceAllowed(
 	ctx context.Context,
 	allowed bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerSetBindInstantServiceAllowed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerSetBindInstantServiceAllowed)
 	_compiledDescs := []string{
@@ -1652,16 +1976,26 @@ func (p *PrintManagerProxy) SetBindInstantServiceAllowed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerSetBindInstantServiceAllowed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintManager, MethodIPrintManagerSetBindInstantServiceAllowed, TransactionIPrintManagerSetBindInstantServiceAllowed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerSetBindInstantServiceAllowed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerSetBindInstantServiceAllowed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPrintManager+"."+MethodIPrintManagerSetBindInstantServiceAllowed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

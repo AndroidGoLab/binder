@@ -47,9 +47,13 @@ func (p *CameraInjectionSessionProxy) ConfigureInjectionStreams(
 	ctx context.Context,
 	requestedConfiguration StreamConfiguration,
 	characteristics CameraMetadata,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionConfigureInjectionStreams, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraInjectionSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraInjectionSession, MethodICameraInjectionSessionConfigureInjectionStreams)
 	_compiledDescs := []string{
@@ -83,16 +87,26 @@ func (p *CameraInjectionSessionProxy) ConfigureInjectionStreams(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraInjectionSession, MethodICameraInjectionSessionConfigureInjectionStreams)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraInjectionSession, MethodICameraInjectionSessionConfigureInjectionStreams, TransactionICameraInjectionSessionConfigureInjectionStreams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraInjectionSession, MethodICameraInjectionSessionConfigureInjectionStreams, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionConfigureInjectionStreams, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionConfigureInjectionStreams)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -103,26 +117,39 @@ func (p *CameraInjectionSessionProxy) ConfigureInjectionStreams(
 
 func (p *CameraInjectionSessionProxy) GetCameraDeviceSession(
 	ctx context.Context,
-) (ICameraDeviceSession, error) {
-	var _result ICameraDeviceSession
+) (_result ICameraDeviceSession, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionGetCameraDeviceSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICameraInjectionSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraInjectionSession, MethodICameraInjectionSessionGetCameraDeviceSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraInjectionSession, MethodICameraInjectionSessionGetCameraDeviceSession, TransactionICameraInjectionSessionGetCameraDeviceSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraInjectionSession, MethodICameraInjectionSessionGetCameraDeviceSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionGetCameraDeviceSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionGetCameraDeviceSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

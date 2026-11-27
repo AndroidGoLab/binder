@@ -43,9 +43,13 @@ var _ ICommunicationDeviceDispatcher = (*CommunicationDeviceDispatcherProxy)(nil
 func (p *CommunicationDeviceDispatcherProxy) DispatchCommunicationDeviceChanged(
 	ctx context.Context,
 	portId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICommunicationDeviceDispatcher+"."+MethodICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICommunicationDeviceDispatcher)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICommunicationDeviceDispatcher, MethodICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *CommunicationDeviceDispatcherProxy) DispatchCommunicationDeviceChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICommunicationDeviceDispatcher, MethodICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICommunicationDeviceDispatcher, MethodICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged, TransactionICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICommunicationDeviceDispatcher, MethodICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICommunicationDeviceDispatcher+"."+MethodICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

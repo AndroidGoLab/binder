@@ -45,9 +45,13 @@ func (p *LocalWallpaperColorConsumerProxy) OnColorsChanged(
 	ctx context.Context,
 	area graphics.RectF,
 	colors WallpaperColors,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocalWallpaperColorConsumer+"."+MethodILocalWallpaperColorConsumerOnColorsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocalWallpaperColorConsumer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocalWallpaperColorConsumer, MethodILocalWallpaperColorConsumerOnColorsChanged)
 	_compiledDescs := []string{
@@ -81,12 +85,20 @@ func (p *LocalWallpaperColorConsumerProxy) OnColorsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocalWallpaperColorConsumer, MethodILocalWallpaperColorConsumerOnColorsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocalWallpaperColorConsumer, MethodILocalWallpaperColorConsumerOnColorsChanged, TransactionILocalWallpaperColorConsumerOnColorsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocalWallpaperColorConsumer, MethodILocalWallpaperColorConsumerOnColorsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocalWallpaperColorConsumer+"."+MethodILocalWallpaperColorConsumerOnColorsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

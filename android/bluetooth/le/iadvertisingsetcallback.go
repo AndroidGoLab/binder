@@ -73,13 +73,17 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStarted(
 	advertiserId int32,
 	tx_power int32,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingSetStarted, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStarted)
 	_compiledDescs := []string{
@@ -113,12 +117,20 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStarted, TransactionIAdvertisingSetCallbackOnAdvertisingSetStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingSetStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -127,9 +139,13 @@ func (p *AdvertisingSetCallbackProxy) OnOwnAddressRead(
 	advertiserId int32,
 	addressType int32,
 	address string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnOwnAddressRead, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnOwnAddressRead)
 	_compiledDescs := []string{
@@ -155,21 +171,33 @@ func (p *AdvertisingSetCallbackProxy) OnOwnAddressRead(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnOwnAddressRead)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnOwnAddressRead, TransactionIAdvertisingSetCallbackOnOwnAddressRead)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnOwnAddressRead, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnOwnAddressRead, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStopped(
 	ctx context.Context,
 	advertiserId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingSetStopped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStopped)
 	_compiledDescs := []string{
@@ -187,12 +215,20 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStopped(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStopped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStopped, TransactionIAdvertisingSetCallbackOnAdvertisingSetStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStopped, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingSetStopped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -201,9 +237,13 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingEnabled(
 	advertiserId int32,
 	enable bool,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingEnabled)
 	_compiledDescs := []string{
@@ -229,12 +269,20 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingEnabled, TransactionIAdvertisingSetCallbackOnAdvertisingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingEnabled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -242,9 +290,13 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingDataSet(
 	ctx context.Context,
 	advertiserId int32,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingDataSet, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingDataSet)
 	_compiledDescs := []string{
@@ -266,12 +318,20 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingDataSet(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingDataSet)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingDataSet, TransactionIAdvertisingSetCallbackOnAdvertisingDataSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingDataSet, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingDataSet, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -279,9 +339,13 @@ func (p *AdvertisingSetCallbackProxy) OnScanResponseDataSet(
 	ctx context.Context,
 	advertiserId int32,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnScanResponseDataSet, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnScanResponseDataSet)
 	_compiledDescs := []string{
@@ -303,12 +367,20 @@ func (p *AdvertisingSetCallbackProxy) OnScanResponseDataSet(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnScanResponseDataSet)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnScanResponseDataSet, TransactionIAdvertisingSetCallbackOnScanResponseDataSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnScanResponseDataSet, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnScanResponseDataSet, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -317,9 +389,13 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingParametersUpdated(
 	advertiserId int32,
 	tx_power int32,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated)
 	_compiledDescs := []string{
@@ -345,12 +421,20 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingParametersUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated, TransactionIAdvertisingSetCallbackOnAdvertisingParametersUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -358,9 +442,13 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingParametersUpdated(
 	ctx context.Context,
 	advertiserId int32,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated)
 	_compiledDescs := []string{
@@ -382,12 +470,20 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingParametersUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated, TransactionIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -395,9 +491,13 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingDataSet(
 	ctx context.Context,
 	advertiserId int32,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet)
 	_compiledDescs := []string{
@@ -419,12 +519,20 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingDataSet(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet, TransactionIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -433,9 +541,13 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingEnabled(
 	advertiserId int32,
 	enable bool,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled)
 	_compiledDescs := []string{
@@ -461,12 +573,20 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled, TransactionIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

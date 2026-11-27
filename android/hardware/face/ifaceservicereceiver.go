@@ -77,9 +77,13 @@ func (p *FaceServiceReceiverProxy) OnEnrollResult(
 	ctx context.Context,
 	face Face,
 	remaining int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollResult)
 	_compiledDescs := []string{
@@ -107,12 +111,20 @@ func (p *FaceServiceReceiverProxy) OnEnrollResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollResult, TransactionIFaceServiceReceiverOnEnrollResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -120,9 +132,13 @@ func (p *FaceServiceReceiverProxy) OnAcquired(
 	ctx context.Context,
 	acquiredInfo int32,
 	vendorCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAcquired, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAcquired)
 	_compiledDescs := []string{
@@ -144,12 +160,20 @@ func (p *FaceServiceReceiverProxy) OnAcquired(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAcquired)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAcquired, TransactionIFaceServiceReceiverOnAcquired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAcquired, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAcquired, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -157,10 +181,14 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 	ctx context.Context,
 	face Face,
 	isStrongBiometric bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationSucceeded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationSucceeded)
 	_compiledDescs := []string{
@@ -192,12 +220,20 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationSucceeded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationSucceeded, TransactionIFaceServiceReceiverOnAuthenticationSucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationSucceeded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationSucceeded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -205,10 +241,14 @@ func (p *FaceServiceReceiverProxy) OnFaceDetected(
 	ctx context.Context,
 	sensorId int32,
 	isStrongBiometric bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFaceDetected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFaceDetected)
 	_compiledDescs := []string{
@@ -234,28 +274,48 @@ func (p *FaceServiceReceiverProxy) OnFaceDetected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFaceDetected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFaceDetected, TransactionIFaceServiceReceiverOnFaceDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFaceDetected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFaceDetected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *FaceServiceReceiverProxy) OnAuthenticationFailed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFailed, TransactionIFaceServiceReceiverOnAuthenticationFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -263,9 +323,13 @@ func (p *FaceServiceReceiverProxy) OnError(
 	ctx context.Context,
 	error_ int32,
 	vendorCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnError)
 	_compiledDescs := []string{
@@ -287,12 +351,20 @@ func (p *FaceServiceReceiverProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnError, TransactionIFaceServiceReceiverOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -300,9 +372,13 @@ func (p *FaceServiceReceiverProxy) OnRemoved(
 	ctx context.Context,
 	face Face,
 	remaining int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnRemoved)
 	_compiledDescs := []string{
@@ -330,12 +406,20 @@ func (p *FaceServiceReceiverProxy) OnRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnRemoved, TransactionIFaceServiceReceiverOnRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -343,9 +427,13 @@ func (p *FaceServiceReceiverProxy) OnFeatureSet(
 	ctx context.Context,
 	success bool,
 	feature int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureSet, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureSet)
 	_compiledDescs := []string{
@@ -367,12 +455,20 @@ func (p *FaceServiceReceiverProxy) OnFeatureSet(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureSet)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureSet, TransactionIFaceServiceReceiverOnFeatureSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureSet, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureSet, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -381,9 +477,13 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 	success bool,
 	features []int32,
 	featureState []bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureGet, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureGet)
 	_compiledDescs := []string{
@@ -393,17 +493,13 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(success)
-		if features == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(features)))
 			for _, _item := range features {
 				_data.WriteInt32(_item)
 			}
 		}
-		if featureState == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(featureState)))
 			for _, _item := range featureState {
 				_data.WriteBool(_item)
@@ -416,18 +512,14 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 			case 0:
 				_data.WriteBool(success)
 			case 1:
-				if features == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(features)))
 					for _, _item := range features {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 2:
-				if featureState == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(featureState)))
 					for _, _item := range featureState {
 						_data.WriteBool(_item)
@@ -437,12 +529,20 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureGet)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureGet, TransactionIFaceServiceReceiverOnFeatureGet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureGet, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureGet, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -450,10 +550,14 @@ func (p *FaceServiceReceiverProxy) OnChallengeGenerated(
 	ctx context.Context,
 	sensorId int32,
 	challenge int64,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnChallengeGenerated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnChallengeGenerated)
 	_compiledDescs := []string{
@@ -479,21 +583,33 @@ func (p *FaceServiceReceiverProxy) OnChallengeGenerated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnChallengeGenerated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnChallengeGenerated, TransactionIFaceServiceReceiverOnChallengeGenerated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnChallengeGenerated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnChallengeGenerated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *FaceServiceReceiverProxy) OnAuthenticationFrame(
 	ctx context.Context,
 	frame FaceAuthenticationFrame,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFrame, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFrame)
 	_compiledDescs := []string{
@@ -517,21 +633,33 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFrame(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFrame)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFrame, TransactionIFaceServiceReceiverOnAuthenticationFrame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFrame, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFrame, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *FaceServiceReceiverProxy) OnEnrollmentFrame(
 	ctx context.Context,
 	frame FaceEnrollFrame,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollmentFrame, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollmentFrame)
 	_compiledDescs := []string{
@@ -555,12 +683,20 @@ func (p *FaceServiceReceiverProxy) OnEnrollmentFrame(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollmentFrame)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollmentFrame, TransactionIFaceServiceReceiverOnEnrollmentFrame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollmentFrame, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollmentFrame, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

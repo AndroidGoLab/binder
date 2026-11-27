@@ -48,9 +48,13 @@ func (p *SensorPrivacyListenerProxy) OnSensorPrivacyChanged(
 	toggleType int32,
 	sensor int32,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyListener+"."+MethodISensorPrivacyListenerOnSensorPrivacyChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyChanged)
 	_compiledDescs := []string{
@@ -76,12 +80,20 @@ func (p *SensorPrivacyListenerProxy) OnSensorPrivacyChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyChanged, TransactionISensorPrivacyListenerOnSensorPrivacyChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyListener+"."+MethodISensorPrivacyListenerOnSensorPrivacyChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -90,9 +102,13 @@ func (p *SensorPrivacyListenerProxy) OnSensorPrivacyStateChanged(
 	toggleType int32,
 	sensor int32,
 	state int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyListener+"."+MethodISensorPrivacyListenerOnSensorPrivacyStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyStateChanged)
 	_compiledDescs := []string{
@@ -118,12 +134,20 @@ func (p *SensorPrivacyListenerProxy) OnSensorPrivacyStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyStateChanged, TransactionISensorPrivacyListenerOnSensorPrivacyStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyListener+"."+MethodISensorPrivacyListenerOnSensorPrivacyStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

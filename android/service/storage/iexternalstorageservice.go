@@ -62,13 +62,17 @@ func (p *ExternalStorageServiceProxy) StartSession(
 	upperPath string,
 	lowerPath string,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceStartSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIExternalStorageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceStartSession)
 	_compiledDescs := []string{
@@ -112,12 +116,20 @@ func (p *ExternalStorageServiceProxy) StartSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceStartSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExternalStorageService, MethodIExternalStorageServiceStartSession, TransactionIExternalStorageServiceStartSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalStorageService, MethodIExternalStorageServiceStartSession, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceStartSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -125,13 +137,17 @@ func (p *ExternalStorageServiceProxy) EndSession(
 	ctx context.Context,
 	sessionId string,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceEndSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIExternalStorageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceEndSession)
 	_compiledDescs := []string{
@@ -159,12 +175,20 @@ func (p *ExternalStorageServiceProxy) EndSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceEndSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExternalStorageService, MethodIExternalStorageServiceEndSession, TransactionIExternalStorageServiceEndSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalStorageService, MethodIExternalStorageServiceEndSession, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceEndSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -173,13 +197,17 @@ func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 	sessionId string,
 	vol osStorage.StorageVolume,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyVolumeStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIExternalStorageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyVolumeStateChanged)
 	_compiledDescs := []string{
@@ -217,12 +245,20 @@ func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyVolumeStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyVolumeStateChanged, TransactionIExternalStorageServiceNotifyVolumeStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyVolumeStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyVolumeStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -232,13 +268,17 @@ func (p *ExternalStorageServiceProxy) FreeCache(
 	volumeUuid string,
 	bytes int64,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceFreeCache, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIExternalStorageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceFreeCache)
 	_compiledDescs := []string{
@@ -274,12 +314,20 @@ func (p *ExternalStorageServiceProxy) FreeCache(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceFreeCache)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExternalStorageService, MethodIExternalStorageServiceFreeCache, TransactionIExternalStorageServiceFreeCache)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalStorageService, MethodIExternalStorageServiceFreeCache, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceFreeCache, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -289,9 +337,13 @@ func (p *ExternalStorageServiceProxy) NotifyAnrDelayStarted(
 	uid int32,
 	tid int32,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyAnrDelayStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIExternalStorageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyAnrDelayStarted)
 	_compiledDescs := []string{
@@ -321,12 +373,20 @@ func (p *ExternalStorageServiceProxy) NotifyAnrDelayStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyAnrDelayStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyAnrDelayStarted, TransactionIExternalStorageServiceNotifyAnrDelayStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyAnrDelayStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyAnrDelayStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

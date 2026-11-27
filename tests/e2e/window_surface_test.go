@@ -260,14 +260,12 @@ func TestWindowSurface_WindowManager_GetInitialDisplaySize(t *testing.T) {
 	driver := windowSurfaceOpenBinder(t)
 	wm := getWindowManager(ctx, t, driver)
 
-	// The generated proxy passes graphics.Point by value (not pointer), so the
-	// caller's struct is not populated. The transaction still completes
-	// successfully, which validates the marshaling round-trip. The by-value
-	// signature is a codegen limitation for AIDL "out" parameters.
 	var size graphics.Point
-	err := wm.GetInitialDisplaySize(ctx, 0, size)
+	err := wm.GetInitialDisplaySize(ctx, 0, &size)
 	requireOrSkip(t, err)
-	t.Logf("GetInitialDisplaySize completed without error")
+	assert.Greater(t, size.X, int32(0), "initial display width should be > 0")
+	assert.Greater(t, size.Y, int32(0), "initial display height should be > 0")
+	t.Logf("initial display size: %dx%d", size.X, size.Y)
 }
 
 func TestWindowSurface_WindowManager_GetBaseDisplaySize(t *testing.T) {
@@ -275,11 +273,12 @@ func TestWindowSurface_WindowManager_GetBaseDisplaySize(t *testing.T) {
 	driver := windowSurfaceOpenBinder(t)
 	wm := getWindowManager(ctx, t, driver)
 
-	// Same by-value limitation as GetInitialDisplaySize.
 	var size graphics.Point
-	err := wm.GetBaseDisplaySize(ctx, 0, size)
+	err := wm.GetBaseDisplaySize(ctx, 0, &size)
 	requireOrSkip(t, err)
-	t.Logf("GetBaseDisplaySize completed without error")
+	assert.Greater(t, size.X, int32(0), "base display width should be > 0")
+	assert.Greater(t, size.Y, int32(0), "base display height should be > 0")
+	t.Logf("base display size: %dx%d", size.X, size.Y)
 }
 
 func TestWindowSurface_WindowManager_GetInitialDisplayDensity(t *testing.T) {

@@ -47,9 +47,13 @@ func (p *VoldTaskListenerProxy) OnStatus(
 	ctx context.Context,
 	status int32,
 	extras PersistableBundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldTaskListener+"."+MethodIVoldTaskListenerOnStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVoldTaskListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoldTaskListener, MethodIVoldTaskListenerOnStatus)
 	_compiledDescs := []string{
@@ -77,12 +81,20 @@ func (p *VoldTaskListenerProxy) OnStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldTaskListener, MethodIVoldTaskListenerOnStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoldTaskListener, MethodIVoldTaskListenerOnStatus, TransactionIVoldTaskListenerOnStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldTaskListener, MethodIVoldTaskListenerOnStatus, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldTaskListener+"."+MethodIVoldTaskListenerOnStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -90,9 +102,13 @@ func (p *VoldTaskListenerProxy) OnFinished(
 	ctx context.Context,
 	status int32,
 	extras PersistableBundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldTaskListener+"."+MethodIVoldTaskListenerOnFinished, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVoldTaskListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoldTaskListener, MethodIVoldTaskListenerOnFinished)
 	_compiledDescs := []string{
@@ -120,12 +136,20 @@ func (p *VoldTaskListenerProxy) OnFinished(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldTaskListener, MethodIVoldTaskListenerOnFinished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoldTaskListener, MethodIVoldTaskListenerOnFinished, TransactionIVoldTaskListenerOnFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldTaskListener, MethodIVoldTaskListenerOnFinished, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoldTaskListener+"."+MethodIVoldTaskListenerOnFinished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

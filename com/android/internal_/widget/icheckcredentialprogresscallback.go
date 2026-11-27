@@ -42,17 +42,29 @@ var _ ICheckCredentialProgressCallback = (*CheckCredentialProgressCallbackProxy)
 
 func (p *CheckCredentialProgressCallbackProxy) OnCredentialVerified(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICheckCredentialProgressCallback+"."+MethodICheckCredentialProgressCallbackOnCredentialVerified, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICheckCredentialProgressCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICheckCredentialProgressCallback, MethodICheckCredentialProgressCallbackOnCredentialVerified)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICheckCredentialProgressCallback, MethodICheckCredentialProgressCallbackOnCredentialVerified, TransactionICheckCredentialProgressCallbackOnCredentialVerified)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICheckCredentialProgressCallback, MethodICheckCredentialProgressCallbackOnCredentialVerified, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICheckCredentialProgressCallback+"."+MethodICheckCredentialProgressCallbackOnCredentialVerified, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

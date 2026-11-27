@@ -65,13 +65,17 @@ func (p *VoiceInteractorCallbackProxy) DeliverConfirmationResult(
 	request IVoiceInteractorRequest,
 	confirmed bool,
 	result os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractorCallback+"."+MethodIVoiceInteractorCallbackDeliverConfirmationResult, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverConfirmationResult)
 	_compiledDescs := []string{
@@ -107,12 +111,20 @@ func (p *VoiceInteractorCallbackProxy) DeliverConfirmationResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverConfirmationResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverConfirmationResult, TransactionIVoiceInteractorCallbackDeliverConfirmationResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverConfirmationResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractorCallback+"."+MethodIVoiceInteractorCallbackDeliverConfirmationResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -122,13 +134,17 @@ func (p *VoiceInteractorCallbackProxy) DeliverPickOptionResult(
 	finished bool,
 	selections []types.VoiceInteractorPickOptionRequestOption,
 	result os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractorCallback+"."+MethodIVoiceInteractorCallbackDeliverPickOptionResult, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverPickOptionResult)
 	_compiledDescs := []string{
@@ -142,9 +158,7 @@ func (p *VoiceInteractorCallbackProxy) DeliverPickOptionResult(
 			return _err
 		}
 		_data.WriteBool(finished)
-		if selections == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(selections)))
 			for _, _item := range selections {
 				_data.WriteInt32(1)
@@ -168,9 +182,7 @@ func (p *VoiceInteractorCallbackProxy) DeliverPickOptionResult(
 			case 1:
 				_data.WriteBool(finished)
 			case 2:
-				if selections == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(selections)))
 					for _, _item := range selections {
 						_data.WriteInt32(1)
@@ -188,12 +200,20 @@ func (p *VoiceInteractorCallbackProxy) DeliverPickOptionResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverPickOptionResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverPickOptionResult, TransactionIVoiceInteractorCallbackDeliverPickOptionResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverPickOptionResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractorCallback+"."+MethodIVoiceInteractorCallbackDeliverPickOptionResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -201,13 +221,17 @@ func (p *VoiceInteractorCallbackProxy) DeliverCompleteVoiceResult(
 	ctx context.Context,
 	request IVoiceInteractorRequest,
 	result os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractorCallback+"."+MethodIVoiceInteractorCallbackDeliverCompleteVoiceResult, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCompleteVoiceResult)
 	_compiledDescs := []string{
@@ -239,12 +263,20 @@ func (p *VoiceInteractorCallbackProxy) DeliverCompleteVoiceResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCompleteVoiceResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCompleteVoiceResult, TransactionIVoiceInteractorCallbackDeliverCompleteVoiceResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCompleteVoiceResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractorCallback+"."+MethodIVoiceInteractorCallbackDeliverCompleteVoiceResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -252,13 +284,17 @@ func (p *VoiceInteractorCallbackProxy) DeliverAbortVoiceResult(
 	ctx context.Context,
 	request IVoiceInteractorRequest,
 	result os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractorCallback+"."+MethodIVoiceInteractorCallbackDeliverAbortVoiceResult, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverAbortVoiceResult)
 	_compiledDescs := []string{
@@ -290,12 +326,20 @@ func (p *VoiceInteractorCallbackProxy) DeliverAbortVoiceResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverAbortVoiceResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverAbortVoiceResult, TransactionIVoiceInteractorCallbackDeliverAbortVoiceResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverAbortVoiceResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractorCallback+"."+MethodIVoiceInteractorCallbackDeliverAbortVoiceResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -304,13 +348,17 @@ func (p *VoiceInteractorCallbackProxy) DeliverCommandResult(
 	request IVoiceInteractorRequest,
 	finished bool,
 	result os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractorCallback+"."+MethodIVoiceInteractorCallbackDeliverCommandResult, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCommandResult)
 	_compiledDescs := []string{
@@ -346,25 +394,37 @@ func (p *VoiceInteractorCallbackProxy) DeliverCommandResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCommandResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCommandResult, TransactionIVoiceInteractorCallbackDeliverCommandResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCommandResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractorCallback+"."+MethodIVoiceInteractorCallbackDeliverCommandResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VoiceInteractorCallbackProxy) DeliverCancel(
 	ctx context.Context,
 	request IVoiceInteractorRequest,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractorCallback+"."+MethodIVoiceInteractorCallbackDeliverCancel, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCancel)
 	_compiledDescs := []string{
@@ -386,28 +446,48 @@ func (p *VoiceInteractorCallbackProxy) DeliverCancel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCancel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCancel, TransactionIVoiceInteractorCallbackDeliverCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCancel, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractorCallback+"."+MethodIVoiceInteractorCallbackDeliverCancel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VoiceInteractorCallbackProxy) Destroy(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractorCallback+"."+MethodIVoiceInteractorCallbackDestroy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractorCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDestroy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDestroy, TransactionIVoiceInteractorCallbackDestroy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDestroy, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractorCallback+"."+MethodIVoiceInteractorCallbackDestroy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -52,13 +52,17 @@ var _ IAttentionService = (*AttentionServiceProxy)(nil)
 func (p *AttentionServiceProxy) CheckAttention(
 	ctx context.Context,
 	callback IAttentionCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceCheckAttention, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAttentionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAttentionService, MethodIAttentionServiceCheckAttention)
 	_compiledDescs := []string{
@@ -80,25 +84,37 @@ func (p *AttentionServiceProxy) CheckAttention(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttentionService, MethodIAttentionServiceCheckAttention)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttentionService, MethodIAttentionServiceCheckAttention, TransactionIAttentionServiceCheckAttention)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttentionService, MethodIAttentionServiceCheckAttention, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceCheckAttention, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AttentionServiceProxy) CancelAttentionCheck(
 	ctx context.Context,
 	callback IAttentionCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceCancelAttentionCheck, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAttentionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAttentionService, MethodIAttentionServiceCancelAttentionCheck)
 	_compiledDescs := []string{
@@ -120,25 +136,37 @@ func (p *AttentionServiceProxy) CancelAttentionCheck(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttentionService, MethodIAttentionServiceCancelAttentionCheck)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttentionService, MethodIAttentionServiceCancelAttentionCheck, TransactionIAttentionServiceCancelAttentionCheck)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttentionService, MethodIAttentionServiceCancelAttentionCheck, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceCancelAttentionCheck, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AttentionServiceProxy) OnStartProximityUpdates(
 	ctx context.Context,
 	callback IProximityUpdateCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceOnStartProximityUpdates, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAttentionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAttentionService, MethodIAttentionServiceOnStartProximityUpdates)
 	_compiledDescs := []string{
@@ -160,28 +188,48 @@ func (p *AttentionServiceProxy) OnStartProximityUpdates(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttentionService, MethodIAttentionServiceOnStartProximityUpdates)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttentionService, MethodIAttentionServiceOnStartProximityUpdates, TransactionIAttentionServiceOnStartProximityUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttentionService, MethodIAttentionServiceOnStartProximityUpdates, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceOnStartProximityUpdates, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AttentionServiceProxy) OnStopProximityUpdates(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceOnStopProximityUpdates, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAttentionService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttentionService, MethodIAttentionServiceOnStopProximityUpdates)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttentionService, MethodIAttentionServiceOnStopProximityUpdates, TransactionIAttentionServiceOnStopProximityUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttentionService, MethodIAttentionServiceOnStopProximityUpdates, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceOnStopProximityUpdates, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

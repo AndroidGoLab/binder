@@ -126,13 +126,17 @@ var _ IGnss = (*GnssProxy)(nil)
 func (p *GnssProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnss, MethodIGnssSetCallback)
 	_compiledDescs := []string{
@@ -154,16 +158,26 @@ func (p *GnssProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssSetCallback, TransactionIGnssSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssSetCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssSetCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -179,21 +193,35 @@ func (p *GnssProxy) SetCallback(
 
 func (p *GnssProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssClose, TransactionIGnssClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssClose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssClose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -204,26 +232,39 @@ func (p *GnssProxy) Close(
 
 func (p *GnssProxy) GetExtensionPsds(
 	ctx context.Context,
-) (IGnssPsds, error) {
-	var _result IGnssPsds
+) (_result IGnssPsds, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionPsds, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssGetExtensionPsds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionPsds, TransactionIGnssGetExtensionPsds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionPsds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionPsds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionPsds)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -247,26 +288,39 @@ func (p *GnssProxy) GetExtensionPsds(
 
 func (p *GnssProxy) GetExtensionGnssConfiguration(
 	ctx context.Context,
-) (IGnssConfiguration, error) {
-	var _result IGnssConfiguration
+) (_result IGnssConfiguration, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssGetExtensionGnssConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssConfiguration, TransactionIGnssGetExtensionGnssConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssConfiguration)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -290,26 +344,39 @@ func (p *GnssProxy) GetExtensionGnssConfiguration(
 
 func (p *GnssProxy) GetExtensionGnssMeasurement(
 	ctx context.Context,
-) (IGnssMeasurementInterface, error) {
-	var _result IGnssMeasurementInterface
+) (_result IGnssMeasurementInterface, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssMeasurement, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssGetExtensionGnssMeasurement)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssMeasurement, TransactionIGnssGetExtensionGnssMeasurement)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssMeasurement, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssMeasurement, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssMeasurement)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -333,26 +400,39 @@ func (p *GnssProxy) GetExtensionGnssMeasurement(
 
 func (p *GnssProxy) GetExtensionGnssPowerIndication(
 	ctx context.Context,
-) (IGnssPowerIndication, error) {
-	var _result IGnssPowerIndication
+) (_result IGnssPowerIndication, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssPowerIndication, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssGetExtensionGnssPowerIndication)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssPowerIndication, TransactionIGnssGetExtensionGnssPowerIndication)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssPowerIndication, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssPowerIndication, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssPowerIndication)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -376,26 +456,39 @@ func (p *GnssProxy) GetExtensionGnssPowerIndication(
 
 func (p *GnssProxy) GetExtensionGnssBatching(
 	ctx context.Context,
-) (IGnssBatching, error) {
-	var _result IGnssBatching
+) (_result IGnssBatching, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssBatching, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssGetExtensionGnssBatching)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssBatching, TransactionIGnssGetExtensionGnssBatching)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssBatching, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssBatching, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssBatching)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -419,26 +512,39 @@ func (p *GnssProxy) GetExtensionGnssBatching(
 
 func (p *GnssProxy) GetExtensionGnssGeofence(
 	ctx context.Context,
-) (IGnssGeofence, error) {
-	var _result IGnssGeofence
+) (_result IGnssGeofence, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssGeofence, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssGetExtensionGnssGeofence)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssGeofence, TransactionIGnssGetExtensionGnssGeofence)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssGeofence, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssGeofence, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssGeofence)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -462,26 +568,39 @@ func (p *GnssProxy) GetExtensionGnssGeofence(
 
 func (p *GnssProxy) GetExtensionGnssNavigationMessage(
 	ctx context.Context,
-) (IGnssNavigationMessageInterface, error) {
-	var _result IGnssNavigationMessageInterface
+) (_result IGnssNavigationMessageInterface, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssNavigationMessage, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssGetExtensionGnssNavigationMessage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssNavigationMessage, TransactionIGnssGetExtensionGnssNavigationMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssNavigationMessage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssNavigationMessage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssNavigationMessage)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -505,26 +624,39 @@ func (p *GnssProxy) GetExtensionGnssNavigationMessage(
 
 func (p *GnssProxy) GetExtensionAGnss(
 	ctx context.Context,
-) (IAGnss, error) {
-	var _result IAGnss
+) (_result IAGnss, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionAGnss, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssGetExtensionAGnss)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionAGnss, TransactionIGnssGetExtensionAGnss)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionAGnss, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionAGnss, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnss)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -548,26 +680,39 @@ func (p *GnssProxy) GetExtensionAGnss(
 
 func (p *GnssProxy) GetExtensionAGnssRil(
 	ctx context.Context,
-) (IAGnssRil, error) {
-	var _result IAGnssRil
+) (_result IAGnssRil, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionAGnssRil, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssGetExtensionAGnssRil)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionAGnssRil, TransactionIGnssGetExtensionAGnssRil)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionAGnssRil, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionAGnssRil, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionAGnssRil)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -591,26 +736,39 @@ func (p *GnssProxy) GetExtensionAGnssRil(
 
 func (p *GnssProxy) GetExtensionGnssDebug(
 	ctx context.Context,
-) (IGnssDebug, error) {
-	var _result IGnssDebug
+) (_result IGnssDebug, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssDebug, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssGetExtensionGnssDebug)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssDebug, TransactionIGnssGetExtensionGnssDebug)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssDebug, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssDebug, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssDebug)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -634,26 +792,39 @@ func (p *GnssProxy) GetExtensionGnssDebug(
 
 func (p *GnssProxy) GetExtensionGnssVisibilityControl(
 	ctx context.Context,
-) (visibility_control.IGnssVisibilityControl, error) {
-	var _result visibility_control.IGnssVisibilityControl
+) (_result visibility_control.IGnssVisibilityControl, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssVisibilityControl, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssGetExtensionGnssVisibilityControl)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssVisibilityControl, TransactionIGnssGetExtensionGnssVisibilityControl)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssVisibilityControl, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssVisibilityControl, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssVisibilityControl)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -677,21 +848,35 @@ func (p *GnssProxy) GetExtensionGnssVisibilityControl(
 
 func (p *GnssProxy) Start(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssStart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssStart, TransactionIGnssStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssStart, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssStart)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -702,21 +887,35 @@ func (p *GnssProxy) Start(
 
 func (p *GnssProxy) Stop(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssStop, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssStop)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssStop, TransactionIGnssStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssStop, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssStop, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssStop)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -730,9 +929,13 @@ func (p *GnssProxy) InjectTime(
 	timeMs int64,
 	timeReferenceMs int64,
 	uncertaintyMs int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssInjectTime, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnss, MethodIGnssInjectTime)
 	_compiledDescs := []string{
@@ -758,16 +961,26 @@ func (p *GnssProxy) InjectTime(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssInjectTime)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssInjectTime, TransactionIGnssInjectTime)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssInjectTime, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssInjectTime, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssInjectTime)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -779,9 +992,13 @@ func (p *GnssProxy) InjectTime(
 func (p *GnssProxy) InjectLocation(
 	ctx context.Context,
 	location GnssLocation,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssInjectLocation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnss, MethodIGnssInjectLocation)
 	_compiledDescs := []string{
@@ -805,16 +1022,26 @@ func (p *GnssProxy) InjectLocation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssInjectLocation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssInjectLocation, TransactionIGnssInjectLocation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssInjectLocation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssInjectLocation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssInjectLocation)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -826,9 +1053,13 @@ func (p *GnssProxy) InjectLocation(
 func (p *GnssProxy) InjectBestLocation(
 	ctx context.Context,
 	location GnssLocation,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssInjectBestLocation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnss, MethodIGnssInjectBestLocation)
 	_compiledDescs := []string{
@@ -852,16 +1083,26 @@ func (p *GnssProxy) InjectBestLocation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssInjectBestLocation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssInjectBestLocation, TransactionIGnssInjectBestLocation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssInjectBestLocation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssInjectBestLocation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssInjectBestLocation)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -873,9 +1114,13 @@ func (p *GnssProxy) InjectBestLocation(
 func (p *GnssProxy) DeleteAidingData(
 	ctx context.Context,
 	aidingDataFlags IGnssGnssAidingData,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssDeleteAidingData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnss, MethodIGnssDeleteAidingData)
 	_compiledDescs := []string{
@@ -893,16 +1138,26 @@ func (p *GnssProxy) DeleteAidingData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssDeleteAidingData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssDeleteAidingData, TransactionIGnssDeleteAidingData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssDeleteAidingData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssDeleteAidingData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssDeleteAidingData)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -914,9 +1169,13 @@ func (p *GnssProxy) DeleteAidingData(
 func (p *GnssProxy) SetPositionMode(
 	ctx context.Context,
 	options IGnssPositionModeOptions,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssSetPositionMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnss, MethodIGnssSetPositionMode)
 	_compiledDescs := []string{
@@ -940,16 +1199,26 @@ func (p *GnssProxy) SetPositionMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssSetPositionMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssSetPositionMode, TransactionIGnssSetPositionMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssSetPositionMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssSetPositionMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssSetPositionMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -960,26 +1229,39 @@ func (p *GnssProxy) SetPositionMode(
 
 func (p *GnssProxy) GetExtensionGnssAntennaInfo(
 	ctx context.Context,
-) (IGnssAntennaInfo, error) {
-	var _result IGnssAntennaInfo
+) (_result IGnssAntennaInfo, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssAntennaInfo, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssGetExtensionGnssAntennaInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssAntennaInfo, TransactionIGnssGetExtensionGnssAntennaInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssAntennaInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionGnssAntennaInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionGnssAntennaInfo)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1003,26 +1285,39 @@ func (p *GnssProxy) GetExtensionGnssAntennaInfo(
 
 func (p *GnssProxy) GetExtensionMeasurementCorrections(
 	ctx context.Context,
-) (measurement_corrections.IMeasurementCorrectionsInterface, error) {
-	var _result measurement_corrections.IMeasurementCorrectionsInterface
+) (_result measurement_corrections.IMeasurementCorrectionsInterface, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionMeasurementCorrections, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssGetExtensionMeasurementCorrections)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionMeasurementCorrections, TransactionIGnssGetExtensionMeasurementCorrections)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionMeasurementCorrections, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssGetExtensionMeasurementCorrections, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssGetExtensionMeasurementCorrections)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1046,21 +1341,35 @@ func (p *GnssProxy) GetExtensionMeasurementCorrections(
 
 func (p *GnssProxy) StartSvStatus(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssStartSvStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssStartSvStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssStartSvStatus, TransactionIGnssStartSvStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssStartSvStatus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssStartSvStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssStartSvStatus)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1071,21 +1380,35 @@ func (p *GnssProxy) StartSvStatus(
 
 func (p *GnssProxy) StopSvStatus(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssStopSvStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssStopSvStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssStopSvStatus, TransactionIGnssStopSvStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssStopSvStatus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssStopSvStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssStopSvStatus)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1096,21 +1419,35 @@ func (p *GnssProxy) StopSvStatus(
 
 func (p *GnssProxy) StartNmea(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssStartNmea, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssStartNmea)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssStartNmea, TransactionIGnssStartNmea)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssStartNmea, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssStartNmea, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssStartNmea)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1121,21 +1458,35 @@ func (p *GnssProxy) StartNmea(
 
 func (p *GnssProxy) StopNmea(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssStopNmea, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnss, MethodIGnssStopNmea)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssStopNmea, TransactionIGnssStopNmea)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssStopNmea, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnss+"."+MethodIGnssStopNmea, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnss+"."+MethodIGnssStopNmea)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

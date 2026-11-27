@@ -45,21 +45,35 @@ var _ ISyncContext = (*SyncContextProxy)(nil)
 
 func (p *SyncContextProxy) SendHeartbeat(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISyncContext+"."+MethodISyncContextSendHeartbeat, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISyncContext)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISyncContext, MethodISyncContextSendHeartbeat)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISyncContext, MethodISyncContextSendHeartbeat, TransactionISyncContextSendHeartbeat)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISyncContext, MethodISyncContextSendHeartbeat, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISyncContext+"."+MethodISyncContextSendHeartbeat, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISyncContext+"."+MethodISyncContextSendHeartbeat)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -71,9 +85,13 @@ func (p *SyncContextProxy) SendHeartbeat(
 func (p *SyncContextProxy) OnFinished(
 	ctx context.Context,
 	result SyncResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISyncContext+"."+MethodISyncContextOnFinished, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISyncContext)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISyncContext, MethodISyncContextOnFinished)
 	_compiledDescs := []string{
@@ -97,16 +115,26 @@ func (p *SyncContextProxy) OnFinished(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISyncContext, MethodISyncContextOnFinished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISyncContext, MethodISyncContextOnFinished, TransactionISyncContextOnFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISyncContext, MethodISyncContextOnFinished, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISyncContext+"."+MethodISyncContextOnFinished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISyncContext+"."+MethodISyncContextOnFinished)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

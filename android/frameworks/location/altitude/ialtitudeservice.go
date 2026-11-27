@@ -46,10 +46,13 @@ var _ IAltitudeService = (*AltitudeServiceProxy)(nil)
 func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 	ctx context.Context,
 	request AddMslAltitudeToLocationRequest,
-) (AddMslAltitudeToLocationResponse, error) {
-	var _result AddMslAltitudeToLocationResponse
+) (_result AddMslAltitudeToLocationResponse, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAltitudeService+"."+MethodIAltitudeServiceAddMslAltitudeToLocation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAltitudeService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAltitudeService, MethodIAltitudeServiceAddMslAltitudeToLocation)
 	_compiledDescs := []string{
@@ -73,16 +76,26 @@ func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAltitudeService, MethodIAltitudeServiceAddMslAltitudeToLocation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAltitudeService, MethodIAltitudeServiceAddMslAltitudeToLocation, TransactionIAltitudeServiceAddMslAltitudeToLocation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAltitudeService, MethodIAltitudeServiceAddMslAltitudeToLocation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAltitudeService+"."+MethodIAltitudeServiceAddMslAltitudeToLocation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAltitudeService+"."+MethodIAltitudeServiceAddMslAltitudeToLocation)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -104,10 +117,13 @@ func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 func (p *AltitudeServiceProxy) GetGeoidHeight(
 	ctx context.Context,
 	request GetGeoidHeightRequest,
-) (GetGeoidHeightResponse, error) {
-	var _result GetGeoidHeightResponse
+) (_result GetGeoidHeightResponse, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAltitudeService+"."+MethodIAltitudeServiceGetGeoidHeight, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAltitudeService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAltitudeService, MethodIAltitudeServiceGetGeoidHeight)
 	_compiledDescs := []string{
@@ -131,16 +147,26 @@ func (p *AltitudeServiceProxy) GetGeoidHeight(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAltitudeService, MethodIAltitudeServiceGetGeoidHeight)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAltitudeService, MethodIAltitudeServiceGetGeoidHeight, TransactionIAltitudeServiceGetGeoidHeight)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAltitudeService, MethodIAltitudeServiceGetGeoidHeight, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAltitudeService+"."+MethodIAltitudeServiceGetGeoidHeight, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAltitudeService+"."+MethodIAltitudeServiceGetGeoidHeight)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

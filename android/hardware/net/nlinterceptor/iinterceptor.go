@@ -54,10 +54,13 @@ func (p *InterceptorProxy) CreateSocket(
 	nlFamily int32,
 	clientNlPid int32,
 	clientName string,
-) (InterceptedSocket, error) {
-	var _result InterceptedSocket
+) (_result InterceptedSocket, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInterceptor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterceptor, MethodIInterceptorCreateSocket)
 	_compiledDescs := []string{
@@ -83,16 +86,26 @@ func (p *InterceptorProxy) CreateSocket(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInterceptor, MethodIInterceptorCreateSocket)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorCreateSocket, TransactionIInterceptorCreateSocket)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInterceptor, MethodIInterceptorCreateSocket, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -114,9 +127,13 @@ func (p *InterceptorProxy) CreateSocket(
 func (p *InterceptorProxy) CloseSocket(
 	ctx context.Context,
 	handle InterceptedSocket,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterceptor+"."+MethodIInterceptorCloseSocket, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInterceptor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterceptor, MethodIInterceptorCloseSocket)
 	_compiledDescs := []string{
@@ -140,16 +157,26 @@ func (p *InterceptorProxy) CloseSocket(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInterceptor, MethodIInterceptorCloseSocket)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorCloseSocket, TransactionIInterceptorCloseSocket)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterceptor, MethodIInterceptorCloseSocket, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterceptor+"."+MethodIInterceptorCloseSocket, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInterceptor+"."+MethodIInterceptorCloseSocket)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -162,9 +189,13 @@ func (p *InterceptorProxy) SubscribeGroup(
 	ctx context.Context,
 	handle InterceptedSocket,
 	nlGroup int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterceptor+"."+MethodIInterceptorSubscribeGroup, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInterceptor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterceptor, MethodIInterceptorSubscribeGroup)
 	_compiledDescs := []string{
@@ -192,16 +223,26 @@ func (p *InterceptorProxy) SubscribeGroup(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInterceptor, MethodIInterceptorSubscribeGroup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorSubscribeGroup, TransactionIInterceptorSubscribeGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterceptor, MethodIInterceptorSubscribeGroup, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterceptor+"."+MethodIInterceptorSubscribeGroup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInterceptor+"."+MethodIInterceptorSubscribeGroup)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -214,9 +255,13 @@ func (p *InterceptorProxy) UnsubscribeGroup(
 	ctx context.Context,
 	handle InterceptedSocket,
 	nlGroup int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterceptor+"."+MethodIInterceptorUnsubscribeGroup, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInterceptor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterceptor, MethodIInterceptorUnsubscribeGroup)
 	_compiledDescs := []string{
@@ -244,16 +289,26 @@ func (p *InterceptorProxy) UnsubscribeGroup(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInterceptor, MethodIInterceptorUnsubscribeGroup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorUnsubscribeGroup, TransactionIInterceptorUnsubscribeGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterceptor, MethodIInterceptorUnsubscribeGroup, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterceptor+"."+MethodIInterceptorUnsubscribeGroup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInterceptor+"."+MethodIInterceptorUnsubscribeGroup)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -44,13 +44,17 @@ func (p *RotationResolverServiceProxy) ResolveRotation(
 	ctx context.Context,
 	callback IRotationResolverCallback,
 	request RotationResolutionRequest,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRotationResolverService+"."+MethodIRotationResolverServiceResolveRotation, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRotationResolverService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRotationResolverService, MethodIRotationResolverServiceResolveRotation)
 	_compiledDescs := []string{
@@ -82,12 +86,20 @@ func (p *RotationResolverServiceProxy) ResolveRotation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRotationResolverService, MethodIRotationResolverServiceResolveRotation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRotationResolverService, MethodIRotationResolverServiceResolveRotation, TransactionIRotationResolverServiceResolveRotation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRotationResolverService, MethodIRotationResolverServiceResolveRotation, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRotationResolverService+"."+MethodIRotationResolverServiceResolveRotation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -68,22 +68,35 @@ var _ IVibratorManager = (*VibratorManagerProxy)(nil)
 
 func (p *VibratorManagerProxy) GetCapabilities(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManager+"."+MethodIVibratorManagerGetCapabilities, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVibratorManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManager, MethodIVibratorManagerGetCapabilities)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerGetCapabilities, TransactionIVibratorManagerGetCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManager, MethodIVibratorManagerGetCapabilities, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManager+"."+MethodIVibratorManagerGetCapabilities, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibratorManager+"."+MethodIVibratorManagerGetCapabilities)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -99,22 +112,35 @@ func (p *VibratorManagerProxy) GetCapabilities(
 
 func (p *VibratorManagerProxy) GetVibratorIds(
 	ctx context.Context,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManager+"."+MethodIVibratorManagerGetVibratorIds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVibratorManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManager, MethodIVibratorManagerGetVibratorIds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerGetVibratorIds, TransactionIVibratorManagerGetVibratorIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManager, MethodIVibratorManagerGetVibratorIds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManager+"."+MethodIVibratorManagerGetVibratorIds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibratorManager+"."+MethodIVibratorManagerGetVibratorIds)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -144,14 +170,17 @@ func (p *VibratorManagerProxy) GetVibratorIds(
 func (p *VibratorManagerProxy) GetVibrator(
 	ctx context.Context,
 	vibratorId int32,
-) (IVibrator, error) {
-	var _result IVibrator
+) (_result IVibrator, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManager+"."+MethodIVibratorManagerGetVibrator, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVibratorManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVibratorManager, MethodIVibratorManagerGetVibrator)
 	_compiledDescs := []string{
@@ -169,16 +198,26 @@ func (p *VibratorManagerProxy) GetVibrator(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManager, MethodIVibratorManagerGetVibrator)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerGetVibrator, TransactionIVibratorManagerGetVibrator)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManager, MethodIVibratorManagerGetVibrator, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManager+"."+MethodIVibratorManagerGetVibrator, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibratorManager+"."+MethodIVibratorManagerGetVibrator)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -203,18 +242,20 @@ func (p *VibratorManagerProxy) GetVibrator(
 func (p *VibratorManagerProxy) PrepareSynced(
 	ctx context.Context,
 	vibratorIds []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManager+"."+MethodIVibratorManagerPrepareSynced, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVibratorManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVibratorManager, MethodIVibratorManagerPrepareSynced)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if vibratorIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(vibratorIds)))
 			for _, _item := range vibratorIds {
 				_data.WriteInt32(_item)
@@ -225,9 +266,7 @@ func (p *VibratorManagerProxy) PrepareSynced(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if vibratorIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(vibratorIds)))
 					for _, _item := range vibratorIds {
 						_data.WriteInt32(_item)
@@ -237,16 +276,26 @@ func (p *VibratorManagerProxy) PrepareSynced(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManager, MethodIVibratorManagerPrepareSynced)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerPrepareSynced, TransactionIVibratorManagerPrepareSynced)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManager, MethodIVibratorManagerPrepareSynced, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManager+"."+MethodIVibratorManagerPrepareSynced, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibratorManager+"."+MethodIVibratorManagerPrepareSynced)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -258,13 +307,17 @@ func (p *VibratorManagerProxy) PrepareSynced(
 func (p *VibratorManagerProxy) TriggerSynced(
 	ctx context.Context,
 	callback IVibratorCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManager+"."+MethodIVibratorManagerTriggerSynced, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVibratorManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVibratorManager, MethodIVibratorManagerTriggerSynced)
 	_compiledDescs := []string{
@@ -286,16 +339,26 @@ func (p *VibratorManagerProxy) TriggerSynced(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManager, MethodIVibratorManagerTriggerSynced)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerTriggerSynced, TransactionIVibratorManagerTriggerSynced)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManager, MethodIVibratorManagerTriggerSynced, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManager+"."+MethodIVibratorManagerTriggerSynced, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibratorManager+"."+MethodIVibratorManagerTriggerSynced)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -311,21 +374,35 @@ func (p *VibratorManagerProxy) TriggerSynced(
 
 func (p *VibratorManagerProxy) CancelSynced(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManager+"."+MethodIVibratorManagerCancelSynced, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVibratorManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManager, MethodIVibratorManagerCancelSynced)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerCancelSynced, TransactionIVibratorManagerCancelSynced)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManager, MethodIVibratorManagerCancelSynced, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManager+"."+MethodIVibratorManagerCancelSynced, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVibratorManager+"."+MethodIVibratorManagerCancelSynced)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

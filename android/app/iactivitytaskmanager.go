@@ -341,15 +341,18 @@ func (p *ActivityTaskManagerProxy) StartActivity(
 	flags int32,
 	profilerInfo ProfilerInfo,
 	options os.Bundle,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivity, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivity)
 	_compiledDescs := []string{
@@ -433,16 +436,26 @@ func (p *ActivityTaskManagerProxy) StartActivity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivity, TransactionIActivityTaskManagerStartActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivity)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -468,15 +481,18 @@ func (p *ActivityTaskManagerProxy) StartActivities(
 	resolvedTypes []string,
 	resultTo binder.IBinder,
 	options os.Bundle,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivities, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivities)
 	_compiledDescs := []string{
@@ -495,9 +511,7 @@ func (p *ActivityTaskManagerProxy) StartActivities(
 		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
-		if intents == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(intents)))
 			for _, _item := range intents {
 				_data.WriteInt32(1)
@@ -506,9 +520,7 @@ func (p *ActivityTaskManagerProxy) StartActivities(
 				}
 			}
 		}
-		if resolvedTypes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(resolvedTypes)))
 			for _, _item := range resolvedTypes {
 				_data.WriteString16(_item)
@@ -535,9 +547,7 @@ func (p *ActivityTaskManagerProxy) StartActivities(
 			case 2:
 				_data.WriteString16(_identity.AttributionTag)
 			case 3:
-				if intents == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(intents)))
 					for _, _item := range intents {
 						_data.WriteInt32(1)
@@ -547,9 +557,7 @@ func (p *ActivityTaskManagerProxy) StartActivities(
 					}
 				}
 			case 4:
-				if resolvedTypes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(resolvedTypes)))
 					for _, _item := range resolvedTypes {
 						_data.WriteString16(_item)
@@ -570,16 +578,26 @@ func (p *ActivityTaskManagerProxy) StartActivities(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivities)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivities, TransactionIActivityTaskManagerStartActivities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivities, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivities, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivities)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -609,15 +627,18 @@ func (p *ActivityTaskManagerProxy) StartActivityAsUser(
 	flags int32,
 	profilerInfo ProfilerInfo,
 	options os.Bundle,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAsUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAsUser)
 	_compiledDescs := []string{
@@ -705,16 +726,26 @@ func (p *ActivityTaskManagerProxy) StartActivityAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAsUser, TransactionIActivityTaskManagerStartActivityAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAsUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -738,14 +769,17 @@ func (p *ActivityTaskManagerProxy) StartNextMatchingActivity(
 	callingActivity binder.IBinder,
 	intent androidContent.Intent,
 	options os.Bundle,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartNextMatchingActivity, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartNextMatchingActivity)
 	_compiledDescs := []string{
@@ -787,16 +821,26 @@ func (p *ActivityTaskManagerProxy) StartNextMatchingActivity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartNextMatchingActivity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartNextMatchingActivity, TransactionIActivityTaskManagerStartNextMatchingActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartNextMatchingActivity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartNextMatchingActivity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartNextMatchingActivity)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -828,14 +872,17 @@ func (p *ActivityTaskManagerProxy) StartActivityIntentSender(
 	flagsMask int32,
 	flagsValues int32,
 	options os.Bundle,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityIntentSender, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityIntentSender)
 	_compiledDescs := []string{
@@ -921,16 +968,26 @@ func (p *ActivityTaskManagerProxy) StartActivityIntentSender(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityIntentSender)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityIntentSender, TransactionIActivityTaskManagerStartActivityIntentSender)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityIntentSender, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityIntentSender, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityIntentSender)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -960,15 +1017,18 @@ func (p *ActivityTaskManagerProxy) StartActivityAndWait(
 	flags int32,
 	profilerInfo ProfilerInfo,
 	options os.Bundle,
-) (WaitResult, error) {
-	var _result WaitResult
+) (_result WaitResult, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAndWait, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAndWait)
 	_compiledDescs := []string{
@@ -1056,16 +1116,26 @@ func (p *ActivityTaskManagerProxy) StartActivityAndWait(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAndWait)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAndWait, TransactionIActivityTaskManagerStartActivityAndWait)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAndWait, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAndWait, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAndWait)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1100,15 +1170,18 @@ func (p *ActivityTaskManagerProxy) StartActivityWithConfig(
 	startFlags int32,
 	newConfig res.Configuration,
 	options os.Bundle,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityWithConfig, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityWithConfig)
 	_compiledDescs := []string{
@@ -1196,16 +1269,26 @@ func (p *ActivityTaskManagerProxy) StartActivityWithConfig(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityWithConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityWithConfig, TransactionIActivityTaskManagerStartActivityWithConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityWithConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityWithConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityWithConfig)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1233,15 +1316,18 @@ func (p *ActivityTaskManagerProxy) StartVoiceActivity(
 	flags int32,
 	profilerInfo ProfilerInfo,
 	options os.Bundle,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartVoiceActivity, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartVoiceActivity)
 	_compiledDescs := []string{
@@ -1329,16 +1415,26 @@ func (p *ActivityTaskManagerProxy) StartVoiceActivity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartVoiceActivity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartVoiceActivity, TransactionIActivityTaskManagerStartVoiceActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartVoiceActivity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartVoiceActivity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartVoiceActivity)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1360,14 +1456,17 @@ func (p *ActivityTaskManagerProxy) StartVoiceActivity(
 func (p *ActivityTaskManagerProxy) GetVoiceInteractorPackageName(
 	ctx context.Context,
 	callingVoiceInteractor binder.IBinder,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetVoiceInteractorPackageName, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetVoiceInteractorPackageName)
 	_compiledDescs := []string{
@@ -1389,16 +1488,26 @@ func (p *ActivityTaskManagerProxy) GetVoiceInteractorPackageName(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetVoiceInteractorPackageName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetVoiceInteractorPackageName, TransactionIActivityTaskManagerGetVoiceInteractorPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetVoiceInteractorPackageName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetVoiceInteractorPackageName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetVoiceInteractorPackageName)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1422,15 +1531,18 @@ func (p *ActivityTaskManagerProxy) StartAssistantActivity(
 	intent androidContent.Intent,
 	resolvedType string,
 	options os.Bundle,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartAssistantActivity, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartAssistantActivity)
 	_compiledDescs := []string{
@@ -1488,16 +1600,26 @@ func (p *ActivityTaskManagerProxy) StartAssistantActivity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartAssistantActivity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartAssistantActivity, TransactionIActivityTaskManagerStartAssistantActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartAssistantActivity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartAssistantActivity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartAssistantActivity)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1521,15 +1643,18 @@ func (p *ActivityTaskManagerProxy) StartActivityFromGameSession(
 	caller IApplicationThread,
 	intent androidContent.Intent,
 	taskId int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityFromGameSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityFromGameSession)
 	_compiledDescs := []string{
@@ -1585,16 +1710,26 @@ func (p *ActivityTaskManagerProxy) StartActivityFromGameSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityFromGameSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityFromGameSession, TransactionIActivityTaskManagerStartActivityFromGameSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityFromGameSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityFromGameSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityFromGameSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1618,13 +1753,17 @@ func (p *ActivityTaskManagerProxy) StartRecentsActivity(
 	intent androidContent.Intent,
 	eventTime int64,
 	recentsAnimationRunner view.IRecentsAnimationRunner,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartRecentsActivity, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartRecentsActivity)
 	_compiledDescs := []string{
@@ -1660,16 +1799,26 @@ func (p *ActivityTaskManagerProxy) StartRecentsActivity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartRecentsActivity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartRecentsActivity, TransactionIActivityTaskManagerStartRecentsActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartRecentsActivity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartRecentsActivity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartRecentsActivity)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1687,10 +1836,17 @@ func (p *ActivityTaskManagerProxy) StartActivityFromRecents(
 	ctx context.Context,
 	taskId int32,
 	options os.Bundle,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityFromRecents, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityFromRecents)
 	_compiledDescs := []string{
@@ -1718,16 +1874,31 @@ func (p *ActivityTaskManagerProxy) StartActivityFromRecents(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityFromRecents)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityFromRecents, TransactionIActivityTaskManagerStartActivityFromRecents)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityFromRecents, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityFromRecents, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityFromRecents)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1753,15 +1924,18 @@ func (p *ActivityTaskManagerProxy) StartActivityAsCaller(
 	profilerInfo ProfilerInfo,
 	options os.Bundle,
 	ignoreTargetSecurity bool,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAsCaller, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAsCaller)
 	_compiledDescs := []string{
@@ -1849,16 +2023,26 @@ func (p *ActivityTaskManagerProxy) StartActivityAsCaller(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAsCaller)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAsCaller, TransactionIActivityTaskManagerStartActivityAsCaller)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAsCaller, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAsCaller, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartActivityAsCaller)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1882,15 +2066,18 @@ func (p *ActivityTaskManagerProxy) IsActivityStartAllowedOnDisplay(
 	displayId int32,
 	intent androidContent.Intent,
 	resolvedType string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerIsActivityStartAllowedOnDisplay, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsActivityStartAllowedOnDisplay)
 	_compiledDescs := []string{
@@ -1926,16 +2113,26 @@ func (p *ActivityTaskManagerProxy) IsActivityStartAllowedOnDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsActivityStartAllowedOnDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsActivityStartAllowedOnDisplay, TransactionIActivityTaskManagerIsActivityStartAllowedOnDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsActivityStartAllowedOnDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerIsActivityStartAllowedOnDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerIsActivityStartAllowedOnDisplay)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1956,21 +2153,35 @@ func (p *ActivityTaskManagerProxy) IsActivityStartAllowedOnDisplay(
 
 func (p *ActivityTaskManagerProxy) UnhandledBack(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUnhandledBack, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnhandledBack)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnhandledBack, TransactionIActivityTaskManagerUnhandledBack)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnhandledBack, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUnhandledBack, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUnhandledBack)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1981,26 +2192,39 @@ func (p *ActivityTaskManagerProxy) UnhandledBack(
 
 func (p *ActivityTaskManagerProxy) GetActivityClientController(
 	ctx context.Context,
-) (IActivityClientController, error) {
-	var _result IActivityClientController
+) (_result IActivityClientController, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetActivityClientController, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetActivityClientController)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetActivityClientController, TransactionIActivityTaskManagerGetActivityClientController)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetActivityClientController, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetActivityClientController, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetActivityClientController)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2024,22 +2248,35 @@ func (p *ActivityTaskManagerProxy) GetActivityClientController(
 
 func (p *ActivityTaskManagerProxy) GetFrontActivityScreenCompatMode(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetFrontActivityScreenCompatMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetFrontActivityScreenCompatMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetFrontActivityScreenCompatMode, TransactionIActivityTaskManagerGetFrontActivityScreenCompatMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetFrontActivityScreenCompatMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetFrontActivityScreenCompatMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetFrontActivityScreenCompatMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2056,9 +2293,13 @@ func (p *ActivityTaskManagerProxy) GetFrontActivityScreenCompatMode(
 func (p *ActivityTaskManagerProxy) SetFrontActivityScreenCompatMode(
 	ctx context.Context,
 	mode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetFrontActivityScreenCompatMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFrontActivityScreenCompatMode)
 	_compiledDescs := []string{
@@ -2076,16 +2317,26 @@ func (p *ActivityTaskManagerProxy) SetFrontActivityScreenCompatMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFrontActivityScreenCompatMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFrontActivityScreenCompatMode, TransactionIActivityTaskManagerSetFrontActivityScreenCompatMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFrontActivityScreenCompatMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetFrontActivityScreenCompatMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetFrontActivityScreenCompatMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2097,9 +2348,13 @@ func (p *ActivityTaskManagerProxy) SetFrontActivityScreenCompatMode(
 func (p *ActivityTaskManagerProxy) SetFocusedTask(
 	ctx context.Context,
 	taskId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetFocusedTask, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFocusedTask)
 	_compiledDescs := []string{
@@ -2117,16 +2372,26 @@ func (p *ActivityTaskManagerProxy) SetFocusedTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFocusedTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFocusedTask, TransactionIActivityTaskManagerSetFocusedTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFocusedTask, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetFocusedTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetFocusedTask)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2138,10 +2403,13 @@ func (p *ActivityTaskManagerProxy) SetFocusedTask(
 func (p *ActivityTaskManagerProxy) RemoveTask(
 	ctx context.Context,
 	taskId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRemoveTask, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveTask)
 	_compiledDescs := []string{
@@ -2159,16 +2427,26 @@ func (p *ActivityTaskManagerProxy) RemoveTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveTask, TransactionIActivityTaskManagerRemoveTask)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveTask, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRemoveTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRemoveTask)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2184,21 +2462,35 @@ func (p *ActivityTaskManagerProxy) RemoveTask(
 
 func (p *ActivityTaskManagerProxy) RemoveAllVisibleRecentTasks(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRemoveAllVisibleRecentTasks, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveAllVisibleRecentTasks)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveAllVisibleRecentTasks, TransactionIActivityTaskManagerRemoveAllVisibleRecentTasks)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveAllVisibleRecentTasks, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRemoveAllVisibleRecentTasks, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRemoveAllVisibleRecentTasks)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2213,10 +2505,13 @@ func (p *ActivityTaskManagerProxy) GetTasks(
 	filterOnlyVisibleRecents bool,
 	keepIntentExtra bool,
 	displayId int32,
-) ([]ActivityManagerRunningTaskInfo, error) {
-	var _result []ActivityManagerRunningTaskInfo
+) (_result []ActivityManagerRunningTaskInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTasks, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTasks)
 	_compiledDescs := []string{
@@ -2246,16 +2541,26 @@ func (p *ActivityTaskManagerProxy) GetTasks(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTasks)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTasks, TransactionIActivityTaskManagerGetTasks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTasks, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTasks, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTasks)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2293,14 +2598,18 @@ func (p *ActivityTaskManagerProxy) MoveTaskToFront(
 	task int32,
 	flags int32,
 	options os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerMoveTaskToFront, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveTaskToFront)
 	_compiledDescs := []string{
@@ -2344,16 +2653,26 @@ func (p *ActivityTaskManagerProxy) MoveTaskToFront(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveTaskToFront)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveTaskToFront, TransactionIActivityTaskManagerMoveTaskToFront)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveTaskToFront, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerMoveTaskToFront, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerMoveTaskToFront)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2371,11 +2690,14 @@ func (p *ActivityTaskManagerProxy) GetRecentTasks(
 	ctx context.Context,
 	maxNum int32,
 	flags int32,
-) (types.ParceledListSlice, error) {
-	var _result types.ParceledListSlice
+) (_result types.ParceledListSlice, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRecentTasks, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRecentTasks)
 	_compiledDescs := []string{
@@ -2401,16 +2723,26 @@ func (p *ActivityTaskManagerProxy) GetRecentTasks(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRecentTasks)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRecentTasks, TransactionIActivityTaskManagerGetRecentTasks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRecentTasks, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRecentTasks, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRecentTasks)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2431,22 +2763,35 @@ func (p *ActivityTaskManagerProxy) GetRecentTasks(
 
 func (p *ActivityTaskManagerProxy) IsTopActivityImmersive(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerIsTopActivityImmersive, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsTopActivityImmersive)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsTopActivityImmersive, TransactionIActivityTaskManagerIsTopActivityImmersive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsTopActivityImmersive, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerIsTopActivityImmersive, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerIsTopActivityImmersive)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2463,10 +2808,13 @@ func (p *ActivityTaskManagerProxy) IsTopActivityImmersive(
 func (p *ActivityTaskManagerProxy) GetTaskDescription(
 	ctx context.Context,
 	taskId int32,
-) (ActivityManagerTaskDescription, error) {
-	var _result ActivityManagerTaskDescription
+) (_result ActivityManagerTaskDescription, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescription, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskDescription)
 	_compiledDescs := []string{
@@ -2484,16 +2832,26 @@ func (p *ActivityTaskManagerProxy) GetTaskDescription(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskDescription)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskDescription, TransactionIActivityTaskManagerGetTaskDescription)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskDescription, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescription, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescription)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2519,13 +2877,17 @@ func (p *ActivityTaskManagerProxy) ReportAssistContextExtras(
 	structure assist.AssistStructure,
 	content assist.AssistContent,
 	referrer net.Uri,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerReportAssistContextExtras, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerReportAssistContextExtras)
 	_compiledDescs := []string{
@@ -2587,16 +2949,26 @@ func (p *ActivityTaskManagerProxy) ReportAssistContextExtras(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerReportAssistContextExtras)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerReportAssistContextExtras, TransactionIActivityTaskManagerReportAssistContextExtras)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerReportAssistContextExtras, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerReportAssistContextExtras, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerReportAssistContextExtras)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2613,9 +2985,13 @@ func (p *ActivityTaskManagerProxy) ReportAssistContextExtras(
 func (p *ActivityTaskManagerProxy) SetFocusedRootTask(
 	ctx context.Context,
 	taskId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetFocusedRootTask, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFocusedRootTask)
 	_compiledDescs := []string{
@@ -2633,16 +3009,26 @@ func (p *ActivityTaskManagerProxy) SetFocusedRootTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFocusedRootTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFocusedRootTask, TransactionIActivityTaskManagerSetFocusedRootTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFocusedRootTask, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetFocusedRootTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetFocusedRootTask)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2653,22 +3039,35 @@ func (p *ActivityTaskManagerProxy) SetFocusedRootTask(
 
 func (p *ActivityTaskManagerProxy) GetFocusedRootTaskInfo(
 	ctx context.Context,
-) (ActivityTaskManagerRootTaskInfo, error) {
-	var _result ActivityTaskManagerRootTaskInfo
+) (_result ActivityTaskManagerRootTaskInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetFocusedRootTaskInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetFocusedRootTaskInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetFocusedRootTaskInfo, TransactionIActivityTaskManagerGetFocusedRootTaskInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetFocusedRootTaskInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetFocusedRootTaskInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetFocusedRootTaskInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2690,10 +3089,13 @@ func (p *ActivityTaskManagerProxy) GetFocusedRootTaskInfo(
 func (p *ActivityTaskManagerProxy) GetTaskBounds(
 	ctx context.Context,
 	taskId int32,
-) (graphics.Rect, error) {
-	var _result graphics.Rect
+) (_result graphics.Rect, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskBounds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskBounds)
 	_compiledDescs := []string{
@@ -2711,16 +3113,26 @@ func (p *ActivityTaskManagerProxy) GetTaskBounds(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskBounds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskBounds, TransactionIActivityTaskManagerGetTaskBounds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskBounds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskBounds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskBounds)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2742,9 +3154,13 @@ func (p *ActivityTaskManagerProxy) GetTaskBounds(
 func (p *ActivityTaskManagerProxy) FocusTopTask(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerFocusTopTask, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerFocusTopTask)
 	_compiledDescs := []string{
@@ -2762,16 +3178,26 @@ func (p *ActivityTaskManagerProxy) FocusTopTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerFocusTopTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerFocusTopTask, TransactionIActivityTaskManagerFocusTopTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerFocusTopTask, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerFocusTopTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerFocusTopTask)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2783,9 +3209,13 @@ func (p *ActivityTaskManagerProxy) FocusTopTask(
 func (p *ActivityTaskManagerProxy) CancelRecentsAnimation(
 	ctx context.Context,
 	restoreHomeRootTaskPosition bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerCancelRecentsAnimation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerCancelRecentsAnimation)
 	_compiledDescs := []string{
@@ -2803,16 +3233,26 @@ func (p *ActivityTaskManagerProxy) CancelRecentsAnimation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerCancelRecentsAnimation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerCancelRecentsAnimation, TransactionIActivityTaskManagerCancelRecentsAnimation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerCancelRecentsAnimation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerCancelRecentsAnimation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerCancelRecentsAnimation)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2824,10 +3264,14 @@ func (p *ActivityTaskManagerProxy) CancelRecentsAnimation(
 func (p *ActivityTaskManagerProxy) UpdateLockTaskPackages(
 	ctx context.Context,
 	packages []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUpdateLockTaskPackages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateLockTaskPackages)
 	_compiledDescs := []string{
@@ -2836,9 +3280,7 @@ func (p *ActivityTaskManagerProxy) UpdateLockTaskPackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		if packages == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
@@ -2851,9 +3293,7 @@ func (p *ActivityTaskManagerProxy) UpdateLockTaskPackages(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				if packages == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
@@ -2863,16 +3303,26 @@ func (p *ActivityTaskManagerProxy) UpdateLockTaskPackages(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateLockTaskPackages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateLockTaskPackages, TransactionIActivityTaskManagerUpdateLockTaskPackages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateLockTaskPackages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUpdateLockTaskPackages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUpdateLockTaskPackages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2883,22 +3333,35 @@ func (p *ActivityTaskManagerProxy) UpdateLockTaskPackages(
 
 func (p *ActivityTaskManagerProxy) IsInLockTaskMode(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerIsInLockTaskMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsInLockTaskMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsInLockTaskMode, TransactionIActivityTaskManagerIsInLockTaskMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsInLockTaskMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerIsInLockTaskMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerIsInLockTaskMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2914,22 +3377,35 @@ func (p *ActivityTaskManagerProxy) IsInLockTaskMode(
 
 func (p *ActivityTaskManagerProxy) GetLockTaskModeState(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetLockTaskModeState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetLockTaskModeState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetLockTaskModeState, TransactionIActivityTaskManagerGetLockTaskModeState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetLockTaskModeState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetLockTaskModeState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetLockTaskModeState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2945,15 +3421,18 @@ func (p *ActivityTaskManagerProxy) GetLockTaskModeState(
 
 func (p *ActivityTaskManagerProxy) GetAppTasks(
 	ctx context.Context,
-) ([]binder.IBinder, error) {
-	var _result []binder.IBinder
+) (_result []binder.IBinder, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTasks, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAppTasks)
 	_compiledDescs := []string{
@@ -2971,16 +3450,26 @@ func (p *ActivityTaskManagerProxy) GetAppTasks(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAppTasks)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAppTasks, TransactionIActivityTaskManagerGetAppTasks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAppTasks, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTasks, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTasks)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3016,9 +3505,13 @@ func (p *ActivityTaskManagerProxy) GetAppTasks(
 func (p *ActivityTaskManagerProxy) StartSystemLockTaskMode(
 	ctx context.Context,
 	taskId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartSystemLockTaskMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartSystemLockTaskMode)
 	_compiledDescs := []string{
@@ -3036,16 +3529,26 @@ func (p *ActivityTaskManagerProxy) StartSystemLockTaskMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartSystemLockTaskMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartSystemLockTaskMode, TransactionIActivityTaskManagerStartSystemLockTaskMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartSystemLockTaskMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartSystemLockTaskMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartSystemLockTaskMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3056,21 +3559,35 @@ func (p *ActivityTaskManagerProxy) StartSystemLockTaskMode(
 
 func (p *ActivityTaskManagerProxy) StopSystemLockTaskMode(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStopSystemLockTaskMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStopSystemLockTaskMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStopSystemLockTaskMode, TransactionIActivityTaskManagerStopSystemLockTaskMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStopSystemLockTaskMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStopSystemLockTaskMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStopSystemLockTaskMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3082,13 +3599,17 @@ func (p *ActivityTaskManagerProxy) StopSystemLockTaskMode(
 func (p *ActivityTaskManagerProxy) FinishVoiceTask(
 	ctx context.Context,
 	session voice.IVoiceInteractionSession,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerFinishVoiceTask, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerFinishVoiceTask)
 	_compiledDescs := []string{
@@ -3110,16 +3631,26 @@ func (p *ActivityTaskManagerProxy) FinishVoiceTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerFinishVoiceTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerFinishVoiceTask, TransactionIActivityTaskManagerFinishVoiceTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerFinishVoiceTask, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerFinishVoiceTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerFinishVoiceTask)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3139,14 +3670,17 @@ func (p *ActivityTaskManagerProxy) AddAppTask(
 	intent androidContent.Intent,
 	description ActivityManagerTaskDescription,
 	thumbnail graphics.Bitmap,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerAddAppTask, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerAddAppTask)
 	_compiledDescs := []string{
@@ -3198,16 +3732,26 @@ func (p *ActivityTaskManagerProxy) AddAppTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerAddAppTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerAddAppTask, TransactionIActivityTaskManagerAddAppTask)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerAddAppTask, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerAddAppTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerAddAppTask)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3228,22 +3772,35 @@ func (p *ActivityTaskManagerProxy) AddAppTask(
 
 func (p *ActivityTaskManagerProxy) GetAppTaskThumbnailSize(
 	ctx context.Context,
-) (graphics.Point, error) {
-	var _result graphics.Point
+) (_result graphics.Point, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTaskThumbnailSize, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAppTaskThumbnailSize)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAppTaskThumbnailSize, TransactionIActivityTaskManagerGetAppTaskThumbnailSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAppTaskThumbnailSize, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTaskThumbnailSize, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAppTaskThumbnailSize)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3265,13 +3822,17 @@ func (p *ActivityTaskManagerProxy) GetAppTaskThumbnailSize(
 func (p *ActivityTaskManagerProxy) ReleaseSomeActivities(
 	ctx context.Context,
 	app IApplicationThread,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerReleaseSomeActivities, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerReleaseSomeActivities)
 	_compiledDescs := []string{
@@ -3293,23 +3854,34 @@ func (p *ActivityTaskManagerProxy) ReleaseSomeActivities(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerReleaseSomeActivities)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerReleaseSomeActivities, TransactionIActivityTaskManagerReleaseSomeActivities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerReleaseSomeActivities, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerReleaseSomeActivities, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ActivityTaskManagerProxy) GetTaskDescriptionIcon(
 	ctx context.Context,
 	filename string,
-) (graphics.Bitmap, error) {
-	var _result graphics.Bitmap
+) (_result graphics.Bitmap, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescriptionIcon, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskDescriptionIcon)
 	_compiledDescs := []string{
@@ -3331,16 +3903,26 @@ func (p *ActivityTaskManagerProxy) GetTaskDescriptionIcon(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskDescriptionIcon)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskDescriptionIcon, TransactionIActivityTaskManagerGetTaskDescriptionIcon)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskDescriptionIcon, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescriptionIcon, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskDescriptionIcon)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3362,13 +3944,17 @@ func (p *ActivityTaskManagerProxy) GetTaskDescriptionIcon(
 func (p *ActivityTaskManagerProxy) RegisterTaskStackListener(
 	ctx context.Context,
 	listener ITaskStackListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRegisterTaskStackListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterTaskStackListener)
 	_compiledDescs := []string{
@@ -3390,16 +3976,26 @@ func (p *ActivityTaskManagerProxy) RegisterTaskStackListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterTaskStackListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterTaskStackListener, TransactionIActivityTaskManagerRegisterTaskStackListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterTaskStackListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRegisterTaskStackListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRegisterTaskStackListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3416,13 +4012,17 @@ func (p *ActivityTaskManagerProxy) RegisterTaskStackListener(
 func (p *ActivityTaskManagerProxy) UnregisterTaskStackListener(
 	ctx context.Context,
 	listener ITaskStackListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUnregisterTaskStackListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnregisterTaskStackListener)
 	_compiledDescs := []string{
@@ -3444,16 +4044,26 @@ func (p *ActivityTaskManagerProxy) UnregisterTaskStackListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnregisterTaskStackListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnregisterTaskStackListener, TransactionIActivityTaskManagerUnregisterTaskStackListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnregisterTaskStackListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUnregisterTaskStackListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUnregisterTaskStackListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3471,9 +4081,13 @@ func (p *ActivityTaskManagerProxy) SetTaskResizeable(
 	ctx context.Context,
 	taskId int32,
 	resizeableMode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetTaskResizeable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetTaskResizeable)
 	_compiledDescs := []string{
@@ -3495,16 +4109,26 @@ func (p *ActivityTaskManagerProxy) SetTaskResizeable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetTaskResizeable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetTaskResizeable, TransactionIActivityTaskManagerSetTaskResizeable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetTaskResizeable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetTaskResizeable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetTaskResizeable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3518,9 +4142,13 @@ func (p *ActivityTaskManagerProxy) ResizeTask(
 	taskId int32,
 	bounds graphics.Rect,
 	resizeMode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerResizeTask, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerResizeTask)
 	_compiledDescs := []string{
@@ -3552,16 +4180,26 @@ func (p *ActivityTaskManagerProxy) ResizeTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerResizeTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerResizeTask, TransactionIActivityTaskManagerResizeTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerResizeTask, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerResizeTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerResizeTask)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3574,9 +4212,13 @@ func (p *ActivityTaskManagerProxy) MoveRootTaskToDisplay(
 	ctx context.Context,
 	taskId int32,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerMoveRootTaskToDisplay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveRootTaskToDisplay)
 	_compiledDescs := []string{
@@ -3598,16 +4240,26 @@ func (p *ActivityTaskManagerProxy) MoveRootTaskToDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveRootTaskToDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveRootTaskToDisplay, TransactionIActivityTaskManagerMoveRootTaskToDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveRootTaskToDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerMoveRootTaskToDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerMoveRootTaskToDisplay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3621,9 +4273,13 @@ func (p *ActivityTaskManagerProxy) MoveTaskToRootTask(
 	taskId int32,
 	rootTaskId int32,
 	toTop bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerMoveTaskToRootTask, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveTaskToRootTask)
 	_compiledDescs := []string{
@@ -3649,16 +4305,26 @@ func (p *ActivityTaskManagerProxy) MoveTaskToRootTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveTaskToRootTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveTaskToRootTask, TransactionIActivityTaskManagerMoveTaskToRootTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveTaskToRootTask, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerMoveTaskToRootTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerMoveTaskToRootTask)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3670,18 +4336,20 @@ func (p *ActivityTaskManagerProxy) MoveTaskToRootTask(
 func (p *ActivityTaskManagerProxy) RemoveRootTasksInWindowingModes(
 	ctx context.Context,
 	windowingModes []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRemoveRootTasksInWindowingModes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveRootTasksInWindowingModes)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if windowingModes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(windowingModes)))
 			for _, _item := range windowingModes {
 				_data.WriteInt32(_item)
@@ -3692,9 +4360,7 @@ func (p *ActivityTaskManagerProxy) RemoveRootTasksInWindowingModes(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if windowingModes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(windowingModes)))
 					for _, _item := range windowingModes {
 						_data.WriteInt32(_item)
@@ -3704,16 +4370,26 @@ func (p *ActivityTaskManagerProxy) RemoveRootTasksInWindowingModes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveRootTasksInWindowingModes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveRootTasksInWindowingModes, TransactionIActivityTaskManagerRemoveRootTasksInWindowingModes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveRootTasksInWindowingModes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRemoveRootTasksInWindowingModes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRemoveRootTasksInWindowingModes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3725,18 +4401,20 @@ func (p *ActivityTaskManagerProxy) RemoveRootTasksInWindowingModes(
 func (p *ActivityTaskManagerProxy) RemoveRootTasksWithActivityTypes(
 	ctx context.Context,
 	activityTypes []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRemoveRootTasksWithActivityTypes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveRootTasksWithActivityTypes)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if activityTypes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(activityTypes)))
 			for _, _item := range activityTypes {
 				_data.WriteInt32(_item)
@@ -3747,9 +4425,7 @@ func (p *ActivityTaskManagerProxy) RemoveRootTasksWithActivityTypes(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if activityTypes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(activityTypes)))
 					for _, _item := range activityTypes {
 						_data.WriteInt32(_item)
@@ -3759,16 +4435,26 @@ func (p *ActivityTaskManagerProxy) RemoveRootTasksWithActivityTypes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveRootTasksWithActivityTypes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveRootTasksWithActivityTypes, TransactionIActivityTaskManagerRemoveRootTasksWithActivityTypes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveRootTasksWithActivityTypes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRemoveRootTasksWithActivityTypes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRemoveRootTasksWithActivityTypes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3779,22 +4465,35 @@ func (p *ActivityTaskManagerProxy) RemoveRootTasksWithActivityTypes(
 
 func (p *ActivityTaskManagerProxy) GetAllRootTaskInfos(
 	ctx context.Context,
-) ([]ActivityTaskManagerRootTaskInfo, error) {
-	var _result []ActivityTaskManagerRootTaskInfo
+) (_result []ActivityTaskManagerRootTaskInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfos, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAllRootTaskInfos)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAllRootTaskInfos, TransactionIActivityTaskManagerGetAllRootTaskInfos)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAllRootTaskInfos, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfos, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfos)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3830,10 +4529,13 @@ func (p *ActivityTaskManagerProxy) GetRootTaskInfo(
 	ctx context.Context,
 	windowingMode int32,
 	activityType int32,
-) (ActivityTaskManagerRootTaskInfo, error) {
-	var _result ActivityTaskManagerRootTaskInfo
+) (_result ActivityTaskManagerRootTaskInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRootTaskInfo)
 	_compiledDescs := []string{
@@ -3855,16 +4557,26 @@ func (p *ActivityTaskManagerProxy) GetRootTaskInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRootTaskInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRootTaskInfo, TransactionIActivityTaskManagerGetRootTaskInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRootTaskInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3886,10 +4598,13 @@ func (p *ActivityTaskManagerProxy) GetRootTaskInfo(
 func (p *ActivityTaskManagerProxy) GetAllRootTaskInfosOnDisplay(
 	ctx context.Context,
 	displayId int32,
-) ([]ActivityTaskManagerRootTaskInfo, error) {
-	var _result []ActivityTaskManagerRootTaskInfo
+) (_result []ActivityTaskManagerRootTaskInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay)
 	_compiledDescs := []string{
@@ -3907,16 +4622,26 @@ func (p *ActivityTaskManagerProxy) GetAllRootTaskInfosOnDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay, TransactionIActivityTaskManagerGetAllRootTaskInfosOnDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3953,10 +4678,13 @@ func (p *ActivityTaskManagerProxy) GetRootTaskInfoOnDisplay(
 	windowingMode int32,
 	activityType int32,
 	displayId int32,
-) (ActivityTaskManagerRootTaskInfo, error) {
-	var _result ActivityTaskManagerRootTaskInfo
+) (_result ActivityTaskManagerRootTaskInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfoOnDisplay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRootTaskInfoOnDisplay)
 	_compiledDescs := []string{
@@ -3982,16 +4710,26 @@ func (p *ActivityTaskManagerProxy) GetRootTaskInfoOnDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRootTaskInfoOnDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRootTaskInfoOnDisplay, TransactionIActivityTaskManagerGetRootTaskInfoOnDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRootTaskInfoOnDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfoOnDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetRootTaskInfoOnDisplay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4014,9 +4752,13 @@ func (p *ActivityTaskManagerProxy) SetLockScreenShown(
 	ctx context.Context,
 	showingKeyguard bool,
 	showingAod bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetLockScreenShown, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetLockScreenShown)
 	_compiledDescs := []string{
@@ -4038,16 +4780,26 @@ func (p *ActivityTaskManagerProxy) SetLockScreenShown(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetLockScreenShown)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetLockScreenShown, TransactionIActivityTaskManagerSetLockScreenShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetLockScreenShown, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetLockScreenShown, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetLockScreenShown)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4059,10 +4811,17 @@ func (p *ActivityTaskManagerProxy) SetLockScreenShown(
 func (p *ActivityTaskManagerProxy) GetAssistContextExtras(
 	ctx context.Context,
 	requestType int32,
-) (os.Bundle, error) {
-	var _result os.Bundle
+) (_result os.Bundle, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAssistContextExtras, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAssistContextExtras)
 	_compiledDescs := []string{
@@ -4080,16 +4839,31 @@ func (p *ActivityTaskManagerProxy) GetAssistContextExtras(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAssistContextExtras)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAssistContextExtras, TransactionIActivityTaskManagerGetAssistContextExtras)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAssistContextExtras, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAssistContextExtras, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetAssistContextExtras)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4116,14 +4890,17 @@ func (p *ActivityTaskManagerProxy) RequestAssistContextExtras(
 	activityToken binder.IBinder,
 	focused bool,
 	newSessionId bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRequestAssistContextExtras, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAssistContextExtras)
 	_compiledDescs := []string{
@@ -4175,16 +4952,26 @@ func (p *ActivityTaskManagerProxy) RequestAssistContextExtras(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAssistContextExtras)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAssistContextExtras, TransactionIActivityTaskManagerRequestAssistContextExtras)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAssistContextExtras, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRequestAssistContextExtras, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRequestAssistContextExtras)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -4209,14 +4996,17 @@ func (p *ActivityTaskManagerProxy) RequestAutofillData(
 	receiverExtras os.Bundle,
 	activityToken binder.IBinder,
 	flags int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRequestAutofillData, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAutofillData)
 	_compiledDescs := []string{
@@ -4260,16 +5050,26 @@ func (p *ActivityTaskManagerProxy) RequestAutofillData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAutofillData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAutofillData, TransactionIActivityTaskManagerRequestAutofillData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAutofillData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRequestAutofillData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRequestAutofillData)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -4290,22 +5090,35 @@ func (p *ActivityTaskManagerProxy) RequestAutofillData(
 
 func (p *ActivityTaskManagerProxy) IsAssistDataAllowed(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerIsAssistDataAllowed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsAssistDataAllowed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsAssistDataAllowed, TransactionIActivityTaskManagerIsAssistDataAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsAssistDataAllowed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerIsAssistDataAllowed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerIsAssistDataAllowed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4325,14 +5138,17 @@ func (p *ActivityTaskManagerProxy) RequestAssistDataForTask(
 	taskId int32,
 	callingPackageName string,
 	callingAttributionTag string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRequestAssistDataForTask, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAssistDataForTask)
 	_compiledDescs := []string{
@@ -4366,16 +5182,26 @@ func (p *ActivityTaskManagerProxy) RequestAssistDataForTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAssistDataForTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAssistDataForTask, TransactionIActivityTaskManagerRequestAssistDataForTask)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAssistDataForTask, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRequestAssistDataForTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRequestAssistDataForTask)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -4397,9 +5223,13 @@ func (p *ActivityTaskManagerProxy) RequestAssistDataForTask(
 func (p *ActivityTaskManagerProxy) KeyguardGoingAway(
 	ctx context.Context,
 	flags int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerKeyguardGoingAway, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerKeyguardGoingAway)
 	_compiledDescs := []string{
@@ -4417,16 +5247,26 @@ func (p *ActivityTaskManagerProxy) KeyguardGoingAway(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerKeyguardGoingAway)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerKeyguardGoingAway, TransactionIActivityTaskManagerKeyguardGoingAway)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerKeyguardGoingAway, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerKeyguardGoingAway, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerKeyguardGoingAway)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4438,9 +5278,13 @@ func (p *ActivityTaskManagerProxy) KeyguardGoingAway(
 func (p *ActivityTaskManagerProxy) SuppressResizeConfigChanges(
 	ctx context.Context,
 	suppress bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSuppressResizeConfigChanges, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSuppressResizeConfigChanges)
 	_compiledDescs := []string{
@@ -4458,16 +5302,26 @@ func (p *ActivityTaskManagerProxy) SuppressResizeConfigChanges(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSuppressResizeConfigChanges)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSuppressResizeConfigChanges, TransactionIActivityTaskManagerSuppressResizeConfigChanges)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSuppressResizeConfigChanges, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSuppressResizeConfigChanges, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSuppressResizeConfigChanges)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4478,26 +5332,39 @@ func (p *ActivityTaskManagerProxy) SuppressResizeConfigChanges(
 
 func (p *ActivityTaskManagerProxy) GetWindowOrganizerController(
 	ctx context.Context,
-) (window.IWindowOrganizerController, error) {
-	var _result window.IWindowOrganizerController
+) (_result window.IWindowOrganizerController, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetWindowOrganizerController, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetWindowOrganizerController)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetWindowOrganizerController, TransactionIActivityTaskManagerGetWindowOrganizerController)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetWindowOrganizerController, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetWindowOrganizerController, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetWindowOrganizerController)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -4521,22 +5388,35 @@ func (p *ActivityTaskManagerProxy) GetWindowOrganizerController(
 
 func (p *ActivityTaskManagerProxy) SupportsLocalVoiceInteraction(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSupportsLocalVoiceInteraction, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSupportsLocalVoiceInteraction)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSupportsLocalVoiceInteraction, TransactionIActivityTaskManagerSupportsLocalVoiceInteraction)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSupportsLocalVoiceInteraction, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSupportsLocalVoiceInteraction, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSupportsLocalVoiceInteraction)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4552,22 +5432,35 @@ func (p *ActivityTaskManagerProxy) SupportsLocalVoiceInteraction(
 
 func (p *ActivityTaskManagerProxy) GetDeviceConfigurationInfo(
 	ctx context.Context,
-) (types.ConfigurationInfo, error) {
-	var _result types.ConfigurationInfo
+) (_result types.ConfigurationInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetDeviceConfigurationInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetDeviceConfigurationInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetDeviceConfigurationInfo, TransactionIActivityTaskManagerGetDeviceConfigurationInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetDeviceConfigurationInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetDeviceConfigurationInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetDeviceConfigurationInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4589,9 +5482,13 @@ func (p *ActivityTaskManagerProxy) GetDeviceConfigurationInfo(
 func (p *ActivityTaskManagerProxy) CancelTaskWindowTransition(
 	ctx context.Context,
 	taskId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerCancelTaskWindowTransition, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerCancelTaskWindowTransition)
 	_compiledDescs := []string{
@@ -4609,16 +5506,26 @@ func (p *ActivityTaskManagerProxy) CancelTaskWindowTransition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerCancelTaskWindowTransition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerCancelTaskWindowTransition, TransactionIActivityTaskManagerCancelTaskWindowTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerCancelTaskWindowTransition, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerCancelTaskWindowTransition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerCancelTaskWindowTransition)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4631,10 +5538,13 @@ func (p *ActivityTaskManagerProxy) GetTaskSnapshot(
 	ctx context.Context,
 	taskId int32,
 	isLowResolution bool,
-) (window.TaskSnapshot, error) {
-	var _result window.TaskSnapshot
+) (_result window.TaskSnapshot, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskSnapshot, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskSnapshot)
 	_compiledDescs := []string{
@@ -4656,16 +5566,26 @@ func (p *ActivityTaskManagerProxy) GetTaskSnapshot(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskSnapshot)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskSnapshot, TransactionIActivityTaskManagerGetTaskSnapshot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskSnapshot, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskSnapshot, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetTaskSnapshot)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4688,10 +5608,13 @@ func (p *ActivityTaskManagerProxy) TakeTaskSnapshot(
 	ctx context.Context,
 	taskId int32,
 	updateCache bool,
-) (window.TaskSnapshot, error) {
-	var _result window.TaskSnapshot
+) (_result window.TaskSnapshot, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerTakeTaskSnapshot, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerTakeTaskSnapshot)
 	_compiledDescs := []string{
@@ -4713,16 +5636,26 @@ func (p *ActivityTaskManagerProxy) TakeTaskSnapshot(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerTakeTaskSnapshot)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerTakeTaskSnapshot, TransactionIActivityTaskManagerTakeTaskSnapshot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerTakeTaskSnapshot, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerTakeTaskSnapshot, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerTakeTaskSnapshot)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4743,22 +5676,35 @@ func (p *ActivityTaskManagerProxy) TakeTaskSnapshot(
 
 func (p *ActivityTaskManagerProxy) GetLastResumedActivityUserId(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetLastResumedActivityUserId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetLastResumedActivityUserId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetLastResumedActivityUserId, TransactionIActivityTaskManagerGetLastResumedActivityUserId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetLastResumedActivityUserId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetLastResumedActivityUserId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetLastResumedActivityUserId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4775,10 +5721,13 @@ func (p *ActivityTaskManagerProxy) GetLastResumedActivityUserId(
 func (p *ActivityTaskManagerProxy) UpdateConfiguration(
 	ctx context.Context,
 	values res.Configuration,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUpdateConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateConfiguration)
 	_compiledDescs := []string{
@@ -4802,16 +5751,26 @@ func (p *ActivityTaskManagerProxy) UpdateConfiguration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateConfiguration, TransactionIActivityTaskManagerUpdateConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUpdateConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUpdateConfiguration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4828,10 +5787,14 @@ func (p *ActivityTaskManagerProxy) UpdateConfiguration(
 func (p *ActivityTaskManagerProxy) UpdateLockTaskFeatures(
 	ctx context.Context,
 	flags int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUpdateLockTaskFeatures, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateLockTaskFeatures)
 	_compiledDescs := []string{
@@ -4853,16 +5816,26 @@ func (p *ActivityTaskManagerProxy) UpdateLockTaskFeatures(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateLockTaskFeatures)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateLockTaskFeatures, TransactionIActivityTaskManagerUpdateLockTaskFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateLockTaskFeatures, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUpdateLockTaskFeatures, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUpdateLockTaskFeatures)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4876,13 +5849,17 @@ func (p *ActivityTaskManagerProxy) RegisterRemoteAnimationForNextActivityStart(
 	packageName string,
 	adapter view.RemoteAnimationAdapter,
 	launchCookie binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRegisterRemoteAnimationForNextActivityStart, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterRemoteAnimationForNextActivityStart)
 	_compiledDescs := []string{
@@ -4918,16 +5895,26 @@ func (p *ActivityTaskManagerProxy) RegisterRemoteAnimationForNextActivityStart(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterRemoteAnimationForNextActivityStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterRemoteAnimationForNextActivityStart, TransactionIActivityTaskManagerRegisterRemoteAnimationForNextActivityStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterRemoteAnimationForNextActivityStart, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRegisterRemoteAnimationForNextActivityStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRegisterRemoteAnimationForNextActivityStart)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -4945,9 +5932,13 @@ func (p *ActivityTaskManagerProxy) RegisterRemoteAnimationsForDisplay(
 	ctx context.Context,
 	displayId int32,
 	definition view.RemoteAnimationDefinition,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRegisterRemoteAnimationsForDisplay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterRemoteAnimationsForDisplay)
 	_compiledDescs := []string{
@@ -4975,16 +5966,26 @@ func (p *ActivityTaskManagerProxy) RegisterRemoteAnimationsForDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterRemoteAnimationsForDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterRemoteAnimationsForDisplay, TransactionIActivityTaskManagerRegisterRemoteAnimationsForDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterRemoteAnimationsForDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRegisterRemoteAnimationsForDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRegisterRemoteAnimationsForDisplay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4996,9 +5997,13 @@ func (p *ActivityTaskManagerProxy) RegisterRemoteAnimationsForDisplay(
 func (p *ActivityTaskManagerProxy) AlwaysShowUnsupportedCompileSdkWarning(
 	ctx context.Context,
 	activity androidContent.ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerAlwaysShowUnsupportedCompileSdkWarning, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerAlwaysShowUnsupportedCompileSdkWarning)
 	_compiledDescs := []string{
@@ -5022,16 +6027,26 @@ func (p *ActivityTaskManagerProxy) AlwaysShowUnsupportedCompileSdkWarning(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerAlwaysShowUnsupportedCompileSdkWarning)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerAlwaysShowUnsupportedCompileSdkWarning, TransactionIActivityTaskManagerAlwaysShowUnsupportedCompileSdkWarning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerAlwaysShowUnsupportedCompileSdkWarning, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerAlwaysShowUnsupportedCompileSdkWarning, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerAlwaysShowUnsupportedCompileSdkWarning)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5043,9 +6058,13 @@ func (p *ActivityTaskManagerProxy) AlwaysShowUnsupportedCompileSdkWarning(
 func (p *ActivityTaskManagerProxy) SetVrThread(
 	ctx context.Context,
 	tid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetVrThread, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetVrThread)
 	_compiledDescs := []string{
@@ -5063,16 +6082,26 @@ func (p *ActivityTaskManagerProxy) SetVrThread(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetVrThread)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetVrThread, TransactionIActivityTaskManagerSetVrThread)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetVrThread, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetVrThread, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetVrThread)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5084,9 +6113,13 @@ func (p *ActivityTaskManagerProxy) SetVrThread(
 func (p *ActivityTaskManagerProxy) SetPersistentVrThread(
 	ctx context.Context,
 	tid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetPersistentVrThread, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPersistentVrThread)
 	_compiledDescs := []string{
@@ -5104,16 +6137,26 @@ func (p *ActivityTaskManagerProxy) SetPersistentVrThread(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPersistentVrThread)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPersistentVrThread, TransactionIActivityTaskManagerSetPersistentVrThread)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPersistentVrThread, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetPersistentVrThread, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetPersistentVrThread)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5124,21 +6167,35 @@ func (p *ActivityTaskManagerProxy) SetPersistentVrThread(
 
 func (p *ActivityTaskManagerProxy) StopAppSwitches(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStopAppSwitches, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStopAppSwitches)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStopAppSwitches, TransactionIActivityTaskManagerStopAppSwitches)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStopAppSwitches, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStopAppSwitches, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStopAppSwitches)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5149,21 +6206,35 @@ func (p *ActivityTaskManagerProxy) StopAppSwitches(
 
 func (p *ActivityTaskManagerProxy) ResumeAppSwitches(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerResumeAppSwitches, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerResumeAppSwitches)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerResumeAppSwitches, TransactionIActivityTaskManagerResumeAppSwitches)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerResumeAppSwitches, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerResumeAppSwitches, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerResumeAppSwitches)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5176,13 +6247,17 @@ func (p *ActivityTaskManagerProxy) SetActivityController(
 	ctx context.Context,
 	watcher IActivityController,
 	imAMonkey bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetActivityController, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetActivityController)
 	_compiledDescs := []string{
@@ -5208,16 +6283,26 @@ func (p *ActivityTaskManagerProxy) SetActivityController(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetActivityController)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetActivityController, TransactionIActivityTaskManagerSetActivityController)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetActivityController, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetActivityController, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetActivityController)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -5235,13 +6320,17 @@ func (p *ActivityTaskManagerProxy) SetVoiceKeepAwake(
 	ctx context.Context,
 	session voice.IVoiceInteractionSession,
 	keepAwake bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetVoiceKeepAwake, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetVoiceKeepAwake)
 	_compiledDescs := []string{
@@ -5267,16 +6356,26 @@ func (p *ActivityTaskManagerProxy) SetVoiceKeepAwake(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetVoiceKeepAwake)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetVoiceKeepAwake, TransactionIActivityTaskManagerSetVoiceKeepAwake)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetVoiceKeepAwake, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetVoiceKeepAwake, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetVoiceKeepAwake)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -5293,10 +6392,13 @@ func (p *ActivityTaskManagerProxy) SetVoiceKeepAwake(
 func (p *ActivityTaskManagerProxy) GetPackageScreenCompatMode(
 	ctx context.Context,
 	packageName string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetPackageScreenCompatMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetPackageScreenCompatMode)
 	_compiledDescs := []string{
@@ -5314,16 +6416,26 @@ func (p *ActivityTaskManagerProxy) GetPackageScreenCompatMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetPackageScreenCompatMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetPackageScreenCompatMode, TransactionIActivityTaskManagerGetPackageScreenCompatMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetPackageScreenCompatMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetPackageScreenCompatMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetPackageScreenCompatMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -5341,9 +6453,13 @@ func (p *ActivityTaskManagerProxy) SetPackageScreenCompatMode(
 	ctx context.Context,
 	packageName string,
 	mode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetPackageScreenCompatMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPackageScreenCompatMode)
 	_compiledDescs := []string{
@@ -5365,16 +6481,26 @@ func (p *ActivityTaskManagerProxy) SetPackageScreenCompatMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPackageScreenCompatMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPackageScreenCompatMode, TransactionIActivityTaskManagerSetPackageScreenCompatMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPackageScreenCompatMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetPackageScreenCompatMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetPackageScreenCompatMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5386,10 +6512,13 @@ func (p *ActivityTaskManagerProxy) SetPackageScreenCompatMode(
 func (p *ActivityTaskManagerProxy) GetPackageAskScreenCompat(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetPackageAskScreenCompat, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetPackageAskScreenCompat)
 	_compiledDescs := []string{
@@ -5407,16 +6536,26 @@ func (p *ActivityTaskManagerProxy) GetPackageAskScreenCompat(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetPackageAskScreenCompat)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetPackageAskScreenCompat, TransactionIActivityTaskManagerGetPackageAskScreenCompat)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetPackageAskScreenCompat, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetPackageAskScreenCompat, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerGetPackageAskScreenCompat)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -5434,9 +6573,13 @@ func (p *ActivityTaskManagerProxy) SetPackageAskScreenCompat(
 	ctx context.Context,
 	packageName string,
 	ask bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetPackageAskScreenCompat, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPackageAskScreenCompat)
 	_compiledDescs := []string{
@@ -5458,16 +6601,26 @@ func (p *ActivityTaskManagerProxy) SetPackageAskScreenCompat(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPackageAskScreenCompat)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPackageAskScreenCompat, TransactionIActivityTaskManagerSetPackageAskScreenCompat)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPackageAskScreenCompat, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetPackageAskScreenCompat, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetPackageAskScreenCompat)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5479,18 +6632,20 @@ func (p *ActivityTaskManagerProxy) SetPackageAskScreenCompat(
 func (p *ActivityTaskManagerProxy) ClearLaunchParamsForPackages(
 	ctx context.Context,
 	packageNames []string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerClearLaunchParamsForPackages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerClearLaunchParamsForPackages)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -5501,9 +6656,7 @@ func (p *ActivityTaskManagerProxy) ClearLaunchParamsForPackages(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -5513,16 +6666,26 @@ func (p *ActivityTaskManagerProxy) ClearLaunchParamsForPackages(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerClearLaunchParamsForPackages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerClearLaunchParamsForPackages, TransactionIActivityTaskManagerClearLaunchParamsForPackages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerClearLaunchParamsForPackages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerClearLaunchParamsForPackages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerClearLaunchParamsForPackages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5535,9 +6698,13 @@ func (p *ActivityTaskManagerProxy) OnSplashScreenViewCopyFinished(
 	ctx context.Context,
 	taskId int32,
 	material *window.SplashScreenViewSplashScreenViewParcelable,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerOnSplashScreenViewCopyFinished, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerOnSplashScreenViewCopyFinished)
 	_compiledDescs := []string{
@@ -5573,16 +6740,26 @@ func (p *ActivityTaskManagerProxy) OnSplashScreenViewCopyFinished(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerOnSplashScreenViewCopyFinished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerOnSplashScreenViewCopyFinished, TransactionIActivityTaskManagerOnSplashScreenViewCopyFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerOnSplashScreenViewCopyFinished, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerOnSplashScreenViewCopyFinished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerOnSplashScreenViewCopyFinished)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5594,9 +6771,13 @@ func (p *ActivityTaskManagerProxy) OnSplashScreenViewCopyFinished(
 func (p *ActivityTaskManagerProxy) OnPictureInPictureUiStateChanged(
 	ctx context.Context,
 	pipState PictureInPictureUiState,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerOnPictureInPictureUiStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerOnPictureInPictureUiStateChanged)
 	_compiledDescs := []string{
@@ -5620,16 +6801,26 @@ func (p *ActivityTaskManagerProxy) OnPictureInPictureUiStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerOnPictureInPictureUiStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerOnPictureInPictureUiStateChanged, TransactionIActivityTaskManagerOnPictureInPictureUiStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerOnPictureInPictureUiStateChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerOnPictureInPictureUiStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerOnPictureInPictureUiStateChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5641,13 +6832,17 @@ func (p *ActivityTaskManagerProxy) OnPictureInPictureUiStateChanged(
 func (p *ActivityTaskManagerProxy) DetachNavigationBarFromApp(
 	ctx context.Context,
 	transition binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerDetachNavigationBarFromApp, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerDetachNavigationBarFromApp)
 	_compiledDescs := []string{
@@ -5669,16 +6864,26 @@ func (p *ActivityTaskManagerProxy) DetachNavigationBarFromApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerDetachNavigationBarFromApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerDetachNavigationBarFromApp, TransactionIActivityTaskManagerDetachNavigationBarFromApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerDetachNavigationBarFromApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerDetachNavigationBarFromApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerDetachNavigationBarFromApp)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -5695,13 +6900,17 @@ func (p *ActivityTaskManagerProxy) DetachNavigationBarFromApp(
 func (p *ActivityTaskManagerProxy) SetRunningRemoteTransitionDelegate(
 	ctx context.Context,
 	caller IApplicationThread,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetRunningRemoteTransitionDelegate, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetRunningRemoteTransitionDelegate)
 	_compiledDescs := []string{
@@ -5723,16 +6932,26 @@ func (p *ActivityTaskManagerProxy) SetRunningRemoteTransitionDelegate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetRunningRemoteTransitionDelegate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetRunningRemoteTransitionDelegate, TransactionIActivityTaskManagerSetRunningRemoteTransitionDelegate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetRunningRemoteTransitionDelegate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetRunningRemoteTransitionDelegate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerSetRunningRemoteTransitionDelegate)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -5750,14 +6969,17 @@ func (p *ActivityTaskManagerProxy) StartBackNavigation(
 	ctx context.Context,
 	navigationObserver os.RemoteCallback,
 	adaptor window.BackAnimationAdapter,
-) (window.BackNavigationInfo, error) {
-	var _result window.BackNavigationInfo
+) (_result window.BackNavigationInfo, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartBackNavigation, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartBackNavigation)
 	_compiledDescs := []string{
@@ -5791,16 +7013,26 @@ func (p *ActivityTaskManagerProxy) StartBackNavigation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartBackNavigation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartBackNavigation, TransactionIActivityTaskManagerStartBackNavigation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartBackNavigation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartBackNavigation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerStartBackNavigation)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -5828,13 +7060,17 @@ func (p *ActivityTaskManagerProxy) RegisterScreenCaptureObserver(
 	ctx context.Context,
 	activityToken binder.IBinder,
 	observer IScreenCaptureObserver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRegisterScreenCaptureObserver, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterScreenCaptureObserver)
 	_compiledDescs := []string{
@@ -5864,16 +7100,26 @@ func (p *ActivityTaskManagerProxy) RegisterScreenCaptureObserver(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterScreenCaptureObserver)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterScreenCaptureObserver, TransactionIActivityTaskManagerRegisterScreenCaptureObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterScreenCaptureObserver, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRegisterScreenCaptureObserver, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerRegisterScreenCaptureObserver)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -5891,13 +7137,17 @@ func (p *ActivityTaskManagerProxy) UnregisterScreenCaptureObserver(
 	ctx context.Context,
 	activityToken binder.IBinder,
 	observer IScreenCaptureObserver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUnregisterScreenCaptureObserver, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnregisterScreenCaptureObserver)
 	_compiledDescs := []string{
@@ -5927,16 +7177,26 @@ func (p *ActivityTaskManagerProxy) UnregisterScreenCaptureObserver(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnregisterScreenCaptureObserver)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnregisterScreenCaptureObserver, TransactionIActivityTaskManagerUnregisterScreenCaptureObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnregisterScreenCaptureObserver, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUnregisterScreenCaptureObserver, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerUnregisterScreenCaptureObserver)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -6950,12 +8210,23 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.StartActivityFromRecents(ctx, _arg_taskId, _arg_options)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerStartActivityAsCaller:
 		var _arg_caller IApplicationThread
@@ -8039,8 +9310,18 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetAssistContextExtras(ctx, _arg_requestType)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -8048,6 +9329,7 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerRequestAssistContextExtras:
 		_arg_requestType, _err := _data.ReadInt32()

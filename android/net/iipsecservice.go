@@ -90,14 +90,17 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 	destinationAddress string,
 	requestedSpi int32,
 	binder_ binder.IBinder,
-) (IpSecSpiResponse, error) {
-	var _result IpSecSpiResponse
+) (_result IpSecSpiResponse, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceAllocateSecurityParameterIndex)
 	_compiledDescs := []string{
@@ -127,16 +130,26 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceAllocateSecurityParameterIndex)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceAllocateSecurityParameterIndex, TransactionIIpSecServiceAllocateSecurityParameterIndex)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceAllocateSecurityParameterIndex, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -163,9 +176,13 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 func (p *IpSecServiceProxy) ReleaseSecurityParameterIndex(
 	ctx context.Context,
 	resourceId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceReleaseSecurityParameterIndex, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceReleaseSecurityParameterIndex)
 	_compiledDescs := []string{
@@ -183,16 +200,26 @@ func (p *IpSecServiceProxy) ReleaseSecurityParameterIndex(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceReleaseSecurityParameterIndex)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceReleaseSecurityParameterIndex, TransactionIIpSecServiceReleaseSecurityParameterIndex)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceReleaseSecurityParameterIndex, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceReleaseSecurityParameterIndex, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceReleaseSecurityParameterIndex)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -205,14 +232,17 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 	ctx context.Context,
 	port int32,
 	binder_ binder.IBinder,
-) (*IpSecUdpEncapResponse, error) {
-	var _result *IpSecUdpEncapResponse
+) (_result *IpSecUdpEncapResponse, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceOpenUdpEncapsulationSocket)
 	_compiledDescs := []string{
@@ -238,16 +268,26 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceOpenUdpEncapsulationSocket)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceOpenUdpEncapsulationSocket, TransactionIIpSecServiceOpenUdpEncapsulationSocket)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceOpenUdpEncapsulationSocket, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -274,9 +314,13 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 func (p *IpSecServiceProxy) CloseUdpEncapsulationSocket(
 	ctx context.Context,
 	resourceId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceCloseUdpEncapsulationSocket, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceCloseUdpEncapsulationSocket)
 	_compiledDescs := []string{
@@ -294,16 +338,26 @@ func (p *IpSecServiceProxy) CloseUdpEncapsulationSocket(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceCloseUdpEncapsulationSocket)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceCloseUdpEncapsulationSocket, TransactionIIpSecServiceCloseUdpEncapsulationSocket)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceCloseUdpEncapsulationSocket, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceCloseUdpEncapsulationSocket, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceCloseUdpEncapsulationSocket)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -318,15 +372,18 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 	remoteAddr string,
 	underlyingNetwork Network,
 	binder_ binder.IBinder,
-) (IpSecTunnelInterfaceResponse, error) {
-	var _result IpSecTunnelInterfaceResponse
+) (_result IpSecTunnelInterfaceResponse, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceCreateTunnelInterface)
 	_compiledDescs := []string{
@@ -370,16 +427,26 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceCreateTunnelInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceCreateTunnelInterface, TransactionIIpSecServiceCreateTunnelInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceCreateTunnelInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -407,13 +474,17 @@ func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 	ctx context.Context,
 	tunnelResourceId int32,
 	localAddr *LinkAddress,
-) error {
+) (_err error) {
 	if localAddr != nil {
 		return fmt.Errorf("android.net.LinkAddress localAddr: %w", parcel.ErrIncompleteCodec)
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceAddAddressToTunnelInterface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceAddAddressToTunnelInterface)
 	_compiledDescs := []string{
@@ -439,16 +510,26 @@ func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceAddAddressToTunnelInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceAddAddressToTunnelInterface, TransactionIIpSecServiceAddAddressToTunnelInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceAddAddressToTunnelInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceAddAddressToTunnelInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceAddAddressToTunnelInterface)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -461,13 +542,17 @@ func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 	ctx context.Context,
 	tunnelResourceId int32,
 	localAddr *LinkAddress,
-) error {
+) (_err error) {
 	if localAddr != nil {
 		return fmt.Errorf("android.net.LinkAddress localAddr: %w", parcel.ErrIncompleteCodec)
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveAddressFromTunnelInterface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceRemoveAddressFromTunnelInterface)
 	_compiledDescs := []string{
@@ -493,16 +578,26 @@ func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceRemoveAddressFromTunnelInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceRemoveAddressFromTunnelInterface, TransactionIIpSecServiceRemoveAddressFromTunnelInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceRemoveAddressFromTunnelInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveAddressFromTunnelInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveAddressFromTunnelInterface)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -515,10 +610,14 @@ func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 	ctx context.Context,
 	tunnelResourceId int32,
 	underlyingNetwork Network,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceSetNetworkForTunnelInterface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceSetNetworkForTunnelInterface)
 	_compiledDescs := []string{
@@ -550,16 +649,26 @@ func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceSetNetworkForTunnelInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceSetNetworkForTunnelInterface, TransactionIIpSecServiceSetNetworkForTunnelInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceSetNetworkForTunnelInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceSetNetworkForTunnelInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceSetNetworkForTunnelInterface)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -571,10 +680,14 @@ func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 func (p *IpSecServiceProxy) DeleteTunnelInterface(
 	ctx context.Context,
 	resourceId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTunnelInterface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceDeleteTunnelInterface)
 	_compiledDescs := []string{
@@ -596,16 +709,26 @@ func (p *IpSecServiceProxy) DeleteTunnelInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceDeleteTunnelInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceDeleteTunnelInterface, TransactionIIpSecServiceDeleteTunnelInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceDeleteTunnelInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTunnelInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTunnelInterface)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -618,18 +741,21 @@ func (p *IpSecServiceProxy) CreateTransform(
 	ctx context.Context,
 	c *IpSecConfig,
 	binder_ binder.IBinder,
-) (IpSecTransformResponse, error) {
-	var _result IpSecTransformResponse
+) (_result IpSecTransformResponse, _err error) {
 	if c != nil {
 		return _result, fmt.Errorf("android.net.IpSecConfig c: %w", parcel.ErrIncompleteCodec)
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceCreateTransform)
 	_compiledDescs := []string{
@@ -659,16 +785,26 @@ func (p *IpSecServiceProxy) CreateTransform(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceCreateTransform)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceCreateTransform, TransactionIIpSecServiceCreateTransform)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceCreateTransform, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -697,10 +833,14 @@ func (p *IpSecServiceProxy) MigrateTransform(
 	transformId int32,
 	newSourceAddress string,
 	newDestinationAddress string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceMigrateTransform, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceMigrateTransform)
 	_compiledDescs := []string{
@@ -730,16 +870,26 @@ func (p *IpSecServiceProxy) MigrateTransform(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceMigrateTransform)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceMigrateTransform, TransactionIIpSecServiceMigrateTransform)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceMigrateTransform, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceMigrateTransform, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceMigrateTransform)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -751,9 +901,13 @@ func (p *IpSecServiceProxy) MigrateTransform(
 func (p *IpSecServiceProxy) DeleteTransform(
 	ctx context.Context,
 	transformId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTransform, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceDeleteTransform)
 	_compiledDescs := []string{
@@ -771,16 +925,26 @@ func (p *IpSecServiceProxy) DeleteTransform(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceDeleteTransform)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceDeleteTransform, TransactionIIpSecServiceDeleteTransform)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceDeleteTransform, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTransform, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTransform)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -792,10 +956,13 @@ func (p *IpSecServiceProxy) DeleteTransform(
 func (p *IpSecServiceProxy) GetTransformState(
 	ctx context.Context,
 	transformId int32,
-) (*IpSecTransformState, error) {
-	var _result *IpSecTransformState
+) (_result *IpSecTransformState, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceGetTransformState)
 	_compiledDescs := []string{
@@ -813,16 +980,26 @@ func (p *IpSecServiceProxy) GetTransformState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceGetTransformState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceGetTransformState, TransactionIIpSecServiceGetTransformState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceGetTransformState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -846,9 +1023,13 @@ func (p *IpSecServiceProxy) ApplyTransportModeTransform(
 	socket int32,
 	direction int32,
 	transformId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTransportModeTransform, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceApplyTransportModeTransform)
 	_compiledDescs := []string{
@@ -874,16 +1055,26 @@ func (p *IpSecServiceProxy) ApplyTransportModeTransform(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceApplyTransportModeTransform)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceApplyTransportModeTransform, TransactionIIpSecServiceApplyTransportModeTransform)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceApplyTransportModeTransform, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTransportModeTransform, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTransportModeTransform)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -897,10 +1088,14 @@ func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 	tunnelResourceId int32,
 	direction int32,
 	transformResourceId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTunnelModeTransform, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceApplyTunnelModeTransform)
 	_compiledDescs := []string{
@@ -930,16 +1125,26 @@ func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceApplyTunnelModeTransform)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceApplyTunnelModeTransform, TransactionIIpSecServiceApplyTunnelModeTransform)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceApplyTunnelModeTransform, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTunnelModeTransform, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTunnelModeTransform)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -951,9 +1156,13 @@ func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 func (p *IpSecServiceProxy) RemoveTransportModeTransforms(
 	ctx context.Context,
 	socket int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveTransportModeTransforms, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceRemoveTransportModeTransforms)
 	_compiledDescs := []string{
@@ -971,16 +1180,26 @@ func (p *IpSecServiceProxy) RemoveTransportModeTransforms(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceRemoveTransportModeTransforms)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceRemoveTransportModeTransforms, TransactionIIpSecServiceRemoveTransportModeTransforms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceRemoveTransportModeTransforms, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveTransportModeTransforms, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveTransportModeTransforms)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

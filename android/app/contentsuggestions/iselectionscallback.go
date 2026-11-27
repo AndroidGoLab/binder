@@ -44,9 +44,13 @@ func (p *SelectionsCallbackProxy) OnContentSelectionsAvailable(
 	ctx context.Context,
 	statusCode int32,
 	selections []ContentSelection,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISelectionsCallback+"."+MethodISelectionsCallbackOnContentSelectionsAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISelectionsCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISelectionsCallback, MethodISelectionsCallbackOnContentSelectionsAvailable)
 	_compiledDescs := []string{
@@ -55,9 +59,7 @@ func (p *SelectionsCallbackProxy) OnContentSelectionsAvailable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(statusCode)
-		if selections == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(selections)))
 			for _, _item := range selections {
 				_data.WriteInt32(1)
@@ -73,9 +75,7 @@ func (p *SelectionsCallbackProxy) OnContentSelectionsAvailable(
 			case 0:
 				_data.WriteInt32(statusCode)
 			case 1:
-				if selections == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(selections)))
 					for _, _item := range selections {
 						_data.WriteInt32(1)
@@ -88,12 +88,20 @@ func (p *SelectionsCallbackProxy) OnContentSelectionsAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISelectionsCallback, MethodISelectionsCallbackOnContentSelectionsAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISelectionsCallback, MethodISelectionsCallbackOnContentSelectionsAvailable, TransactionISelectionsCallbackOnContentSelectionsAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISelectionsCallback, MethodISelectionsCallbackOnContentSelectionsAvailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISelectionsCallback+"."+MethodISelectionsCallbackOnContentSelectionsAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

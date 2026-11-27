@@ -108,9 +108,13 @@ func (p *PlatformCompatProxy) ReportChange(
 	ctx context.Context,
 	changeId int64,
 	appInfo pm.ApplicationInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChange)
 	_compiledDescs := []string{
@@ -138,16 +142,26 @@ func (p *PlatformCompatProxy) ReportChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatReportChange, TransactionIPlatformCompatReportChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatReportChange, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChange)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -160,10 +174,14 @@ func (p *PlatformCompatProxy) ReportChangeByPackageName(
 	ctx context.Context,
 	changeId int64,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByPackageName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByPackageName)
 	_compiledDescs := []string{
@@ -189,16 +207,26 @@ func (p *PlatformCompatProxy) ReportChangeByPackageName(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByPackageName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByPackageName, TransactionIPlatformCompatReportChangeByPackageName)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByPackageName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByPackageName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByPackageName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -211,9 +239,13 @@ func (p *PlatformCompatProxy) ReportChangeByUid(
 	ctx context.Context,
 	changeId int64,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByUid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByUid)
 	_compiledDescs := []string{
@@ -235,16 +267,26 @@ func (p *PlatformCompatProxy) ReportChangeByUid(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByUid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByUid, TransactionIPlatformCompatReportChangeByUid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByUid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByUid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByUid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -257,10 +299,13 @@ func (p *PlatformCompatProxy) IsChangeEnabled(
 	ctx context.Context,
 	changeId int64,
 	appInfo pm.ApplicationInfo,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabled)
 	_compiledDescs := []string{
@@ -288,16 +333,26 @@ func (p *PlatformCompatProxy) IsChangeEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabled, TransactionIPlatformCompatIsChangeEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -315,11 +370,14 @@ func (p *PlatformCompatProxy) IsChangeEnabledByPackageName(
 	ctx context.Context,
 	changeId int64,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByPackageName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByPackageName)
 	_compiledDescs := []string{
@@ -345,16 +403,26 @@ func (p *PlatformCompatProxy) IsChangeEnabledByPackageName(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByPackageName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByPackageName, TransactionIPlatformCompatIsChangeEnabledByPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByPackageName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByPackageName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByPackageName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -372,10 +440,13 @@ func (p *PlatformCompatProxy) IsChangeEnabledByUid(
 	ctx context.Context,
 	changeId int64,
 	uid int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByUid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByUid)
 	_compiledDescs := []string{
@@ -397,16 +468,26 @@ func (p *PlatformCompatProxy) IsChangeEnabledByUid(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByUid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByUid, TransactionIPlatformCompatIsChangeEnabledByUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByUid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByUid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByUid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -424,9 +505,13 @@ func (p *PlatformCompatProxy) SetOverrides(
 	ctx context.Context,
 	overrides CompatibilityChangeConfig,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverrides, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatSetOverrides)
 	_compiledDescs := []string{
@@ -454,16 +539,26 @@ func (p *PlatformCompatProxy) SetOverrides(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatSetOverrides)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatSetOverrides, TransactionIPlatformCompatSetOverrides)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatSetOverrides, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverrides, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverrides)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -475,9 +570,13 @@ func (p *PlatformCompatProxy) SetOverrides(
 func (p *PlatformCompatProxy) PutAllOverridesOnReleaseBuilds(
 	ctx context.Context,
 	overridesByPackage CompatibilityOverridesByPackageConfig,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutAllOverridesOnReleaseBuilds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatPutAllOverridesOnReleaseBuilds)
 	_compiledDescs := []string{
@@ -501,16 +600,26 @@ func (p *PlatformCompatProxy) PutAllOverridesOnReleaseBuilds(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatPutAllOverridesOnReleaseBuilds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatPutAllOverridesOnReleaseBuilds, TransactionIPlatformCompatPutAllOverridesOnReleaseBuilds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatPutAllOverridesOnReleaseBuilds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutAllOverridesOnReleaseBuilds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutAllOverridesOnReleaseBuilds)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -523,9 +632,13 @@ func (p *PlatformCompatProxy) PutOverridesOnReleaseBuilds(
 	ctx context.Context,
 	overrides CompatibilityOverrideConfig,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutOverridesOnReleaseBuilds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatPutOverridesOnReleaseBuilds)
 	_compiledDescs := []string{
@@ -553,16 +666,26 @@ func (p *PlatformCompatProxy) PutOverridesOnReleaseBuilds(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatPutOverridesOnReleaseBuilds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatPutOverridesOnReleaseBuilds, TransactionIPlatformCompatPutOverridesOnReleaseBuilds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatPutOverridesOnReleaseBuilds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutOverridesOnReleaseBuilds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutOverridesOnReleaseBuilds)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -575,9 +698,13 @@ func (p *PlatformCompatProxy) SetOverridesForTest(
 	ctx context.Context,
 	overrides CompatibilityChangeConfig,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverridesForTest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatSetOverridesForTest)
 	_compiledDescs := []string{
@@ -605,16 +732,26 @@ func (p *PlatformCompatProxy) SetOverridesForTest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatSetOverridesForTest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatSetOverridesForTest, TransactionIPlatformCompatSetOverridesForTest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatSetOverridesForTest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverridesForTest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverridesForTest)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -627,10 +764,13 @@ func (p *PlatformCompatProxy) ClearOverride(
 	ctx context.Context,
 	changeId int64,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverride, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverride)
 	_compiledDescs := []string{
@@ -652,16 +792,26 @@ func (p *PlatformCompatProxy) ClearOverride(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverride)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverride, TransactionIPlatformCompatClearOverride)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatClearOverride, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverride, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverride)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -679,10 +829,13 @@ func (p *PlatformCompatProxy) ClearOverrideForTest(
 	ctx context.Context,
 	changeId int64,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrideForTest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrideForTest)
 	_compiledDescs := []string{
@@ -704,16 +857,26 @@ func (p *PlatformCompatProxy) ClearOverrideForTest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrideForTest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrideForTest, TransactionIPlatformCompatClearOverrideForTest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrideForTest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrideForTest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrideForTest)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -730,9 +893,13 @@ func (p *PlatformCompatProxy) ClearOverrideForTest(
 func (p *PlatformCompatProxy) RemoveAllOverridesOnReleaseBuilds(
 	ctx context.Context,
 	overridesToRemoveByPackage CompatibilityOverridesToRemoveByPackageConfig,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds)
 	_compiledDescs := []string{
@@ -756,16 +923,26 @@ func (p *PlatformCompatProxy) RemoveAllOverridesOnReleaseBuilds(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds, TransactionIPlatformCompatRemoveAllOverridesOnReleaseBuilds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -778,9 +955,13 @@ func (p *PlatformCompatProxy) RemoveOverridesOnReleaseBuilds(
 	ctx context.Context,
 	overridesToRemove CompatibilityOverridesToRemoveConfig,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveOverridesOnReleaseBuilds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatRemoveOverridesOnReleaseBuilds)
 	_compiledDescs := []string{
@@ -808,16 +989,26 @@ func (p *PlatformCompatProxy) RemoveOverridesOnReleaseBuilds(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatRemoveOverridesOnReleaseBuilds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatRemoveOverridesOnReleaseBuilds, TransactionIPlatformCompatRemoveOverridesOnReleaseBuilds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatRemoveOverridesOnReleaseBuilds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveOverridesOnReleaseBuilds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveOverridesOnReleaseBuilds)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -830,10 +1021,13 @@ func (p *PlatformCompatProxy) EnableTargetSdkChanges(
 	ctx context.Context,
 	packageName string,
 	targetSdkVersion int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatEnableTargetSdkChanges, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatEnableTargetSdkChanges)
 	_compiledDescs := []string{
@@ -855,16 +1049,26 @@ func (p *PlatformCompatProxy) EnableTargetSdkChanges(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatEnableTargetSdkChanges)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatEnableTargetSdkChanges, TransactionIPlatformCompatEnableTargetSdkChanges)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatEnableTargetSdkChanges, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatEnableTargetSdkChanges, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatEnableTargetSdkChanges)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -882,10 +1086,13 @@ func (p *PlatformCompatProxy) DisableTargetSdkChanges(
 	ctx context.Context,
 	packageName string,
 	targetSdkVersion int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatDisableTargetSdkChanges, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatDisableTargetSdkChanges)
 	_compiledDescs := []string{
@@ -907,16 +1114,26 @@ func (p *PlatformCompatProxy) DisableTargetSdkChanges(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatDisableTargetSdkChanges)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatDisableTargetSdkChanges, TransactionIPlatformCompatDisableTargetSdkChanges)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatDisableTargetSdkChanges, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatDisableTargetSdkChanges, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatDisableTargetSdkChanges)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -933,9 +1150,13 @@ func (p *PlatformCompatProxy) DisableTargetSdkChanges(
 func (p *PlatformCompatProxy) ClearOverrides(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrides, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrides)
 	_compiledDescs := []string{
@@ -953,16 +1174,26 @@ func (p *PlatformCompatProxy) ClearOverrides(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrides)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrides, TransactionIPlatformCompatClearOverrides)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrides, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrides, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrides)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -974,9 +1205,13 @@ func (p *PlatformCompatProxy) ClearOverrides(
 func (p *PlatformCompatProxy) ClearOverridesForTest(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverridesForTest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverridesForTest)
 	_compiledDescs := []string{
@@ -994,16 +1229,26 @@ func (p *PlatformCompatProxy) ClearOverridesForTest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverridesForTest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverridesForTest, TransactionIPlatformCompatClearOverridesForTest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatClearOverridesForTest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverridesForTest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverridesForTest)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1015,10 +1260,13 @@ func (p *PlatformCompatProxy) ClearOverridesForTest(
 func (p *PlatformCompatProxy) GetAppConfig(
 	ctx context.Context,
 	appInfo pm.ApplicationInfo,
-) (CompatibilityChangeConfig, error) {
-	var _result CompatibilityChangeConfig
+) (_result CompatibilityChangeConfig, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatGetAppConfig)
 	_compiledDescs := []string{
@@ -1042,16 +1290,26 @@ func (p *PlatformCompatProxy) GetAppConfig(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatGetAppConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatGetAppConfig, TransactionIPlatformCompatGetAppConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatGetAppConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1072,22 +1330,35 @@ func (p *PlatformCompatProxy) GetAppConfig(
 
 func (p *PlatformCompatProxy) ListAllChanges(
 	ctx context.Context,
-) ([]CompatibilityChangeInfo, error) {
-	var _result []CompatibilityChangeInfo
+) (_result []CompatibilityChangeInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatListAllChanges)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatListAllChanges, TransactionIPlatformCompatListAllChanges)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatListAllChanges, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1121,22 +1392,35 @@ func (p *PlatformCompatProxy) ListAllChanges(
 
 func (p *PlatformCompatProxy) ListUIChanges(
 	ctx context.Context,
-) ([]CompatibilityChangeInfo, error) {
-	var _result []CompatibilityChangeInfo
+) (_result []CompatibilityChangeInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatListUIChanges)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatListUIChanges, TransactionIPlatformCompatListUIChanges)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatListUIChanges, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1170,26 +1454,39 @@ func (p *PlatformCompatProxy) ListUIChanges(
 
 func (p *PlatformCompatProxy) GetOverrideValidator(
 	ctx context.Context,
-) (IOverrideValidator, error) {
-	var _result IOverrideValidator
+) (_result IOverrideValidator, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatGetOverrideValidator)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatGetOverrideValidator, TransactionIPlatformCompatGetOverrideValidator)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatGetOverrideValidator, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

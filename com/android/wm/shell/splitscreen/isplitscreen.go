@@ -110,13 +110,17 @@ var _ ISplitScreen = (*SplitScreenProxy)(nil)
 func (p *SplitScreenProxy) RegisterSplitScreenListener(
 	ctx context.Context,
 	listener ISplitScreenListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenRegisterSplitScreenListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenRegisterSplitScreenListener)
 	_compiledDescs := []string{
@@ -138,25 +142,37 @@ func (p *SplitScreenProxy) RegisterSplitScreenListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenRegisterSplitScreenListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenRegisterSplitScreenListener, TransactionISplitScreenRegisterSplitScreenListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenRegisterSplitScreenListener, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenRegisterSplitScreenListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SplitScreenProxy) UnregisterSplitScreenListener(
 	ctx context.Context,
 	listener ISplitScreenListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenUnregisterSplitScreenListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenUnregisterSplitScreenListener)
 	_compiledDescs := []string{
@@ -178,25 +194,37 @@ func (p *SplitScreenProxy) UnregisterSplitScreenListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenUnregisterSplitScreenListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenUnregisterSplitScreenListener, TransactionISplitScreenUnregisterSplitScreenListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenUnregisterSplitScreenListener, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenUnregisterSplitScreenListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SplitScreenProxy) RegisterSplitSelectListener(
 	ctx context.Context,
 	listener ISplitSelectListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenRegisterSplitSelectListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenRegisterSplitSelectListener)
 	_compiledDescs := []string{
@@ -218,25 +246,37 @@ func (p *SplitScreenProxy) RegisterSplitSelectListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenRegisterSplitSelectListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenRegisterSplitSelectListener, TransactionISplitScreenRegisterSplitSelectListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenRegisterSplitSelectListener, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenRegisterSplitSelectListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SplitScreenProxy) UnregisterSplitSelectListener(
 	ctx context.Context,
 	listener ISplitSelectListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenUnregisterSplitSelectListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenUnregisterSplitSelectListener)
 	_compiledDescs := []string{
@@ -258,21 +298,33 @@ func (p *SplitScreenProxy) UnregisterSplitSelectListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenUnregisterSplitSelectListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenUnregisterSplitSelectListener, TransactionISplitScreenUnregisterSplitSelectListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenUnregisterSplitSelectListener, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenUnregisterSplitSelectListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SplitScreenProxy) RemoveFromSideStage(
 	ctx context.Context,
 	taskId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenRemoveFromSideStage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenRemoveFromSideStage)
 	_compiledDescs := []string{
@@ -290,21 +342,33 @@ func (p *SplitScreenProxy) RemoveFromSideStage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenRemoveFromSideStage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenRemoveFromSideStage, TransactionISplitScreenRemoveFromSideStage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenRemoveFromSideStage, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenRemoveFromSideStage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SplitScreenProxy) ExitSplitScreen(
 	ctx context.Context,
 	toTopTaskId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenExitSplitScreen, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenExitSplitScreen)
 	_compiledDescs := []string{
@@ -322,21 +386,33 @@ func (p *SplitScreenProxy) ExitSplitScreen(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenExitSplitScreen)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenExitSplitScreen, TransactionISplitScreenExitSplitScreen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenExitSplitScreen, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenExitSplitScreen, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SplitScreenProxy) ExitSplitScreenOnHide(
 	ctx context.Context,
 	exitSplitScreenOnHide bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenExitSplitScreenOnHide, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenExitSplitScreenOnHide)
 	_compiledDescs := []string{
@@ -354,12 +430,20 @@ func (p *SplitScreenProxy) ExitSplitScreenOnHide(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenExitSplitScreenOnHide)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenExitSplitScreenOnHide, TransactionISplitScreenExitSplitScreenOnHide)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenExitSplitScreenOnHide, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenExitSplitScreenOnHide, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -368,9 +452,17 @@ func (p *SplitScreenProxy) StartTask(
 	taskId int32,
 	position int32,
 	options os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartTask, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenStartTask)
 	_compiledDescs := []string{
@@ -402,12 +494,20 @@ func (p *SplitScreenProxy) StartTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartTask, TransactionISplitScreenStartTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartTask, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -419,9 +519,17 @@ func (p *SplitScreenProxy) StartShortcut(
 	options os.Bundle,
 	user os.UserHandle,
 	instanceId logging.InstanceId,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartShortcut, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenStartShortcut)
 	_compiledDescs := []string{
@@ -477,12 +585,20 @@ func (p *SplitScreenProxy) StartShortcut(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartShortcut)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartShortcut, TransactionISplitScreenStartShortcut)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartShortcut, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartShortcut, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -493,14 +609,18 @@ func (p *SplitScreenProxy) StartIntent(
 	position int32,
 	options os.Bundle,
 	instanceId logging.InstanceId,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenStartIntent)
 	_compiledDescs := []string{
@@ -562,12 +682,20 @@ func (p *SplitScreenProxy) StartIntent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartIntent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartIntent, TransactionISplitScreenStartIntent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartIntent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -581,9 +709,17 @@ func (p *SplitScreenProxy) StartTasks(
 	snapPosition int32,
 	remoteTransition window.RemoteTransition,
 	instanceId logging.InstanceId,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartTasks, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenStartTasks)
 	_compiledDescs := []string{
@@ -653,12 +789,20 @@ func (p *SplitScreenProxy) StartTasks(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartTasks)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartTasks, TransactionISplitScreenStartTasks)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartTasks, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartTasks, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -673,13 +817,17 @@ func (p *SplitScreenProxy) StartIntentAndTask(
 	snapPosition int32,
 	remoteTransition window.RemoteTransition,
 	instanceId logging.InstanceId,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntentAndTask, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenStartIntentAndTask)
 	_compiledDescs := []string{
@@ -759,12 +907,20 @@ func (p *SplitScreenProxy) StartIntentAndTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartIntentAndTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartIntentAndTask, TransactionISplitScreenStartIntentAndTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartIntentAndTask, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntentAndTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -778,9 +934,17 @@ func (p *SplitScreenProxy) StartShortcutAndTask(
 	snapPosition int32,
 	remoteTransition window.RemoteTransition,
 	instanceId logging.InstanceId,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartShortcutAndTask, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenStartShortcutAndTask)
 	_compiledDescs := []string{
@@ -856,12 +1020,20 @@ func (p *SplitScreenProxy) StartShortcutAndTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartShortcutAndTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartShortcutAndTask, TransactionISplitScreenStartShortcutAndTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartShortcutAndTask, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartShortcutAndTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -875,9 +1047,17 @@ func (p *SplitScreenProxy) StartTasksWithLegacyTransition(
 	snapPosition int32,
 	adapter view.RemoteAnimationAdapter,
 	instanceId logging.InstanceId,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartTasksWithLegacyTransition, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenStartTasksWithLegacyTransition)
 	_compiledDescs := []string{
@@ -947,12 +1127,20 @@ func (p *SplitScreenProxy) StartTasksWithLegacyTransition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartTasksWithLegacyTransition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartTasksWithLegacyTransition, TransactionISplitScreenStartTasksWithLegacyTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartTasksWithLegacyTransition, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartTasksWithLegacyTransition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -967,13 +1155,17 @@ func (p *SplitScreenProxy) StartIntentAndTaskWithLegacyTransition(
 	snapPosition int32,
 	adapter view.RemoteAnimationAdapter,
 	instanceId logging.InstanceId,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntentAndTaskWithLegacyTransition, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenStartIntentAndTaskWithLegacyTransition)
 	_compiledDescs := []string{
@@ -1053,12 +1245,20 @@ func (p *SplitScreenProxy) StartIntentAndTaskWithLegacyTransition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartIntentAndTaskWithLegacyTransition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartIntentAndTaskWithLegacyTransition, TransactionISplitScreenStartIntentAndTaskWithLegacyTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartIntentAndTaskWithLegacyTransition, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntentAndTaskWithLegacyTransition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1072,9 +1272,17 @@ func (p *SplitScreenProxy) StartShortcutAndTaskWithLegacyTransition(
 	snapPosition int32,
 	adapter view.RemoteAnimationAdapter,
 	instanceId logging.InstanceId,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartShortcutAndTaskWithLegacyTransition, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenStartShortcutAndTaskWithLegacyTransition)
 	_compiledDescs := []string{
@@ -1150,12 +1358,20 @@ func (p *SplitScreenProxy) StartShortcutAndTaskWithLegacyTransition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartShortcutAndTaskWithLegacyTransition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartShortcutAndTaskWithLegacyTransition, TransactionISplitScreenStartShortcutAndTaskWithLegacyTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartShortcutAndTaskWithLegacyTransition, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartShortcutAndTaskWithLegacyTransition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1173,13 +1389,17 @@ func (p *SplitScreenProxy) StartIntentsWithLegacyTransition(
 	snapPosition int32,
 	adapter view.RemoteAnimationAdapter,
 	instanceId logging.InstanceId,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntentsWithLegacyTransition, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenStartIntentsWithLegacyTransition)
 	_compiledDescs := []string{
@@ -1289,12 +1509,20 @@ func (p *SplitScreenProxy) StartIntentsWithLegacyTransition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartIntentsWithLegacyTransition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartIntentsWithLegacyTransition, TransactionISplitScreenStartIntentsWithLegacyTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartIntentsWithLegacyTransition, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntentsWithLegacyTransition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1312,13 +1540,17 @@ func (p *SplitScreenProxy) StartIntents(
 	snapPosition int32,
 	remoteTransition window.RemoteTransition,
 	instanceId logging.InstanceId,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntents, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenStartIntents)
 	_compiledDescs := []string{
@@ -1428,31 +1660,40 @@ func (p *SplitScreenProxy) StartIntents(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartIntents)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartIntents, TransactionISplitScreenStartIntents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartIntents, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenStartIntents, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 	ctx context.Context,
 	appTargets []view.RemoteAnimationTarget,
-) ([]view.RemoteAnimationTarget, error) {
-	var _result []view.RemoteAnimationTarget
+) (_result []view.RemoteAnimationTarget, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenOnGoingToRecentsLegacy)
 	_compiledDescs := []string{
 		"[Landroid/view/RemoteAnimationTarget;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if appTargets == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(appTargets)))
 			for _, _item := range appTargets {
 				_data.WriteInt32(1)
@@ -1466,9 +1707,7 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if appTargets == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(appTargets)))
 					for _, _item := range appTargets {
 						_data.WriteInt32(1)
@@ -1481,16 +1720,26 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenOnGoingToRecentsLegacy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenOnGoingToRecentsLegacy, TransactionISplitScreenOnGoingToRecentsLegacy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenOnGoingToRecentsLegacy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1525,19 +1774,20 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 func (p *SplitScreenProxy) OnStartingSplitLegacy(
 	ctx context.Context,
 	appTargets []view.RemoteAnimationTarget,
-) ([]view.RemoteAnimationTarget, error) {
-	var _result []view.RemoteAnimationTarget
+) (_result []view.RemoteAnimationTarget, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenOnStartingSplitLegacy)
 	_compiledDescs := []string{
 		"[Landroid/view/RemoteAnimationTarget;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if appTargets == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(appTargets)))
 			for _, _item := range appTargets {
 				_data.WriteInt32(1)
@@ -1551,9 +1801,7 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if appTargets == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(appTargets)))
 					for _, _item := range appTargets {
 						_data.WriteInt32(1)
@@ -1566,16 +1814,26 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenOnStartingSplitLegacy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenOnStartingSplitLegacy, TransactionISplitScreenOnStartingSplitLegacy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenOnStartingSplitLegacy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1609,17 +1867,29 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 
 func (p *SplitScreenProxy) SwitchSplitPosition(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenSwitchSplitPosition, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenSwitchSplitPosition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenSwitchSplitPosition, TransactionISplitScreenSwitchSplitPosition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenSwitchSplitPosition, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenSwitchSplitPosition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

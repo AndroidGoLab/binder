@@ -56,13 +56,17 @@ var _ IFieldClassificationCallback = (*FieldClassificationCallbackProxy)(nil)
 func (p *FieldClassificationCallbackProxy) OnCancellable(
 	ctx context.Context,
 	cancellation os.ICancellationSignal,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationCallback+"."+MethodIFieldClassificationCallbackOnCancellable, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIFieldClassificationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnCancellable)
 	_compiledDescs := []string{
@@ -84,16 +88,26 @@ func (p *FieldClassificationCallbackProxy) OnCancellable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnCancellable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnCancellable, TransactionIFieldClassificationCallbackOnCancellable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnCancellable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationCallback+"."+MethodIFieldClassificationCallbackOnCancellable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFieldClassificationCallback+"."+MethodIFieldClassificationCallbackOnCancellable)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -110,9 +124,13 @@ func (p *FieldClassificationCallbackProxy) OnCancellable(
 func (p *FieldClassificationCallbackProxy) OnSuccess(
 	ctx context.Context,
 	response FieldClassificationResponse,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationCallback+"."+MethodIFieldClassificationCallbackOnSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFieldClassificationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnSuccess)
 	_compiledDescs := []string{
@@ -136,16 +154,26 @@ func (p *FieldClassificationCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnSuccess, TransactionIFieldClassificationCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnSuccess, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationCallback+"."+MethodIFieldClassificationCallbackOnSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFieldClassificationCallback+"."+MethodIFieldClassificationCallbackOnSuccess)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -156,21 +184,35 @@ func (p *FieldClassificationCallbackProxy) OnSuccess(
 
 func (p *FieldClassificationCallbackProxy) OnFailure(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationCallback+"."+MethodIFieldClassificationCallbackOnFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFieldClassificationCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnFailure, TransactionIFieldClassificationCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnFailure, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationCallback+"."+MethodIFieldClassificationCallbackOnFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFieldClassificationCallback+"."+MethodIFieldClassificationCallbackOnFailure)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -181,22 +223,35 @@ func (p *FieldClassificationCallbackProxy) OnFailure(
 
 func (p *FieldClassificationCallbackProxy) IsCompleted(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationCallback+"."+MethodIFieldClassificationCallbackIsCompleted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFieldClassificationCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackIsCompleted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackIsCompleted, TransactionIFieldClassificationCallbackIsCompleted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackIsCompleted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationCallback+"."+MethodIFieldClassificationCallbackIsCompleted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFieldClassificationCallback+"."+MethodIFieldClassificationCallbackIsCompleted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -212,21 +267,35 @@ func (p *FieldClassificationCallbackProxy) IsCompleted(
 
 func (p *FieldClassificationCallbackProxy) Cancel(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationCallback+"."+MethodIFieldClassificationCallbackCancel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFieldClassificationCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackCancel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackCancel, TransactionIFieldClassificationCallbackCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackCancel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationCallback+"."+MethodIFieldClassificationCallbackCancel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFieldClassificationCallback+"."+MethodIFieldClassificationCallbackCancel)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

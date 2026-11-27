@@ -45,10 +45,13 @@ func (p *ShellCallbackProxy) OpenFile(
 	path string,
 	seLinuxContext string,
 	mode string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellCallback+"."+MethodIShellCallbackOpenFile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShellCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShellCallback, MethodIShellCallbackOpenFile)
 	_compiledDescs := []string{
@@ -74,16 +77,26 @@ func (p *ShellCallbackProxy) OpenFile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShellCallback, MethodIShellCallbackOpenFile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShellCallback, MethodIShellCallbackOpenFile, TransactionIShellCallbackOpenFile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShellCallback, MethodIShellCallbackOpenFile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellCallback+"."+MethodIShellCallbackOpenFile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShellCallback+"."+MethodIShellCallbackOpenFile)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

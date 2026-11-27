@@ -57,21 +57,35 @@ var _ IOtaDexopt = (*OtaDexoptProxy)(nil)
 
 func (p *OtaDexoptProxy) Prepare(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptPrepare, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptPrepare)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOtaDexopt, MethodIOtaDexoptPrepare, TransactionIOtaDexoptPrepare)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptPrepare, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptPrepare, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOtaDexopt+"."+MethodIOtaDexoptPrepare)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -82,21 +96,35 @@ func (p *OtaDexoptProxy) Prepare(
 
 func (p *OtaDexoptProxy) Cleanup(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptCleanup, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptCleanup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOtaDexopt, MethodIOtaDexoptCleanup, TransactionIOtaDexoptCleanup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptCleanup, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptCleanup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOtaDexopt+"."+MethodIOtaDexoptCleanup)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -107,22 +135,35 @@ func (p *OtaDexoptProxy) Cleanup(
 
 func (p *OtaDexoptProxy) IsDone(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptIsDone, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptIsDone)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOtaDexopt, MethodIOtaDexoptIsDone, TransactionIOtaDexoptIsDone)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptIsDone, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptIsDone, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOtaDexopt+"."+MethodIOtaDexoptIsDone)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -138,22 +179,35 @@ func (p *OtaDexoptProxy) IsDone(
 
 func (p *OtaDexoptProxy) GetProgress(
 	ctx context.Context,
-) (float32, error) {
-	var _result float32
+) (_result float32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptGetProgress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptGetProgress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOtaDexopt, MethodIOtaDexoptGetProgress, TransactionIOtaDexoptGetProgress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptGetProgress, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptGetProgress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOtaDexopt+"."+MethodIOtaDexoptGetProgress)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -169,21 +223,35 @@ func (p *OtaDexoptProxy) GetProgress(
 
 func (p *OtaDexoptProxy) DexoptNextPackage(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptDexoptNextPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptDexoptNextPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOtaDexopt, MethodIOtaDexoptDexoptNextPackage, TransactionIOtaDexoptDexoptNextPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptDexoptNextPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptDexoptNextPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOtaDexopt+"."+MethodIOtaDexoptDexoptNextPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -194,22 +262,35 @@ func (p *OtaDexoptProxy) DexoptNextPackage(
 
 func (p *OtaDexoptProxy) NextDexoptCommand(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptNextDexoptCommand, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptNextDexoptCommand)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOtaDexopt, MethodIOtaDexoptNextDexoptCommand, TransactionIOtaDexoptNextDexoptCommand)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptNextDexoptCommand, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptNextDexoptCommand, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOtaDexopt+"."+MethodIOtaDexoptNextDexoptCommand)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

@@ -63,9 +63,13 @@ func (p *AudioPolicyServiceClientProxy) OnAudioVolumeGroupChanged(
 	ctx context.Context,
 	group int32,
 	flags int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnAudioVolumeGroupChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyServiceClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnAudioVolumeGroupChanged)
 	_compiledDescs := []string{
@@ -87,44 +91,76 @@ func (p *AudioPolicyServiceClientProxy) OnAudioVolumeGroupChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnAudioVolumeGroupChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnAudioVolumeGroupChanged, TransactionIAudioPolicyServiceClientOnAudioVolumeGroupChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnAudioVolumeGroupChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnAudioVolumeGroupChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AudioPolicyServiceClientProxy) OnAudioPortListUpdate(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnAudioPortListUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyServiceClient)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnAudioPortListUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnAudioPortListUpdate, TransactionIAudioPolicyServiceClientOnAudioPortListUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnAudioPortListUpdate, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnAudioPortListUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AudioPolicyServiceClientProxy) OnAudioPatchListUpdate(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnAudioPatchListUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyServiceClient)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnAudioPatchListUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnAudioPatchListUpdate, TransactionIAudioPolicyServiceClientOnAudioPatchListUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnAudioPatchListUpdate, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnAudioPatchListUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -132,9 +168,13 @@ func (p *AudioPolicyServiceClientProxy) OnDynamicPolicyMixStateUpdate(
 	ctx context.Context,
 	regId string,
 	state int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnDynamicPolicyMixStateUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyServiceClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnDynamicPolicyMixStateUpdate)
 	_compiledDescs := []string{
@@ -156,12 +196,20 @@ func (p *AudioPolicyServiceClientProxy) OnDynamicPolicyMixStateUpdate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnDynamicPolicyMixStateUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnDynamicPolicyMixStateUpdate, TransactionIAudioPolicyServiceClientOnDynamicPolicyMixStateUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnDynamicPolicyMixStateUpdate, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnDynamicPolicyMixStateUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -175,9 +223,13 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 	effects []EffectDescriptor,
 	patchHandle int32,
 	source common.AudioSource,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnRecordingConfigurationUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyServiceClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnRecordingConfigurationUpdate)
 	_compiledDescs := []string{
@@ -200,9 +252,7 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 		if _err := clientConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if clientEffects == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(clientEffects)))
 			for _, _item := range clientEffects {
 				_data.WriteInt32(1)
@@ -215,9 +265,7 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 		if _err := deviceConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if effects == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(effects)))
 			for _, _item := range effects {
 				_data.WriteInt32(1)
@@ -245,9 +293,7 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 					return _err
 				}
 			case 3:
-				if clientEffects == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(clientEffects)))
 					for _, _item := range clientEffects {
 						_data.WriteInt32(1)
@@ -262,9 +308,7 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 					return _err
 				}
 			case 5:
-				if effects == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(effects)))
 					for _, _item := range effects {
 						_data.WriteInt32(1)
@@ -281,44 +325,76 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnRecordingConfigurationUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnRecordingConfigurationUpdate, TransactionIAudioPolicyServiceClientOnRecordingConfigurationUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnRecordingConfigurationUpdate, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnRecordingConfigurationUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AudioPolicyServiceClientProxy) OnRoutingUpdated(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnRoutingUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyServiceClient)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnRoutingUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnRoutingUpdated, TransactionIAudioPolicyServiceClientOnRoutingUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnRoutingUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnRoutingUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AudioPolicyServiceClientProxy) OnVolumeRangeInitRequest(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnVolumeRangeInitRequest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyServiceClient)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnVolumeRangeInitRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnVolumeRangeInitRequest, TransactionIAudioPolicyServiceClientOnVolumeRangeInitRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyServiceClient, MethodIAudioPolicyServiceClientOnVolumeRangeInitRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnVolumeRangeInitRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -78,7 +78,7 @@ type ISpatializer interface {
 	GetSupportedModes(ctx context.Context) ([]common.SpatializationMode, error)
 	RegisterHeadTrackingCallback(ctx context.Context, callback ISpatializerHeadTrackingCallback) error
 	SetParameter(ctx context.Context, key int32, value []byte) error
-	GetParameter(ctx context.Context, key int32, value []byte) error
+	GetParameter(ctx context.Context, key int32, value *[]byte) error
 	GetOutput(ctx context.Context) (int32, error)
 }
 
@@ -100,21 +100,35 @@ var _ ISpatializer = (*SpatializerProxy)(nil)
 
 func (p *SpatializerProxy) Release(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerRelease, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerRelease)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerRelease, TransactionISpatializerRelease)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerRelease, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerRelease, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerRelease)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -125,22 +139,35 @@ func (p *SpatializerProxy) Release(
 
 func (p *SpatializerProxy) GetSupportedLevels(
 	ctx context.Context,
-) ([]common.SpatializationLevel, error) {
-	var _result []common.SpatializationLevel
+) (_result []common.SpatializationLevel, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetSupportedLevels, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerGetSupportedLevels)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerGetSupportedLevels, TransactionISpatializerGetSupportedLevels)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerGetSupportedLevels, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetSupportedLevels, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerGetSupportedLevels)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -171,9 +198,13 @@ func (p *SpatializerProxy) GetSupportedLevels(
 func (p *SpatializerProxy) SetLevel(
 	ctx context.Context,
 	level common.SpatializationLevel,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetLevel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetLevel)
 	_compiledDescs := []string{
@@ -191,16 +222,26 @@ func (p *SpatializerProxy) SetLevel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetLevel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerSetLevel, TransactionISpatializerSetLevel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetLevel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetLevel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerSetLevel)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -211,22 +252,35 @@ func (p *SpatializerProxy) SetLevel(
 
 func (p *SpatializerProxy) GetLevel(
 	ctx context.Context,
-) (common.SpatializationLevel, error) {
-	var _result common.SpatializationLevel
+) (_result common.SpatializationLevel, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetLevel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerGetLevel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerGetLevel, TransactionISpatializerGetLevel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerGetLevel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetLevel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerGetLevel)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -243,22 +297,35 @@ func (p *SpatializerProxy) GetLevel(
 
 func (p *SpatializerProxy) IsHeadTrackingSupported(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerIsHeadTrackingSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerIsHeadTrackingSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerIsHeadTrackingSupported, TransactionISpatializerIsHeadTrackingSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerIsHeadTrackingSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerIsHeadTrackingSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerIsHeadTrackingSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -274,22 +341,35 @@ func (p *SpatializerProxy) IsHeadTrackingSupported(
 
 func (p *SpatializerProxy) GetSupportedHeadTrackingModes(
 	ctx context.Context,
-) ([]common.HeadTrackingMode, error) {
-	var _result []common.HeadTrackingMode
+) (_result []common.HeadTrackingMode, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetSupportedHeadTrackingModes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerGetSupportedHeadTrackingModes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerGetSupportedHeadTrackingModes, TransactionISpatializerGetSupportedHeadTrackingModes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerGetSupportedHeadTrackingModes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetSupportedHeadTrackingModes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerGetSupportedHeadTrackingModes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -320,9 +400,13 @@ func (p *SpatializerProxy) GetSupportedHeadTrackingModes(
 func (p *SpatializerProxy) SetDesiredHeadTrackingMode(
 	ctx context.Context,
 	mode common.HeadTrackingMode,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetDesiredHeadTrackingMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetDesiredHeadTrackingMode)
 	_compiledDescs := []string{
@@ -340,16 +424,26 @@ func (p *SpatializerProxy) SetDesiredHeadTrackingMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetDesiredHeadTrackingMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerSetDesiredHeadTrackingMode, TransactionISpatializerSetDesiredHeadTrackingMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetDesiredHeadTrackingMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetDesiredHeadTrackingMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerSetDesiredHeadTrackingMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -360,22 +454,35 @@ func (p *SpatializerProxy) SetDesiredHeadTrackingMode(
 
 func (p *SpatializerProxy) GetActualHeadTrackingMode(
 	ctx context.Context,
-) (common.HeadTrackingMode, error) {
-	var _result common.HeadTrackingMode
+) (_result common.HeadTrackingMode, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetActualHeadTrackingMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerGetActualHeadTrackingMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerGetActualHeadTrackingMode, TransactionISpatializerGetActualHeadTrackingMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerGetActualHeadTrackingMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetActualHeadTrackingMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerGetActualHeadTrackingMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -392,21 +499,35 @@ func (p *SpatializerProxy) GetActualHeadTrackingMode(
 
 func (p *SpatializerProxy) RecenterHeadTracker(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerRecenterHeadTracker, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerRecenterHeadTracker)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerRecenterHeadTracker, TransactionISpatializerRecenterHeadTracker)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerRecenterHeadTracker, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerRecenterHeadTracker, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerRecenterHeadTracker)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -418,18 +539,20 @@ func (p *SpatializerProxy) RecenterHeadTracker(
 func (p *SpatializerProxy) SetGlobalTransform(
 	ctx context.Context,
 	screenToStage []float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetGlobalTransform, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetGlobalTransform)
 	_compiledDescs := []string{
 		"[F",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if screenToStage == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(screenToStage)))
 			for _, _item := range screenToStage {
 				_data.WriteFloat32(_item)
@@ -440,9 +563,7 @@ func (p *SpatializerProxy) SetGlobalTransform(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if screenToStage == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(screenToStage)))
 					for _, _item := range screenToStage {
 						_data.WriteFloat32(_item)
@@ -452,16 +573,26 @@ func (p *SpatializerProxy) SetGlobalTransform(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetGlobalTransform)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerSetGlobalTransform, TransactionISpatializerSetGlobalTransform)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetGlobalTransform, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetGlobalTransform, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerSetGlobalTransform)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -473,9 +604,13 @@ func (p *SpatializerProxy) SetGlobalTransform(
 func (p *SpatializerProxy) SetHeadSensor(
 	ctx context.Context,
 	sensorHandle int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetHeadSensor, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetHeadSensor)
 	_compiledDescs := []string{
@@ -493,16 +628,26 @@ func (p *SpatializerProxy) SetHeadSensor(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetHeadSensor)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerSetHeadSensor, TransactionISpatializerSetHeadSensor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetHeadSensor, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetHeadSensor, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerSetHeadSensor)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -514,9 +659,13 @@ func (p *SpatializerProxy) SetHeadSensor(
 func (p *SpatializerProxy) SetScreenSensor(
 	ctx context.Context,
 	sensorHandle int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetScreenSensor, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetScreenSensor)
 	_compiledDescs := []string{
@@ -534,16 +683,26 @@ func (p *SpatializerProxy) SetScreenSensor(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetScreenSensor)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerSetScreenSensor, TransactionISpatializerSetScreenSensor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetScreenSensor, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetScreenSensor, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerSetScreenSensor)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -555,9 +714,13 @@ func (p *SpatializerProxy) SetScreenSensor(
 func (p *SpatializerProxy) SetDisplayOrientation(
 	ctx context.Context,
 	physicalToLogicalAngle float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetDisplayOrientation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetDisplayOrientation)
 	_compiledDescs := []string{
@@ -575,16 +738,26 @@ func (p *SpatializerProxy) SetDisplayOrientation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetDisplayOrientation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerSetDisplayOrientation, TransactionISpatializerSetDisplayOrientation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetDisplayOrientation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetDisplayOrientation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerSetDisplayOrientation)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -596,9 +769,13 @@ func (p *SpatializerProxy) SetDisplayOrientation(
 func (p *SpatializerProxy) SetHingeAngle(
 	ctx context.Context,
 	hingeAngle float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetHingeAngle, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetHingeAngle)
 	_compiledDescs := []string{
@@ -616,16 +793,26 @@ func (p *SpatializerProxy) SetHingeAngle(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetHingeAngle)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerSetHingeAngle, TransactionISpatializerSetHingeAngle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetHingeAngle, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetHingeAngle, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerSetHingeAngle)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -637,9 +824,13 @@ func (p *SpatializerProxy) SetHingeAngle(
 func (p *SpatializerProxy) SetFoldState(
 	ctx context.Context,
 	folded bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetFoldState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetFoldState)
 	_compiledDescs := []string{
@@ -657,16 +848,26 @@ func (p *SpatializerProxy) SetFoldState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetFoldState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerSetFoldState, TransactionISpatializerSetFoldState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetFoldState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetFoldState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerSetFoldState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -677,22 +878,35 @@ func (p *SpatializerProxy) SetFoldState(
 
 func (p *SpatializerProxy) GetSupportedModes(
 	ctx context.Context,
-) ([]common.SpatializationMode, error) {
-	var _result []common.SpatializationMode
+) (_result []common.SpatializationMode, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetSupportedModes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerGetSupportedModes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerGetSupportedModes, TransactionISpatializerGetSupportedModes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerGetSupportedModes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetSupportedModes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerGetSupportedModes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -723,13 +937,17 @@ func (p *SpatializerProxy) GetSupportedModes(
 func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 	ctx context.Context,
 	callback ISpatializerHeadTrackingCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerRegisterHeadTrackingCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerRegisterHeadTrackingCallback)
 	_compiledDescs := []string{
@@ -751,16 +969,26 @@ func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerRegisterHeadTrackingCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerRegisterHeadTrackingCallback, TransactionISpatializerRegisterHeadTrackingCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerRegisterHeadTrackingCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerRegisterHeadTrackingCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerRegisterHeadTrackingCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -778,9 +1006,13 @@ func (p *SpatializerProxy) SetParameter(
 	ctx context.Context,
 	key int32,
 	value []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetParameter, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetParameter)
 	_compiledDescs := []string{
@@ -789,7 +1021,11 @@ func (p *SpatializerProxy) SetParameter(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(key)
-		_data.WriteByteArray(value)
+		if value == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(value)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -797,21 +1033,35 @@ func (p *SpatializerProxy) SetParameter(
 			case 0:
 				_data.WriteInt32(key)
 			case 1:
-				_data.WriteByteArray(value)
+				if value == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(value)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetParameter)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerSetParameter, TransactionISpatializerSetParameter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetParameter, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetParameter, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerSetParameter)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -823,10 +1073,17 @@ func (p *SpatializerProxy) SetParameter(
 func (p *SpatializerProxy) GetParameter(
 	ctx context.Context,
 	key int32,
-	value []byte,
-) error {
+	value *[]byte,
+) (_err error) {
+	if value == nil {
+		return fmt.Errorf("%s: nil value destination", DescriptorISpatializer+"."+MethodISpatializerGetParameter)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetParameter, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerGetParameter)
 	_compiledDescs := []string{
@@ -835,7 +1092,11 @@ func (p *SpatializerProxy) GetParameter(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(key)
-		_data.WriteByteArray(value)
+		if (*value) == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray((*value))
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -843,26 +1104,40 @@ func (p *SpatializerProxy) GetParameter(
 			case 0:
 				_data.WriteInt32(key)
 			case 1:
-				_data.WriteByteArray(value)
+				if (*value) == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray((*value))
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerGetParameter)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerGetParameter, TransactionISpatializerGetParameter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerGetParameter, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetParameter, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerGetParameter)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	value, _err = _reply.ReadByteArray()
+	(*value), _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _err
 	}
@@ -872,22 +1147,35 @@ func (p *SpatializerProxy) GetParameter(
 
 func (p *SpatializerProxy) GetOutput(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetOutput, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerGetOutput)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializer, MethodISpatializerGetOutput, TransactionISpatializerGetOutput)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerGetOutput, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetOutput, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerGetOutput)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1208,7 +1496,7 @@ func (s *SpatializerStub) OnTransaction(
 			}
 			_arg_value = _bytes
 		}
-		_err = s.Impl.GetParameter(ctx, _arg_key, _arg_value)
+		_err = s.Impl.GetParameter(ctx, _arg_key, &_arg_value)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1254,7 +1542,7 @@ type ISpatializerServer interface {
 	GetSupportedModes(ctx context.Context) ([]common.SpatializationMode, error)
 	RegisterHeadTrackingCallback(ctx context.Context, callback ISpatializerHeadTrackingCallback) error
 	SetParameter(ctx context.Context, key int32, value []byte) error
-	GetParameter(ctx context.Context, key int32, value []byte) error
+	GetParameter(ctx context.Context, key int32, value *[]byte) error
 	GetOutput(ctx context.Context) (int32, error)
 }
 
@@ -1389,7 +1677,7 @@ func (w *spatializerStubWrapper) SetParameter(
 func (w *spatializerStubWrapper) GetParameter(
 	ctx context.Context,
 	key int32,
-	value []byte,
+	value *[]byte,
 ) error {
 	return w.impl.GetParameter(ctx, key, value)
 }

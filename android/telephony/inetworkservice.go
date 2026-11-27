@@ -55,9 +55,13 @@ var _ INetworkService = (*NetworkServiceProxy)(nil)
 func (p *NetworkServiceProxy) CreateNetworkServiceProvider(
 	ctx context.Context,
 	slotId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkService+"."+MethodINetworkServiceCreateNetworkServiceProvider, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkService, MethodINetworkServiceCreateNetworkServiceProvider)
 	_compiledDescs := []string{
@@ -75,21 +79,33 @@ func (p *NetworkServiceProxy) CreateNetworkServiceProvider(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkService, MethodINetworkServiceCreateNetworkServiceProvider)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkService, MethodINetworkServiceCreateNetworkServiceProvider, TransactionINetworkServiceCreateNetworkServiceProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkService, MethodINetworkServiceCreateNetworkServiceProvider, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkService+"."+MethodINetworkServiceCreateNetworkServiceProvider, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NetworkServiceProxy) RemoveNetworkServiceProvider(
 	ctx context.Context,
 	slotId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkService+"."+MethodINetworkServiceRemoveNetworkServiceProvider, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkService, MethodINetworkServiceRemoveNetworkServiceProvider)
 	_compiledDescs := []string{
@@ -107,12 +123,20 @@ func (p *NetworkServiceProxy) RemoveNetworkServiceProvider(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkService, MethodINetworkServiceRemoveNetworkServiceProvider)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkService, MethodINetworkServiceRemoveNetworkServiceProvider, TransactionINetworkServiceRemoveNetworkServiceProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkService, MethodINetworkServiceRemoveNetworkServiceProvider, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkService+"."+MethodINetworkServiceRemoveNetworkServiceProvider, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -121,13 +145,17 @@ func (p *NetworkServiceProxy) RequestNetworkRegistrationInfo(
 	slotId int32,
 	domain int32,
 	callback INetworkServiceCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkService+"."+MethodINetworkServiceRequestNetworkRegistrationInfo, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkService, MethodINetworkServiceRequestNetworkRegistrationInfo)
 	_compiledDescs := []string{
@@ -157,12 +185,20 @@ func (p *NetworkServiceProxy) RequestNetworkRegistrationInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkService, MethodINetworkServiceRequestNetworkRegistrationInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkService, MethodINetworkServiceRequestNetworkRegistrationInfo, TransactionINetworkServiceRequestNetworkRegistrationInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkService, MethodINetworkServiceRequestNetworkRegistrationInfo, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkService+"."+MethodINetworkServiceRequestNetworkRegistrationInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -170,13 +206,17 @@ func (p *NetworkServiceProxy) RegisterForNetworkRegistrationInfoChanged(
 	ctx context.Context,
 	slotId int32,
 	callback INetworkServiceCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkService+"."+MethodINetworkServiceRegisterForNetworkRegistrationInfoChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkService, MethodINetworkServiceRegisterForNetworkRegistrationInfoChanged)
 	_compiledDescs := []string{
@@ -202,12 +242,20 @@ func (p *NetworkServiceProxy) RegisterForNetworkRegistrationInfoChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkService, MethodINetworkServiceRegisterForNetworkRegistrationInfoChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkService, MethodINetworkServiceRegisterForNetworkRegistrationInfoChanged, TransactionINetworkServiceRegisterForNetworkRegistrationInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkService, MethodINetworkServiceRegisterForNetworkRegistrationInfoChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkService+"."+MethodINetworkServiceRegisterForNetworkRegistrationInfoChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -215,13 +263,17 @@ func (p *NetworkServiceProxy) UnregisterForNetworkRegistrationInfoChanged(
 	ctx context.Context,
 	slotId int32,
 	callback INetworkServiceCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkService+"."+MethodINetworkServiceUnregisterForNetworkRegistrationInfoChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkService, MethodINetworkServiceUnregisterForNetworkRegistrationInfoChanged)
 	_compiledDescs := []string{
@@ -247,12 +299,20 @@ func (p *NetworkServiceProxy) UnregisterForNetworkRegistrationInfoChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkService, MethodINetworkServiceUnregisterForNetworkRegistrationInfoChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkService, MethodINetworkServiceUnregisterForNetworkRegistrationInfoChanged, TransactionINetworkServiceUnregisterForNetworkRegistrationInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkService, MethodINetworkServiceUnregisterForNetworkRegistrationInfoChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkService+"."+MethodINetworkServiceUnregisterForNetworkRegistrationInfoChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

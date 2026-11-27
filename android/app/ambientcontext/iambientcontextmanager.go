@@ -59,13 +59,17 @@ func (p *AmbientContextManagerProxy) RegisterObserver(
 	request AmbientContextEventRequest,
 	resultPendingIntent app.PendingIntent,
 	statusCallback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerRegisterObserver, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAmbientContextManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerRegisterObserver)
 	_compiledDescs := []string{
@@ -109,16 +113,26 @@ func (p *AmbientContextManagerProxy) RegisterObserver(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerRegisterObserver)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextManager, MethodIAmbientContextManagerRegisterObserver, TransactionIAmbientContextManagerRegisterObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextManager, MethodIAmbientContextManagerRegisterObserver, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerRegisterObserver, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerRegisterObserver)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -137,13 +151,17 @@ func (p *AmbientContextManagerProxy) RegisterObserverWithCallback(
 	request AmbientContextEventRequest,
 	packageName string,
 	observer IAmbientContextObserver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerRegisterObserverWithCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAmbientContextManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerRegisterObserverWithCallback)
 	_compiledDescs := []string{
@@ -179,16 +197,26 @@ func (p *AmbientContextManagerProxy) RegisterObserverWithCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerRegisterObserverWithCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextManager, MethodIAmbientContextManagerRegisterObserverWithCallback, TransactionIAmbientContextManagerRegisterObserverWithCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextManager, MethodIAmbientContextManagerRegisterObserverWithCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerRegisterObserverWithCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerRegisterObserverWithCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -204,10 +232,14 @@ func (p *AmbientContextManagerProxy) RegisterObserverWithCallback(
 
 func (p *AmbientContextManagerProxy) UnregisterObserver(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerUnregisterObserver, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAmbientContextManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerUnregisterObserver)
 	_compiledDescs := []string{
@@ -225,16 +257,26 @@ func (p *AmbientContextManagerProxy) UnregisterObserver(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerUnregisterObserver)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextManager, MethodIAmbientContextManagerUnregisterObserver, TransactionIAmbientContextManagerUnregisterObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextManager, MethodIAmbientContextManagerUnregisterObserver, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerUnregisterObserver, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerUnregisterObserver)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -247,14 +289,18 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 	ctx context.Context,
 	eventTypes []int32,
 	statusCallback os.RemoteCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerQueryServiceStatus, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAmbientContextManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerQueryServiceStatus)
 	_compiledDescs := []string{
@@ -263,9 +309,7 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 		"Landroid/os/RemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if eventTypes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(eventTypes)))
 			for _, _item := range eventTypes {
 				_data.WriteInt32(_item)
@@ -281,9 +325,7 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if eventTypes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(eventTypes)))
 					for _, _item := range eventTypes {
 						_data.WriteInt32(_item)
@@ -300,16 +342,26 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerQueryServiceStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextManager, MethodIAmbientContextManagerQueryServiceStatus, TransactionIAmbientContextManagerQueryServiceStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextManager, MethodIAmbientContextManagerQueryServiceStatus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerQueryServiceStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerQueryServiceStatus)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -326,10 +378,14 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 func (p *AmbientContextManagerProxy) StartConsentActivity(
 	ctx context.Context,
 	eventTypes []int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerStartConsentActivity, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAmbientContextManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerStartConsentActivity)
 	_compiledDescs := []string{
@@ -337,9 +393,7 @@ func (p *AmbientContextManagerProxy) StartConsentActivity(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if eventTypes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(eventTypes)))
 			for _, _item := range eventTypes {
 				_data.WriteInt32(_item)
@@ -351,9 +405,7 @@ func (p *AmbientContextManagerProxy) StartConsentActivity(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if eventTypes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(eventTypes)))
 					for _, _item := range eventTypes {
 						_data.WriteInt32(_item)
@@ -365,16 +417,26 @@ func (p *AmbientContextManagerProxy) StartConsentActivity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerStartConsentActivity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextManager, MethodIAmbientContextManagerStartConsentActivity, TransactionIAmbientContextManagerStartConsentActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextManager, MethodIAmbientContextManagerStartConsentActivity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerStartConsentActivity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerStartConsentActivity)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

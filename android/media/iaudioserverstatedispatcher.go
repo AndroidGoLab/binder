@@ -43,9 +43,13 @@ var _ IAudioServerStateDispatcher = (*AudioServerStateDispatcherProxy)(nil)
 func (p *AudioServerStateDispatcherProxy) DispatchAudioServerStateChange(
 	ctx context.Context,
 	state bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioServerStateDispatcher+"."+MethodIAudioServerStateDispatcherDispatchAudioServerStateChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioServerStateDispatcher)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioServerStateDispatcher, MethodIAudioServerStateDispatcherDispatchAudioServerStateChange)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *AudioServerStateDispatcherProxy) DispatchAudioServerStateChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioServerStateDispatcher, MethodIAudioServerStateDispatcherDispatchAudioServerStateChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioServerStateDispatcher, MethodIAudioServerStateDispatcherDispatchAudioServerStateChange, TransactionIAudioServerStateDispatcherDispatchAudioServerStateChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioServerStateDispatcher, MethodIAudioServerStateDispatcherDispatchAudioServerStateChange, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioServerStateDispatcher+"."+MethodIAudioServerStateDispatcherDispatchAudioServerStateChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

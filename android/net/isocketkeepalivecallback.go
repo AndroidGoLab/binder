@@ -57,42 +57,70 @@ var _ ISocketKeepaliveCallback = (*SocketKeepaliveCallbackProxy)(nil)
 
 func (p *SocketKeepaliveCallbackProxy) OnStarted(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStarted, TransactionISocketKeepaliveCallbackOnStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SocketKeepaliveCallbackProxy) OnStopped(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStopped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStopped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStopped, TransactionISocketKeepaliveCallbackOnStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStopped, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStopped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SocketKeepaliveCallbackProxy) OnError(
 	ctx context.Context,
 	error_ int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnError)
 	_compiledDescs := []string{
@@ -110,60 +138,104 @@ func (p *SocketKeepaliveCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnError, TransactionISocketKeepaliveCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SocketKeepaliveCallbackProxy) OnDataReceived(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnDataReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnDataReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnDataReceived, TransactionISocketKeepaliveCallbackOnDataReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnDataReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnDataReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SocketKeepaliveCallbackProxy) OnPaused(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnPaused, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnPaused)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnPaused, TransactionISocketKeepaliveCallbackOnPaused)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnPaused, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnPaused, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SocketKeepaliveCallbackProxy) OnResumed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnResumed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnResumed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnResumed, TransactionISocketKeepaliveCallbackOnResumed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnResumed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnResumed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

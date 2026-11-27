@@ -65,13 +65,17 @@ var _ IOnDeviceIntelligenceManager = (*OnDeviceIntelligenceManagerProxy)(nil)
 func (p *OnDeviceIntelligenceManagerProxy) GetVersion(
 	ctx context.Context,
 	remoteCallback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerGetVersion, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetVersion)
 	_compiledDescs := []string{
@@ -95,12 +99,20 @@ func (p *OnDeviceIntelligenceManagerProxy) GetVersion(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetVersion)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetVersion, TransactionIOnDeviceIntelligenceManagerGetVersion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetVersion, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerGetVersion, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -108,13 +120,17 @@ func (p *OnDeviceIntelligenceManagerProxy) GetFeature(
 	ctx context.Context,
 	featureId int32,
 	remoteCallback IFeatureCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerGetFeature, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetFeature)
 	_compiledDescs := []string{
@@ -140,25 +156,37 @@ func (p *OnDeviceIntelligenceManagerProxy) GetFeature(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetFeature)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetFeature, TransactionIOnDeviceIntelligenceManagerGetFeature)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetFeature, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerGetFeature, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *OnDeviceIntelligenceManagerProxy) ListFeatures(
 	ctx context.Context,
 	listFeaturesCallback IListFeaturesCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerListFeatures, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerListFeatures)
 	_compiledDescs := []string{
@@ -180,12 +208,20 @@ func (p *OnDeviceIntelligenceManagerProxy) ListFeatures(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerListFeatures)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerListFeatures, TransactionIOnDeviceIntelligenceManagerListFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerListFeatures, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerListFeatures, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -193,13 +229,17 @@ func (p *OnDeviceIntelligenceManagerProxy) GetFeatureDetails(
 	ctx context.Context,
 	feature Feature,
 	featureDetailsCallback IFeatureDetailsCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerGetFeatureDetails, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetFeatureDetails)
 	_compiledDescs := []string{
@@ -231,12 +271,20 @@ func (p *OnDeviceIntelligenceManagerProxy) GetFeatureDetails(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetFeatureDetails)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetFeatureDetails, TransactionIOnDeviceIntelligenceManagerGetFeatureDetails)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetFeatureDetails, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerGetFeatureDetails, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -245,13 +293,17 @@ func (p *OnDeviceIntelligenceManagerProxy) RequestFeatureDownload(
 	feature Feature,
 	signal os.ICancellationSignal,
 	callback IDownloadCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerRequestFeatureDownload, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerRequestFeatureDownload)
 	_compiledDescs := []string{
@@ -291,12 +343,20 @@ func (p *OnDeviceIntelligenceManagerProxy) RequestFeatureDownload(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerRequestFeatureDownload)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerRequestFeatureDownload, TransactionIOnDeviceIntelligenceManagerRequestFeatureDownload)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerRequestFeatureDownload, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerRequestFeatureDownload, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -306,13 +366,17 @@ func (p *OnDeviceIntelligenceManagerProxy) RequestTokenCount(
 	request Content,
 	signal os.ICancellationSignal,
 	tokenCountcallback ITokenCountCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerRequestTokenCount, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerRequestTokenCount)
 	_compiledDescs := []string{
@@ -362,12 +426,20 @@ func (p *OnDeviceIntelligenceManagerProxy) RequestTokenCount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerRequestTokenCount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerRequestTokenCount, TransactionIOnDeviceIntelligenceManagerRequestTokenCount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerRequestTokenCount, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerRequestTokenCount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -379,13 +451,17 @@ func (p *OnDeviceIntelligenceManagerProxy) ProcessRequest(
 	cancellationSignal os.ICancellationSignal,
 	signal IProcessingSignal,
 	responseCallback IResponseCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerProcessRequest, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerProcessRequest)
 	_compiledDescs := []string{
@@ -447,12 +523,20 @@ func (p *OnDeviceIntelligenceManagerProxy) ProcessRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerProcessRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerProcessRequest, TransactionIOnDeviceIntelligenceManagerProcessRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerProcessRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerProcessRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -464,13 +548,17 @@ func (p *OnDeviceIntelligenceManagerProxy) ProcessRequestStreaming(
 	cancellationSignal os.ICancellationSignal,
 	signal IProcessingSignal,
 	streamingCallback IStreamingResponseCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerProcessRequestStreaming, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerProcessRequestStreaming)
 	_compiledDescs := []string{
@@ -532,12 +620,20 @@ func (p *OnDeviceIntelligenceManagerProxy) ProcessRequestStreaming(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerProcessRequestStreaming)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerProcessRequestStreaming, TransactionIOnDeviceIntelligenceManagerProcessRequestStreaming)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerProcessRequestStreaming, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerProcessRequestStreaming, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

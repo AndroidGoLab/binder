@@ -46,16 +46,20 @@ func (p *MediaSession2ServiceProxy) Connect(
 	caller *Controller2Link,
 	seq int32,
 	connectionRequest os.Bundle,
-) error {
+) (_err error) {
 	if caller != nil {
 		return fmt.Errorf("android.media.Controller2Link caller: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaSession2Service+"."+MethodIMediaSession2ServiceConnect, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaSession2Service)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaSession2Service, MethodIMediaSession2ServiceConnect)
 	_compiledDescs := []string{
@@ -87,12 +91,20 @@ func (p *MediaSession2ServiceProxy) Connect(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaSession2Service, MethodIMediaSession2ServiceConnect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaSession2Service, MethodIMediaSession2ServiceConnect, TransactionIMediaSession2ServiceConnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaSession2Service, MethodIMediaSession2ServiceConnect, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaSession2Service+"."+MethodIMediaSession2ServiceConnect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

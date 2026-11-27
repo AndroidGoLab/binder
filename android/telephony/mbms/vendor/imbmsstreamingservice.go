@@ -61,14 +61,17 @@ func (p *MbmsStreamingServiceProxy) Initialize(
 	ctx context.Context,
 	callback mbms.IMbmsStreamingSessionCallback,
 	subId int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceInitialize, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceInitialize)
 	_compiledDescs := []string{
@@ -94,16 +97,26 @@ func (p *MbmsStreamingServiceProxy) Initialize(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceInitialize)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceInitialize, TransactionIMbmsStreamingServiceInitialize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceInitialize, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceInitialize, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceInitialize)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -126,10 +139,13 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 	ctx context.Context,
 	subId int32,
 	serviceClasses []string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceRequestUpdateStreamingServices, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceRequestUpdateStreamingServices)
 	_compiledDescs := []string{
@@ -138,9 +154,7 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		if serviceClasses == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(serviceClasses)))
 			for _, _item := range serviceClasses {
 				_data.WriteString16(_item)
@@ -153,9 +167,7 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				if serviceClasses == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(serviceClasses)))
 					for _, _item := range serviceClasses {
 						_data.WriteString16(_item)
@@ -165,16 +177,26 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceRequestUpdateStreamingServices)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceRequestUpdateStreamingServices, TransactionIMbmsStreamingServiceRequestUpdateStreamingServices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceRequestUpdateStreamingServices, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceRequestUpdateStreamingServices, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceRequestUpdateStreamingServices)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -193,14 +215,17 @@ func (p *MbmsStreamingServiceProxy) StartStreaming(
 	subId int32,
 	serviceId string,
 	callback mbms.IStreamingServiceCallback,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStartStreaming, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStartStreaming)
 	_compiledDescs := []string{
@@ -230,16 +255,26 @@ func (p *MbmsStreamingServiceProxy) StartStreaming(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStartStreaming)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStartStreaming, TransactionIMbmsStreamingServiceStartStreaming)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStartStreaming, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStartStreaming, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStartStreaming)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -262,10 +297,13 @@ func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 	ctx context.Context,
 	subId int32,
 	serviceId string,
-) (net.Uri, error) {
-	var _result net.Uri
+) (_result net.Uri, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceGetPlaybackUri)
 	_compiledDescs := []string{
@@ -287,16 +325,26 @@ func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceGetPlaybackUri)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceGetPlaybackUri, TransactionIMbmsStreamingServiceGetPlaybackUri)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceGetPlaybackUri, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -319,9 +367,13 @@ func (p *MbmsStreamingServiceProxy) StopStreaming(
 	ctx context.Context,
 	subId int32,
 	serviceId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStopStreaming, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStopStreaming)
 	_compiledDescs := []string{
@@ -343,16 +395,26 @@ func (p *MbmsStreamingServiceProxy) StopStreaming(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStopStreaming)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStopStreaming, TransactionIMbmsStreamingServiceStopStreaming)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStopStreaming, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStopStreaming, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStopStreaming)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -364,9 +426,13 @@ func (p *MbmsStreamingServiceProxy) StopStreaming(
 func (p *MbmsStreamingServiceProxy) Dispose(
 	ctx context.Context,
 	subId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceDispose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceDispose)
 	_compiledDescs := []string{
@@ -384,16 +450,26 @@ func (p *MbmsStreamingServiceProxy) Dispose(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceDispose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceDispose, TransactionIMbmsStreamingServiceDispose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceDispose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceDispose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceDispose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

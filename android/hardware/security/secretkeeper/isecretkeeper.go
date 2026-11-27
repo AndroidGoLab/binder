@@ -58,26 +58,39 @@ var _ ISecretkeeper = (*SecretkeeperProxy)(nil)
 
 func (p *SecretkeeperProxy) GetAuthGraphKe(
 	ctx context.Context,
-) (authgraph.IAuthGraphKeyExchange, error) {
-	var _result authgraph.IAuthGraphKeyExchange
+) (_result authgraph.IAuthGraphKeyExchange, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISecretkeeper)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecretkeeper, MethodISecretkeeperGetAuthGraphKe)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperGetAuthGraphKe, TransactionISecretkeeperGetAuthGraphKe)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecretkeeper, MethodISecretkeeperGetAuthGraphKe, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -102,37 +115,58 @@ func (p *SecretkeeperProxy) GetAuthGraphKe(
 func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 	ctx context.Context,
 	request []byte,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISecretkeeper)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISecretkeeper, MethodISecretkeeperProcessSecretManagementRequest)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(request)
+		if request == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(request)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(request)
+				if request == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(request)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecretkeeper, MethodISecretkeeperProcessSecretManagementRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperProcessSecretManagementRequest, TransactionISecretkeeperProcessSecretManagementRequest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecretkeeper, MethodISecretkeeperProcessSecretManagementRequest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -149,18 +183,20 @@ func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 func (p *SecretkeeperProxy) DeleteIds(
 	ctx context.Context,
 	ids []SecretId,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteIds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISecretkeeper)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISecretkeeper, MethodISecretkeeperDeleteIds)
 	_compiledDescs := []string{
 		"[Landroid/hardware/security/secretkeeper/SecretId;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if ids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(ids)))
 			for _, _item := range ids {
 				_data.WriteInt32(1)
@@ -174,9 +210,7 @@ func (p *SecretkeeperProxy) DeleteIds(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if ids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(ids)))
 					for _, _item := range ids {
 						_data.WriteInt32(1)
@@ -189,16 +223,26 @@ func (p *SecretkeeperProxy) DeleteIds(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecretkeeper, MethodISecretkeeperDeleteIds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperDeleteIds, TransactionISecretkeeperDeleteIds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecretkeeper, MethodISecretkeeperDeleteIds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteIds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteIds)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -209,21 +253,35 @@ func (p *SecretkeeperProxy) DeleteIds(
 
 func (p *SecretkeeperProxy) DeleteAll(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteAll, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISecretkeeper)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecretkeeper, MethodISecretkeeperDeleteAll)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperDeleteAll, TransactionISecretkeeperDeleteAll)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecretkeeper, MethodISecretkeeperDeleteAll, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteAll, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteAll)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

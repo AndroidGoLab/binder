@@ -55,13 +55,17 @@ var _ ITranslationService = (*TranslationServiceProxy)(nil)
 func (p *TranslationServiceProxy) OnConnected(
 	ctx context.Context,
 	callback binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationService+"."+MethodITranslationServiceOnConnected, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITranslationService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationService, MethodITranslationServiceOnConnected)
 	_compiledDescs := []string{
@@ -83,28 +87,48 @@ func (p *TranslationServiceProxy) OnConnected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationService, MethodITranslationServiceOnConnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationService, MethodITranslationServiceOnConnected, TransactionITranslationServiceOnConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationService, MethodITranslationServiceOnConnected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationService+"."+MethodITranslationServiceOnConnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TranslationServiceProxy) OnDisconnected(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationService+"."+MethodITranslationServiceOnDisconnected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITranslationService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationService, MethodITranslationServiceOnDisconnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationService, MethodITranslationServiceOnDisconnected, TransactionITranslationServiceOnDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationService, MethodITranslationServiceOnDisconnected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationService+"."+MethodITranslationServiceOnDisconnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -113,13 +137,17 @@ func (p *TranslationServiceProxy) OnCreateTranslationSession(
 	translationContext types.TranslationContext,
 	sessionId int32,
 	receiver os.IResultReceiver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationService+"."+MethodITranslationServiceOnCreateTranslationSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITranslationService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationService, MethodITranslationServiceOnCreateTranslationSession)
 	_compiledDescs := []string{
@@ -155,12 +183,20 @@ func (p *TranslationServiceProxy) OnCreateTranslationSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationService, MethodITranslationServiceOnCreateTranslationSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationService, MethodITranslationServiceOnCreateTranslationSession, TransactionITranslationServiceOnCreateTranslationSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationService, MethodITranslationServiceOnCreateTranslationSession, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationService+"."+MethodITranslationServiceOnCreateTranslationSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -169,13 +205,17 @@ func (p *TranslationServiceProxy) OnTranslationCapabilitiesRequest(
 	sourceFormat int32,
 	targetFormat int32,
 	receiver androidOs.ResultReceiver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationService+"."+MethodITranslationServiceOnTranslationCapabilitiesRequest, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITranslationService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationService, MethodITranslationServiceOnTranslationCapabilitiesRequest)
 	_compiledDescs := []string{
@@ -207,12 +247,20 @@ func (p *TranslationServiceProxy) OnTranslationCapabilitiesRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationService, MethodITranslationServiceOnTranslationCapabilitiesRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationService, MethodITranslationServiceOnTranslationCapabilitiesRequest, TransactionITranslationServiceOnTranslationCapabilitiesRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationService, MethodITranslationServiceOnTranslationCapabilitiesRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationService+"."+MethodITranslationServiceOnTranslationCapabilitiesRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

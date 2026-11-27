@@ -70,11 +70,14 @@ func (p *LegacyPermissionManagerProxy) CheckDeviceIdentifierAccess(
 	message string,
 	pid int32,
 	uid int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckDeviceIdentifierAccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckDeviceIdentifierAccess)
 	_compiledDescs := []string{
@@ -108,16 +111,26 @@ func (p *LegacyPermissionManagerProxy) CheckDeviceIdentifierAccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckDeviceIdentifierAccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckDeviceIdentifierAccess, TransactionILegacyPermissionManagerCheckDeviceIdentifierAccess)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckDeviceIdentifierAccess, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckDeviceIdentifierAccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckDeviceIdentifierAccess)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -137,11 +150,14 @@ func (p *LegacyPermissionManagerProxy) CheckPhoneNumberAccess(
 	message string,
 	pid int32,
 	uid int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckPhoneNumberAccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckPhoneNumberAccess)
 	_compiledDescs := []string{
@@ -175,16 +191,26 @@ func (p *LegacyPermissionManagerProxy) CheckPhoneNumberAccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckPhoneNumberAccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckPhoneNumberAccess, TransactionILegacyPermissionManagerCheckPhoneNumberAccess)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckPhoneNumberAccess, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckPhoneNumberAccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckPhoneNumberAccess)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -201,10 +227,14 @@ func (p *LegacyPermissionManagerProxy) CheckPhoneNumberAccess(
 func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierApps(
 	ctx context.Context,
 	packageNames []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps)
 	_compiledDescs := []string{
@@ -212,9 +242,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierAp
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -226,9 +254,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierAp
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -240,16 +266,26 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierAp
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps, TransactionILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -261,10 +297,14 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierAp
 func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServices(
 	ctx context.Context,
 	packageNames []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices)
 	_compiledDescs := []string{
@@ -272,9 +312,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServic
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -286,9 +324,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServic
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -300,16 +336,26 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServic
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices, TransactionILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -321,10 +367,14 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServic
 func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephonyDataServices(
 	ctx context.Context,
 	packageNames []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices)
 	_compiledDescs := []string{
@@ -332,9 +382,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephony
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -346,9 +394,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephony
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -360,16 +406,26 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephony
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices, TransactionILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -381,10 +437,14 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephony
 func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelephonyDataServices(
 	ctx context.Context,
 	packageNames []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices)
 	_compiledDescs := []string{
@@ -392,9 +452,7 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelep
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -406,9 +464,7 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelep
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -420,16 +476,26 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelep
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices, TransactionILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -441,10 +507,14 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelep
 func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToActiveLuiApp(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp)
 	_compiledDescs := []string{
@@ -466,16 +536,26 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToActiveLuiApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp, TransactionILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -487,10 +567,14 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToActiveLuiApp(
 func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 	ctx context.Context,
 	packageNames []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps)
 	_compiledDescs := []string{
@@ -498,9 +582,7 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -512,9 +594,7 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -526,16 +606,26 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps, TransactionILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -547,10 +637,14 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToCarrierServiceApp(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp)
 	_compiledDescs := []string{
@@ -572,16 +666,26 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToCarrierServiceAp
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp, TransactionILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

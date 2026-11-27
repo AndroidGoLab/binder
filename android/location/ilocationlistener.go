@@ -51,13 +51,17 @@ func (p *LocationListenerProxy) OnLocationChanged(
 	ctx context.Context,
 	locations []Location,
 	onCompleteCallback os.IRemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationListener+"."+MethodILocationListenerOnLocationChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationListener, MethodILocationListenerOnLocationChanged)
 	_compiledDescs := []string{
@@ -65,9 +69,7 @@ func (p *LocationListenerProxy) OnLocationChanged(
 		"Landroid/os/IRemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if locations == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(locations)))
 			for _, _item := range locations {
 				_data.WriteInt32(1)
@@ -84,9 +86,7 @@ func (p *LocationListenerProxy) OnLocationChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if locations == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(locations)))
 					for _, _item := range locations {
 						_data.WriteInt32(1)
@@ -103,12 +103,20 @@ func (p *LocationListenerProxy) OnLocationChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationListener, MethodILocationListenerOnLocationChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationListener, MethodILocationListenerOnLocationChanged, TransactionILocationListenerOnLocationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationListener, MethodILocationListenerOnLocationChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationListener+"."+MethodILocationListenerOnLocationChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -116,9 +124,13 @@ func (p *LocationListenerProxy) OnProviderEnabledChanged(
 	ctx context.Context,
 	provider string,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationListener+"."+MethodILocationListenerOnProviderEnabledChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationListener, MethodILocationListenerOnProviderEnabledChanged)
 	_compiledDescs := []string{
@@ -140,21 +152,33 @@ func (p *LocationListenerProxy) OnProviderEnabledChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationListener, MethodILocationListenerOnProviderEnabledChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationListener, MethodILocationListenerOnProviderEnabledChanged, TransactionILocationListenerOnProviderEnabledChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationListener, MethodILocationListenerOnProviderEnabledChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationListener+"."+MethodILocationListenerOnProviderEnabledChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *LocationListenerProxy) OnFlushComplete(
 	ctx context.Context,
 	requestCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationListener+"."+MethodILocationListenerOnFlushComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationListener, MethodILocationListenerOnFlushComplete)
 	_compiledDescs := []string{
@@ -172,12 +196,20 @@ func (p *LocationListenerProxy) OnFlushComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationListener, MethodILocationListenerOnFlushComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationListener, MethodILocationListenerOnFlushComplete, TransactionILocationListenerOnFlushComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationListener, MethodILocationListenerOnFlushComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationListener+"."+MethodILocationListenerOnFlushComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

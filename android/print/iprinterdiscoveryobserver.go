@@ -47,9 +47,13 @@ var _ IPrinterDiscoveryObserver = (*PrinterDiscoveryObserverProxy)(nil)
 func (p *PrinterDiscoveryObserverProxy) OnPrintersAdded(
 	ctx context.Context,
 	printers pm.ParceledListSlice,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrinterDiscoveryObserver+"."+MethodIPrinterDiscoveryObserverOnPrintersAdded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrinterDiscoveryObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersAdded)
 	_compiledDescs := []string{
@@ -73,21 +77,33 @@ func (p *PrinterDiscoveryObserverProxy) OnPrintersAdded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersAdded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersAdded, TransactionIPrinterDiscoveryObserverOnPrintersAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersAdded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrinterDiscoveryObserver+"."+MethodIPrinterDiscoveryObserverOnPrintersAdded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PrinterDiscoveryObserverProxy) OnPrintersRemoved(
 	ctx context.Context,
 	printerIds pm.ParceledListSlice,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrinterDiscoveryObserver+"."+MethodIPrinterDiscoveryObserverOnPrintersRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrinterDiscoveryObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersRemoved)
 	_compiledDescs := []string{
@@ -111,12 +127,20 @@ func (p *PrinterDiscoveryObserverProxy) OnPrintersRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersRemoved, TransactionIPrinterDiscoveryObserverOnPrintersRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrinterDiscoveryObserver+"."+MethodIPrinterDiscoveryObserverOnPrintersRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

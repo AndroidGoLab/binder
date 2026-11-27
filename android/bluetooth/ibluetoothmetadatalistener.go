@@ -45,9 +45,13 @@ func (p *BluetoothMetadataListenerProxy) OnMetadataChanged(
 	devices BluetoothDevice,
 	key int32,
 	value []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothMetadataListener+"."+MethodIBluetoothMetadataListenerOnMetadataChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothMetadataListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothMetadataListener, MethodIBluetoothMetadataListenerOnMetadataChanged)
 	_compiledDescs := []string{
@@ -61,7 +65,11 @@ func (p *BluetoothMetadataListenerProxy) OnMetadataChanged(
 			return _err
 		}
 		_data.WriteInt32(key)
-		_data.WriteByteArray(value)
+		if value == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(value)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -74,17 +82,29 @@ func (p *BluetoothMetadataListenerProxy) OnMetadataChanged(
 			case 1:
 				_data.WriteInt32(key)
 			case 2:
-				_data.WriteByteArray(value)
+				if value == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(value)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothMetadataListener, MethodIBluetoothMetadataListenerOnMetadataChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothMetadataListener, MethodIBluetoothMetadataListenerOnMetadataChanged, TransactionIBluetoothMetadataListenerOnMetadataChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothMetadataListener, MethodIBluetoothMetadataListenerOnMetadataChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothMetadataListener+"."+MethodIBluetoothMetadataListenerOnMetadataChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

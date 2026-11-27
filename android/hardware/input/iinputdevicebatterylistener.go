@@ -43,9 +43,13 @@ var _ IInputDeviceBatteryListener = (*InputDeviceBatteryListenerProxy)(nil)
 func (p *InputDeviceBatteryListenerProxy) OnBatteryStateChanged(
 	ctx context.Context,
 	batteryState IInputDeviceBatteryState,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputDeviceBatteryListener+"."+MethodIInputDeviceBatteryListenerOnBatteryStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputDeviceBatteryListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputDeviceBatteryListener, MethodIInputDeviceBatteryListenerOnBatteryStateChanged)
 	_compiledDescs := []string{
@@ -69,12 +73,20 @@ func (p *InputDeviceBatteryListenerProxy) OnBatteryStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputDeviceBatteryListener, MethodIInputDeviceBatteryListenerOnBatteryStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputDeviceBatteryListener, MethodIInputDeviceBatteryListenerOnBatteryStateChanged, TransactionIInputDeviceBatteryListenerOnBatteryStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputDeviceBatteryListener, MethodIInputDeviceBatteryListenerOnBatteryStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputDeviceBatteryListener+"."+MethodIInputDeviceBatteryListenerOnBatteryStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

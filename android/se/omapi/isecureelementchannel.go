@@ -57,21 +57,35 @@ var _ ISecureElementChannel = (*SecureElementChannelProxy)(nil)
 
 func (p *SecureElementChannelProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureElementChannel, MethodISecureElementChannelClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelClose, TransactionISecureElementChannelClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelClose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementChannel+"."+MethodISecureElementChannelClose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -82,22 +96,35 @@ func (p *SecureElementChannelProxy) Close(
 
 func (p *SecureElementChannelProxy) IsClosed(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsClosed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureElementChannel, MethodISecureElementChannelIsClosed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelIsClosed, TransactionISecureElementChannelIsClosed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelIsClosed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsClosed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsClosed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -113,22 +140,35 @@ func (p *SecureElementChannelProxy) IsClosed(
 
 func (p *SecureElementChannelProxy) IsBasicChannel(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsBasicChannel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureElementChannel, MethodISecureElementChannelIsBasicChannel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelIsBasicChannel, TransactionISecureElementChannelIsBasicChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelIsBasicChannel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsBasicChannel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsBasicChannel)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -144,22 +184,35 @@ func (p *SecureElementChannelProxy) IsBasicChannel(
 
 func (p *SecureElementChannelProxy) GetSelectResponse(
 	ctx context.Context,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelGetSelectResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureElementChannel, MethodISecureElementChannelGetSelectResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelGetSelectResponse, TransactionISecureElementChannelGetSelectResponse)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelGetSelectResponse, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelGetSelectResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementChannel+"."+MethodISecureElementChannelGetSelectResponse)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -176,37 +229,58 @@ func (p *SecureElementChannelProxy) GetSelectResponse(
 func (p *SecureElementChannelProxy) Transmit(
 	ctx context.Context,
 	command []byte,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelTransmit, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISecureElementChannel, MethodISecureElementChannelTransmit)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(command)
+		if command == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(command)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(command)
+				if command == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(command)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureElementChannel, MethodISecureElementChannelTransmit)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelTransmit, TransactionISecureElementChannelTransmit)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelTransmit, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelTransmit, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementChannel+"."+MethodISecureElementChannelTransmit)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -222,22 +296,35 @@ func (p *SecureElementChannelProxy) Transmit(
 
 func (p *SecureElementChannelProxy) SelectNext(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelSelectNext, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureElementChannel, MethodISecureElementChannelSelectNext)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelSelectNext, TransactionISecureElementChannelSelectNext)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelSelectNext, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelSelectNext, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementChannel+"."+MethodISecureElementChannelSelectNext)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

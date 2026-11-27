@@ -47,22 +47,35 @@ var _ IFontManager = (*FontManagerProxy)(nil)
 
 func (p *FontManagerProxy) GetFontConfig(
 	ctx context.Context,
-) (text.FontConfig, error) {
-	var _result text.FontConfig
+) (_result text.FontConfig, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFontManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFontManager, MethodIFontManagerGetFontConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFontManager, MethodIFontManagerGetFontConfig, TransactionIFontManagerGetFontConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFontManager, MethodIFontManagerGetFontConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -85,10 +98,13 @@ func (p *FontManagerProxy) UpdateFontFamily(
 	ctx context.Context,
 	request []graphicsFonts.FontUpdateRequest,
 	baseVersion int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFontManager+"."+MethodIFontManagerUpdateFontFamily, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFontManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFontManager, MethodIFontManagerUpdateFontFamily)
 	_compiledDescs := []string{
@@ -96,9 +112,7 @@ func (p *FontManagerProxy) UpdateFontFamily(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if request == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(request)))
 			for _, _item := range request {
 				_data.WriteInt32(1)
@@ -113,9 +127,7 @@ func (p *FontManagerProxy) UpdateFontFamily(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if request == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(request)))
 					for _, _item := range request {
 						_data.WriteInt32(1)
@@ -130,16 +142,26 @@ func (p *FontManagerProxy) UpdateFontFamily(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFontManager, MethodIFontManagerUpdateFontFamily)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFontManager, MethodIFontManagerUpdateFontFamily, TransactionIFontManagerUpdateFontFamily)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFontManager, MethodIFontManagerUpdateFontFamily, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFontManager+"."+MethodIFontManagerUpdateFontFamily, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFontManager+"."+MethodIFontManagerUpdateFontFamily)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

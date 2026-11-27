@@ -49,9 +49,13 @@ var _ IHostapdCallback = (*HostapdCallbackProxy)(nil)
 func (p *HostapdCallbackProxy) OnApInstanceInfoChanged(
 	ctx context.Context,
 	apInfo ApInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnApInstanceInfoChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHostapdCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHostapdCallback, MethodIHostapdCallbackOnApInstanceInfoChanged)
 	_compiledDescs := []string{
@@ -75,21 +79,33 @@ func (p *HostapdCallbackProxy) OnApInstanceInfoChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHostapdCallback, MethodIHostapdCallbackOnApInstanceInfoChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHostapdCallback, MethodIHostapdCallbackOnApInstanceInfoChanged, TransactionIHostapdCallbackOnApInstanceInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHostapdCallback, MethodIHostapdCallbackOnApInstanceInfoChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnApInstanceInfoChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *HostapdCallbackProxy) OnConnectedClientsChanged(
 	ctx context.Context,
 	clientInfo ClientInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnConnectedClientsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHostapdCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHostapdCallback, MethodIHostapdCallbackOnConnectedClientsChanged)
 	_compiledDescs := []string{
@@ -113,12 +129,20 @@ func (p *HostapdCallbackProxy) OnConnectedClientsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHostapdCallback, MethodIHostapdCallbackOnConnectedClientsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHostapdCallback, MethodIHostapdCallbackOnConnectedClientsChanged, TransactionIHostapdCallbackOnConnectedClientsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHostapdCallback, MethodIHostapdCallbackOnConnectedClientsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnConnectedClientsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -126,9 +150,13 @@ func (p *HostapdCallbackProxy) OnFailure(
 	ctx context.Context,
 	ifaceName string,
 	instanceName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHostapdCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHostapdCallback, MethodIHostapdCallbackOnFailure)
 	_compiledDescs := []string{
@@ -150,12 +178,20 @@ func (p *HostapdCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHostapdCallback, MethodIHostapdCallbackOnFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHostapdCallback, MethodIHostapdCallbackOnFailure, TransactionIHostapdCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHostapdCallback, MethodIHostapdCallbackOnFailure, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

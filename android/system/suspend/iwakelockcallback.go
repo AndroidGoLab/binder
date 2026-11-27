@@ -45,33 +45,57 @@ var _ IWakelockCallback = (*WakelockCallbackProxy)(nil)
 
 func (p *WakelockCallbackProxy) NotifyAcquired(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWakelockCallback+"."+MethodIWakelockCallbackNotifyAcquired, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWakelockCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWakelockCallback, MethodIWakelockCallbackNotifyAcquired)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWakelockCallback, MethodIWakelockCallbackNotifyAcquired, TransactionIWakelockCallbackNotifyAcquired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWakelockCallback, MethodIWakelockCallbackNotifyAcquired, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWakelockCallback+"."+MethodIWakelockCallbackNotifyAcquired, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WakelockCallbackProxy) NotifyReleased(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWakelockCallback+"."+MethodIWakelockCallbackNotifyReleased, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWakelockCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWakelockCallback, MethodIWakelockCallbackNotifyReleased)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWakelockCallback, MethodIWakelockCallbackNotifyReleased, TransactionIWakelockCallbackNotifyReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWakelockCallback, MethodIWakelockCallbackNotifyReleased, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWakelockCallback+"."+MethodIWakelockCallbackNotifyReleased, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

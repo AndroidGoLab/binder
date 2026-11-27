@@ -62,11 +62,14 @@ var _ ICarrierConfigLoader = (*CarrierConfigLoaderProxy)(nil)
 func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 	ctx context.Context,
 	subId int32,
-) (types.PersistableBundle, error) {
-	var _result types.PersistableBundle
+) (_result types.PersistableBundle, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubId)
 	_compiledDescs := []string{
@@ -88,16 +91,26 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubId, TransactionICarrierConfigLoaderGetConfigForSubId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -119,11 +132,14 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 	ctx context.Context,
 	subId int32,
-) (types.PersistableBundle, error) {
-	var _result types.PersistableBundle
+) (_result types.PersistableBundle, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubIdWithFeature)
 	_compiledDescs := []string{
@@ -149,16 +165,26 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubIdWithFeature)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, TransactionICarrierConfigLoaderGetConfigForSubIdWithFeature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -182,9 +208,13 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 	subId int32,
 	overrides types.PersistableBundle,
 	persistent bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderOverrideConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderOverrideConfig)
 	_compiledDescs := []string{
@@ -216,16 +246,26 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderOverrideConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderOverrideConfig, TransactionICarrierConfigLoaderOverrideConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderOverrideConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderOverrideConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderOverrideConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -237,9 +277,13 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 func (p *CarrierConfigLoaderProxy) NotifyConfigChangedForSubId(
 	ctx context.Context,
 	subId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderNotifyConfigChangedForSubId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderNotifyConfigChangedForSubId)
 	_compiledDescs := []string{
@@ -257,16 +301,26 @@ func (p *CarrierConfigLoaderProxy) NotifyConfigChangedForSubId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderNotifyConfigChangedForSubId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderNotifyConfigChangedForSubId, TransactionICarrierConfigLoaderNotifyConfigChangedForSubId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderNotifyConfigChangedForSubId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderNotifyConfigChangedForSubId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderNotifyConfigChangedForSubId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -279,9 +333,13 @@ func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 	ctx context.Context,
 	phoneId int32,
 	simState string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderUpdateConfigForPhoneId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderUpdateConfigForPhoneId)
 	_compiledDescs := []string{
@@ -303,16 +361,26 @@ func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderUpdateConfigForPhoneId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderUpdateConfigForPhoneId, TransactionICarrierConfigLoaderUpdateConfigForPhoneId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderUpdateConfigForPhoneId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderUpdateConfigForPhoneId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderUpdateConfigForPhoneId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -323,22 +391,35 @@ func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 
 func (p *CarrierConfigLoaderProxy) GetDefaultCarrierServicePackageName(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName, TransactionICarrierConfigLoaderGetDefaultCarrierServicePackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -356,11 +437,14 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 	ctx context.Context,
 	subId int32,
 	carrierConfigs []string,
-) (types.PersistableBundle, error) {
-	var _result types.PersistableBundle
+) (_result types.PersistableBundle, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature)
 	_compiledDescs := []string{
@@ -373,9 +457,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
-		if carrierConfigs == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(carrierConfigs)))
 			for _, _item := range carrierConfigs {
 				_data.WriteString16(_item)
@@ -392,9 +474,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 			case 2:
 				_data.WriteString16(_identity.AttributionTag)
 			case 3:
-				if carrierConfigs == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(carrierConfigs)))
 					for _, _item := range carrierConfigs {
 						_data.WriteString16(_item)
@@ -404,16 +484,26 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, TransactionICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

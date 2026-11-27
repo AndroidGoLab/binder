@@ -46,12 +46,16 @@ var _ INetworkOfferCallback = (*NetworkOfferCallbackProxy)(nil)
 func (p *NetworkOfferCallbackProxy) OnNetworkNeeded(
 	ctx context.Context,
 	networkRequest *NetworkRequest,
-) error {
+) (_err error) {
 	if networkRequest != nil {
 		return fmt.Errorf("android.net.NetworkRequest networkRequest: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkOfferCallback+"."+MethodINetworkOfferCallbackOnNetworkNeeded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkOfferCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkOfferCallback, MethodINetworkOfferCallbackOnNetworkNeeded)
 	_compiledDescs := []string{
@@ -69,24 +73,36 @@ func (p *NetworkOfferCallbackProxy) OnNetworkNeeded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkOfferCallback, MethodINetworkOfferCallbackOnNetworkNeeded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkOfferCallback, MethodINetworkOfferCallbackOnNetworkNeeded, TransactionINetworkOfferCallbackOnNetworkNeeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkOfferCallback, MethodINetworkOfferCallbackOnNetworkNeeded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkOfferCallback+"."+MethodINetworkOfferCallbackOnNetworkNeeded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NetworkOfferCallbackProxy) OnNetworkUnneeded(
 	ctx context.Context,
 	networkRequest *NetworkRequest,
-) error {
+) (_err error) {
 	if networkRequest != nil {
 		return fmt.Errorf("android.net.NetworkRequest networkRequest: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkOfferCallback+"."+MethodINetworkOfferCallbackOnNetworkUnneeded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkOfferCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkOfferCallback, MethodINetworkOfferCallbackOnNetworkUnneeded)
 	_compiledDescs := []string{
@@ -104,12 +120,20 @@ func (p *NetworkOfferCallbackProxy) OnNetworkUnneeded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkOfferCallback, MethodINetworkOfferCallbackOnNetworkUnneeded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkOfferCallback, MethodINetworkOfferCallbackOnNetworkUnneeded, TransactionINetworkOfferCallbackOnNetworkUnneeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkOfferCallback, MethodINetworkOfferCallbackOnNetworkUnneeded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkOfferCallback+"."+MethodINetworkOfferCallbackOnNetworkUnneeded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -49,13 +49,17 @@ var _ IInputFilter = (*InputFilterProxy)(nil)
 func (p *InputFilterProxy) Install(
 	ctx context.Context,
 	host IInputFilterHost,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterInstall, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputFilter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFilter, MethodIInputFilterInstall)
 	_compiledDescs := []string{
@@ -77,28 +81,48 @@ func (p *InputFilterProxy) Install(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterInstall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilter, MethodIInputFilterInstall, TransactionIInputFilterInstall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterInstall, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterInstall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputFilterProxy) Uninstall(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterUninstall, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputFilter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterUninstall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilter, MethodIInputFilterUninstall, TransactionIInputFilterUninstall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterUninstall, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterUninstall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -106,9 +130,13 @@ func (p *InputFilterProxy) FilterInputEvent(
 	ctx context.Context,
 	event InputEvent,
 	policyFlags int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterFilterInputEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputFilter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFilter, MethodIInputFilterFilterInputEvent)
 	_compiledDescs := []string{
@@ -136,12 +164,20 @@ func (p *InputFilterProxy) FilterInputEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterFilterInputEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilter, MethodIInputFilterFilterInputEvent, TransactionIInputFilterFilterInputEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterFilterInputEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterFilterInputEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

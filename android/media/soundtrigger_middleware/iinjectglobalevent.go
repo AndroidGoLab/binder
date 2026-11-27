@@ -48,17 +48,29 @@ var _ IInjectGlobalEvent = (*InjectGlobalEventProxy)(nil)
 
 func (p *InjectGlobalEventProxy) TriggerRestart(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerRestart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInjectGlobalEvent)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerRestart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerRestart, TransactionIInjectGlobalEventTriggerRestart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerRestart, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerRestart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -66,13 +78,17 @@ func (p *InjectGlobalEventProxy) SetResourceContention(
 	ctx context.Context,
 	isContended bool,
 	callback IAcknowledgeEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventSetResourceContention, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInjectGlobalEvent)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventSetResourceContention)
 	_compiledDescs := []string{
@@ -98,28 +114,48 @@ func (p *InjectGlobalEventProxy) SetResourceContention(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventSetResourceContention)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventSetResourceContention, TransactionIInjectGlobalEventSetResourceContention)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventSetResourceContention, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventSetResourceContention, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InjectGlobalEventProxy) TriggerOnResourcesAvailable(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerOnResourcesAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInjectGlobalEvent)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerOnResourcesAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerOnResourcesAvailable, TransactionIInjectGlobalEventTriggerOnResourcesAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerOnResourcesAvailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerOnResourcesAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

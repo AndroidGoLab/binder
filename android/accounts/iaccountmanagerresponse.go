@@ -47,9 +47,17 @@ var _ IAccountManagerResponse = (*AccountManagerResponseProxy)(nil)
 func (p *AccountManagerResponseProxy) OnResult(
 	ctx context.Context,
 	value os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManagerResponse+"."+MethodIAccountManagerResponseOnResult, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManagerResponse)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManagerResponse, MethodIAccountManagerResponseOnResult)
 	_compiledDescs := []string{
@@ -73,12 +81,20 @@ func (p *AccountManagerResponseProxy) OnResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManagerResponse, MethodIAccountManagerResponseOnResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManagerResponse, MethodIAccountManagerResponseOnResult, TransactionIAccountManagerResponseOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManagerResponse, MethodIAccountManagerResponseOnResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManagerResponse+"."+MethodIAccountManagerResponseOnResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -86,9 +102,13 @@ func (p *AccountManagerResponseProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
 	errorMessage string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManagerResponse+"."+MethodIAccountManagerResponseOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManagerResponse)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManagerResponse, MethodIAccountManagerResponseOnError)
 	_compiledDescs := []string{
@@ -110,12 +130,20 @@ func (p *AccountManagerResponseProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManagerResponse, MethodIAccountManagerResponseOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManagerResponse, MethodIAccountManagerResponseOnError, TransactionIAccountManagerResponseOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManagerResponse, MethodIAccountManagerResponseOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManagerResponse+"."+MethodIAccountManagerResponseOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

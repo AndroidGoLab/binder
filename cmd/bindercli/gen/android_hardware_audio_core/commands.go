@@ -1775,14 +1775,17 @@ func newCmdAndroidHardwareAudioCoreIModule_SetAudioPortConfig() *cobra.Command {
 			flagRequested.Ext.Session, _ = cmd.Flags().GetInt32("requested-ext-session")
 
 			var flagSuggested common.AudioPortConfig
-			result, err := svcProxy.SetAudioPortConfig(ctx, flagRequested, flagSuggested)
+			result, err := svcProxy.SetAudioPortConfig(ctx, flagRequested, &flagSuggested)
 			if err != nil {
 				return fmt.Errorf("android.hardware.audio.core.IModule.SetAudioPortConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":    result,
+				"suggested": flagSuggested,
+			})
 			return nil
 		},
 	}

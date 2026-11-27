@@ -47,9 +47,13 @@ var _ IVisualQueryDetectionAttentionListener = (*VisualQueryDetectionAttentionLi
 func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionGained(
 	ctx context.Context,
 	attentionResult types.VisualQueryAttentionResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionAttentionListener+"."+MethodIVisualQueryDetectionAttentionListenerOnAttentionGained, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVisualQueryDetectionAttentionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVisualQueryDetectionAttentionListener, MethodIVisualQueryDetectionAttentionListenerOnAttentionGained)
 	_compiledDescs := []string{
@@ -73,21 +77,33 @@ func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionGained(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryDetectionAttentionListener, MethodIVisualQueryDetectionAttentionListenerOnAttentionGained)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVisualQueryDetectionAttentionListener, MethodIVisualQueryDetectionAttentionListenerOnAttentionGained, TransactionIVisualQueryDetectionAttentionListenerOnAttentionGained)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryDetectionAttentionListener, MethodIVisualQueryDetectionAttentionListenerOnAttentionGained, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionAttentionListener+"."+MethodIVisualQueryDetectionAttentionListenerOnAttentionGained, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionLost(
 	ctx context.Context,
 	interactionIntention int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionAttentionListener+"."+MethodIVisualQueryDetectionAttentionListenerOnAttentionLost, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVisualQueryDetectionAttentionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVisualQueryDetectionAttentionListener, MethodIVisualQueryDetectionAttentionListenerOnAttentionLost)
 	_compiledDescs := []string{
@@ -105,12 +121,20 @@ func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionLost(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryDetectionAttentionListener, MethodIVisualQueryDetectionAttentionListenerOnAttentionLost)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVisualQueryDetectionAttentionListener, MethodIVisualQueryDetectionAttentionListenerOnAttentionLost, TransactionIVisualQueryDetectionAttentionListenerOnAttentionLost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryDetectionAttentionListener, MethodIVisualQueryDetectionAttentionListenerOnAttentionLost, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionAttentionListener+"."+MethodIVisualQueryDetectionAttentionListenerOnAttentionLost, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

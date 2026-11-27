@@ -50,13 +50,17 @@ func (p *RegistrationProxy) GetKey(
 	ctx context.Context,
 	keyId int32,
 	callback IGetKeyCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRegistration+"."+MethodIRegistrationGetKey, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRegistration)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRegistration, MethodIRegistrationGetKey)
 	_compiledDescs := []string{
@@ -82,25 +86,37 @@ func (p *RegistrationProxy) GetKey(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRegistration, MethodIRegistrationGetKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRegistration, MethodIRegistrationGetKey, TransactionIRegistrationGetKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRegistration, MethodIRegistrationGetKey, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRegistration+"."+MethodIRegistrationGetKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RegistrationProxy) CancelGetKey(
 	ctx context.Context,
 	callback IGetKeyCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRegistration+"."+MethodIRegistrationCancelGetKey, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRegistration)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRegistration, MethodIRegistrationCancelGetKey)
 	_compiledDescs := []string{
@@ -122,12 +138,20 @@ func (p *RegistrationProxy) CancelGetKey(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRegistration, MethodIRegistrationCancelGetKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRegistration, MethodIRegistrationCancelGetKey, TransactionIRegistrationCancelGetKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRegistration, MethodIRegistrationCancelGetKey, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRegistration+"."+MethodIRegistrationCancelGetKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -136,13 +160,17 @@ func (p *RegistrationProxy) StoreUpgradedKeyAsync(
 	oldKeyBlob []byte,
 	newKeyBlob []byte,
 	callback IStoreUpgradedKeyCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRegistration+"."+MethodIRegistrationStoreUpgradedKeyAsync, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRegistration)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRegistration, MethodIRegistrationStoreUpgradedKeyAsync)
 	_compiledDescs := []string{
@@ -151,8 +179,16 @@ func (p *RegistrationProxy) StoreUpgradedKeyAsync(
 		"Landroid/security/rkp/IStoreUpgradedKeyCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(oldKeyBlob)
-		_data.WriteByteArray(newKeyBlob)
+		if oldKeyBlob == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(oldKeyBlob)
+		}
+		if newKeyBlob == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(newKeyBlob)
+		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -161,9 +197,17 @@ func (p *RegistrationProxy) StoreUpgradedKeyAsync(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(oldKeyBlob)
+				if oldKeyBlob == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(oldKeyBlob)
+				}
 			case 1:
-				_data.WriteByteArray(newKeyBlob)
+				if newKeyBlob == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(newKeyBlob)
+				}
 			case 2:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -172,12 +216,20 @@ func (p *RegistrationProxy) StoreUpgradedKeyAsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRegistration, MethodIRegistrationStoreUpgradedKeyAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRegistration, MethodIRegistrationStoreUpgradedKeyAsync, TransactionIRegistrationStoreUpgradedKeyAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRegistration, MethodIRegistrationStoreUpgradedKeyAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRegistration+"."+MethodIRegistrationStoreUpgradedKeyAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

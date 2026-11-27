@@ -356,6 +356,14 @@ func (t *Transport) ResolveCode(
 		}
 	}
 
+	// An empty table is the cached negative result: no source on the
+	// device defines this descriptor, so its compiled AIDL codes apply.
+	t.mu.RLock()
+	unknown := len(t.table[descriptor]) == 0
+	t.mu.RUnlock()
+	if unknown {
+		return 0, fmt.Errorf("versionaware: %s in version %s: %w", descriptor, t.version, binder.ErrUnknownDescriptor)
+	}
 	return 0, fmt.Errorf("versionaware: method %s.%s not found in version %s", descriptor, method, t.version)
 }
 

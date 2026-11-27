@@ -44,18 +44,20 @@ var _ IIrisService = (*IrisServiceProxy)(nil)
 func (p *IrisServiceProxy) RegisterAuthenticators(
 	ctx context.Context,
 	hidlSensors []biometrics.SensorPropertiesInternal,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIrisService+"."+MethodIIrisServiceRegisterAuthenticators, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIrisService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIrisService, MethodIIrisServiceRegisterAuthenticators)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if hidlSensors == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(hidlSensors)))
 			for _, _item := range hidlSensors {
 				_data.WriteInt32(1)
@@ -69,9 +71,7 @@ func (p *IrisServiceProxy) RegisterAuthenticators(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if hidlSensors == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(hidlSensors)))
 					for _, _item := range hidlSensors {
 						_data.WriteInt32(1)
@@ -84,16 +84,26 @@ func (p *IrisServiceProxy) RegisterAuthenticators(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIrisService, MethodIIrisServiceRegisterAuthenticators)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIrisService, MethodIIrisServiceRegisterAuthenticators, TransactionIIrisServiceRegisterAuthenticators)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIrisService, MethodIIrisServiceRegisterAuthenticators, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIrisService+"."+MethodIIrisServiceRegisterAuthenticators, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIrisService+"."+MethodIIrisServiceRegisterAuthenticators)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

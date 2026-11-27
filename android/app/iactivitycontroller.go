@@ -60,14 +60,17 @@ func (p *ActivityControllerProxy) ActivityStarting(
 	ctx context.Context,
 	intent content.Intent,
 	pkg string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityController+"."+MethodIActivityControllerActivityStarting, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityController, MethodIActivityControllerActivityStarting)
 	_compiledDescs := []string{
@@ -95,16 +98,26 @@ func (p *ActivityControllerProxy) ActivityStarting(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityController, MethodIActivityControllerActivityStarting)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityController, MethodIActivityControllerActivityStarting, TransactionIActivityControllerActivityStarting)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityController, MethodIActivityControllerActivityStarting, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityController+"."+MethodIActivityControllerActivityStarting, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityController+"."+MethodIActivityControllerActivityStarting)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -126,10 +139,13 @@ func (p *ActivityControllerProxy) ActivityStarting(
 func (p *ActivityControllerProxy) ActivityResuming(
 	ctx context.Context,
 	pkg string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityController+"."+MethodIActivityControllerActivityResuming, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityController, MethodIActivityControllerActivityResuming)
 	_compiledDescs := []string{
@@ -147,16 +163,26 @@ func (p *ActivityControllerProxy) ActivityResuming(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityController, MethodIActivityControllerActivityResuming)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityController, MethodIActivityControllerActivityResuming, TransactionIActivityControllerActivityResuming)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityController, MethodIActivityControllerActivityResuming, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityController+"."+MethodIActivityControllerActivityResuming, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityController+"."+MethodIActivityControllerActivityResuming)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -178,10 +204,13 @@ func (p *ActivityControllerProxy) AppCrashed(
 	longMsg string,
 	timeMillis int64,
 	stackTrace string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityController+"."+MethodIActivityControllerAppCrashed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityController, MethodIActivityControllerAppCrashed)
 	_compiledDescs := []string{
@@ -219,16 +248,26 @@ func (p *ActivityControllerProxy) AppCrashed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityController, MethodIActivityControllerAppCrashed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityController, MethodIActivityControllerAppCrashed, TransactionIActivityControllerAppCrashed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityController, MethodIActivityControllerAppCrashed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityController+"."+MethodIActivityControllerAppCrashed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityController+"."+MethodIActivityControllerAppCrashed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -247,10 +286,13 @@ func (p *ActivityControllerProxy) AppEarlyNotResponding(
 	processName string,
 	pid int32,
 	annotation string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityController+"."+MethodIActivityControllerAppEarlyNotResponding, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityController, MethodIActivityControllerAppEarlyNotResponding)
 	_compiledDescs := []string{
@@ -276,16 +318,26 @@ func (p *ActivityControllerProxy) AppEarlyNotResponding(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityController, MethodIActivityControllerAppEarlyNotResponding)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityController, MethodIActivityControllerAppEarlyNotResponding, TransactionIActivityControllerAppEarlyNotResponding)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityController, MethodIActivityControllerAppEarlyNotResponding, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityController+"."+MethodIActivityControllerAppEarlyNotResponding, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityController+"."+MethodIActivityControllerAppEarlyNotResponding)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -304,10 +356,13 @@ func (p *ActivityControllerProxy) AppNotResponding(
 	processName string,
 	pid int32,
 	processStats string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityController+"."+MethodIActivityControllerAppNotResponding, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityController, MethodIActivityControllerAppNotResponding)
 	_compiledDescs := []string{
@@ -333,16 +388,26 @@ func (p *ActivityControllerProxy) AppNotResponding(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityController, MethodIActivityControllerAppNotResponding)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityController, MethodIActivityControllerAppNotResponding, TransactionIActivityControllerAppNotResponding)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityController, MethodIActivityControllerAppNotResponding, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityController+"."+MethodIActivityControllerAppNotResponding, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityController+"."+MethodIActivityControllerAppNotResponding)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -359,10 +424,13 @@ func (p *ActivityControllerProxy) AppNotResponding(
 func (p *ActivityControllerProxy) SystemNotResponding(
 	ctx context.Context,
 	msg string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityController+"."+MethodIActivityControllerSystemNotResponding, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityController, MethodIActivityControllerSystemNotResponding)
 	_compiledDescs := []string{
@@ -380,16 +448,26 @@ func (p *ActivityControllerProxy) SystemNotResponding(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityController, MethodIActivityControllerSystemNotResponding)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityController, MethodIActivityControllerSystemNotResponding, TransactionIActivityControllerSystemNotResponding)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityController, MethodIActivityControllerSystemNotResponding, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityController+"."+MethodIActivityControllerSystemNotResponding, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityController+"."+MethodIActivityControllerSystemNotResponding)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

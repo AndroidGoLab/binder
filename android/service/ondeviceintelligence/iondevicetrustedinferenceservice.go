@@ -57,13 +57,17 @@ var _ IOnDeviceTrustedInferenceService = (*OnDeviceTrustedInferenceServiceProxy)
 func (p *OnDeviceTrustedInferenceServiceProxy) RegisterRemoteStorageService(
 	ctx context.Context,
 	storageService IRemoteStorageService,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceRegisterRemoteStorageService, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceTrustedInferenceService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceRegisterRemoteStorageService)
 	_compiledDescs := []string{
@@ -85,12 +89,20 @@ func (p *OnDeviceTrustedInferenceServiceProxy) RegisterRemoteStorageService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceRegisterRemoteStorageService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceRegisterRemoteStorageService, TransactionIOnDeviceTrustedInferenceServiceRegisterRemoteStorageService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceRegisterRemoteStorageService, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceRegisterRemoteStorageService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -100,13 +112,17 @@ func (p *OnDeviceTrustedInferenceServiceProxy) RequestTokenCount(
 	request appOndeviceintelligence.Content,
 	cancellationSignal os.ICancellationSignal,
 	tokenCountCallback appOndeviceintelligence.ITokenCountCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceRequestTokenCount, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceTrustedInferenceService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceRequestTokenCount)
 	_compiledDescs := []string{
@@ -156,12 +172,20 @@ func (p *OnDeviceTrustedInferenceServiceProxy) RequestTokenCount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceRequestTokenCount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceRequestTokenCount, TransactionIOnDeviceTrustedInferenceServiceRequestTokenCount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceRequestTokenCount, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceRequestTokenCount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -173,13 +197,17 @@ func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequest(
 	cancellationSignal os.ICancellationSignal,
 	processingSignal appOndeviceintelligence.IProcessingSignal,
 	callback appOndeviceintelligence.IResponseCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceProcessRequest, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceTrustedInferenceService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceProcessRequest)
 	_compiledDescs := []string{
@@ -241,12 +269,20 @@ func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceProcessRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceProcessRequest, TransactionIOnDeviceTrustedInferenceServiceProcessRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceProcessRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceProcessRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -258,13 +294,17 @@ func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequestStreaming(
 	cancellationSignal os.ICancellationSignal,
 	processingSignal appOndeviceintelligence.IProcessingSignal,
 	callback appOndeviceintelligence.IStreamingResponseCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceProcessRequestStreaming, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceTrustedInferenceService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceProcessRequestStreaming)
 	_compiledDescs := []string{
@@ -326,12 +366,20 @@ func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequestStreaming(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceProcessRequestStreaming)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceProcessRequestStreaming, TransactionIOnDeviceTrustedInferenceServiceProcessRequestStreaming)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceProcessRequestStreaming, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceProcessRequestStreaming, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -339,13 +387,17 @@ func (p *OnDeviceTrustedInferenceServiceProxy) UpdateProcessingState(
 	ctx context.Context,
 	processingState os.Bundle,
 	callback IProcessingUpdateStatusCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceUpdateProcessingState, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceTrustedInferenceService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceUpdateProcessingState)
 	_compiledDescs := []string{
@@ -377,12 +429,20 @@ func (p *OnDeviceTrustedInferenceServiceProxy) UpdateProcessingState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceUpdateProcessingState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceUpdateProcessingState, TransactionIOnDeviceTrustedInferenceServiceUpdateProcessingState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceUpdateProcessingState, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceUpdateProcessingState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -44,9 +44,13 @@ var _ ITranslationCallback = (*TranslationCallbackProxy)(nil)
 func (p *TranslationCallbackProxy) OnTranslationResponse(
 	ctx context.Context,
 	translationResponse types.TranslationResponse,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationCallback+"."+MethodITranslationCallbackOnTranslationResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITranslationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationCallback, MethodITranslationCallbackOnTranslationResponse)
 	_compiledDescs := []string{
@@ -70,12 +74,20 @@ func (p *TranslationCallbackProxy) OnTranslationResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationCallback, MethodITranslationCallbackOnTranslationResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationCallback, MethodITranslationCallbackOnTranslationResponse, TransactionITranslationCallbackOnTranslationResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationCallback, MethodITranslationCallbackOnTranslationResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationCallback+"."+MethodITranslationCallbackOnTranslationResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

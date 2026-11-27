@@ -46,9 +46,13 @@ func (p *OnMediaKeyEventDispatchedListenerProxy) OnMediaKeyEventDispatched(
 	event view.KeyEvent,
 	packageName string,
 	sessionToken MediaSessionToken,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnMediaKeyEventDispatchedListener+"."+MethodIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOnMediaKeyEventDispatchedListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnMediaKeyEventDispatchedListener, MethodIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched)
 	_compiledDescs := []string{
@@ -86,12 +90,20 @@ func (p *OnMediaKeyEventDispatchedListenerProxy) OnMediaKeyEventDispatched(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnMediaKeyEventDispatchedListener, MethodIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnMediaKeyEventDispatchedListener, MethodIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched, TransactionIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnMediaKeyEventDispatchedListener, MethodIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnMediaKeyEventDispatchedListener+"."+MethodIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

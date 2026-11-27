@@ -49,9 +49,13 @@ var _ INetworkStatsProvider = (*NetworkStatsProviderProxy)(nil)
 func (p *NetworkStatsProviderProxy) OnRequestStatsUpdate(
 	ctx context.Context,
 	token int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProvider+"."+MethodINetworkStatsProviderOnRequestStatsUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnRequestStatsUpdate)
 	_compiledDescs := []string{
@@ -69,21 +73,33 @@ func (p *NetworkStatsProviderProxy) OnRequestStatsUpdate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnRequestStatsUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnRequestStatsUpdate, TransactionINetworkStatsProviderOnRequestStatsUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnRequestStatsUpdate, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProvider+"."+MethodINetworkStatsProviderOnRequestStatsUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NetworkStatsProviderProxy) OnSetAlert(
 	ctx context.Context,
 	quotaBytes int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProvider+"."+MethodINetworkStatsProviderOnSetAlert, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetAlert)
 	_compiledDescs := []string{
@@ -101,12 +117,20 @@ func (p *NetworkStatsProviderProxy) OnSetAlert(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetAlert)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetAlert, TransactionINetworkStatsProviderOnSetAlert)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetAlert, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProvider+"."+MethodINetworkStatsProviderOnSetAlert, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -115,9 +139,13 @@ func (p *NetworkStatsProviderProxy) OnSetWarningAndLimit(
 	iface string,
 	warningBytes int64,
 	limitBytes int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProvider+"."+MethodINetworkStatsProviderOnSetWarningAndLimit, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetWarningAndLimit)
 	_compiledDescs := []string{
@@ -143,12 +171,20 @@ func (p *NetworkStatsProviderProxy) OnSetWarningAndLimit(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetWarningAndLimit)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetWarningAndLimit, TransactionINetworkStatsProviderOnSetWarningAndLimit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetWarningAndLimit, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProvider+"."+MethodINetworkStatsProviderOnSetWarningAndLimit, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

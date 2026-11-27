@@ -77,13 +77,17 @@ func (p *SliceManagerProxy) PinSlice(
 	uri net.Uri,
 	specs []SliceSpec,
 	token binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerPinSlice, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerPinSlice)
 	_compiledDescs := []string{
@@ -98,9 +102,7 @@ func (p *SliceManagerProxy) PinSlice(
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if specs == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(specs)))
 			for _, _item := range specs {
 				_data.WriteInt32(1)
@@ -124,9 +126,7 @@ func (p *SliceManagerProxy) PinSlice(
 					return _err
 				}
 			case 2:
-				if specs == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(specs)))
 					for _, _item := range specs {
 						_data.WriteInt32(1)
@@ -143,16 +143,26 @@ func (p *SliceManagerProxy) PinSlice(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerPinSlice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerPinSlice, TransactionISliceManagerPinSlice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerPinSlice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerPinSlice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerPinSlice)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -171,13 +181,17 @@ func (p *SliceManagerProxy) UnpinSlice(
 	pkg string,
 	uri net.Uri,
 	token binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerUnpinSlice, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerUnpinSlice)
 	_compiledDescs := []string{
@@ -213,16 +227,26 @@ func (p *SliceManagerProxy) UnpinSlice(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerUnpinSlice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerUnpinSlice, TransactionISliceManagerUnpinSlice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerUnpinSlice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerUnpinSlice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerUnpinSlice)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -239,10 +263,13 @@ func (p *SliceManagerProxy) UnpinSlice(
 func (p *SliceManagerProxy) HasSliceAccess(
 	ctx context.Context,
 	pkg string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerHasSliceAccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerHasSliceAccess)
 	_compiledDescs := []string{
@@ -260,16 +287,26 @@ func (p *SliceManagerProxy) HasSliceAccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerHasSliceAccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerHasSliceAccess, TransactionISliceManagerHasSliceAccess)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerHasSliceAccess, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerHasSliceAccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerHasSliceAccess)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -287,10 +324,13 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 	ctx context.Context,
 	uri net.Uri,
 	pkg string,
-) ([]SliceSpec, error) {
-	var _result []SliceSpec
+) (_result []SliceSpec, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerGetPinnedSpecs)
 	_compiledDescs := []string{
@@ -318,16 +358,26 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerGetPinnedSpecs)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerGetPinnedSpecs, TransactionISliceManagerGetPinnedSpecs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerGetPinnedSpecs, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -362,10 +412,13 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 func (p *SliceManagerProxy) GetPinnedSlices(
 	ctx context.Context,
 	pkg string,
-) ([]net.Uri, error) {
-	var _result []net.Uri
+) (_result []net.Uri, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerGetPinnedSlices)
 	_compiledDescs := []string{
@@ -383,16 +436,26 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerGetPinnedSlices)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerGetPinnedSlices, TransactionISliceManagerGetPinnedSlices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerGetPinnedSlices, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -427,10 +490,13 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 func (p *SliceManagerProxy) GetBackupPayload(
 	ctx context.Context,
 	user int32,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerGetBackupPayload)
 	_compiledDescs := []string{
@@ -448,16 +514,26 @@ func (p *SliceManagerProxy) GetBackupPayload(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerGetBackupPayload)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerGetBackupPayload, TransactionISliceManagerGetBackupPayload)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerGetBackupPayload, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -475,9 +551,13 @@ func (p *SliceManagerProxy) ApplyRestore(
 	ctx context.Context,
 	payload []byte,
 	user int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerApplyRestore, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerApplyRestore)
 	_compiledDescs := []string{
@@ -485,30 +565,48 @@ func (p *SliceManagerProxy) ApplyRestore(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(payload)
+		if payload == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(payload)
+		}
 		_data.WriteInt32(user)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(payload)
+				if payload == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(payload)
+				}
 			case 1:
 				_data.WriteInt32(user)
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerApplyRestore)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerApplyRestore, TransactionISliceManagerApplyRestore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerApplyRestore, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerApplyRestore, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerApplyRestore)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -522,9 +620,13 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 	callingPkg string,
 	toPkg string,
 	uri net.Uri,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGrantSlicePermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerGrantSlicePermission)
 	_compiledDescs := []string{
@@ -556,16 +658,26 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerGrantSlicePermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerGrantSlicePermission, TransactionISliceManagerGrantSlicePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerGrantSlicePermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGrantSlicePermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerGrantSlicePermission)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -579,9 +691,13 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 	callingPkg string,
 	toPkg string,
 	uri net.Uri,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerRevokeSlicePermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerRevokeSlicePermission)
 	_compiledDescs := []string{
@@ -613,16 +729,26 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerRevokeSlicePermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerRevokeSlicePermission, TransactionISliceManagerRevokeSlicePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerRevokeSlicePermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerRevokeSlicePermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerRevokeSlicePermission)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -638,10 +764,13 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 	pid int32,
 	uid int32,
 	autoGrantPermissions []string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerCheckSlicePermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerCheckSlicePermission)
 	_compiledDescs := []string{
@@ -659,9 +788,7 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(pid)
 		_data.WriteInt32(uid)
-		if autoGrantPermissions == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(autoGrantPermissions)))
 			for _, _item := range autoGrantPermissions {
 				_data.WriteString16(_item)
@@ -683,9 +810,7 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 			case 3:
 				_data.WriteInt32(uid)
 			case 4:
-				if autoGrantPermissions == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(autoGrantPermissions)))
 					for _, _item := range autoGrantPermissions {
 						_data.WriteString16(_item)
@@ -695,16 +820,26 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerCheckSlicePermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerCheckSlicePermission, TransactionISliceManagerCheckSlicePermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerCheckSlicePermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerCheckSlicePermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerCheckSlicePermission)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -724,9 +859,13 @@ func (p *SliceManagerProxy) GrantPermissionFromUser(
 	pkg string,
 	callingPkg string,
 	allSlices bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGrantPermissionFromUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerGrantPermissionFromUser)
 	_compiledDescs := []string{
@@ -762,16 +901,26 @@ func (p *SliceManagerProxy) GrantPermissionFromUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerGrantPermissionFromUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerGrantPermissionFromUser, TransactionISliceManagerGrantPermissionFromUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerGrantPermissionFromUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGrantPermissionFromUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerGrantPermissionFromUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

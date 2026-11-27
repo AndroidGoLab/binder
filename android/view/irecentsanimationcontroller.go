@@ -75,10 +75,13 @@ var _ IRecentsAnimationController = (*RecentsAnimationControllerProxy)(nil)
 func (p *RecentsAnimationControllerProxy) ScreenshotTask(
 	ctx context.Context,
 	taskId int32,
-) (window.TaskSnapshot, error) {
-	var _result window.TaskSnapshot
+) (_result window.TaskSnapshot, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerScreenshotTask, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerScreenshotTask)
 	_compiledDescs := []string{
@@ -96,16 +99,26 @@ func (p *RecentsAnimationControllerProxy) ScreenshotTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerScreenshotTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerScreenshotTask, TransactionIRecentsAnimationControllerScreenshotTask)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerScreenshotTask, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerScreenshotTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerScreenshotTask)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -129,9 +142,13 @@ func (p *RecentsAnimationControllerProxy) SetFinishTaskTransaction(
 	taskId int32,
 	finishTransaction window.PictureInPictureSurfaceTransaction,
 	overlay SurfaceControl,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetFinishTaskTransaction, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetFinishTaskTransaction)
 	_compiledDescs := []string{
@@ -169,16 +186,26 @@ func (p *RecentsAnimationControllerProxy) SetFinishTaskTransaction(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetFinishTaskTransaction)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetFinishTaskTransaction, TransactionIRecentsAnimationControllerSetFinishTaskTransaction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetFinishTaskTransaction, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetFinishTaskTransaction, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetFinishTaskTransaction)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -192,13 +219,17 @@ func (p *RecentsAnimationControllerProxy) Finish(
 	moveHomeToTop bool,
 	sendUserLeaveHint bool,
 	finishCb os.IResultReceiver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerFinish, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerFinish)
 	_compiledDescs := []string{
@@ -228,16 +259,26 @@ func (p *RecentsAnimationControllerProxy) Finish(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerFinish)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerFinish, TransactionIRecentsAnimationControllerFinish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerFinish, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerFinish, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerFinish)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -254,9 +295,13 @@ func (p *RecentsAnimationControllerProxy) Finish(
 func (p *RecentsAnimationControllerProxy) SetInputConsumerEnabled(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetInputConsumerEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetInputConsumerEnabled)
 	_compiledDescs := []string{
@@ -274,16 +319,26 @@ func (p *RecentsAnimationControllerProxy) SetInputConsumerEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetInputConsumerEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetInputConsumerEnabled, TransactionIRecentsAnimationControllerSetInputConsumerEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetInputConsumerEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetInputConsumerEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetInputConsumerEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -295,9 +350,13 @@ func (p *RecentsAnimationControllerProxy) SetInputConsumerEnabled(
 func (p *RecentsAnimationControllerProxy) SetAnimationTargetsBehindSystemBars(
 	ctx context.Context,
 	behindSystemBars bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars)
 	_compiledDescs := []string{
@@ -315,16 +374,26 @@ func (p *RecentsAnimationControllerProxy) SetAnimationTargetsBehindSystemBars(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars, TransactionIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -335,21 +404,35 @@ func (p *RecentsAnimationControllerProxy) SetAnimationTargetsBehindSystemBars(
 
 func (p *RecentsAnimationControllerProxy) CleanupScreenshot(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerCleanupScreenshot, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerCleanupScreenshot)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerCleanupScreenshot, TransactionIRecentsAnimationControllerCleanupScreenshot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerCleanupScreenshot, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerCleanupScreenshot, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerCleanupScreenshot)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -362,9 +445,13 @@ func (p *RecentsAnimationControllerProxy) SetDeferCancelUntilNextTransition(
 	ctx context.Context,
 	defer_ bool,
 	screenshot bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition)
 	_compiledDescs := []string{
@@ -386,16 +473,26 @@ func (p *RecentsAnimationControllerProxy) SetDeferCancelUntilNextTransition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition, TransactionIRecentsAnimationControllerSetDeferCancelUntilNextTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -407,9 +504,13 @@ func (p *RecentsAnimationControllerProxy) SetDeferCancelUntilNextTransition(
 func (p *RecentsAnimationControllerProxy) SetWillFinishToHome(
 	ctx context.Context,
 	willFinishToHome bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetWillFinishToHome, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetWillFinishToHome)
 	_compiledDescs := []string{
@@ -427,16 +528,26 @@ func (p *RecentsAnimationControllerProxy) SetWillFinishToHome(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetWillFinishToHome)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetWillFinishToHome, TransactionIRecentsAnimationControllerSetWillFinishToHome)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetWillFinishToHome, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetWillFinishToHome, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetWillFinishToHome)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -448,10 +559,13 @@ func (p *RecentsAnimationControllerProxy) SetWillFinishToHome(
 func (p *RecentsAnimationControllerProxy) RemoveTask(
 	ctx context.Context,
 	taskId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerRemoveTask, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerRemoveTask)
 	_compiledDescs := []string{
@@ -469,16 +583,26 @@ func (p *RecentsAnimationControllerProxy) RemoveTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerRemoveTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerRemoveTask, TransactionIRecentsAnimationControllerRemoveTask)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerRemoveTask, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerRemoveTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerRemoveTask)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -495,9 +619,13 @@ func (p *RecentsAnimationControllerProxy) RemoveTask(
 func (p *RecentsAnimationControllerProxy) DetachNavigationBarFromApp(
 	ctx context.Context,
 	moveHomeToTop bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerDetachNavigationBarFromApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerDetachNavigationBarFromApp)
 	_compiledDescs := []string{
@@ -515,16 +643,26 @@ func (p *RecentsAnimationControllerProxy) DetachNavigationBarFromApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerDetachNavigationBarFromApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerDetachNavigationBarFromApp, TransactionIRecentsAnimationControllerDetachNavigationBarFromApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerDetachNavigationBarFromApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerDetachNavigationBarFromApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerDetachNavigationBarFromApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -536,9 +674,13 @@ func (p *RecentsAnimationControllerProxy) DetachNavigationBarFromApp(
 func (p *RecentsAnimationControllerProxy) AnimateNavigationBarToApp(
 	ctx context.Context,
 	duration int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerAnimateNavigationBarToApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerAnimateNavigationBarToApp)
 	_compiledDescs := []string{
@@ -556,16 +698,26 @@ func (p *RecentsAnimationControllerProxy) AnimateNavigationBarToApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerAnimateNavigationBarToApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerAnimateNavigationBarToApp, TransactionIRecentsAnimationControllerAnimateNavigationBarToApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerAnimateNavigationBarToApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerAnimateNavigationBarToApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerAnimateNavigationBarToApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

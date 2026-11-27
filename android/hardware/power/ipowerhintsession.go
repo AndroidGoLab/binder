@@ -67,9 +67,13 @@ var _ IPowerHintSession = (*PowerHintSessionProxy)(nil)
 func (p *PowerHintSessionProxy) UpdateTargetWorkDuration(
 	ctx context.Context,
 	targetDurationNanos int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionUpdateTargetWorkDuration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerHintSession, MethodIPowerHintSessionUpdateTargetWorkDuration)
 	_compiledDescs := []string{
@@ -87,30 +91,40 @@ func (p *PowerHintSessionProxy) UpdateTargetWorkDuration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerHintSession, MethodIPowerHintSessionUpdateTargetWorkDuration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionUpdateTargetWorkDuration, TransactionIPowerHintSessionUpdateTargetWorkDuration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionUpdateTargetWorkDuration, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionUpdateTargetWorkDuration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PowerHintSessionProxy) ReportActualWorkDuration(
 	ctx context.Context,
 	durations []WorkDuration,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionReportActualWorkDuration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerHintSession, MethodIPowerHintSessionReportActualWorkDuration)
 	_compiledDescs := []string{
 		"[Landroid/hardware/power/WorkDuration;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if durations == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(durations)))
 			for _, _item := range durations {
 				_data.WriteInt32(1)
@@ -124,9 +138,7 @@ func (p *PowerHintSessionProxy) ReportActualWorkDuration(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if durations == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(durations)))
 					for _, _item := range durations {
 						_data.WriteInt32(1)
@@ -139,69 +151,117 @@ func (p *PowerHintSessionProxy) ReportActualWorkDuration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerHintSession, MethodIPowerHintSessionReportActualWorkDuration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionReportActualWorkDuration, TransactionIPowerHintSessionReportActualWorkDuration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionReportActualWorkDuration, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionReportActualWorkDuration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PowerHintSessionProxy) Pause(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionPause, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerHintSession, MethodIPowerHintSessionPause)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionPause, TransactionIPowerHintSessionPause)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionPause, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionPause, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PowerHintSessionProxy) Resume(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionResume, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerHintSession, MethodIPowerHintSessionResume)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionResume, TransactionIPowerHintSessionResume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionResume, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionResume, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PowerHintSessionProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerHintSession, MethodIPowerHintSessionClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionClose, TransactionIPowerHintSessionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionClose, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PowerHintSessionProxy) SendHint(
 	ctx context.Context,
 	hint SessionHint,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSendHint, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerHintSession, MethodIPowerHintSessionSendHint)
 	_compiledDescs := []string{
@@ -219,30 +279,40 @@ func (p *PowerHintSessionProxy) SendHint(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerHintSession, MethodIPowerHintSessionSendHint)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionSendHint, TransactionIPowerHintSessionSendHint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionSendHint, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSendHint, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PowerHintSessionProxy) SetThreads(
 	ctx context.Context,
 	threadIds []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSetThreads, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerHintSession, MethodIPowerHintSessionSetThreads)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if threadIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(threadIds)))
 			for _, _item := range threadIds {
 				_data.WriteInt32(_item)
@@ -253,9 +323,7 @@ func (p *PowerHintSessionProxy) SetThreads(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if threadIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(threadIds)))
 					for _, _item := range threadIds {
 						_data.WriteInt32(_item)
@@ -265,16 +333,26 @@ func (p *PowerHintSessionProxy) SetThreads(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerHintSession, MethodIPowerHintSessionSetThreads)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionSetThreads, TransactionIPowerHintSessionSetThreads)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionSetThreads, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSetThreads, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSetThreads)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -287,9 +365,13 @@ func (p *PowerHintSessionProxy) SetMode(
 	ctx context.Context,
 	type_ SessionMode,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSetMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerHintSession, MethodIPowerHintSessionSetMode)
 	_compiledDescs := []string{
@@ -311,33 +393,54 @@ func (p *PowerHintSessionProxy) SetMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerHintSession, MethodIPowerHintSessionSetMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionSetMode, TransactionIPowerHintSessionSetMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionSetMode, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSetMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PowerHintSessionProxy) GetSessionConfig(
 	ctx context.Context,
-) (SessionConfig, error) {
-	var _result SessionConfig
+) (_result SessionConfig, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionGetSessionConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerHintSession, MethodIPowerHintSessionGetSessionConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionGetSessionConfig, TransactionIPowerHintSessionGetSessionConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionGetSessionConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionGetSessionConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionGetSessionConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

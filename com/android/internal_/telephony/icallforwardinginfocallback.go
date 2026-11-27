@@ -47,9 +47,13 @@ var _ ICallForwardingInfoCallback = (*CallForwardingInfoCallbackProxy)(nil)
 func (p *CallForwardingInfoCallbackProxy) OnCallForwardingInfoAvailable(
 	ctx context.Context,
 	info androidTelephony.CallForwardingInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallForwardingInfoCallback+"."+MethodICallForwardingInfoCallbackOnCallForwardingInfoAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICallForwardingInfoCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnCallForwardingInfoAvailable)
 	_compiledDescs := []string{
@@ -73,21 +77,33 @@ func (p *CallForwardingInfoCallbackProxy) OnCallForwardingInfoAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnCallForwardingInfoAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnCallForwardingInfoAvailable, TransactionICallForwardingInfoCallbackOnCallForwardingInfoAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnCallForwardingInfoAvailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallForwardingInfoCallback+"."+MethodICallForwardingInfoCallbackOnCallForwardingInfoAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *CallForwardingInfoCallbackProxy) OnError(
 	ctx context.Context,
 	error_ int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallForwardingInfoCallback+"."+MethodICallForwardingInfoCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICallForwardingInfoCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnError)
 	_compiledDescs := []string{
@@ -105,12 +121,20 @@ func (p *CallForwardingInfoCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnError, TransactionICallForwardingInfoCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallForwardingInfoCallback+"."+MethodICallForwardingInfoCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

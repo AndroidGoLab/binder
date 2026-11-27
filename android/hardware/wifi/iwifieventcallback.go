@@ -52,9 +52,13 @@ var _ IWifiEventCallback = (*WifiEventCallbackProxy)(nil)
 func (p *WifiEventCallbackProxy) OnFailure(
 	ctx context.Context,
 	status WifiStatusCode,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiEventCallback+"."+MethodIWifiEventCallbackOnFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnFailure)
 	_compiledDescs := []string{
@@ -72,53 +76,89 @@ func (p *WifiEventCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnFailure, TransactionIWifiEventCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnFailure, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiEventCallback+"."+MethodIWifiEventCallbackOnFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WifiEventCallbackProxy) OnStart(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiEventCallback+"."+MethodIWifiEventCallbackOnStart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiEventCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnStart, TransactionIWifiEventCallbackOnStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnStart, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiEventCallback+"."+MethodIWifiEventCallbackOnStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WifiEventCallbackProxy) OnStop(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiEventCallback+"."+MethodIWifiEventCallbackOnStop, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiEventCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnStop)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnStop, TransactionIWifiEventCallbackOnStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnStop, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiEventCallback+"."+MethodIWifiEventCallbackOnStop, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WifiEventCallbackProxy) OnSubsystemRestart(
 	ctx context.Context,
 	status WifiStatusCode,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiEventCallback+"."+MethodIWifiEventCallbackOnSubsystemRestart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnSubsystemRestart)
 	_compiledDescs := []string{
@@ -136,12 +176,20 @@ func (p *WifiEventCallbackProxy) OnSubsystemRestart(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnSubsystemRestart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnSubsystemRestart, TransactionIWifiEventCallbackOnSubsystemRestart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnSubsystemRestart, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiEventCallback+"."+MethodIWifiEventCallbackOnSubsystemRestart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

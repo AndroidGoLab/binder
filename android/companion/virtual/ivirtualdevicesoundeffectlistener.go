@@ -43,9 +43,13 @@ var _ IVirtualDeviceSoundEffectListener = (*VirtualDeviceSoundEffectListenerProx
 func (p *VirtualDeviceSoundEffectListenerProxy) OnPlaySoundEffect(
 	ctx context.Context,
 	effectType int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceSoundEffectListener+"."+MethodIVirtualDeviceSoundEffectListenerOnPlaySoundEffect, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceSoundEffectListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDeviceSoundEffectListener, MethodIVirtualDeviceSoundEffectListenerOnPlaySoundEffect)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *VirtualDeviceSoundEffectListenerProxy) OnPlaySoundEffect(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDeviceSoundEffectListener, MethodIVirtualDeviceSoundEffectListenerOnPlaySoundEffect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDeviceSoundEffectListener, MethodIVirtualDeviceSoundEffectListenerOnPlaySoundEffect, TransactionIVirtualDeviceSoundEffectListenerOnPlaySoundEffect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDeviceSoundEffectListener, MethodIVirtualDeviceSoundEffectListenerOnPlaySoundEffect, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceSoundEffectListener+"."+MethodIVirtualDeviceSoundEffectListenerOnPlaySoundEffect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

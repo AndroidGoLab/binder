@@ -61,22 +61,35 @@ var _ IVoiceInteractionSoundTriggerSession = (*VoiceInteractionSoundTriggerSessi
 
 func (p *VoiceInteractionSoundTriggerSessionProxy) GetDspModuleProperties(
 	ctx context.Context,
-) (soundtrigger.SoundTriggerModuleProperties, error) {
-	var _result soundtrigger.SoundTriggerModuleProperties
+) (_result soundtrigger.SoundTriggerModuleProperties, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties, TransactionIVoiceInteractionSoundTriggerSessionGetDspModuleProperties)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -102,14 +115,17 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 	callback IHotwordRecognitionStatusCallback,
 	recognitionConfig soundtrigger.SoundTriggerRecognitionConfig,
 	runInBatterySaver bool,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStartRecognition, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStartRecognition)
 	_compiledDescs := []string{
@@ -153,16 +169,26 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStartRecognition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStartRecognition, TransactionIVoiceInteractionSoundTriggerSessionStartRecognition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStartRecognition, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStartRecognition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStartRecognition)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -185,14 +211,17 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StopRecognition(
 	ctx context.Context,
 	keyphraseId int32,
 	callback IHotwordRecognitionStatusCallback,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStopRecognition, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStopRecognition)
 	_compiledDescs := []string{
@@ -218,16 +247,26 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StopRecognition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStopRecognition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStopRecognition, TransactionIVoiceInteractionSoundTriggerSessionStopRecognition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStopRecognition, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStopRecognition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStopRecognition)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -251,10 +290,13 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) SetParameter(
 	keyphraseId int32,
 	modelParam soundtrigger.ModelParams,
 	value int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionSetParameter, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionSetParameter)
 	_compiledDescs := []string{
@@ -280,16 +322,26 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) SetParameter(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionSetParameter)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionSetParameter, TransactionIVoiceInteractionSoundTriggerSessionSetParameter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionSetParameter, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionSetParameter, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionSetParameter)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -307,10 +359,13 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetParameter(
 	ctx context.Context,
 	keyphraseId int32,
 	modelParam soundtrigger.ModelParams,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetParameter, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetParameter)
 	_compiledDescs := []string{
@@ -332,16 +387,26 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetParameter(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetParameter)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetParameter, TransactionIVoiceInteractionSoundTriggerSessionGetParameter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetParameter, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetParameter, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetParameter)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -359,10 +424,13 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) QueryParameter(
 	ctx context.Context,
 	keyphraseId int32,
 	modelParam soundtrigger.ModelParams,
-) (soundtrigger.SoundTriggerModelParamRange, error) {
-	var _result soundtrigger.SoundTriggerModelParamRange
+) (_result soundtrigger.SoundTriggerModelParamRange, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionQueryParameter, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionQueryParameter)
 	_compiledDescs := []string{
@@ -384,16 +452,26 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) QueryParameter(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionQueryParameter)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionQueryParameter, TransactionIVoiceInteractionSoundTriggerSessionQueryParameter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionQueryParameter, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionQueryParameter, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionQueryParameter)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -414,21 +492,35 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) QueryParameter(
 
 func (p *VoiceInteractionSoundTriggerSessionProxy) Detach(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionDetach, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionDetach)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionDetach, TransactionIVoiceInteractionSoundTriggerSessionDetach)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionDetach, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionDetach, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionDetach)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

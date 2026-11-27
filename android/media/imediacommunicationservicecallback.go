@@ -47,12 +47,16 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Created(
 	ctx context.Context,
 	token *Session2Token,
 	pid int32,
-) error {
+) (_err error) {
 	if token != nil {
 		return fmt.Errorf("android.media.Session2Token token: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Created, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaCommunicationServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Created)
 	_compiledDescs := []string{
@@ -74,21 +78,33 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Created(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Created)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Created, TransactionIMediaCommunicationServiceCallbackOnSession2Created)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Created, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Created, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MediaCommunicationServiceCallbackProxy) OnSession2Changed(
 	ctx context.Context,
 	tokens MediaParceledListSlice,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Changed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaCommunicationServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Changed)
 	_compiledDescs := []string{
@@ -112,12 +128,20 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Changed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Changed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Changed, TransactionIMediaCommunicationServiceCallbackOnSession2Changed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Changed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Changed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

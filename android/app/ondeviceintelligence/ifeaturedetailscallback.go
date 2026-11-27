@@ -47,9 +47,13 @@ var _ IFeatureDetailsCallback = (*FeatureDetailsCallbackProxy)(nil)
 func (p *FeatureDetailsCallbackProxy) OnSuccess(
 	ctx context.Context,
 	result FeatureDetails,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureDetailsCallback+"."+MethodIFeatureDetailsCallbackOnSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFeatureDetailsCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFeatureDetailsCallback, MethodIFeatureDetailsCallbackOnSuccess)
 	_compiledDescs := []string{
@@ -73,16 +77,26 @@ func (p *FeatureDetailsCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureDetailsCallback, MethodIFeatureDetailsCallbackOnSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureDetailsCallback, MethodIFeatureDetailsCallbackOnSuccess, TransactionIFeatureDetailsCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureDetailsCallback, MethodIFeatureDetailsCallbackOnSuccess, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureDetailsCallback+"."+MethodIFeatureDetailsCallbackOnSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFeatureDetailsCallback+"."+MethodIFeatureDetailsCallbackOnSuccess)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -96,9 +110,13 @@ func (p *FeatureDetailsCallbackProxy) OnFailure(
 	errorCode int32,
 	errorMessage string,
 	errorParams os.PersistableBundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureDetailsCallback+"."+MethodIFeatureDetailsCallbackOnFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFeatureDetailsCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFeatureDetailsCallback, MethodIFeatureDetailsCallbackOnFailure)
 	_compiledDescs := []string{
@@ -130,16 +148,26 @@ func (p *FeatureDetailsCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureDetailsCallback, MethodIFeatureDetailsCallbackOnFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureDetailsCallback, MethodIFeatureDetailsCallbackOnFailure, TransactionIFeatureDetailsCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureDetailsCallback, MethodIFeatureDetailsCallbackOnFailure, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureDetailsCallback+"."+MethodIFeatureDetailsCallbackOnFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFeatureDetailsCallback+"."+MethodIFeatureDetailsCallbackOnFailure)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

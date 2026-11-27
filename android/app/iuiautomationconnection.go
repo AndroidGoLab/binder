@@ -105,13 +105,17 @@ func (p *UiAutomationConnectionProxy) Connect(
 	ctx context.Context,
 	client types.IAccessibilityServiceClient,
 	flags int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionConnect, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionConnect)
 	_compiledDescs := []string{
@@ -137,16 +141,26 @@ func (p *UiAutomationConnectionProxy) Connect(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionConnect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionConnect, TransactionIUiAutomationConnectionConnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionConnect, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionConnect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionConnect)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -162,21 +176,35 @@ func (p *UiAutomationConnectionProxy) Connect(
 
 func (p *UiAutomationConnectionProxy) Disconnect(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDisconnect, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDisconnect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDisconnect, TransactionIUiAutomationConnectionDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDisconnect, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDisconnect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDisconnect)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -190,10 +218,13 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 	event view.InputEvent,
 	sync bool,
 	waitForAnimations bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEvent)
 	_compiledDescs := []string{
@@ -225,16 +256,26 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEvent, TransactionIUiAutomationConnectionInjectInputEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEvent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEvent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -251,9 +292,13 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 	ctx context.Context,
 	event view.InputEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEventToInputFilter, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEventToInputFilter)
 	_compiledDescs := []string{
@@ -277,16 +322,26 @@ func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEventToInputFilter)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEventToInputFilter, TransactionIUiAutomationConnectionInjectInputEventToInputFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEventToInputFilter, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEventToInputFilter, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEventToInputFilter)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -298,9 +353,13 @@ func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 	ctx context.Context,
 	waitForAnimations bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSyncInputTransactions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSyncInputTransactions)
 	_compiledDescs := []string{
@@ -318,16 +377,26 @@ func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSyncInputTransactions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSyncInputTransactions, TransactionIUiAutomationConnectionSyncInputTransactions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSyncInputTransactions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSyncInputTransactions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSyncInputTransactions)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -339,10 +408,13 @@ func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 func (p *UiAutomationConnectionProxy) SetRotation(
 	ctx context.Context,
 	rotation int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSetRotation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSetRotation)
 	_compiledDescs := []string{
@@ -360,16 +432,26 @@ func (p *UiAutomationConnectionProxy) SetRotation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSetRotation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSetRotation, TransactionIUiAutomationConnectionSetRotation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSetRotation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSetRotation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSetRotation)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -387,10 +469,13 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 	ctx context.Context,
 	crop graphics.Rect,
 	listener window.ScreenCaptureScreenCaptureListener,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeScreenshot, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeScreenshot)
 	_compiledDescs := []string{
@@ -424,16 +509,26 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeScreenshot)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeScreenshot, TransactionIUiAutomationConnectionTakeScreenshot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeScreenshot, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeScreenshot, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeScreenshot)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -451,10 +546,13 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 	ctx context.Context,
 	surfaceControl view.SurfaceControl,
 	listener window.ScreenCaptureScreenCaptureListener,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeSurfaceControlScreenshot, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeSurfaceControlScreenshot)
 	_compiledDescs := []string{
@@ -488,16 +586,26 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeSurfaceControlScreenshot)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeSurfaceControlScreenshot, TransactionIUiAutomationConnectionTakeSurfaceControlScreenshot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeSurfaceControlScreenshot, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeSurfaceControlScreenshot, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeSurfaceControlScreenshot)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -514,10 +622,13 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 	ctx context.Context,
 	windowId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowContentFrameStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowContentFrameStats)
 	_compiledDescs := []string{
@@ -535,16 +646,26 @@ func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowContentFrameStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowContentFrameStats, TransactionIUiAutomationConnectionClearWindowContentFrameStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowContentFrameStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowContentFrameStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowContentFrameStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -561,10 +682,13 @@ func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 	ctx context.Context,
 	windowId int32,
-) (view.WindowContentFrameStats, error) {
-	var _result view.WindowContentFrameStats
+) (_result view.WindowContentFrameStats, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowContentFrameStats)
 	_compiledDescs := []string{
@@ -582,16 +706,26 @@ func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowContentFrameStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowContentFrameStats, TransactionIUiAutomationConnectionGetWindowContentFrameStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowContentFrameStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -612,21 +746,35 @@ func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 
 func (p *UiAutomationConnectionProxy) ClearWindowAnimationFrameStats(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowAnimationFrameStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowAnimationFrameStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowAnimationFrameStats, TransactionIUiAutomationConnectionClearWindowAnimationFrameStats)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowAnimationFrameStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowAnimationFrameStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowAnimationFrameStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -637,22 +785,35 @@ func (p *UiAutomationConnectionProxy) ClearWindowAnimationFrameStats(
 
 func (p *UiAutomationConnectionProxy) GetWindowAnimationFrameStats(
 	ctx context.Context,
-) (view.WindowAnimationFrameStats, error) {
-	var _result view.WindowAnimationFrameStats
+) (_result view.WindowAnimationFrameStats, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowAnimationFrameStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowAnimationFrameStats, TransactionIUiAutomationConnectionGetWindowAnimationFrameStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowAnimationFrameStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -676,9 +837,13 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommand(
 	command string,
 	sink int32,
 	source int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommand, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommand)
 	_compiledDescs := []string{
@@ -704,16 +869,26 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommand(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommand)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommand, TransactionIUiAutomationConnectionExecuteShellCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommand, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommand, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommand)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -726,10 +901,14 @@ func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 	ctx context.Context,
 	packageName string,
 	permission string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGrantRuntimePermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGrantRuntimePermission)
 	_compiledDescs := []string{
@@ -755,16 +934,26 @@ func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGrantRuntimePermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGrantRuntimePermission, TransactionIUiAutomationConnectionGrantRuntimePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGrantRuntimePermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGrantRuntimePermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGrantRuntimePermission)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -777,10 +966,14 @@ func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 	ctx context.Context,
 	packageName string,
 	permission string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionRevokeRuntimePermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionRevokeRuntimePermission)
 	_compiledDescs := []string{
@@ -806,16 +999,26 @@ func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionRevokeRuntimePermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionRevokeRuntimePermission, TransactionIUiAutomationConnectionRevokeRuntimePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionRevokeRuntimePermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionRevokeRuntimePermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionRevokeRuntimePermission)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -828,9 +1031,13 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 	ctx context.Context,
 	uid int32,
 	permissions []string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionAdoptShellPermissionIdentity, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionAdoptShellPermissionIdentity)
 	_compiledDescs := []string{
@@ -839,9 +1046,7 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
-		if permissions == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(permissions)))
 			for _, _item := range permissions {
 				_data.WriteString16(_item)
@@ -854,9 +1059,7 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
-				if permissions == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(permissions)))
 					for _, _item := range permissions {
 						_data.WriteString16(_item)
@@ -866,16 +1069,26 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionAdoptShellPermissionIdentity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionAdoptShellPermissionIdentity, TransactionIUiAutomationConnectionAdoptShellPermissionIdentity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionAdoptShellPermissionIdentity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionAdoptShellPermissionIdentity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionAdoptShellPermissionIdentity)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -886,21 +1099,35 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 
 func (p *UiAutomationConnectionProxy) DropShellPermissionIdentity(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDropShellPermissionIdentity, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDropShellPermissionIdentity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDropShellPermissionIdentity, TransactionIUiAutomationConnectionDropShellPermissionIdentity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDropShellPermissionIdentity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDropShellPermissionIdentity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDropShellPermissionIdentity)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -911,17 +1138,29 @@ func (p *UiAutomationConnectionProxy) DropShellPermissionIdentity(
 
 func (p *UiAutomationConnectionProxy) Shutdown(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionShutdown, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionShutdown)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionShutdown, TransactionIUiAutomationConnectionShutdown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionShutdown, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionShutdown, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -931,9 +1170,13 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 	sink int32,
 	source int32,
 	stderrSink int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommandWithStderr, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommandWithStderr)
 	_compiledDescs := []string{
@@ -963,16 +1206,26 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommandWithStderr)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommandWithStderr, TransactionIUiAutomationConnectionExecuteShellCommandWithStderr)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommandWithStderr, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommandWithStderr, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommandWithStderr)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -983,22 +1236,35 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 
 func (p *UiAutomationConnectionProxy) GetAdoptedShellPermissions(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetAdoptedShellPermissions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetAdoptedShellPermissions, TransactionIUiAutomationConnectionGetAdoptedShellPermissions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetAdoptedShellPermissions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

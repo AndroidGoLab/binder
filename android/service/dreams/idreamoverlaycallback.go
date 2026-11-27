@@ -42,21 +42,35 @@ var _ IDreamOverlayCallback = (*DreamOverlayCallbackProxy)(nil)
 
 func (p *DreamOverlayCallbackProxy) OnExitRequested(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamOverlayCallback+"."+MethodIDreamOverlayCallbackOnExitRequested, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDreamOverlayCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamOverlayCallback, MethodIDreamOverlayCallbackOnExitRequested)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamOverlayCallback, MethodIDreamOverlayCallbackOnExitRequested, TransactionIDreamOverlayCallbackOnExitRequested)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamOverlayCallback, MethodIDreamOverlayCallbackOnExitRequested, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamOverlayCallback+"."+MethodIDreamOverlayCallbackOnExitRequested, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamOverlayCallback+"."+MethodIDreamOverlayCallbackOnExitRequested)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

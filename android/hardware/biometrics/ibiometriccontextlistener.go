@@ -49,9 +49,13 @@ var _ IBiometricContextListener = (*BiometricContextListenerProxy)(nil)
 func (p *BiometricContextListenerProxy) OnFoldChanged(
 	ctx context.Context,
 	FoldState IBiometricContextListenerFoldState,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnFoldChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricContextListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnFoldChanged)
 	_compiledDescs := []string{
@@ -69,21 +73,33 @@ func (p *BiometricContextListenerProxy) OnFoldChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnFoldChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnFoldChanged, TransactionIBiometricContextListenerOnFoldChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnFoldChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnFoldChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BiometricContextListenerProxy) OnDisplayStateChanged(
 	ctx context.Context,
 	displayState int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnDisplayStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricContextListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnDisplayStateChanged)
 	_compiledDescs := []string{
@@ -101,21 +117,33 @@ func (p *BiometricContextListenerProxy) OnDisplayStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnDisplayStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnDisplayStateChanged, TransactionIBiometricContextListenerOnDisplayStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnDisplayStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnDisplayStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BiometricContextListenerProxy) OnHardwareIgnoreTouchesChanged(
 	ctx context.Context,
 	shouldIgnore bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnHardwareIgnoreTouchesChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricContextListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnHardwareIgnoreTouchesChanged)
 	_compiledDescs := []string{
@@ -133,12 +161,20 @@ func (p *BiometricContextListenerProxy) OnHardwareIgnoreTouchesChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnHardwareIgnoreTouchesChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnHardwareIgnoreTouchesChanged, TransactionIBiometricContextListenerOnHardwareIgnoreTouchesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnHardwareIgnoreTouchesChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnHardwareIgnoreTouchesChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

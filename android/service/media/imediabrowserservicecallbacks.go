@@ -57,9 +57,17 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnect(
 	root string,
 	session mediaSession.MediaSessionToken,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnect, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserServiceCallbacks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnect)
 	_compiledDescs := []string{
@@ -97,28 +105,48 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnect(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnect, TransactionIMediaBrowserServiceCallbacksOnConnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnect, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MediaBrowserServiceCallbacksProxy) OnConnectFailed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnectFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserServiceCallbacks)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnectFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnectFailed, TransactionIMediaBrowserServiceCallbacksOnConnectFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnectFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnectFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -127,9 +155,17 @@ func (p *MediaBrowserServiceCallbacksProxy) OnLoadChildren(
 	mediaId string,
 	list pm.ParceledListSlice,
 	options os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnLoadChildren, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserServiceCallbacks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnLoadChildren)
 	_compiledDescs := []string{
@@ -167,28 +203,48 @@ func (p *MediaBrowserServiceCallbacksProxy) OnLoadChildren(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnLoadChildren)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnLoadChildren, TransactionIMediaBrowserServiceCallbacksOnLoadChildren)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnLoadChildren, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnLoadChildren, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MediaBrowserServiceCallbacksProxy) OnDisconnect(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnDisconnect, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserServiceCallbacks)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnDisconnect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnDisconnect, TransactionIMediaBrowserServiceCallbacksOnDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnDisconnect, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnDisconnect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

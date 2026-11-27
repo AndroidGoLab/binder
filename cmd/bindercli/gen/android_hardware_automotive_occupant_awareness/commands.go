@@ -316,14 +316,17 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwareness_GetLate
 			svcProxy := occupant_awareness.NewOccupantAwarenessProxy(svc)
 
 			var flagDetections occupant_awareness.OccupantDetections
-			err = svcProxy.GetLatestDetection(ctx, flagDetections)
+			err = svcProxy.GetLatestDetection(ctx, &flagDetections)
 			if err != nil {
 				return fmt.Errorf("android.hardware.automotive.occupant_awareness.IOccupantAwareness.GetLatestDetection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":     "ok",
+				"detections": flagDetections,
+			})
 			return nil
 		},
 	}

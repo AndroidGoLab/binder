@@ -58,9 +58,13 @@ func (p *DropBoxManagerServiceProxy) AddData(
 	tag string,
 	data []byte,
 	flags int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDropBoxManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddData)
 	_compiledDescs := []string{
@@ -70,7 +74,11 @@ func (p *DropBoxManagerServiceProxy) AddData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(tag)
-		_data.WriteByteArray(data)
+		if data == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(data)
+		}
 		_data.WriteInt32(flags)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -79,23 +87,37 @@ func (p *DropBoxManagerServiceProxy) AddData(
 			case 0:
 				_data.WriteString16(tag)
 			case 1:
-				_data.WriteByteArray(data)
+				if data == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(data)
+				}
 			case 2:
 				_data.WriteInt32(flags)
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddData, TransactionIDropBoxManagerServiceAddData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddData)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -109,9 +131,13 @@ func (p *DropBoxManagerServiceProxy) AddFile(
 	tag string,
 	fd int32,
 	flags int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddFile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDropBoxManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddFile)
 	_compiledDescs := []string{
@@ -137,16 +163,26 @@ func (p *DropBoxManagerServiceProxy) AddFile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddFile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddFile, TransactionIDropBoxManagerServiceAddFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddFile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddFile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddFile)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -158,10 +194,13 @@ func (p *DropBoxManagerServiceProxy) AddFile(
 func (p *DropBoxManagerServiceProxy) IsTagEnabled(
 	ctx context.Context,
 	tag string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceIsTagEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDropBoxManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceIsTagEnabled)
 	_compiledDescs := []string{
@@ -179,16 +218,26 @@ func (p *DropBoxManagerServiceProxy) IsTagEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceIsTagEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceIsTagEnabled, TransactionIDropBoxManagerServiceIsTagEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceIsTagEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceIsTagEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceIsTagEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -207,10 +256,13 @@ func (p *DropBoxManagerServiceProxy) GetNextEntry(
 	tag string,
 	millis int64,
 	packageName string,
-) (types.DropBoxManagerEntry, error) {
-	var _result types.DropBoxManagerEntry
+) (_result types.DropBoxManagerEntry, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDropBoxManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntry)
 	_compiledDescs := []string{
@@ -236,16 +288,26 @@ func (p *DropBoxManagerServiceProxy) GetNextEntry(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntry)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntry, TransactionIDropBoxManagerServiceGetNextEntry)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntry, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -269,11 +331,14 @@ func (p *DropBoxManagerServiceProxy) GetNextEntryWithAttribution(
 	tag string,
 	millis int64,
 	packageName string,
-) (types.DropBoxManagerEntry, error) {
-	var _result types.DropBoxManagerEntry
+) (_result types.DropBoxManagerEntry, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDropBoxManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntryWithAttribution)
 	_compiledDescs := []string{
@@ -303,16 +368,26 @@ func (p *DropBoxManagerServiceProxy) GetNextEntryWithAttribution(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntryWithAttribution)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntryWithAttribution, TransactionIDropBoxManagerServiceGetNextEntryWithAttribution)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntryWithAttribution, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

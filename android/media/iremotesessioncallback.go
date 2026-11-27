@@ -48,9 +48,13 @@ func (p *RemoteSessionCallbackProxy) OnVolumeChanged(
 	ctx context.Context,
 	sessionToken session.MediaSessionToken,
 	flags int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteSessionCallback+"."+MethodIRemoteSessionCallbackOnVolumeChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteSessionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteSessionCallback, MethodIRemoteSessionCallbackOnVolumeChanged)
 	_compiledDescs := []string{
@@ -78,21 +82,33 @@ func (p *RemoteSessionCallbackProxy) OnVolumeChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteSessionCallback, MethodIRemoteSessionCallbackOnVolumeChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteSessionCallback, MethodIRemoteSessionCallbackOnVolumeChanged, TransactionIRemoteSessionCallbackOnVolumeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteSessionCallback, MethodIRemoteSessionCallbackOnVolumeChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteSessionCallback+"."+MethodIRemoteSessionCallbackOnVolumeChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RemoteSessionCallbackProxy) OnSessionChanged(
 	ctx context.Context,
 	sessionToken session.MediaSessionToken,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteSessionCallback+"."+MethodIRemoteSessionCallbackOnSessionChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteSessionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteSessionCallback, MethodIRemoteSessionCallbackOnSessionChanged)
 	_compiledDescs := []string{
@@ -116,12 +132,20 @@ func (p *RemoteSessionCallbackProxy) OnSessionChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteSessionCallback, MethodIRemoteSessionCallbackOnSessionChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteSessionCallback, MethodIRemoteSessionCallbackOnSessionChanged, TransactionIRemoteSessionCallbackOnSessionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteSessionCallback, MethodIRemoteSessionCallbackOnSessionChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteSessionCallback+"."+MethodIRemoteSessionCallbackOnSessionChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

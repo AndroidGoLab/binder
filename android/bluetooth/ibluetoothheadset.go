@@ -113,14 +113,17 @@ var _ IBluetoothHeadset = (*BluetoothHeadsetProxy)(nil)
 func (p *BluetoothHeadsetProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
-) ([]BluetoothDevice, error) {
-	var _result []BluetoothDevice
+) (_result []BluetoothDevice, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectedDevices, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectedDevices)
 	_compiledDescs := []string{
@@ -144,16 +147,26 @@ func (p *BluetoothHeadsetProxy) GetConnectedDevices(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectedDevices)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectedDevices, TransactionIBluetoothHeadsetGetConnectedDevices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectedDevices, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectedDevices, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectedDevices)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -194,14 +207,17 @@ func (p *BluetoothHeadsetProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
 	attributionSource content.AttributionSource,
-) ([]BluetoothDevice, error) {
-	var _result []BluetoothDevice
+) (_result []BluetoothDevice, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetDevicesMatchingConnectionStates, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetDevicesMatchingConnectionStates)
 	_compiledDescs := []string{
@@ -209,9 +225,7 @@ func (p *BluetoothHeadsetProxy) GetDevicesMatchingConnectionStates(
 		"Landroid/content/AttributionSource;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if states == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(states)))
 			for _, _item := range states {
 				_data.WriteInt32(_item)
@@ -226,9 +240,7 @@ func (p *BluetoothHeadsetProxy) GetDevicesMatchingConnectionStates(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if states == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(states)))
 					for _, _item := range states {
 						_data.WriteInt32(_item)
@@ -243,16 +255,26 @@ func (p *BluetoothHeadsetProxy) GetDevicesMatchingConnectionStates(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetDevicesMatchingConnectionStates)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetDevicesMatchingConnectionStates, TransactionIBluetoothHeadsetGetDevicesMatchingConnectionStates)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetDevicesMatchingConnectionStates, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetDevicesMatchingConnectionStates, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetDevicesMatchingConnectionStates)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -293,14 +315,17 @@ func (p *BluetoothHeadsetProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectionState, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectionState)
 	_compiledDescs := []string{
@@ -334,16 +359,26 @@ func (p *BluetoothHeadsetProxy) GetConnectionState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectionState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectionState, TransactionIBluetoothHeadsetGetConnectionState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectionState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectionState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectionState)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -366,14 +401,17 @@ func (p *BluetoothHeadsetProxy) StartVoiceRecognition(
 	ctx context.Context,
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStartVoiceRecognition, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStartVoiceRecognition)
 	_compiledDescs := []string{
@@ -407,16 +445,26 @@ func (p *BluetoothHeadsetProxy) StartVoiceRecognition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStartVoiceRecognition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStartVoiceRecognition, TransactionIBluetoothHeadsetStartVoiceRecognition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStartVoiceRecognition, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStartVoiceRecognition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStartVoiceRecognition)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -439,14 +487,17 @@ func (p *BluetoothHeadsetProxy) StopVoiceRecognition(
 	ctx context.Context,
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStopVoiceRecognition, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStopVoiceRecognition)
 	_compiledDescs := []string{
@@ -480,16 +531,26 @@ func (p *BluetoothHeadsetProxy) StopVoiceRecognition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStopVoiceRecognition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStopVoiceRecognition, TransactionIBluetoothHeadsetStopVoiceRecognition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStopVoiceRecognition, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStopVoiceRecognition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStopVoiceRecognition)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -512,14 +573,17 @@ func (p *BluetoothHeadsetProxy) IsAudioConnected(
 	ctx context.Context,
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsAudioConnected, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsAudioConnected)
 	_compiledDescs := []string{
@@ -553,16 +617,26 @@ func (p *BluetoothHeadsetProxy) IsAudioConnected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsAudioConnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsAudioConnected, TransactionIBluetoothHeadsetIsAudioConnected)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsAudioConnected, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsAudioConnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsAudioConnected)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -587,14 +661,17 @@ func (p *BluetoothHeadsetProxy) SendVendorSpecificResultCode(
 	command string,
 	arg string,
 	attributionSource content.AttributionSource,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSendVendorSpecificResultCode, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSendVendorSpecificResultCode)
 	_compiledDescs := []string{
@@ -636,16 +713,26 @@ func (p *BluetoothHeadsetProxy) SendVendorSpecificResultCode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSendVendorSpecificResultCode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSendVendorSpecificResultCode, TransactionIBluetoothHeadsetSendVendorSpecificResultCode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSendVendorSpecificResultCode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSendVendorSpecificResultCode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSendVendorSpecificResultCode)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -668,14 +755,17 @@ func (p *BluetoothHeadsetProxy) Connect(
 	ctx context.Context,
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetConnect, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetConnect)
 	_compiledDescs := []string{
@@ -709,16 +799,26 @@ func (p *BluetoothHeadsetProxy) Connect(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetConnect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetConnect, TransactionIBluetoothHeadsetConnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetConnect, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetConnect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetConnect)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -741,14 +841,17 @@ func (p *BluetoothHeadsetProxy) Disconnect(
 	ctx context.Context,
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetDisconnect, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetDisconnect)
 	_compiledDescs := []string{
@@ -782,16 +885,26 @@ func (p *BluetoothHeadsetProxy) Disconnect(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetDisconnect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetDisconnect, TransactionIBluetoothHeadsetDisconnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetDisconnect, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetDisconnect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetDisconnect)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -815,14 +928,17 @@ func (p *BluetoothHeadsetProxy) SetConnectionPolicy(
 	device BluetoothDevice,
 	connectionPolicy int32,
 	attributionSource content.AttributionSource,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetConnectionPolicy, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetConnectionPolicy)
 	_compiledDescs := []string{
@@ -860,16 +976,26 @@ func (p *BluetoothHeadsetProxy) SetConnectionPolicy(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetConnectionPolicy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetConnectionPolicy, TransactionIBluetoothHeadsetSetConnectionPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetConnectionPolicy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetConnectionPolicy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetConnectionPolicy)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -892,14 +1018,17 @@ func (p *BluetoothHeadsetProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectionPolicy, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectionPolicy)
 	_compiledDescs := []string{
@@ -933,16 +1062,26 @@ func (p *BluetoothHeadsetProxy) GetConnectionPolicy(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectionPolicy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectionPolicy, TransactionIBluetoothHeadsetGetConnectionPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectionPolicy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectionPolicy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectionPolicy)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -965,14 +1104,17 @@ func (p *BluetoothHeadsetProxy) GetAudioState(
 	ctx context.Context,
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetAudioState, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetAudioState)
 	_compiledDescs := []string{
@@ -1006,16 +1148,26 @@ func (p *BluetoothHeadsetProxy) GetAudioState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetAudioState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetAudioState, TransactionIBluetoothHeadsetGetAudioState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetAudioState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetAudioState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetAudioState)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1037,14 +1189,17 @@ func (p *BluetoothHeadsetProxy) GetAudioState(
 func (p *BluetoothHeadsetProxy) ConnectAudio(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetConnectAudio, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetConnectAudio)
 	_compiledDescs := []string{
@@ -1068,16 +1223,26 @@ func (p *BluetoothHeadsetProxy) ConnectAudio(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetConnectAudio)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetConnectAudio, TransactionIBluetoothHeadsetConnectAudio)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetConnectAudio, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetConnectAudio, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetConnectAudio)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1099,14 +1264,17 @@ func (p *BluetoothHeadsetProxy) ConnectAudio(
 func (p *BluetoothHeadsetProxy) DisconnectAudio(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetDisconnectAudio, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetDisconnectAudio)
 	_compiledDescs := []string{
@@ -1130,16 +1298,26 @@ func (p *BluetoothHeadsetProxy) DisconnectAudio(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetDisconnectAudio)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetDisconnectAudio, TransactionIBluetoothHeadsetDisconnectAudio)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetDisconnectAudio, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetDisconnectAudio, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetDisconnectAudio)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1162,13 +1340,17 @@ func (p *BluetoothHeadsetProxy) SetAudioRouteAllowed(
 	ctx context.Context,
 	allowed bool,
 	attributionSource content.AttributionSource,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetAudioRouteAllowed, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetAudioRouteAllowed)
 	_compiledDescs := []string{
@@ -1196,16 +1378,26 @@ func (p *BluetoothHeadsetProxy) SetAudioRouteAllowed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetAudioRouteAllowed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetAudioRouteAllowed, TransactionIBluetoothHeadsetSetAudioRouteAllowed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetAudioRouteAllowed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetAudioRouteAllowed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetAudioRouteAllowed)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1222,14 +1414,17 @@ func (p *BluetoothHeadsetProxy) SetAudioRouteAllowed(
 func (p *BluetoothHeadsetProxy) GetAudioRouteAllowed(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetAudioRouteAllowed, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetAudioRouteAllowed)
 	_compiledDescs := []string{
@@ -1253,16 +1448,26 @@ func (p *BluetoothHeadsetProxy) GetAudioRouteAllowed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetAudioRouteAllowed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetAudioRouteAllowed, TransactionIBluetoothHeadsetGetAudioRouteAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetAudioRouteAllowed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetAudioRouteAllowed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetAudioRouteAllowed)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1285,13 +1490,17 @@ func (p *BluetoothHeadsetProxy) SetForceScoAudio(
 	ctx context.Context,
 	forced bool,
 	attributionSource content.AttributionSource,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetForceScoAudio, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetForceScoAudio)
 	_compiledDescs := []string{
@@ -1319,16 +1528,26 @@ func (p *BluetoothHeadsetProxy) SetForceScoAudio(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetForceScoAudio)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetForceScoAudio, TransactionIBluetoothHeadsetSetForceScoAudio)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetForceScoAudio, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetForceScoAudio, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetForceScoAudio)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1345,14 +1564,17 @@ func (p *BluetoothHeadsetProxy) SetForceScoAudio(
 func (p *BluetoothHeadsetProxy) StartScoUsingVirtualVoiceCall(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStartScoUsingVirtualVoiceCall, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStartScoUsingVirtualVoiceCall)
 	_compiledDescs := []string{
@@ -1376,16 +1598,26 @@ func (p *BluetoothHeadsetProxy) StartScoUsingVirtualVoiceCall(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStartScoUsingVirtualVoiceCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStartScoUsingVirtualVoiceCall, TransactionIBluetoothHeadsetStartScoUsingVirtualVoiceCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStartScoUsingVirtualVoiceCall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStartScoUsingVirtualVoiceCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStartScoUsingVirtualVoiceCall)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1407,14 +1639,17 @@ func (p *BluetoothHeadsetProxy) StartScoUsingVirtualVoiceCall(
 func (p *BluetoothHeadsetProxy) StopScoUsingVirtualVoiceCall(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStopScoUsingVirtualVoiceCall, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStopScoUsingVirtualVoiceCall)
 	_compiledDescs := []string{
@@ -1438,16 +1673,26 @@ func (p *BluetoothHeadsetProxy) StopScoUsingVirtualVoiceCall(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStopScoUsingVirtualVoiceCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStopScoUsingVirtualVoiceCall, TransactionIBluetoothHeadsetStopScoUsingVirtualVoiceCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStopScoUsingVirtualVoiceCall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStopScoUsingVirtualVoiceCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStopScoUsingVirtualVoiceCall)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1470,14 +1715,17 @@ func (p *BluetoothHeadsetProxy) SetActiveDevice(
 	ctx context.Context,
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetActiveDevice, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetActiveDevice)
 	_compiledDescs := []string{
@@ -1511,16 +1759,26 @@ func (p *BluetoothHeadsetProxy) SetActiveDevice(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetActiveDevice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetActiveDevice, TransactionIBluetoothHeadsetSetActiveDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetActiveDevice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetActiveDevice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetActiveDevice)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1542,14 +1800,17 @@ func (p *BluetoothHeadsetProxy) SetActiveDevice(
 func (p *BluetoothHeadsetProxy) GetActiveDevice(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
-) (BluetoothDevice, error) {
-	var _result BluetoothDevice
+) (_result BluetoothDevice, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetActiveDevice, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetActiveDevice)
 	_compiledDescs := []string{
@@ -1573,16 +1834,26 @@ func (p *BluetoothHeadsetProxy) GetActiveDevice(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetActiveDevice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetActiveDevice, TransactionIBluetoothHeadsetGetActiveDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetActiveDevice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetActiveDevice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetActiveDevice)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1609,14 +1880,17 @@ func (p *BluetoothHeadsetProxy) GetActiveDevice(
 func (p *BluetoothHeadsetProxy) IsInbandRingingEnabled(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsInbandRingingEnabled, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsInbandRingingEnabled)
 	_compiledDescs := []string{
@@ -1640,16 +1914,26 @@ func (p *BluetoothHeadsetProxy) IsInbandRingingEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsInbandRingingEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsInbandRingingEnabled, TransactionIBluetoothHeadsetIsInbandRingingEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsInbandRingingEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsInbandRingingEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsInbandRingingEnabled)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1672,14 +1956,17 @@ func (p *BluetoothHeadsetProxy) IsNoiseReductionSupported(
 	ctx context.Context,
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsNoiseReductionSupported, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsNoiseReductionSupported)
 	_compiledDescs := []string{
@@ -1713,16 +2000,26 @@ func (p *BluetoothHeadsetProxy) IsNoiseReductionSupported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsNoiseReductionSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsNoiseReductionSupported, TransactionIBluetoothHeadsetIsNoiseReductionSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsNoiseReductionSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsNoiseReductionSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsNoiseReductionSupported)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1745,14 +2042,17 @@ func (p *BluetoothHeadsetProxy) IsVoiceRecognitionSupported(
 	ctx context.Context,
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsVoiceRecognitionSupported, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsVoiceRecognitionSupported)
 	_compiledDescs := []string{
@@ -1786,16 +2086,26 @@ func (p *BluetoothHeadsetProxy) IsVoiceRecognitionSupported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsVoiceRecognitionSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsVoiceRecognitionSupported, TransactionIBluetoothHeadsetIsVoiceRecognitionSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsVoiceRecognitionSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsVoiceRecognitionSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsVoiceRecognitionSupported)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

@@ -47,9 +47,13 @@ func (p *EArcCallbackProxy) OnStateChange(
 	ctx context.Context,
 	status IEArcStatus,
 	portId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArcCallback+"."+MethodIEArcCallbackOnStateChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEArcCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEArcCallback, MethodIEArcCallbackOnStateChange)
 	_compiledDescs := []string{
@@ -71,12 +75,20 @@ func (p *EArcCallbackProxy) OnStateChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEArcCallback, MethodIEArcCallbackOnStateChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEArcCallback, MethodIEArcCallbackOnStateChange, TransactionIEArcCallbackOnStateChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEArcCallback, MethodIEArcCallbackOnStateChange, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArcCallback+"."+MethodIEArcCallbackOnStateChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -84,9 +96,13 @@ func (p *EArcCallbackProxy) OnCapabilitiesReported(
 	ctx context.Context,
 	rawCapabilities []byte,
 	portId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArcCallback+"."+MethodIEArcCallbackOnCapabilitiesReported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEArcCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEArcCallback, MethodIEArcCallbackOnCapabilitiesReported)
 	_compiledDescs := []string{
@@ -94,26 +110,42 @@ func (p *EArcCallbackProxy) OnCapabilitiesReported(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(rawCapabilities)
+		if rawCapabilities == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(rawCapabilities)
+		}
 		_data.WriteInt32(portId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(rawCapabilities)
+				if rawCapabilities == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(rawCapabilities)
+				}
 			case 1:
 				_data.WriteInt32(portId)
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEArcCallback, MethodIEArcCallbackOnCapabilitiesReported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEArcCallback, MethodIEArcCallbackOnCapabilitiesReported, TransactionIEArcCallbackOnCapabilitiesReported)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEArcCallback, MethodIEArcCallbackOnCapabilitiesReported, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArcCallback+"."+MethodIEArcCallbackOnCapabilitiesReported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

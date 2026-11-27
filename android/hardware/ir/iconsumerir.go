@@ -45,22 +45,35 @@ var _ IConsumerIr = (*ConsumerIrProxy)(nil)
 
 func (p *ConsumerIrProxy) GetCarrierFreqs(
 	ctx context.Context,
-) ([]ConsumerIrFreqRange, error) {
-	var _result []ConsumerIrFreqRange
+) (_result []ConsumerIrFreqRange, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConsumerIr)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConsumerIr, MethodIConsumerIrGetCarrierFreqs)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConsumerIr, MethodIConsumerIrGetCarrierFreqs, TransactionIConsumerIrGetCarrierFreqs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConsumerIr, MethodIConsumerIrGetCarrierFreqs, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -96,9 +109,13 @@ func (p *ConsumerIrProxy) Transmit(
 	ctx context.Context,
 	carrierFreqHz int32,
 	pattern []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConsumerIr+"."+MethodIConsumerIrTransmit, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConsumerIr)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConsumerIr, MethodIConsumerIrTransmit)
 	_compiledDescs := []string{
@@ -107,9 +124,7 @@ func (p *ConsumerIrProxy) Transmit(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(carrierFreqHz)
-		if pattern == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(pattern)))
 			for _, _item := range pattern {
 				_data.WriteInt32(_item)
@@ -122,9 +137,7 @@ func (p *ConsumerIrProxy) Transmit(
 			case 0:
 				_data.WriteInt32(carrierFreqHz)
 			case 1:
-				if pattern == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(pattern)))
 					for _, _item := range pattern {
 						_data.WriteInt32(_item)
@@ -134,16 +147,26 @@ func (p *ConsumerIrProxy) Transmit(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConsumerIr, MethodIConsumerIrTransmit)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConsumerIr, MethodIConsumerIrTransmit, TransactionIConsumerIrTransmit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConsumerIr, MethodIConsumerIrTransmit, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConsumerIr+"."+MethodIConsumerIrTransmit, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConsumerIr+"."+MethodIConsumerIrTransmit)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

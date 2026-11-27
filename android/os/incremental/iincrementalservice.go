@@ -138,10 +138,13 @@ var _ IIncrementalService = (*IncrementalServiceProxy)(nil)
 func (p *IncrementalServiceProxy) OpenStorage(
 	ctx context.Context,
 	path string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceOpenStorage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceOpenStorage)
 	_compiledDescs := []string{
@@ -159,16 +162,26 @@ func (p *IncrementalServiceProxy) OpenStorage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceOpenStorage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceOpenStorage, TransactionIIncrementalServiceOpenStorage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceOpenStorage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceOpenStorage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceOpenStorage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -187,10 +200,13 @@ func (p *IncrementalServiceProxy) CreateStorage(
 	path string,
 	params types.DataLoaderParamsParcel,
 	createMode int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateStorage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceCreateStorage)
 	_compiledDescs := []string{
@@ -222,16 +238,26 @@ func (p *IncrementalServiceProxy) CreateStorage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceCreateStorage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceCreateStorage, TransactionIIncrementalServiceCreateStorage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceCreateStorage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateStorage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateStorage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -250,10 +276,13 @@ func (p *IncrementalServiceProxy) CreateLinkedStorage(
 	path string,
 	otherStorageId int32,
 	createMode int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateLinkedStorage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceCreateLinkedStorage)
 	_compiledDescs := []string{
@@ -279,16 +308,26 @@ func (p *IncrementalServiceProxy) CreateLinkedStorage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceCreateLinkedStorage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceCreateLinkedStorage, TransactionIIncrementalServiceCreateLinkedStorage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceCreateLinkedStorage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateLinkedStorage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateLinkedStorage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -310,14 +349,17 @@ func (p *IncrementalServiceProxy) StartLoading(
 	healthCheckParams StorageHealthCheckParams,
 	healthListener IStorageHealthListener,
 	perUidReadTimeouts []PerUidReadTimeouts,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceStartLoading, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceStartLoading)
 	_compiledDescs := []string{
@@ -344,9 +386,7 @@ func (p *IncrementalServiceProxy) StartLoading(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(healthListener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
-		if perUidReadTimeouts == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(perUidReadTimeouts)))
 			for _, _item := range perUidReadTimeouts {
 				_data.WriteInt32(1)
@@ -380,9 +420,7 @@ func (p *IncrementalServiceProxy) StartLoading(
 					return _result, _err
 				}
 			case 5:
-				if perUidReadTimeouts == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(perUidReadTimeouts)))
 					for _, _item := range perUidReadTimeouts {
 						_data.WriteInt32(1)
@@ -395,16 +433,26 @@ func (p *IncrementalServiceProxy) StartLoading(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceStartLoading)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceStartLoading, TransactionIIncrementalServiceStartLoading)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceStartLoading, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceStartLoading, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceStartLoading)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -426,9 +474,13 @@ func (p *IncrementalServiceProxy) StartLoading(
 func (p *IncrementalServiceProxy) OnInstallationComplete(
 	ctx context.Context,
 	storageId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceOnInstallationComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceOnInstallationComplete)
 	_compiledDescs := []string{
@@ -446,16 +498,26 @@ func (p *IncrementalServiceProxy) OnInstallationComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceOnInstallationComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceOnInstallationComplete, TransactionIIncrementalServiceOnInstallationComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceOnInstallationComplete, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceOnInstallationComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceOnInstallationComplete)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -470,10 +532,13 @@ func (p *IncrementalServiceProxy) MakeBindMount(
 	sourcePath string,
 	targetFullPath string,
 	bindType int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeBindMount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeBindMount)
 	_compiledDescs := []string{
@@ -503,16 +568,26 @@ func (p *IncrementalServiceProxy) MakeBindMount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeBindMount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceMakeBindMount, TransactionIIncrementalServiceMakeBindMount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeBindMount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeBindMount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeBindMount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -530,10 +605,13 @@ func (p *IncrementalServiceProxy) DeleteBindMount(
 	ctx context.Context,
 	storageId int32,
 	targetFullPath string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteBindMount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDeleteBindMount)
 	_compiledDescs := []string{
@@ -555,16 +633,26 @@ func (p *IncrementalServiceProxy) DeleteBindMount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDeleteBindMount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceDeleteBindMount, TransactionIIncrementalServiceDeleteBindMount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceDeleteBindMount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteBindMount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteBindMount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -582,10 +670,13 @@ func (p *IncrementalServiceProxy) MakeDirectory(
 	ctx context.Context,
 	storageId int32,
 	path string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectory, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectory)
 	_compiledDescs := []string{
@@ -607,16 +698,26 @@ func (p *IncrementalServiceProxy) MakeDirectory(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectory)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectory, TransactionIIncrementalServiceMakeDirectory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectory, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectory, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectory)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -634,10 +735,13 @@ func (p *IncrementalServiceProxy) MakeDirectories(
 	ctx context.Context,
 	storageId int32,
 	path string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectories, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectories)
 	_compiledDescs := []string{
@@ -659,16 +763,26 @@ func (p *IncrementalServiceProxy) MakeDirectories(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectories)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectories, TransactionIIncrementalServiceMakeDirectories)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectories, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectories, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectories)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -689,10 +803,13 @@ func (p *IncrementalServiceProxy) MakeFile(
 	mode int32,
 	params IncrementalNewFileParams,
 	content []byte,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeFile)
 	_compiledDescs := []string{
@@ -732,16 +849,26 @@ func (p *IncrementalServiceProxy) MakeFile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeFile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceMakeFile, TransactionIIncrementalServiceMakeFile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeFile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFile)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -762,10 +889,13 @@ func (p *IncrementalServiceProxy) MakeFileFromRange(
 	sourcePath string,
 	start int64,
 	end int64,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFileFromRange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeFileFromRange)
 	_compiledDescs := []string{
@@ -799,16 +929,26 @@ func (p *IncrementalServiceProxy) MakeFileFromRange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeFileFromRange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceMakeFileFromRange, TransactionIIncrementalServiceMakeFileFromRange)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeFileFromRange, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFileFromRange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFileFromRange)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -828,10 +968,13 @@ func (p *IncrementalServiceProxy) MakeLink(
 	sourcePath string,
 	destStorageId int32,
 	destPath string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeLink, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeLink)
 	_compiledDescs := []string{
@@ -861,16 +1004,26 @@ func (p *IncrementalServiceProxy) MakeLink(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeLink)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceMakeLink, TransactionIIncrementalServiceMakeLink)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeLink, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeLink, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeLink)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -888,10 +1041,13 @@ func (p *IncrementalServiceProxy) Unlink(
 	ctx context.Context,
 	storageId int32,
 	path string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnlink, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceUnlink)
 	_compiledDescs := []string{
@@ -913,16 +1069,26 @@ func (p *IncrementalServiceProxy) Unlink(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceUnlink)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceUnlink, TransactionIIncrementalServiceUnlink)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceUnlink, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnlink, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnlink)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -940,10 +1106,13 @@ func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 	ctx context.Context,
 	storageId int32,
 	path string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFileFullyLoaded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceIsFileFullyLoaded)
 	_compiledDescs := []string{
@@ -965,16 +1134,26 @@ func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceIsFileFullyLoaded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceIsFileFullyLoaded, TransactionIIncrementalServiceIsFileFullyLoaded)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceIsFileFullyLoaded, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFileFullyLoaded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFileFullyLoaded)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -991,10 +1170,13 @@ func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 func (p *IncrementalServiceProxy) IsFullyLoaded(
 	ctx context.Context,
 	storageId int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFullyLoaded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceIsFullyLoaded)
 	_compiledDescs := []string{
@@ -1012,16 +1194,26 @@ func (p *IncrementalServiceProxy) IsFullyLoaded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceIsFullyLoaded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceIsFullyLoaded, TransactionIIncrementalServiceIsFullyLoaded)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceIsFullyLoaded, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFullyLoaded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFullyLoaded)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1038,10 +1230,13 @@ func (p *IncrementalServiceProxy) IsFullyLoaded(
 func (p *IncrementalServiceProxy) GetLoadingProgress(
 	ctx context.Context,
 	storageId int32,
-) (float32, error) {
-	var _result float32
+) (_result float32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetLoadingProgress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetLoadingProgress)
 	_compiledDescs := []string{
@@ -1059,16 +1254,26 @@ func (p *IncrementalServiceProxy) GetLoadingProgress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetLoadingProgress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceGetLoadingProgress, TransactionIIncrementalServiceGetLoadingProgress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceGetLoadingProgress, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetLoadingProgress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetLoadingProgress)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1086,10 +1291,13 @@ func (p *IncrementalServiceProxy) GetMetadataByPath(
 	ctx context.Context,
 	storageId int32,
 	path string,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataByPath, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataByPath)
 	_compiledDescs := []string{
@@ -1111,16 +1319,26 @@ func (p *IncrementalServiceProxy) GetMetadataByPath(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataByPath)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataByPath, TransactionIIncrementalServiceGetMetadataByPath)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataByPath, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataByPath, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataByPath)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1138,10 +1356,13 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 	ctx context.Context,
 	storageId int32,
 	fileId []byte,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataById, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataById)
 	_compiledDescs := []string{
@@ -1150,7 +1371,11 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
-		_data.WriteByteArray(fileId)
+		if fileId == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(fileId)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1158,21 +1383,35 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 			case 0:
 				_data.WriteInt32(storageId)
 			case 1:
-				_data.WriteByteArray(fileId)
+				if fileId == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(fileId)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataById)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataById, TransactionIIncrementalServiceGetMetadataById)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataById, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataById, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataById)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1189,9 +1428,13 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 func (p *IncrementalServiceProxy) DeleteStorage(
 	ctx context.Context,
 	storageId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteStorage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDeleteStorage)
 	_compiledDescs := []string{
@@ -1209,16 +1452,26 @@ func (p *IncrementalServiceProxy) DeleteStorage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDeleteStorage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceDeleteStorage, TransactionIIncrementalServiceDeleteStorage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceDeleteStorage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteStorage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteStorage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1230,9 +1483,13 @@ func (p *IncrementalServiceProxy) DeleteStorage(
 func (p *IncrementalServiceProxy) DisallowReadLogs(
 	ctx context.Context,
 	storageId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceDisallowReadLogs, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDisallowReadLogs)
 	_compiledDescs := []string{
@@ -1250,16 +1507,26 @@ func (p *IncrementalServiceProxy) DisallowReadLogs(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDisallowReadLogs)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceDisallowReadLogs, TransactionIIncrementalServiceDisallowReadLogs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceDisallowReadLogs, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceDisallowReadLogs, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDisallowReadLogs)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1275,10 +1542,13 @@ func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 	libDirRelativePath string,
 	abi string,
 	extractNativeLibs bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceConfigureNativeBinaries, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceConfigureNativeBinaries)
 	_compiledDescs := []string{
@@ -1312,16 +1582,26 @@ func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceConfigureNativeBinaries)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceConfigureNativeBinaries, TransactionIIncrementalServiceConfigureNativeBinaries)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceConfigureNativeBinaries, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceConfigureNativeBinaries, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceConfigureNativeBinaries)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1338,10 +1618,13 @@ func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 	ctx context.Context,
 	storageId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceWaitForNativeBinariesExtraction, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceWaitForNativeBinariesExtraction)
 	_compiledDescs := []string{
@@ -1359,16 +1642,26 @@ func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceWaitForNativeBinariesExtraction)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceWaitForNativeBinariesExtraction, TransactionIIncrementalServiceWaitForNativeBinariesExtraction)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceWaitForNativeBinariesExtraction, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceWaitForNativeBinariesExtraction, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceWaitForNativeBinariesExtraction)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1386,14 +1679,17 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 	ctx context.Context,
 	storageId int32,
 	listener IStorageLoadingProgressListener,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceRegisterLoadingProgressListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceRegisterLoadingProgressListener)
 	_compiledDescs := []string{
@@ -1419,16 +1715,26 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceRegisterLoadingProgressListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceRegisterLoadingProgressListener, TransactionIIncrementalServiceRegisterLoadingProgressListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceRegisterLoadingProgressListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceRegisterLoadingProgressListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceRegisterLoadingProgressListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1450,10 +1756,13 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 	ctx context.Context,
 	storageId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnregisterLoadingProgressListener, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceUnregisterLoadingProgressListener)
 	_compiledDescs := []string{
@@ -1471,16 +1780,26 @@ func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceUnregisterLoadingProgressListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceUnregisterLoadingProgressListener, TransactionIIncrementalServiceUnregisterLoadingProgressListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceUnregisterLoadingProgressListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnregisterLoadingProgressListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnregisterLoadingProgressListener)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1497,10 +1816,13 @@ func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 func (p *IncrementalServiceProxy) GetMetrics(
 	ctx context.Context,
 	storageId int32,
-) (osTypes.PersistableBundle, error) {
-	var _result osTypes.PersistableBundle
+) (_result osTypes.PersistableBundle, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetrics, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetrics)
 	_compiledDescs := []string{
@@ -1518,16 +1840,26 @@ func (p *IncrementalServiceProxy) GetMetrics(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetrics)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetrics, TransactionIIncrementalServiceGetMetrics)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceGetMetrics, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetrics, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetrics)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

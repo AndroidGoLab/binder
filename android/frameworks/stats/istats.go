@@ -43,9 +43,13 @@ var _ IStats = (*StatsProxy)(nil)
 func (p *StatsProxy) ReportVendorAtom(
 	ctx context.Context,
 	vendorAtom VendorAtom,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStats+"."+MethodIStatsReportVendorAtom, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStats, MethodIStatsReportVendorAtom)
 	_compiledDescs := []string{
@@ -69,12 +73,20 @@ func (p *StatsProxy) ReportVendorAtom(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStats, MethodIStatsReportVendorAtom)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStats, MethodIStatsReportVendorAtom, TransactionIStatsReportVendorAtom)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStats, MethodIStatsReportVendorAtom, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStats+"."+MethodIStatsReportVendorAtom, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

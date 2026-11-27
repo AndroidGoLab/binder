@@ -54,9 +54,13 @@ func (p *SipDelegateProxy) SendMessage(
 	ctx context.Context,
 	sipMessage ims.SipMessage,
 	configVersion int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegate+"."+MethodISipDelegateSendMessage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISipDelegate)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegate, MethodISipDelegateSendMessage)
 	_compiledDescs := []string{
@@ -84,21 +88,33 @@ func (p *SipDelegateProxy) SendMessage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegate, MethodISipDelegateSendMessage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegate, MethodISipDelegateSendMessage, TransactionISipDelegateSendMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegate, MethodISipDelegateSendMessage, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegate+"."+MethodISipDelegateSendMessage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SipDelegateProxy) NotifyMessageReceived(
 	ctx context.Context,
 	viaTransactionId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegate+"."+MethodISipDelegateNotifyMessageReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISipDelegate)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegate, MethodISipDelegateNotifyMessageReceived)
 	_compiledDescs := []string{
@@ -116,12 +132,20 @@ func (p *SipDelegateProxy) NotifyMessageReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegate, MethodISipDelegateNotifyMessageReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegate, MethodISipDelegateNotifyMessageReceived, TransactionISipDelegateNotifyMessageReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegate, MethodISipDelegateNotifyMessageReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegate+"."+MethodISipDelegateNotifyMessageReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -129,9 +153,13 @@ func (p *SipDelegateProxy) NotifyMessageReceiveError(
 	ctx context.Context,
 	viaTransactionId string,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegate+"."+MethodISipDelegateNotifyMessageReceiveError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISipDelegate)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegate, MethodISipDelegateNotifyMessageReceiveError)
 	_compiledDescs := []string{
@@ -153,21 +181,33 @@ func (p *SipDelegateProxy) NotifyMessageReceiveError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegate, MethodISipDelegateNotifyMessageReceiveError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegate, MethodISipDelegateNotifyMessageReceiveError, TransactionISipDelegateNotifyMessageReceiveError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegate, MethodISipDelegateNotifyMessageReceiveError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegate+"."+MethodISipDelegateNotifyMessageReceiveError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SipDelegateProxy) CleanupSession(
 	ctx context.Context,
 	callId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegate+"."+MethodISipDelegateCleanupSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISipDelegate)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegate, MethodISipDelegateCleanupSession)
 	_compiledDescs := []string{
@@ -185,12 +225,20 @@ func (p *SipDelegateProxy) CleanupSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegate, MethodISipDelegateCleanupSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegate, MethodISipDelegateCleanupSession, TransactionISipDelegateCleanupSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegate, MethodISipDelegateCleanupSession, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegate+"."+MethodISipDelegateCleanupSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

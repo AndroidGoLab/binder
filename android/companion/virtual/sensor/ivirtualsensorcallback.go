@@ -56,13 +56,17 @@ func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 	enabled bool,
 	samplingPeriodMicros int32,
 	batchReportLatencyMicros int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnConfigurationChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVirtualSensorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnConfigurationChanged)
 	_compiledDescs := []string{
@@ -98,12 +102,20 @@ func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnConfigurationChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnConfigurationChanged, TransactionIVirtualSensorCallbackOnConfigurationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnConfigurationChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnConfigurationChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -111,9 +123,13 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelCreated(
 	ctx context.Context,
 	channelHandle int32,
 	sharedMemory os.SharedMemory,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelCreated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualSensorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelCreated)
 	_compiledDescs := []string{
@@ -141,21 +157,33 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelCreated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelCreated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelCreated, TransactionIVirtualSensorCallbackOnDirectChannelCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelCreated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelCreated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VirtualSensorCallbackProxy) OnDirectChannelDestroyed(
 	ctx context.Context,
 	channelHandle int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelDestroyed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualSensorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelDestroyed)
 	_compiledDescs := []string{
@@ -173,12 +201,20 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelDestroyed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelDestroyed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelDestroyed, TransactionIVirtualSensorCallbackOnDirectChannelDestroyed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelDestroyed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelDestroyed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -188,13 +224,17 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelConfigured(
 	sensor VirtualSensor,
 	rateLevel int32,
 	reportToken int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelConfigured, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVirtualSensorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelConfigured)
 	_compiledDescs := []string{
@@ -230,12 +270,20 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelConfigured(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelConfigured)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelConfigured, TransactionIVirtualSensorCallbackOnDirectChannelConfigured)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelConfigured, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelConfigured, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

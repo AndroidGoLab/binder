@@ -44,9 +44,13 @@ func (p *DisplayPortAltModeInfoListenerProxy) OnDisplayPortAltModeInfoChanged(
 	ctx context.Context,
 	portId string,
 	DisplayPortAltModeInfo DisplayPortAltModeInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayPortAltModeInfoListener+"."+MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayPortAltModeInfoListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayPortAltModeInfoListener, MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged)
 	_compiledDescs := []string{
@@ -74,12 +78,20 @@ func (p *DisplayPortAltModeInfoListenerProxy) OnDisplayPortAltModeInfoChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayPortAltModeInfoListener, MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayPortAltModeInfoListener, MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged, TransactionIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayPortAltModeInfoListener, MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayPortAltModeInfoListener+"."+MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

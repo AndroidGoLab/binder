@@ -54,13 +54,17 @@ func (p *WriteResultCallbackProxy) OnWriteStarted(
 	ctx context.Context,
 	cancellation os.ICancellationSignal,
 	sequence int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWriteResultCallback+"."+MethodIWriteResultCallbackOnWriteStarted, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWriteResultCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteStarted)
 	_compiledDescs := []string{
@@ -86,12 +90,20 @@ func (p *WriteResultCallbackProxy) OnWriteStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteStarted, TransactionIWriteResultCallbackOnWriteStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWriteResultCallback+"."+MethodIWriteResultCallbackOnWriteStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -99,9 +111,13 @@ func (p *WriteResultCallbackProxy) OnWriteFinished(
 	ctx context.Context,
 	pages []PageRange,
 	sequence int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWriteResultCallback+"."+MethodIWriteResultCallbackOnWriteFinished, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWriteResultCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteFinished)
 	_compiledDescs := []string{
@@ -109,9 +125,7 @@ func (p *WriteResultCallbackProxy) OnWriteFinished(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if pages == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(pages)))
 			for _, _item := range pages {
 				_data.WriteInt32(1)
@@ -126,9 +140,7 @@ func (p *WriteResultCallbackProxy) OnWriteFinished(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if pages == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(pages)))
 					for _, _item := range pages {
 						_data.WriteInt32(1)
@@ -143,12 +155,20 @@ func (p *WriteResultCallbackProxy) OnWriteFinished(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteFinished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteFinished, TransactionIWriteResultCallbackOnWriteFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteFinished, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWriteResultCallback+"."+MethodIWriteResultCallbackOnWriteFinished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -156,13 +176,17 @@ func (p *WriteResultCallbackProxy) OnWriteFailed(
 	ctx context.Context,
 	error_ string,
 	sequence int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWriteResultCallback+"."+MethodIWriteResultCallbackOnWriteFailed, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWriteResultCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteFailed)
 	_compiledDescs := []string{
@@ -184,21 +208,33 @@ func (p *WriteResultCallbackProxy) OnWriteFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteFailed, TransactionIWriteResultCallbackOnWriteFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWriteResultCallback+"."+MethodIWriteResultCallbackOnWriteFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WriteResultCallbackProxy) OnWriteCanceled(
 	ctx context.Context,
 	sequence int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWriteResultCallback+"."+MethodIWriteResultCallbackOnWriteCanceled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWriteResultCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteCanceled)
 	_compiledDescs := []string{
@@ -216,12 +252,20 @@ func (p *WriteResultCallbackProxy) OnWriteCanceled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteCanceled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteCanceled, TransactionIWriteResultCallbackOnWriteCanceled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteCanceled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWriteResultCallback+"."+MethodIWriteResultCallbackOnWriteCanceled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -36,7 +36,7 @@ type IOccupantAwareness interface {
 	GetCapabilityForRole(ctx context.Context, occupantRole Role) (int32, error)
 	GetState(ctx context.Context, occupantRole Role, detectionCapability int32) (OccupantAwarenessStatus, error)
 	SetCallback(ctx context.Context, callback IOccupantAwarenessClientCallback) error
-	GetLatestDetection(ctx context.Context, detections OccupantDetections) error
+	GetLatestDetection(ctx context.Context, detections *OccupantDetections) error
 }
 
 const (
@@ -64,22 +64,35 @@ var _ IOccupantAwareness = (*OccupantAwarenessProxy)(nil)
 
 func (p *OccupantAwarenessProxy) StartDetection(
 	ctx context.Context,
-) (OccupantAwarenessStatus, error) {
-	var _result OccupantAwarenessStatus
+) (_result OccupantAwarenessStatus, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOccupantAwareness)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOccupantAwareness, MethodIOccupantAwarenessStartDetection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessStartDetection, TransactionIOccupantAwarenessStartDetection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessStartDetection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -96,22 +109,35 @@ func (p *OccupantAwarenessProxy) StartDetection(
 
 func (p *OccupantAwarenessProxy) StopDetection(
 	ctx context.Context,
-) (OccupantAwarenessStatus, error) {
-	var _result OccupantAwarenessStatus
+) (_result OccupantAwarenessStatus, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOccupantAwareness)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOccupantAwareness, MethodIOccupantAwarenessStopDetection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessStopDetection, TransactionIOccupantAwarenessStopDetection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessStopDetection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -129,10 +155,13 @@ func (p *OccupantAwarenessProxy) StopDetection(
 func (p *OccupantAwarenessProxy) GetCapabilityForRole(
 	ctx context.Context,
 	occupantRole Role,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetCapabilityForRole, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOccupantAwareness)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetCapabilityForRole)
 	_compiledDescs := []string{
@@ -150,16 +179,26 @@ func (p *OccupantAwarenessProxy) GetCapabilityForRole(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetCapabilityForRole)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetCapabilityForRole, TransactionIOccupantAwarenessGetCapabilityForRole)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetCapabilityForRole, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetCapabilityForRole, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetCapabilityForRole)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -177,10 +216,13 @@ func (p *OccupantAwarenessProxy) GetState(
 	ctx context.Context,
 	occupantRole Role,
 	detectionCapability int32,
-) (OccupantAwarenessStatus, error) {
-	var _result OccupantAwarenessStatus
+) (_result OccupantAwarenessStatus, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOccupantAwareness)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetState)
 	_compiledDescs := []string{
@@ -202,16 +244,26 @@ func (p *OccupantAwarenessProxy) GetState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetState, TransactionIOccupantAwarenessGetState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -229,13 +281,17 @@ func (p *OccupantAwarenessProxy) GetState(
 func (p *OccupantAwarenessProxy) SetCallback(
 	ctx context.Context,
 	callback IOccupantAwarenessClientCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOccupantAwareness)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOccupantAwareness, MethodIOccupantAwarenessSetCallback)
 	_compiledDescs := []string{
@@ -257,16 +313,26 @@ func (p *OccupantAwarenessProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOccupantAwareness, MethodIOccupantAwarenessSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessSetCallback, TransactionIOccupantAwarenessSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessSetCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessSetCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -282,22 +348,39 @@ func (p *OccupantAwarenessProxy) SetCallback(
 
 func (p *OccupantAwarenessProxy) GetLatestDetection(
 	ctx context.Context,
-	detections OccupantDetections,
-) error {
+	detections *OccupantDetections,
+) (_err error) {
+	if detections == nil {
+		return fmt.Errorf("%s: nil detections destination", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOccupantAwareness)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetLatestDetection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetLatestDetection, TransactionIOccupantAwarenessGetLatestDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetLatestDetection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -308,7 +391,7 @@ func (p *OccupantAwarenessProxy) GetLatestDetection(
 			return _err
 		}
 		if _nullInd != 0 {
-			if _err = detections.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*detections).UnmarshalParcel(_reply); _err != nil {
 				return _err
 			}
 		}
@@ -426,7 +509,7 @@ func (s *OccupantAwarenessStub) OnTransaction(
 		return _reply, nil
 	case TransactionIOccupantAwarenessGetLatestDetection:
 		var _arg_detections OccupantDetections
-		_err := s.Impl.GetLatestDetection(ctx, _arg_detections)
+		_err := s.Impl.GetLatestDetection(ctx, &_arg_detections)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -452,7 +535,7 @@ type IOccupantAwarenessServer interface {
 	GetCapabilityForRole(ctx context.Context, occupantRole Role) (int32, error)
 	GetState(ctx context.Context, occupantRole Role, detectionCapability int32) (OccupantAwarenessStatus, error)
 	SetCallback(ctx context.Context, callback IOccupantAwarenessClientCallback) error
-	GetLatestDetection(ctx context.Context, detections OccupantDetections) error
+	GetLatestDetection(ctx context.Context, detections *OccupantDetections) error
 }
 
 type occupantAwarenessStubWrapper struct {
@@ -500,7 +583,7 @@ func (w *occupantAwarenessStubWrapper) SetCallback(
 
 func (w *occupantAwarenessStubWrapper) GetLatestDetection(
 	ctx context.Context,
-	detections OccupantDetections,
+	detections *OccupantDetections,
 ) error {
 	return w.impl.GetLatestDetection(ctx, detections)
 }

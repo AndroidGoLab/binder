@@ -43,9 +43,13 @@ var _ IHdmiSystemAudioModeChangeListener = (*HdmiSystemAudioModeChangeListenerPr
 func (p *HdmiSystemAudioModeChangeListenerProxy) OnStatusChanged(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiSystemAudioModeChangeListener+"."+MethodIHdmiSystemAudioModeChangeListenerOnStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiSystemAudioModeChangeListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiSystemAudioModeChangeListener, MethodIHdmiSystemAudioModeChangeListenerOnStatusChanged)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *HdmiSystemAudioModeChangeListenerProxy) OnStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiSystemAudioModeChangeListener, MethodIHdmiSystemAudioModeChangeListenerOnStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiSystemAudioModeChangeListener, MethodIHdmiSystemAudioModeChangeListenerOnStatusChanged, TransactionIHdmiSystemAudioModeChangeListenerOnStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiSystemAudioModeChangeListener, MethodIHdmiSystemAudioModeChangeListenerOnStatusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiSystemAudioModeChangeListener+"."+MethodIHdmiSystemAudioModeChangeListenerOnStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

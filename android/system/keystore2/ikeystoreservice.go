@@ -68,14 +68,17 @@ var _ IKeystoreService = (*KeystoreServiceProxy)(nil)
 func (p *KeystoreServiceProxy) GetSecurityLevel(
 	ctx context.Context,
 	securityLevel keymint.SecurityLevel,
-) (IKeystoreSecurityLevel, error) {
-	var _result IKeystoreSecurityLevel
+) (_result IKeystoreSecurityLevel, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceGetSecurityLevel)
 	_compiledDescs := []string{
@@ -93,16 +96,26 @@ func (p *KeystoreServiceProxy) GetSecurityLevel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeystoreService, MethodIKeystoreServiceGetSecurityLevel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGetSecurityLevel, TransactionIKeystoreServiceGetSecurityLevel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceGetSecurityLevel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -127,14 +140,17 @@ func (p *KeystoreServiceProxy) GetSecurityLevel(
 func (p *KeystoreServiceProxy) GetKeyEntry(
 	ctx context.Context,
 	key KeyDescriptor,
-) (KeyEntryResponse, error) {
-	var _result KeyEntryResponse
+) (_result KeyEntryResponse, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceGetKeyEntry)
 	_compiledDescs := []string{
@@ -158,16 +174,26 @@ func (p *KeystoreServiceProxy) GetKeyEntry(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeystoreService, MethodIKeystoreServiceGetKeyEntry)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGetKeyEntry, TransactionIKeystoreServiceGetKeyEntry)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceGetKeyEntry, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -196,9 +222,13 @@ func (p *KeystoreServiceProxy) UpdateSubcomponent(
 	key KeyDescriptor,
 	publicCert []byte,
 	certificateChain []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceUpdateSubcomponent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceUpdateSubcomponent)
 	_compiledDescs := []string{
@@ -230,16 +260,26 @@ func (p *KeystoreServiceProxy) UpdateSubcomponent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeystoreService, MethodIKeystoreServiceUpdateSubcomponent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceUpdateSubcomponent, TransactionIKeystoreServiceUpdateSubcomponent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceUpdateSubcomponent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceUpdateSubcomponent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceUpdateSubcomponent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -252,10 +292,13 @@ func (p *KeystoreServiceProxy) ListEntries(
 	ctx context.Context,
 	domain Domain,
 	nspace int64,
-) ([]KeyDescriptor, error) {
-	var _result []KeyDescriptor
+) (_result []KeyDescriptor, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceListEntries)
 	_compiledDescs := []string{
@@ -277,16 +320,26 @@ func (p *KeystoreServiceProxy) ListEntries(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeystoreService, MethodIKeystoreServiceListEntries)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceListEntries, TransactionIKeystoreServiceListEntries)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceListEntries, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -321,9 +374,13 @@ func (p *KeystoreServiceProxy) ListEntries(
 func (p *KeystoreServiceProxy) DeleteKey(
 	ctx context.Context,
 	key KeyDescriptor,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceDeleteKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceDeleteKey)
 	_compiledDescs := []string{
@@ -347,16 +404,26 @@ func (p *KeystoreServiceProxy) DeleteKey(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeystoreService, MethodIKeystoreServiceDeleteKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceDeleteKey, TransactionIKeystoreServiceDeleteKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceDeleteKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceDeleteKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceDeleteKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -370,10 +437,13 @@ func (p *KeystoreServiceProxy) Grant(
 	key KeyDescriptor,
 	granteeUid int32,
 	accessVector int32,
-) (KeyDescriptor, error) {
-	var _result KeyDescriptor
+) (_result KeyDescriptor, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceGrant)
 	_compiledDescs := []string{
@@ -405,16 +475,26 @@ func (p *KeystoreServiceProxy) Grant(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeystoreService, MethodIKeystoreServiceGrant)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGrant, TransactionIKeystoreServiceGrant)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceGrant, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -437,9 +517,13 @@ func (p *KeystoreServiceProxy) Ungrant(
 	ctx context.Context,
 	key KeyDescriptor,
 	granteeUid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceUngrant, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceUngrant)
 	_compiledDescs := []string{
@@ -467,16 +551,26 @@ func (p *KeystoreServiceProxy) Ungrant(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeystoreService, MethodIKeystoreServiceUngrant)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceUngrant, TransactionIKeystoreServiceUngrant)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceUngrant, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceUngrant, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceUngrant)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -489,10 +583,13 @@ func (p *KeystoreServiceProxy) GetNumberOfEntries(
 	ctx context.Context,
 	domain Domain,
 	nspace int64,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetNumberOfEntries, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceGetNumberOfEntries)
 	_compiledDescs := []string{
@@ -514,16 +611,26 @@ func (p *KeystoreServiceProxy) GetNumberOfEntries(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeystoreService, MethodIKeystoreServiceGetNumberOfEntries)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGetNumberOfEntries, TransactionIKeystoreServiceGetNumberOfEntries)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceGetNumberOfEntries, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetNumberOfEntries, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetNumberOfEntries)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -542,10 +649,13 @@ func (p *KeystoreServiceProxy) ListEntriesBatched(
 	domain Domain,
 	nspace int64,
 	startingPastAlias string,
-) ([]KeyDescriptor, error) {
-	var _result []KeyDescriptor
+) (_result []KeyDescriptor, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceListEntriesBatched)
 	_compiledDescs := []string{
@@ -571,16 +681,26 @@ func (p *KeystoreServiceProxy) ListEntriesBatched(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeystoreService, MethodIKeystoreServiceListEntriesBatched)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceListEntriesBatched, TransactionIKeystoreServiceListEntriesBatched)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceListEntriesBatched, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

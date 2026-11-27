@@ -45,9 +45,13 @@ func (p *GetAllProfilesCallbackProxy) OnComplete(
 	ctx context.Context,
 	resultCode int32,
 	profiles []serviceEuicc.EuiccProfileInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetAllProfilesCallback+"."+MethodIGetAllProfilesCallbackOnComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGetAllProfilesCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetAllProfilesCallback, MethodIGetAllProfilesCallbackOnComplete)
 	_compiledDescs := []string{
@@ -56,9 +60,7 @@ func (p *GetAllProfilesCallbackProxy) OnComplete(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(resultCode)
-		if profiles == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(profiles)))
 			for _, _item := range profiles {
 				_data.WriteInt32(1)
@@ -74,9 +76,7 @@ func (p *GetAllProfilesCallbackProxy) OnComplete(
 			case 0:
 				_data.WriteInt32(resultCode)
 			case 1:
-				if profiles == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(profiles)))
 					for _, _item := range profiles {
 						_data.WriteInt32(1)
@@ -89,12 +89,20 @@ func (p *GetAllProfilesCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetAllProfilesCallback, MethodIGetAllProfilesCallbackOnComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetAllProfilesCallback, MethodIGetAllProfilesCallbackOnComplete, TransactionIGetAllProfilesCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetAllProfilesCallback, MethodIGetAllProfilesCallbackOnComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetAllProfilesCallback+"."+MethodIGetAllProfilesCallbackOnComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

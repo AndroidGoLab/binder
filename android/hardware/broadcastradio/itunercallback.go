@@ -59,9 +59,13 @@ func (p *TunerCallbackProxy) OnTuneFailed(
 	ctx context.Context,
 	result Result,
 	selector ProgramSelector,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnTuneFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerCallback, MethodITunerCallbackOnTuneFailed)
 	_compiledDescs := []string{
@@ -89,21 +93,33 @@ func (p *TunerCallbackProxy) OnTuneFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerCallback, MethodITunerCallbackOnTuneFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnTuneFailed, TransactionITunerCallbackOnTuneFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnTuneFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnTuneFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TunerCallbackProxy) OnCurrentProgramInfoChanged(
 	ctx context.Context,
 	info ProgramInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnCurrentProgramInfoChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerCallback, MethodITunerCallbackOnCurrentProgramInfoChanged)
 	_compiledDescs := []string{
@@ -127,21 +143,33 @@ func (p *TunerCallbackProxy) OnCurrentProgramInfoChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerCallback, MethodITunerCallbackOnCurrentProgramInfoChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnCurrentProgramInfoChanged, TransactionITunerCallbackOnCurrentProgramInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnCurrentProgramInfoChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnCurrentProgramInfoChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TunerCallbackProxy) OnProgramListUpdated(
 	ctx context.Context,
 	chunk ProgramListChunk,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnProgramListUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerCallback, MethodITunerCallbackOnProgramListUpdated)
 	_compiledDescs := []string{
@@ -165,21 +193,33 @@ func (p *TunerCallbackProxy) OnProgramListUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerCallback, MethodITunerCallbackOnProgramListUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnProgramListUpdated, TransactionITunerCallbackOnProgramListUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnProgramListUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnProgramListUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TunerCallbackProxy) OnAntennaStateChange(
 	ctx context.Context,
 	connected bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnAntennaStateChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerCallback, MethodITunerCallbackOnAntennaStateChange)
 	_compiledDescs := []string{
@@ -197,12 +237,20 @@ func (p *TunerCallbackProxy) OnAntennaStateChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerCallback, MethodITunerCallbackOnAntennaStateChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnAntennaStateChange, TransactionITunerCallbackOnAntennaStateChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnAntennaStateChange, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnAntennaStateChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -210,9 +258,13 @@ func (p *TunerCallbackProxy) OnConfigFlagUpdated(
 	ctx context.Context,
 	flag ConfigFlag,
 	value bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnConfigFlagUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerCallback, MethodITunerCallbackOnConfigFlagUpdated)
 	_compiledDescs := []string{
@@ -234,30 +286,40 @@ func (p *TunerCallbackProxy) OnConfigFlagUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerCallback, MethodITunerCallbackOnConfigFlagUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnConfigFlagUpdated, TransactionITunerCallbackOnConfigFlagUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnConfigFlagUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnConfigFlagUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TunerCallbackProxy) OnParametersUpdated(
 	ctx context.Context,
 	parameters []VendorKeyValue,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnParametersUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerCallback, MethodITunerCallbackOnParametersUpdated)
 	_compiledDescs := []string{
 		"[Landroid/hardware/broadcastradio/VendorKeyValue;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if parameters == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(parameters)))
 			for _, _item := range parameters {
 				_data.WriteInt32(1)
@@ -271,9 +333,7 @@ func (p *TunerCallbackProxy) OnParametersUpdated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if parameters == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(parameters)))
 					for _, _item := range parameters {
 						_data.WriteInt32(1)
@@ -286,12 +346,20 @@ func (p *TunerCallbackProxy) OnParametersUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerCallback, MethodITunerCallbackOnParametersUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnParametersUpdated, TransactionITunerCallbackOnParametersUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnParametersUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerCallback+"."+MethodITunerCallbackOnParametersUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

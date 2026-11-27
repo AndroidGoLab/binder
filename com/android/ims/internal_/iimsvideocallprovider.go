@@ -76,13 +76,17 @@ var _ IImsVideoCallProvider = (*ImsVideoCallProviderProxy)(nil)
 func (p *ImsVideoCallProviderProxy) SetCallback(
 	ctx context.Context,
 	callback IImsVideoCallCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetCallback)
 	_compiledDescs := []string{
@@ -104,12 +108,20 @@ func (p *ImsVideoCallProviderProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetCallback, TransactionIImsVideoCallProviderSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -117,9 +129,13 @@ func (p *ImsVideoCallProviderProxy) SetCamera(
 	ctx context.Context,
 	cameraId string,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetCamera, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetCamera)
 	_compiledDescs := []string{
@@ -141,21 +157,33 @@ func (p *ImsVideoCallProviderProxy) SetCamera(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetCamera)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetCamera, TransactionIImsVideoCallProviderSetCamera)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetCamera, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetCamera, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsVideoCallProviderProxy) SetPreviewSurface(
 	ctx context.Context,
 	surface view.Surface,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetPreviewSurface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetPreviewSurface)
 	_compiledDescs := []string{
@@ -179,21 +207,33 @@ func (p *ImsVideoCallProviderProxy) SetPreviewSurface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetPreviewSurface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetPreviewSurface, TransactionIImsVideoCallProviderSetPreviewSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetPreviewSurface, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetPreviewSurface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsVideoCallProviderProxy) SetDisplaySurface(
 	ctx context.Context,
 	surface view.Surface,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetDisplaySurface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetDisplaySurface)
 	_compiledDescs := []string{
@@ -217,21 +257,33 @@ func (p *ImsVideoCallProviderProxy) SetDisplaySurface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetDisplaySurface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetDisplaySurface, TransactionIImsVideoCallProviderSetDisplaySurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetDisplaySurface, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetDisplaySurface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsVideoCallProviderProxy) SetDeviceOrientation(
 	ctx context.Context,
 	rotation int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetDeviceOrientation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetDeviceOrientation)
 	_compiledDescs := []string{
@@ -249,21 +301,33 @@ func (p *ImsVideoCallProviderProxy) SetDeviceOrientation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetDeviceOrientation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetDeviceOrientation, TransactionIImsVideoCallProviderSetDeviceOrientation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetDeviceOrientation, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetDeviceOrientation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsVideoCallProviderProxy) SetZoom(
 	ctx context.Context,
 	value float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetZoom, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetZoom)
 	_compiledDescs := []string{
@@ -281,12 +345,20 @@ func (p *ImsVideoCallProviderProxy) SetZoom(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetZoom)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetZoom, TransactionIImsVideoCallProviderSetZoom)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetZoom, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetZoom, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -294,9 +366,13 @@ func (p *ImsVideoCallProviderProxy) SendSessionModifyRequest(
 	ctx context.Context,
 	fromProfile telecom.VideoProfile,
 	toProfile telecom.VideoProfile,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSendSessionModifyRequest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSendSessionModifyRequest)
 	_compiledDescs := []string{
@@ -330,21 +406,33 @@ func (p *ImsVideoCallProviderProxy) SendSessionModifyRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSendSessionModifyRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSendSessionModifyRequest, TransactionIImsVideoCallProviderSendSessionModifyRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSendSessionModifyRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSendSessionModifyRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsVideoCallProviderProxy) SendSessionModifyResponse(
 	ctx context.Context,
 	responseProfile telecom.VideoProfile,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSendSessionModifyResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSendSessionModifyResponse)
 	_compiledDescs := []string{
@@ -368,53 +456,89 @@ func (p *ImsVideoCallProviderProxy) SendSessionModifyResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSendSessionModifyResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSendSessionModifyResponse, TransactionIImsVideoCallProviderSendSessionModifyResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSendSessionModifyResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSendSessionModifyResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsVideoCallProviderProxy) RequestCameraCapabilities(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderRequestCameraCapabilities, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallProvider)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderRequestCameraCapabilities)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderRequestCameraCapabilities, TransactionIImsVideoCallProviderRequestCameraCapabilities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderRequestCameraCapabilities, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderRequestCameraCapabilities, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsVideoCallProviderProxy) RequestCallDataUsage(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderRequestCallDataUsage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallProvider)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderRequestCallDataUsage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderRequestCallDataUsage, TransactionIImsVideoCallProviderRequestCallDataUsage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderRequestCallDataUsage, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderRequestCallDataUsage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsVideoCallProviderProxy) SetPauseImage(
 	ctx context.Context,
 	uri types.Uri,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetPauseImage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetPauseImage)
 	_compiledDescs := []string{
@@ -438,12 +562,20 @@ func (p *ImsVideoCallProviderProxy) SetPauseImage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetPauseImage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetPauseImage, TransactionIImsVideoCallProviderSetPauseImage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetPauseImage, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetPauseImage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -43,9 +43,13 @@ var _ IVrStateCallbacks = (*VrStateCallbacksProxy)(nil)
 func (p *VrStateCallbacksProxy) OnVrStateChanged(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrStateCallbacks+"."+MethodIVrStateCallbacksOnVrStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVrStateCallbacks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVrStateCallbacks, MethodIVrStateCallbacksOnVrStateChanged)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *VrStateCallbacksProxy) OnVrStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrStateCallbacks, MethodIVrStateCallbacksOnVrStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrStateCallbacks, MethodIVrStateCallbacksOnVrStateChanged, TransactionIVrStateCallbacksOnVrStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrStateCallbacks, MethodIVrStateCallbacksOnVrStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrStateCallbacks+"."+MethodIVrStateCallbacksOnVrStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

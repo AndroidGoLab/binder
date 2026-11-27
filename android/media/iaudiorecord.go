@@ -33,7 +33,7 @@ type IAudioRecord interface {
 	AsBinder() binder.IBinder
 	Start(ctx context.Context, event int32, triggerSession int32) error
 	Stop(ctx context.Context) error
-	GetActiveMicrophones(ctx context.Context, activeMicrophones []MicrophoneInfoFw) error
+	GetActiveMicrophones(ctx context.Context, activeMicrophones *[]MicrophoneInfoFw) error
 	SetPreferredMicrophoneDirection(ctx context.Context, direction int32) error
 	SetPreferredMicrophoneFieldDimension(ctx context.Context, zoom float32) error
 	ShareAudioHistory(ctx context.Context, sharedAudioPackageName string, sharedAudioStartMs int64) error
@@ -59,9 +59,13 @@ func (p *AudioRecordProxy) Start(
 	ctx context.Context,
 	event int32,
 	triggerSession int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioRecord+"."+MethodIAudioRecordStart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioRecord)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioRecord, MethodIAudioRecordStart)
 	_compiledDescs := []string{
@@ -83,16 +87,26 @@ func (p *AudioRecordProxy) Start(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioRecord, MethodIAudioRecordStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioRecord, MethodIAudioRecordStart, TransactionIAudioRecordStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioRecord, MethodIAudioRecordStart, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioRecord+"."+MethodIAudioRecordStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioRecord+"."+MethodIAudioRecordStart)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -103,21 +117,35 @@ func (p *AudioRecordProxy) Start(
 
 func (p *AudioRecordProxy) Stop(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioRecord+"."+MethodIAudioRecordStop, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioRecord)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioRecord, MethodIAudioRecordStop)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioRecord, MethodIAudioRecordStop, TransactionIAudioRecordStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioRecord, MethodIAudioRecordStop, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioRecord+"."+MethodIAudioRecordStop, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioRecord+"."+MethodIAudioRecordStop)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -128,22 +156,40 @@ func (p *AudioRecordProxy) Stop(
 
 func (p *AudioRecordProxy) GetActiveMicrophones(
 	ctx context.Context,
-	activeMicrophones []MicrophoneInfoFw,
-) error {
+	activeMicrophones *[]MicrophoneInfoFw,
+) (_err error) {
+	if activeMicrophones == nil {
+		return fmt.Errorf("%s: nil activeMicrophones destination", DescriptorIAudioRecord+"."+MethodIAudioRecordGetActiveMicrophones)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioRecord+"."+MethodIAudioRecordGetActiveMicrophones, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioRecord)
+	_data.WriteInt32(int32(len((*activeMicrophones))))
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioRecord, MethodIAudioRecordGetActiveMicrophones)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioRecord, MethodIAudioRecordGetActiveMicrophones, TransactionIAudioRecordGetActiveMicrophones)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioRecord, MethodIAudioRecordGetActiveMicrophones, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioRecord+"."+MethodIAudioRecordGetActiveMicrophones, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioRecord+"."+MethodIAudioRecordGetActiveMicrophones)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -156,12 +202,12 @@ func (p *AudioRecordProxy) GetActiveMicrophones(
 		return fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		activeMicrophones = make([]MicrophoneInfoFw, _outCount0)
+		(*activeMicrophones) = make([]MicrophoneInfoFw, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
 			if _, _err = _reply.ReadInt32(); _err != nil {
 				return _err
 			}
-			if _err = activeMicrophones[_i].UnmarshalParcel(_reply); _err != nil {
+			if _err = (*activeMicrophones)[_i].UnmarshalParcel(_reply); _err != nil {
 				return _err
 			}
 		}
@@ -173,9 +219,13 @@ func (p *AudioRecordProxy) GetActiveMicrophones(
 func (p *AudioRecordProxy) SetPreferredMicrophoneDirection(
 	ctx context.Context,
 	direction int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioRecord+"."+MethodIAudioRecordSetPreferredMicrophoneDirection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioRecord)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioRecord, MethodIAudioRecordSetPreferredMicrophoneDirection)
 	_compiledDescs := []string{
@@ -193,16 +243,26 @@ func (p *AudioRecordProxy) SetPreferredMicrophoneDirection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioRecord, MethodIAudioRecordSetPreferredMicrophoneDirection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioRecord, MethodIAudioRecordSetPreferredMicrophoneDirection, TransactionIAudioRecordSetPreferredMicrophoneDirection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioRecord, MethodIAudioRecordSetPreferredMicrophoneDirection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioRecord+"."+MethodIAudioRecordSetPreferredMicrophoneDirection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioRecord+"."+MethodIAudioRecordSetPreferredMicrophoneDirection)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -214,9 +274,13 @@ func (p *AudioRecordProxy) SetPreferredMicrophoneDirection(
 func (p *AudioRecordProxy) SetPreferredMicrophoneFieldDimension(
 	ctx context.Context,
 	zoom float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioRecord+"."+MethodIAudioRecordSetPreferredMicrophoneFieldDimension, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioRecord)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioRecord, MethodIAudioRecordSetPreferredMicrophoneFieldDimension)
 	_compiledDescs := []string{
@@ -234,16 +298,26 @@ func (p *AudioRecordProxy) SetPreferredMicrophoneFieldDimension(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioRecord, MethodIAudioRecordSetPreferredMicrophoneFieldDimension)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioRecord, MethodIAudioRecordSetPreferredMicrophoneFieldDimension, TransactionIAudioRecordSetPreferredMicrophoneFieldDimension)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioRecord, MethodIAudioRecordSetPreferredMicrophoneFieldDimension, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioRecord+"."+MethodIAudioRecordSetPreferredMicrophoneFieldDimension, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioRecord+"."+MethodIAudioRecordSetPreferredMicrophoneFieldDimension)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -256,9 +330,13 @@ func (p *AudioRecordProxy) ShareAudioHistory(
 	ctx context.Context,
 	sharedAudioPackageName string,
 	sharedAudioStartMs int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioRecord+"."+MethodIAudioRecordShareAudioHistory, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioRecord)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioRecord, MethodIAudioRecordShareAudioHistory)
 	_compiledDescs := []string{
@@ -280,16 +358,26 @@ func (p *AudioRecordProxy) ShareAudioHistory(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioRecord, MethodIAudioRecordShareAudioHistory)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioRecord, MethodIAudioRecordShareAudioHistory, TransactionIAudioRecordShareAudioHistory)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioRecord, MethodIAudioRecordShareAudioHistory, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioRecord+"."+MethodIAudioRecordShareAudioHistory, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioRecord+"."+MethodIAudioRecordShareAudioHistory)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -349,7 +437,19 @@ func (s *AudioRecordStub) OnTransaction(
 		return _reply, nil
 	case TransactionIAudioRecordGetActiveMicrophones:
 		var _arg_activeMicrophones []MicrophoneInfoFw
-		_err := s.Impl.GetActiveMicrophones(ctx, _arg_activeMicrophones)
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_activeMicrophones = make([]MicrophoneInfoFw, _outLen)
+			}
+		}
+		_err := s.Impl.GetActiveMicrophones(ctx, &_arg_activeMicrophones)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -422,7 +522,7 @@ func (s *AudioRecordStub) OnTransaction(
 type IAudioRecordServer interface {
 	Start(ctx context.Context, event int32, triggerSession int32) error
 	Stop(ctx context.Context) error
-	GetActiveMicrophones(ctx context.Context, activeMicrophones []MicrophoneInfoFw) error
+	GetActiveMicrophones(ctx context.Context, activeMicrophones *[]MicrophoneInfoFw) error
 	SetPreferredMicrophoneDirection(ctx context.Context, direction int32) error
 	SetPreferredMicrophoneFieldDimension(ctx context.Context, zoom float32) error
 	ShareAudioHistory(ctx context.Context, sharedAudioPackageName string, sharedAudioStartMs int64) error
@@ -453,7 +553,7 @@ func (w *audioRecordStubWrapper) Stop(
 
 func (w *audioRecordStubWrapper) GetActiveMicrophones(
 	ctx context.Context,
-	activeMicrophones []MicrophoneInfoFw,
+	activeMicrophones *[]MicrophoneInfoFw,
 ) error {
 	return w.impl.GetActiveMicrophones(ctx, activeMicrophones)
 }

@@ -65,10 +65,13 @@ func (p *TranscodingClientCallbackProxy) OpenFileDescriptor(
 	ctx context.Context,
 	fileUri string,
 	mode string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOpenFileDescriptor, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITranscodingClientCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOpenFileDescriptor)
 	_compiledDescs := []string{
@@ -90,16 +93,26 @@ func (p *TranscodingClientCallbackProxy) OpenFileDescriptor(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOpenFileDescriptor)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOpenFileDescriptor, TransactionITranscodingClientCallbackOpenFileDescriptor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOpenFileDescriptor, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOpenFileDescriptor, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOpenFileDescriptor)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -116,9 +129,13 @@ func (p *TranscodingClientCallbackProxy) OpenFileDescriptor(
 func (p *TranscodingClientCallbackProxy) OnTranscodingStarted(
 	ctx context.Context,
 	sessionId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITranscodingClientCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingStarted)
 	_compiledDescs := []string{
@@ -136,21 +153,33 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingStarted, TransactionITranscodingClientCallbackOnTranscodingStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TranscodingClientCallbackProxy) OnTranscodingPaused(
 	ctx context.Context,
 	sessionId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingPaused, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITranscodingClientCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingPaused)
 	_compiledDescs := []string{
@@ -168,21 +197,33 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingPaused(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingPaused)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingPaused, TransactionITranscodingClientCallbackOnTranscodingPaused)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingPaused, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingPaused, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TranscodingClientCallbackProxy) OnTranscodingResumed(
 	ctx context.Context,
 	sessionId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingResumed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITranscodingClientCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingResumed)
 	_compiledDescs := []string{
@@ -200,12 +241,20 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingResumed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingResumed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingResumed, TransactionITranscodingClientCallbackOnTranscodingResumed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingResumed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingResumed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -213,9 +262,13 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingFinished(
 	ctx context.Context,
 	sessionId int32,
 	result TranscodingResultParcel,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingFinished, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITranscodingClientCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingFinished)
 	_compiledDescs := []string{
@@ -243,12 +296,20 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingFinished(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingFinished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingFinished, TransactionITranscodingClientCallbackOnTranscodingFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingFinished, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingFinished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -256,9 +317,13 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingFailed(
 	ctx context.Context,
 	sessionId int32,
 	errorCode TranscodingErrorCode,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITranscodingClientCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingFailed)
 	_compiledDescs := []string{
@@ -280,12 +345,20 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingFailed, TransactionITranscodingClientCallbackOnTranscodingFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -294,9 +367,13 @@ func (p *TranscodingClientCallbackProxy) OnAwaitNumberOfSessionsChanged(
 	sessionId int32,
 	oldAwaitNumber int32,
 	newAwaitNumber int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnAwaitNumberOfSessionsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITranscodingClientCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnAwaitNumberOfSessionsChanged)
 	_compiledDescs := []string{
@@ -322,12 +399,20 @@ func (p *TranscodingClientCallbackProxy) OnAwaitNumberOfSessionsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnAwaitNumberOfSessionsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnAwaitNumberOfSessionsChanged, TransactionITranscodingClientCallbackOnAwaitNumberOfSessionsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnAwaitNumberOfSessionsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnAwaitNumberOfSessionsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -335,9 +420,13 @@ func (p *TranscodingClientCallbackProxy) OnProgressUpdate(
 	ctx context.Context,
 	sessionId int32,
 	progress int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnProgressUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITranscodingClientCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnProgressUpdate)
 	_compiledDescs := []string{
@@ -359,12 +448,20 @@ func (p *TranscodingClientCallbackProxy) OnProgressUpdate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnProgressUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnProgressUpdate, TransactionITranscodingClientCallbackOnProgressUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnProgressUpdate, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnProgressUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

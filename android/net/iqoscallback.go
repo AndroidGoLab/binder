@@ -54,9 +54,13 @@ func (p *QosCallbackProxy) OnQosEpsBearerSessionAvailable(
 	ctx context.Context,
 	session QosSession,
 	attributes data.EpsBearerQosSessionAttributes,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnQosEpsBearerSessionAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIQosCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQosCallback, MethodIQosCallbackOnQosEpsBearerSessionAvailable)
 	_compiledDescs := []string{
@@ -90,12 +94,20 @@ func (p *QosCallbackProxy) OnQosEpsBearerSessionAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQosCallback, MethodIQosCallbackOnQosEpsBearerSessionAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQosCallback, MethodIQosCallbackOnQosEpsBearerSessionAvailable, TransactionIQosCallbackOnQosEpsBearerSessionAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQosCallback, MethodIQosCallbackOnQosEpsBearerSessionAvailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnQosEpsBearerSessionAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -103,9 +115,13 @@ func (p *QosCallbackProxy) OnNrQosSessionAvailable(
 	ctx context.Context,
 	session QosSession,
 	attributes data.NrQosSessionAttributes,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnNrQosSessionAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIQosCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQosCallback, MethodIQosCallbackOnNrQosSessionAvailable)
 	_compiledDescs := []string{
@@ -139,21 +155,33 @@ func (p *QosCallbackProxy) OnNrQosSessionAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQosCallback, MethodIQosCallbackOnNrQosSessionAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQosCallback, MethodIQosCallbackOnNrQosSessionAvailable, TransactionIQosCallbackOnNrQosSessionAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQosCallback, MethodIQosCallbackOnNrQosSessionAvailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnNrQosSessionAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *QosCallbackProxy) OnQosSessionLost(
 	ctx context.Context,
 	session QosSession,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnQosSessionLost, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIQosCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQosCallback, MethodIQosCallbackOnQosSessionLost)
 	_compiledDescs := []string{
@@ -177,21 +205,33 @@ func (p *QosCallbackProxy) OnQosSessionLost(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQosCallback, MethodIQosCallbackOnQosSessionLost)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQosCallback, MethodIQosCallbackOnQosSessionLost, TransactionIQosCallbackOnQosSessionLost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQosCallback, MethodIQosCallbackOnQosSessionLost, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnQosSessionLost, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *QosCallbackProxy) OnError(
 	ctx context.Context,
 	type_ int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIQosCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQosCallback, MethodIQosCallbackOnError)
 	_compiledDescs := []string{
@@ -209,12 +249,20 @@ func (p *QosCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQosCallback, MethodIQosCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQosCallback, MethodIQosCallbackOnError, TransactionIQosCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQosCallback, MethodIQosCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

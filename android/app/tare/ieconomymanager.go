@@ -42,22 +42,35 @@ var _ IEconomyManager = (*EconomyManagerProxy)(nil)
 
 func (p *EconomyManagerProxy) GetEnabledMode(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEconomyManager+"."+MethodIEconomyManagerGetEnabledMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEconomyManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEconomyManager, MethodIEconomyManagerGetEnabledMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEconomyManager, MethodIEconomyManagerGetEnabledMode, TransactionIEconomyManagerGetEnabledMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEconomyManager, MethodIEconomyManagerGetEnabledMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEconomyManager+"."+MethodIEconomyManagerGetEnabledMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEconomyManager+"."+MethodIEconomyManagerGetEnabledMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

@@ -66,9 +66,13 @@ func (p *CaptureCallbackProxy) OnCaptureStarted(
 	ctx context.Context,
 	captureSequenceId int32,
 	timestamp int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureStarted)
 	_compiledDescs := []string{
@@ -90,16 +94,26 @@ func (p *CaptureCallbackProxy) OnCaptureStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureStarted, TransactionICaptureCallbackOnCaptureStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureStarted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureStarted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -111,9 +125,13 @@ func (p *CaptureCallbackProxy) OnCaptureStarted(
 func (p *CaptureCallbackProxy) OnCaptureProcessStarted(
 	ctx context.Context,
 	captureSequenceId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessStarted)
 	_compiledDescs := []string{
@@ -131,16 +149,26 @@ func (p *CaptureCallbackProxy) OnCaptureProcessStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessStarted, TransactionICaptureCallbackOnCaptureProcessStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessStarted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessStarted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -152,9 +180,13 @@ func (p *CaptureCallbackProxy) OnCaptureProcessStarted(
 func (p *CaptureCallbackProxy) OnCaptureFailed(
 	ctx context.Context,
 	captureSequenceId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureFailed)
 	_compiledDescs := []string{
@@ -172,16 +204,26 @@ func (p *CaptureCallbackProxy) OnCaptureFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureFailed, TransactionICaptureCallbackOnCaptureFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureFailed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureFailed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -193,9 +235,13 @@ func (p *CaptureCallbackProxy) OnCaptureFailed(
 func (p *CaptureCallbackProxy) OnCaptureSequenceCompleted(
 	ctx context.Context,
 	captureSequenceId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceCompleted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceCompleted)
 	_compiledDescs := []string{
@@ -213,16 +259,26 @@ func (p *CaptureCallbackProxy) OnCaptureSequenceCompleted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceCompleted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceCompleted, TransactionICaptureCallbackOnCaptureSequenceCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceCompleted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceCompleted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceCompleted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -234,9 +290,13 @@ func (p *CaptureCallbackProxy) OnCaptureSequenceCompleted(
 func (p *CaptureCallbackProxy) OnCaptureSequenceAborted(
 	ctx context.Context,
 	captureSequenceId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceAborted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceAborted)
 	_compiledDescs := []string{
@@ -254,16 +314,26 @@ func (p *CaptureCallbackProxy) OnCaptureSequenceAborted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceAborted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceAborted, TransactionICaptureCallbackOnCaptureSequenceAborted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceAborted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceAborted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceAborted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -277,9 +347,13 @@ func (p *CaptureCallbackProxy) OnCaptureCompleted(
 	shutterTimestamp int64,
 	requestId int32,
 	results impl.CameraMetadataNative,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureCompleted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureCompleted)
 	_compiledDescs := []string{
@@ -311,16 +385,26 @@ func (p *CaptureCallbackProxy) OnCaptureCompleted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureCompleted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureCompleted, TransactionICaptureCallbackOnCaptureCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureCompleted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureCompleted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureCompleted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -332,9 +416,13 @@ func (p *CaptureCallbackProxy) OnCaptureCompleted(
 func (p *CaptureCallbackProxy) OnCaptureProcessProgressed(
 	ctx context.Context,
 	progress int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessProgressed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessProgressed)
 	_compiledDescs := []string{
@@ -352,16 +440,26 @@ func (p *CaptureCallbackProxy) OnCaptureProcessProgressed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessProgressed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessProgressed, TransactionICaptureCallbackOnCaptureProcessProgressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessProgressed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessProgressed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessProgressed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -374,9 +472,13 @@ func (p *CaptureCallbackProxy) OnCaptureProcessFailed(
 	ctx context.Context,
 	captureSequenceId int32,
 	captureFailureReason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessFailed)
 	_compiledDescs := []string{
@@ -398,16 +500,26 @@ func (p *CaptureCallbackProxy) OnCaptureProcessFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessFailed, TransactionICaptureCallbackOnCaptureProcessFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessFailed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessFailed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

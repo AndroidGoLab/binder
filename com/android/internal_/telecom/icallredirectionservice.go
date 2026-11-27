@@ -51,13 +51,17 @@ func (p *CallRedirectionServiceProxy) PlaceCall(
 	handle net.Uri,
 	initialPhoneAccount androidTelecom.PhoneAccountHandle,
 	allowInteractiveResponse bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionService+"."+MethodICallRedirectionServicePlaceCall, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallRedirectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallRedirectionService, MethodICallRedirectionServicePlaceCall)
 	_compiledDescs := []string{
@@ -103,28 +107,48 @@ func (p *CallRedirectionServiceProxy) PlaceCall(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallRedirectionService, MethodICallRedirectionServicePlaceCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallRedirectionService, MethodICallRedirectionServicePlaceCall, TransactionICallRedirectionServicePlaceCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallRedirectionService, MethodICallRedirectionServicePlaceCall, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionService+"."+MethodICallRedirectionServicePlaceCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *CallRedirectionServiceProxy) NotifyTimeout(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionService+"."+MethodICallRedirectionServiceNotifyTimeout, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICallRedirectionService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallRedirectionService, MethodICallRedirectionServiceNotifyTimeout)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallRedirectionService, MethodICallRedirectionServiceNotifyTimeout, TransactionICallRedirectionServiceNotifyTimeout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallRedirectionService, MethodICallRedirectionServiceNotifyTimeout, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionService+"."+MethodICallRedirectionServiceNotifyTimeout, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

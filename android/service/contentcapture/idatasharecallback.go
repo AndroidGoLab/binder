@@ -46,13 +46,17 @@ var _ IDataShareCallback = (*DataShareCallbackProxy)(nil)
 func (p *DataShareCallbackProxy) Accept(
 	ctx context.Context,
 	adapter IDataShareReadAdapter,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareCallback+"."+MethodIDataShareCallbackAccept, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDataShareCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataShareCallback, MethodIDataShareCallbackAccept)
 	_compiledDescs := []string{
@@ -74,28 +78,48 @@ func (p *DataShareCallbackProxy) Accept(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareCallback, MethodIDataShareCallbackAccept)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareCallback, MethodIDataShareCallbackAccept, TransactionIDataShareCallbackAccept)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareCallback, MethodIDataShareCallbackAccept, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareCallback+"."+MethodIDataShareCallbackAccept, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DataShareCallbackProxy) Reject(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareCallback+"."+MethodIDataShareCallbackReject, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataShareCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareCallback, MethodIDataShareCallbackReject)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareCallback, MethodIDataShareCallbackReject, TransactionIDataShareCallbackReject)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareCallback, MethodIDataShareCallbackReject, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareCallback+"."+MethodIDataShareCallbackReject, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -83,9 +83,13 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 	ctx context.Context,
 	recognitionEvent soundtrigger.SoundTriggerKeyphraseRecognitionEvent,
 	result types.HotwordDetectedResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected)
 	_compiledDescs := []string{
@@ -119,21 +123,33 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected, TransactionIHotwordRecognitionStatusCallbackOnKeyphraseDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetectedFromExternalSource(
 	ctx context.Context,
 	result types.HotwordDetectedResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource)
 	_compiledDescs := []string{
@@ -157,21 +173,33 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetectedFromExternalS
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource, TransactionIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *HotwordRecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 	ctx context.Context,
 	recognitionEvent soundtrigger.SoundTriggerGenericRecognitionEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected)
 	_compiledDescs := []string{
@@ -195,21 +223,33 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected, TransactionIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *HotwordRecognitionStatusCallbackProxy) OnRejected(
 	ctx context.Context,
 	result types.HotwordRejectedResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRejected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRejected)
 	_compiledDescs := []string{
@@ -233,21 +273,33 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRejected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRejected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRejected, TransactionIHotwordRecognitionStatusCallbackOnRejected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRejected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRejected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *HotwordRecognitionStatusCallbackProxy) OnHotwordDetectionServiceFailure(
 	ctx context.Context,
 	hotwordDetectionServiceFailure types.HotwordDetectionServiceFailure,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure)
 	_compiledDescs := []string{
@@ -271,21 +323,33 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnHotwordDetectionServiceFailure
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure, TransactionIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *HotwordRecognitionStatusCallbackProxy) OnVisualQueryDetectionServiceFailure(
 	ctx context.Context,
 	visualQueryDetectionServiceFailure types.VisualQueryDetectionServiceFailure,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure)
 	_compiledDescs := []string{
@@ -309,21 +373,33 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnVisualQueryDetectionServiceFai
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure, TransactionIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *HotwordRecognitionStatusCallbackProxy) OnSoundTriggerFailure(
 	ctx context.Context,
 	soundTriggerFailure types.SoundTriggerFailure,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure)
 	_compiledDescs := []string{
@@ -347,21 +423,33 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnSoundTriggerFailure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure, TransactionIHotwordRecognitionStatusCallbackOnSoundTriggerFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *HotwordRecognitionStatusCallbackProxy) OnUnknownFailure(
 	ctx context.Context,
 	errorMessage string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnUnknownFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnUnknownFailure)
 	_compiledDescs := []string{
@@ -379,53 +467,89 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnUnknownFailure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnUnknownFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnUnknownFailure, TransactionIHotwordRecognitionStatusCallbackOnUnknownFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnUnknownFailure, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnUnknownFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionPaused(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused, TransactionIHotwordRecognitionStatusCallbackOnRecognitionPaused)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionResumed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed, TransactionIHotwordRecognitionStatusCallbackOnRecognitionResumed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *HotwordRecognitionStatusCallbackProxy) OnStatusReported(
 	ctx context.Context,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnStatusReported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnStatusReported)
 	_compiledDescs := []string{
@@ -443,28 +567,48 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnStatusReported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnStatusReported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnStatusReported, TransactionIHotwordRecognitionStatusCallbackOnStatusReported)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnStatusReported, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnStatusReported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *HotwordRecognitionStatusCallbackProxy) OnProcessRestarted(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnProcessRestarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnProcessRestarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnProcessRestarted, TransactionIHotwordRecognitionStatusCallbackOnProcessRestarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnProcessRestarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnProcessRestarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -472,9 +616,13 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnOpenFile(
 	ctx context.Context,
 	filename string,
 	future infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnOpenFile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnOpenFile)
 	_compiledDescs := []string{
@@ -502,12 +650,20 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnOpenFile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnOpenFile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnOpenFile, TransactionIHotwordRecognitionStatusCallbackOnOpenFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnOpenFile, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnOpenFile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

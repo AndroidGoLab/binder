@@ -60,10 +60,13 @@ var _ IAugmentedAutofillManagerClient = (*AugmentedAutofillManagerClientProxy)(n
 func (p *AugmentedAutofillManagerClientProxy) GetViewCoordinates(
 	ctx context.Context,
 	id AutofillId,
-) (graphics.Rect, error) {
-	var _result graphics.Rect
+) (_result graphics.Rect, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillManagerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientGetViewCoordinates)
 	_compiledDescs := []string{
@@ -87,16 +90,26 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewCoordinates(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientGetViewCoordinates)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientGetViewCoordinates, TransactionIAugmentedAutofillManagerClientGetViewCoordinates)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientGetViewCoordinates, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -118,10 +131,13 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewCoordinates(
 func (p *AugmentedAutofillManagerClientProxy) GetViewNodeParcelable(
 	ctx context.Context,
 	id AutofillId,
-) (assist.AssistStructureViewNodeParcelable, error) {
-	var _result assist.AssistStructureViewNodeParcelable
+) (_result assist.AssistStructureViewNodeParcelable, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillManagerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientGetViewNodeParcelable)
 	_compiledDescs := []string{
@@ -145,16 +161,26 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewNodeParcelable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientGetViewNodeParcelable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, TransactionIAugmentedAutofillManagerClientGetViewNodeParcelable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -179,9 +205,13 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 	ids []AutofillId,
 	values []AutofillValue,
 	hideHighlight bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientAutofill, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillManagerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientAutofill)
 	_compiledDescs := []string{
@@ -192,9 +222,7 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
-		if ids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(ids)))
 			for _, _item := range ids {
 				_data.WriteInt32(1)
@@ -203,9 +231,7 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 				}
 			}
 		}
-		if values == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(values)))
 			for _, _item := range values {
 				_data.WriteInt32(1)
@@ -222,9 +248,7 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
-				if ids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(ids)))
 					for _, _item := range ids {
 						_data.WriteInt32(1)
@@ -234,9 +258,7 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 					}
 				}
 			case 2:
-				if values == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(values)))
 					for _, _item := range values {
 						_data.WriteInt32(1)
@@ -251,16 +273,26 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientAutofill)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientAutofill, TransactionIAugmentedAutofillManagerClientAutofill)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientAutofill, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientAutofill, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientAutofill)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -277,13 +309,17 @@ func (p *AugmentedAutofillManagerClientProxy) RequestShowFillUi(
 	height int32,
 	anchorBounds graphics.Rect,
 	presenter IAutofillWindowPresenter,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestShowFillUi, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillManagerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestShowFillUi)
 	_compiledDescs := []string{
@@ -337,16 +373,26 @@ func (p *AugmentedAutofillManagerClientProxy) RequestShowFillUi(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestShowFillUi)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestShowFillUi, TransactionIAugmentedAutofillManagerClientRequestShowFillUi)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestShowFillUi, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestShowFillUi, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestShowFillUi)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -364,9 +410,13 @@ func (p *AugmentedAutofillManagerClientProxy) RequestHideFillUi(
 	ctx context.Context,
 	sessionId int32,
 	id AutofillId,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestHideFillUi, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillManagerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestHideFillUi)
 	_compiledDescs := []string{
@@ -394,16 +444,26 @@ func (p *AugmentedAutofillManagerClientProxy) RequestHideFillUi(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestHideFillUi)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestHideFillUi, TransactionIAugmentedAutofillManagerClientRequestHideFillUi)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestHideFillUi, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestHideFillUi, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestHideFillUi)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -416,10 +476,13 @@ func (p *AugmentedAutofillManagerClientProxy) RequestAutofill(
 	ctx context.Context,
 	sessionId int32,
 	id AutofillId,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestAutofill, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillManagerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestAutofill)
 	_compiledDescs := []string{
@@ -447,16 +510,26 @@ func (p *AugmentedAutofillManagerClientProxy) RequestAutofill(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestAutofill)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestAutofill, TransactionIAugmentedAutofillManagerClientRequestAutofill)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestAutofill, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestAutofill, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestAutofill)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

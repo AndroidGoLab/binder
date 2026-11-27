@@ -54,13 +54,17 @@ func (p *AmbientContextDetectionServiceProxy) StartDetection(
 	packageName string,
 	detectionResultCallback os.RemoteCallback,
 	statusCallback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceStartDetection, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAmbientContextDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStartDetection)
 	_compiledDescs := []string{
@@ -108,21 +112,33 @@ func (p *AmbientContextDetectionServiceProxy) StartDetection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStartDetection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStartDetection, TransactionIAmbientContextDetectionServiceStartDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStartDetection, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceStartDetection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AmbientContextDetectionServiceProxy) StopDetection(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceStopDetection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAmbientContextDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStopDetection)
 	_compiledDescs := []string{
@@ -140,12 +156,20 @@ func (p *AmbientContextDetectionServiceProxy) StopDetection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStopDetection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStopDetection, TransactionIAmbientContextDetectionServiceStopDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStopDetection, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceStopDetection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -154,13 +178,17 @@ func (p *AmbientContextDetectionServiceProxy) QueryServiceStatus(
 	eventTypes []int32,
 	packageName string,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceQueryServiceStatus, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAmbientContextDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceQueryServiceStatus)
 	_compiledDescs := []string{
@@ -169,9 +197,7 @@ func (p *AmbientContextDetectionServiceProxy) QueryServiceStatus(
 		"Landroid/os/RemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if eventTypes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(eventTypes)))
 			for _, _item := range eventTypes {
 				_data.WriteInt32(_item)
@@ -187,9 +213,7 @@ func (p *AmbientContextDetectionServiceProxy) QueryServiceStatus(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if eventTypes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(eventTypes)))
 					for _, _item := range eventTypes {
 						_data.WriteInt32(_item)
@@ -206,12 +230,20 @@ func (p *AmbientContextDetectionServiceProxy) QueryServiceStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceQueryServiceStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceQueryServiceStatus, TransactionIAmbientContextDetectionServiceQueryServiceStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceQueryServiceStatus, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceQueryServiceStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

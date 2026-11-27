@@ -47,10 +47,13 @@ var _ ISecureClock = (*SecureClockProxy)(nil)
 func (p *SecureClockProxy) GenerateTimeStamp(
 	ctx context.Context,
 	challenge int64,
-) (TimeStampToken, error) {
-	var _result TimeStampToken
+) (_result TimeStampToken, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureClock+"."+MethodISecureClockGenerateTimeStamp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISecureClock)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISecureClock, MethodISecureClockGenerateTimeStamp)
 	_compiledDescs := []string{
@@ -68,16 +71,26 @@ func (p *SecureClockProxy) GenerateTimeStamp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureClock, MethodISecureClockGenerateTimeStamp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureClock, MethodISecureClockGenerateTimeStamp, TransactionISecureClockGenerateTimeStamp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureClock, MethodISecureClockGenerateTimeStamp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureClock+"."+MethodISecureClockGenerateTimeStamp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureClock+"."+MethodISecureClockGenerateTimeStamp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

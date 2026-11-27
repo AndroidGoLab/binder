@@ -60,9 +60,13 @@ func (p *MagnificationConnectionCallbackProxy) OnWindowMagnifierBoundsChanged(
 	ctx context.Context,
 	displayId int32,
 	bounds graphics.Rect,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged)
 	_compiledDescs := []string{
@@ -90,12 +94,20 @@ func (p *MagnificationConnectionCallbackProxy) OnWindowMagnifierBoundsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged, TransactionIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -103,9 +115,13 @@ func (p *MagnificationConnectionCallbackProxy) OnChangeMagnificationMode(
 	ctx context.Context,
 	displayId int32,
 	magnificationMode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnChangeMagnificationMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnChangeMagnificationMode)
 	_compiledDescs := []string{
@@ -127,12 +143,20 @@ func (p *MagnificationConnectionCallbackProxy) OnChangeMagnificationMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnChangeMagnificationMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnChangeMagnificationMode, TransactionIMagnificationConnectionCallbackOnChangeMagnificationMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnChangeMagnificationMode, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnChangeMagnificationMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -140,9 +164,13 @@ func (p *MagnificationConnectionCallbackProxy) OnSourceBoundsChanged(
 	ctx context.Context,
 	displayId int32,
 	sourceBounds graphics.Rect,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnSourceBoundsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnSourceBoundsChanged)
 	_compiledDescs := []string{
@@ -170,12 +198,20 @@ func (p *MagnificationConnectionCallbackProxy) OnSourceBoundsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnSourceBoundsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnSourceBoundsChanged, TransactionIMagnificationConnectionCallbackOnSourceBoundsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnSourceBoundsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnSourceBoundsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -184,9 +220,13 @@ func (p *MagnificationConnectionCallbackProxy) OnPerformScaleAction(
 	displayId int32,
 	scale float32,
 	updatePersistence bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnPerformScaleAction, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnPerformScaleAction)
 	_compiledDescs := []string{
@@ -212,21 +252,33 @@ func (p *MagnificationConnectionCallbackProxy) OnPerformScaleAction(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnPerformScaleAction)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnPerformScaleAction, TransactionIMagnificationConnectionCallbackOnPerformScaleAction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnPerformScaleAction, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnPerformScaleAction, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MagnificationConnectionCallbackProxy) OnAccessibilityActionPerformed(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnAccessibilityActionPerformed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnAccessibilityActionPerformed)
 	_compiledDescs := []string{
@@ -244,21 +296,33 @@ func (p *MagnificationConnectionCallbackProxy) OnAccessibilityActionPerformed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnAccessibilityActionPerformed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnAccessibilityActionPerformed, TransactionIMagnificationConnectionCallbackOnAccessibilityActionPerformed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnAccessibilityActionPerformed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnAccessibilityActionPerformed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MagnificationConnectionCallbackProxy) OnMove(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnMove, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnMove)
 	_compiledDescs := []string{
@@ -276,12 +340,20 @@ func (p *MagnificationConnectionCallbackProxy) OnMove(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnMove)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnMove, TransactionIMagnificationConnectionCallbackOnMove)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnMove, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnMove, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

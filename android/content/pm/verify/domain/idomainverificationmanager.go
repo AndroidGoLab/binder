@@ -67,22 +67,35 @@ var _ IDomainVerificationManager = (*DomainVerificationManagerProxy)(nil)
 
 func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerQueryValidVerificationPackageNames)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerQueryValidVerificationPackageNames, TransactionIDomainVerificationManagerQueryValidVerificationPackageNames)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerQueryValidVerificationPackageNames, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -112,10 +125,13 @@ func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 	ctx context.Context,
 	packageName string,
-) (DomainVerificationInfo, error) {
-	var _result DomainVerificationInfo
+) (_result DomainVerificationInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationInfo)
 	_compiledDescs := []string{
@@ -133,16 +149,26 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationInfo, TransactionIDomainVerificationManagerGetDomainVerificationInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -164,11 +190,14 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 	ctx context.Context,
 	packageName string,
-) (DomainVerificationUserState, error) {
-	var _result DomainVerificationUserState
+) (_result DomainVerificationUserState, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationUserState)
 	_compiledDescs := []string{
@@ -190,16 +219,26 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationUserState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationUserState, TransactionIDomainVerificationManagerGetDomainVerificationUserState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationUserState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -221,11 +260,14 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 	ctx context.Context,
 	domain string,
-) ([]DomainOwner, error) {
-	var _result []DomainOwner
+) (_result []DomainOwner, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetOwnersForDomain)
 	_compiledDescs := []string{
@@ -247,16 +289,26 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetOwnersForDomain)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetOwnersForDomain, TransactionIDomainVerificationManagerGetOwnersForDomain)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetOwnersForDomain, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -293,10 +345,13 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 	domainSetId string,
 	domains DomainSet,
 	state int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationStatus)
 	_compiledDescs := []string{
@@ -328,16 +383,26 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationStatus, TransactionIDomainVerificationManagerSetDomainVerificationStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationStatus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationStatus)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -355,10 +420,14 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationLinkHandlingAllowe
 	ctx context.Context,
 	packageName string,
 	allowed bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed)
 	_compiledDescs := []string{
@@ -384,16 +453,26 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationLinkHandlingAllowe
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed, TransactionIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -407,11 +486,14 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 	domainSetId string,
 	domains DomainSet,
 	enabled bool,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationUserSelection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationUserSelection)
 	_compiledDescs := []string{
@@ -447,16 +529,26 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationUserSelection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationUserSelection, TransactionIDomainVerificationManagerSetDomainVerificationUserSelection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationUserSelection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationUserSelection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationUserSelection)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -474,9 +566,17 @@ func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 	ctx context.Context,
 	packageName string,
 	domainToGroupsBundle os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetUriRelativeFilterGroups, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetUriRelativeFilterGroups)
 	_compiledDescs := []string{
@@ -504,16 +604,31 @@ func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetUriRelativeFilterGroups)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetUriRelativeFilterGroups, TransactionIDomainVerificationManagerSetUriRelativeFilterGroups)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetUriRelativeFilterGroups, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetUriRelativeFilterGroups, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetUriRelativeFilterGroups)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -526,10 +641,17 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 	ctx context.Context,
 	packageName string,
 	domains []string,
-) (os.Bundle, error) {
-	var _result os.Bundle
+) (_result os.Bundle, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetUriRelativeFilterGroups)
 	_compiledDescs := []string{
@@ -538,9 +660,7 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if domains == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(domains)))
 			for _, _item := range domains {
 				_data.WriteString16(_item)
@@ -553,9 +673,7 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if domains == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(domains)))
 					for _, _item := range domains {
 						_data.WriteString16(_item)
@@ -565,16 +683,31 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetUriRelativeFilterGroups)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetUriRelativeFilterGroups, TransactionIDomainVerificationManagerGetUriRelativeFilterGroups)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetUriRelativeFilterGroups, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -799,11 +932,22 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SetUriRelativeFilterGroups(ctx, _arg_packageName, _arg_domainToGroupsBundle)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDomainVerificationManagerGetUriRelativeFilterGroups:
 		_arg_packageName, _err := _data.ReadString16()
@@ -831,8 +975,18 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetUriRelativeFilterGroups(ctx, _arg_packageName, _arg_domains)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -840,6 +994,7 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

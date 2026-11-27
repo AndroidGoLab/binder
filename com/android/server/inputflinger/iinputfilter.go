@@ -51,22 +51,35 @@ var _ IInputFilter = (*InputFilterProxy)(nil)
 
 func (p *InputFilterProxy) IsEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterIsEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputFilter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterIsEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilter, MethodIInputFilterIsEnabled, TransactionIInputFilterIsEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterIsEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterIsEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputFilter+"."+MethodIInputFilterIsEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -83,9 +96,13 @@ func (p *InputFilterProxy) IsEnabled(
 func (p *InputFilterProxy) NotifyKey(
 	ctx context.Context,
 	event KeyEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterNotifyKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputFilter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFilter, MethodIInputFilterNotifyKey)
 	_compiledDescs := []string{
@@ -109,16 +126,26 @@ func (p *InputFilterProxy) NotifyKey(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterNotifyKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilter, MethodIInputFilterNotifyKey, TransactionIInputFilterNotifyKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterNotifyKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterNotifyKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputFilter+"."+MethodIInputFilterNotifyKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -130,18 +157,20 @@ func (p *InputFilterProxy) NotifyKey(
 func (p *InputFilterProxy) NotifyInputDevicesChanged(
 	ctx context.Context,
 	deviceInfos []DeviceInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterNotifyInputDevicesChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputFilter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFilter, MethodIInputFilterNotifyInputDevicesChanged)
 	_compiledDescs := []string{
 		"[Lcom/android/server/inputflinger/DeviceInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if deviceInfos == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(deviceInfos)))
 			for _, _item := range deviceInfos {
 				_data.WriteInt32(1)
@@ -155,9 +184,7 @@ func (p *InputFilterProxy) NotifyInputDevicesChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if deviceInfos == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(deviceInfos)))
 					for _, _item := range deviceInfos {
 						_data.WriteInt32(1)
@@ -170,16 +197,26 @@ func (p *InputFilterProxy) NotifyInputDevicesChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterNotifyInputDevicesChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilter, MethodIInputFilterNotifyInputDevicesChanged, TransactionIInputFilterNotifyInputDevicesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterNotifyInputDevicesChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterNotifyInputDevicesChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputFilter+"."+MethodIInputFilterNotifyInputDevicesChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -191,9 +228,13 @@ func (p *InputFilterProxy) NotifyInputDevicesChanged(
 func (p *InputFilterProxy) NotifyConfigurationChanged(
 	ctx context.Context,
 	config InputFilterConfiguration,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterNotifyConfigurationChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputFilter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFilter, MethodIInputFilterNotifyConfigurationChanged)
 	_compiledDescs := []string{
@@ -217,16 +258,26 @@ func (p *InputFilterProxy) NotifyConfigurationChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterNotifyConfigurationChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilter, MethodIInputFilterNotifyConfigurationChanged, TransactionIInputFilterNotifyConfigurationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterNotifyConfigurationChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterNotifyConfigurationChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputFilter+"."+MethodIInputFilterNotifyConfigurationChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

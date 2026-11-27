@@ -43,9 +43,13 @@ var _ IUpdateAvailableNetworksCallback = (*UpdateAvailableNetworksCallbackProxy)
 func (p *UpdateAvailableNetworksCallbackProxy) OnComplete(
 	ctx context.Context,
 	result int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUpdateAvailableNetworksCallback+"."+MethodIUpdateAvailableNetworksCallbackOnComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUpdateAvailableNetworksCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUpdateAvailableNetworksCallback, MethodIUpdateAvailableNetworksCallbackOnComplete)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *UpdateAvailableNetworksCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUpdateAvailableNetworksCallback, MethodIUpdateAvailableNetworksCallbackOnComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUpdateAvailableNetworksCallback, MethodIUpdateAvailableNetworksCallbackOnComplete, TransactionIUpdateAvailableNetworksCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUpdateAvailableNetworksCallback, MethodIUpdateAvailableNetworksCallbackOnComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUpdateAvailableNetworksCallback+"."+MethodIUpdateAvailableNetworksCallbackOnComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

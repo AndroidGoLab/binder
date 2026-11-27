@@ -43,9 +43,13 @@ var _ ISatelliteCapabilitiesConsumer = (*SatelliteCapabilitiesConsumerProxy)(nil
 func (p *SatelliteCapabilitiesConsumerProxy) Accept(
 	ctx context.Context,
 	result SatelliteCapabilities,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteCapabilitiesConsumer+"."+MethodISatelliteCapabilitiesConsumerAccept, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISatelliteCapabilitiesConsumer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatelliteCapabilitiesConsumer, MethodISatelliteCapabilitiesConsumerAccept)
 	_compiledDescs := []string{
@@ -69,12 +73,20 @@ func (p *SatelliteCapabilitiesConsumerProxy) Accept(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteCapabilitiesConsumer, MethodISatelliteCapabilitiesConsumerAccept)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteCapabilitiesConsumer, MethodISatelliteCapabilitiesConsumerAccept, TransactionISatelliteCapabilitiesConsumerAccept)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteCapabilitiesConsumer, MethodISatelliteCapabilitiesConsumerAccept, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteCapabilitiesConsumer+"."+MethodISatelliteCapabilitiesConsumerAccept, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

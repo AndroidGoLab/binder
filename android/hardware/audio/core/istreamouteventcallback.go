@@ -47,50 +47,72 @@ var _ IStreamOutEventCallback = (*StreamOutEventCallbackProxy)(nil)
 func (p *StreamOutEventCallbackProxy) OnCodecFormatChanged(
 	ctx context.Context,
 	audioMetadata []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOutEventCallback+"."+MethodIStreamOutEventCallbackOnCodecFormatChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOutEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnCodecFormatChanged)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(audioMetadata)
+		if audioMetadata == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(audioMetadata)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(audioMetadata)
+				if audioMetadata == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(audioMetadata)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnCodecFormatChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnCodecFormatChanged, TransactionIStreamOutEventCallbackOnCodecFormatChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnCodecFormatChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOutEventCallback+"."+MethodIStreamOutEventCallbackOnCodecFormatChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StreamOutEventCallbackProxy) OnRecommendedLatencyModeChanged(
 	ctx context.Context,
 	modes []common.AudioLatencyMode,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOutEventCallback+"."+MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOutEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if modes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(modes)))
 			for _, _item := range modes {
 				_data.WritePaddedByte(byte(_item))
@@ -101,9 +123,7 @@ func (p *StreamOutEventCallbackProxy) OnRecommendedLatencyModeChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if modes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(modes)))
 					for _, _item := range modes {
 						_data.WritePaddedByte(byte(_item))
@@ -113,12 +133,20 @@ func (p *StreamOutEventCallbackProxy) OnRecommendedLatencyModeChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged, TransactionIStreamOutEventCallbackOnRecommendedLatencyModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOutEventCallback+"."+MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

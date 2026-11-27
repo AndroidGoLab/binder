@@ -46,9 +46,13 @@ var _ INumberVerificationCallback = (*NumberVerificationCallbackProxy)(nil)
 func (p *NumberVerificationCallbackProxy) OnCallReceived(
 	ctx context.Context,
 	phoneNumber string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnCallReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINumberVerificationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnCallReceived)
 	_compiledDescs := []string{
@@ -66,21 +70,33 @@ func (p *NumberVerificationCallbackProxy) OnCallReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnCallReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnCallReceived, TransactionINumberVerificationCallbackOnCallReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnCallReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnCallReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NumberVerificationCallbackProxy) OnVerificationFailed(
 	ctx context.Context,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnVerificationFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINumberVerificationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnVerificationFailed)
 	_compiledDescs := []string{
@@ -98,12 +114,20 @@ func (p *NumberVerificationCallbackProxy) OnVerificationFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnVerificationFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnVerificationFailed, TransactionINumberVerificationCallbackOnVerificationFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnVerificationFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnVerificationFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

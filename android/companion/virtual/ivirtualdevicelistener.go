@@ -46,9 +46,13 @@ var _ IVirtualDeviceListener = (*VirtualDeviceListenerProxy)(nil)
 func (p *VirtualDeviceListenerProxy) OnVirtualDeviceCreated(
 	ctx context.Context,
 	deviceId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceListener+"."+MethodIVirtualDeviceListenerOnVirtualDeviceCreated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDeviceListener, MethodIVirtualDeviceListenerOnVirtualDeviceCreated)
 	_compiledDescs := []string{
@@ -66,21 +70,33 @@ func (p *VirtualDeviceListenerProxy) OnVirtualDeviceCreated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDeviceListener, MethodIVirtualDeviceListenerOnVirtualDeviceCreated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDeviceListener, MethodIVirtualDeviceListenerOnVirtualDeviceCreated, TransactionIVirtualDeviceListenerOnVirtualDeviceCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDeviceListener, MethodIVirtualDeviceListenerOnVirtualDeviceCreated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceListener+"."+MethodIVirtualDeviceListenerOnVirtualDeviceCreated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VirtualDeviceListenerProxy) OnVirtualDeviceClosed(
 	ctx context.Context,
 	deviceId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceListener+"."+MethodIVirtualDeviceListenerOnVirtualDeviceClosed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDeviceListener, MethodIVirtualDeviceListenerOnVirtualDeviceClosed)
 	_compiledDescs := []string{
@@ -98,12 +114,20 @@ func (p *VirtualDeviceListenerProxy) OnVirtualDeviceClosed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDeviceListener, MethodIVirtualDeviceListenerOnVirtualDeviceClosed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDeviceListener, MethodIVirtualDeviceListenerOnVirtualDeviceClosed, TransactionIVirtualDeviceListenerOnVirtualDeviceClosed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDeviceListener, MethodIVirtualDeviceListenerOnVirtualDeviceClosed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceListener+"."+MethodIVirtualDeviceListenerOnVirtualDeviceClosed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

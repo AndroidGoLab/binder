@@ -74,21 +74,35 @@ var _ IRemoteViewsFactory = (*RemoteViewsFactoryProxy)(nil)
 
 func (p *RemoteViewsFactoryProxy) OnDataSetChanged(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChanged, TransactionIRemoteViewsFactoryOnDataSetChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -99,30 +113,46 @@ func (p *RemoteViewsFactoryProxy) OnDataSetChanged(
 
 func (p *RemoteViewsFactoryProxy) OnDataSetChangedAsync(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChangedAsync, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChangedAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChangedAsync, TransactionIRemoteViewsFactoryOnDataSetChangedAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChangedAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChangedAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RemoteViewsFactoryProxy) OnDestroy(
 	ctx context.Context,
 	intent content.Intent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDestroy, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDestroy)
 	_compiledDescs := []string{
@@ -146,33 +176,54 @@ func (p *RemoteViewsFactoryProxy) OnDestroy(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDestroy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDestroy, TransactionIRemoteViewsFactoryOnDestroy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDestroy, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDestroy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RemoteViewsFactoryProxy) GetCount(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetCount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetCount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetCount, TransactionIRemoteViewsFactoryGetCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetCount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetCount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetCount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -189,10 +240,13 @@ func (p *RemoteViewsFactoryProxy) GetCount(
 func (p *RemoteViewsFactoryProxy) GetViewAt(
 	ctx context.Context,
 	position int32,
-) (androidWidget.RemoteViews, error) {
-	var _result androidWidget.RemoteViews
+) (_result androidWidget.RemoteViews, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewAt)
 	_compiledDescs := []string{
@@ -210,16 +264,26 @@ func (p *RemoteViewsFactoryProxy) GetViewAt(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewAt)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewAt, TransactionIRemoteViewsFactoryGetViewAt)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewAt, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -240,22 +304,35 @@ func (p *RemoteViewsFactoryProxy) GetViewAt(
 
 func (p *RemoteViewsFactoryProxy) GetLoadingView(
 	ctx context.Context,
-) (androidWidget.RemoteViews, error) {
-	var _result androidWidget.RemoteViews
+) (_result androidWidget.RemoteViews, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetLoadingView)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetLoadingView, TransactionIRemoteViewsFactoryGetLoadingView)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetLoadingView, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -276,22 +353,35 @@ func (p *RemoteViewsFactoryProxy) GetLoadingView(
 
 func (p *RemoteViewsFactoryProxy) GetViewTypeCount(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewTypeCount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewTypeCount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewTypeCount, TransactionIRemoteViewsFactoryGetViewTypeCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewTypeCount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewTypeCount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewTypeCount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -308,10 +398,13 @@ func (p *RemoteViewsFactoryProxy) GetViewTypeCount(
 func (p *RemoteViewsFactoryProxy) GetItemId(
 	ctx context.Context,
 	position int32,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetItemId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetItemId)
 	_compiledDescs := []string{
@@ -329,16 +422,26 @@ func (p *RemoteViewsFactoryProxy) GetItemId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetItemId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetItemId, TransactionIRemoteViewsFactoryGetItemId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetItemId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetItemId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetItemId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -354,22 +457,35 @@ func (p *RemoteViewsFactoryProxy) GetItemId(
 
 func (p *RemoteViewsFactoryProxy) HasStableIds(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryHasStableIds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryHasStableIds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryHasStableIds, TransactionIRemoteViewsFactoryHasStableIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryHasStableIds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryHasStableIds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryHasStableIds)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -385,22 +501,35 @@ func (p *RemoteViewsFactoryProxy) HasStableIds(
 
 func (p *RemoteViewsFactoryProxy) IsCreated(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryIsCreated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryIsCreated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryIsCreated, TransactionIRemoteViewsFactoryIsCreated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryIsCreated, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryIsCreated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryIsCreated)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -416,22 +545,35 @@ func (p *RemoteViewsFactoryProxy) IsCreated(
 
 func (p *RemoteViewsFactoryProxy) GetRemoteCollectionItems(
 	ctx context.Context,
-) (androidWidget.RemoteViewsRemoteCollectionItems, error) {
-	var _result androidWidget.RemoteViewsRemoteCollectionItems
+) (_result androidWidget.RemoteViewsRemoteCollectionItems, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetRemoteCollectionItems)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetRemoteCollectionItems, TransactionIRemoteViewsFactoryGetRemoteCollectionItems)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetRemoteCollectionItems, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

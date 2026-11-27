@@ -110,14 +110,18 @@ func (p *EuiccCardControllerProxy) GetAllProfiles(
 	ctx context.Context,
 	cardId string,
 	callback IGetAllProfilesCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetAllProfiles, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetAllProfiles)
 	_compiledDescs := []string{
@@ -147,12 +151,20 @@ func (p *EuiccCardControllerProxy) GetAllProfiles(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetAllProfiles)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetAllProfiles, TransactionIEuiccCardControllerGetAllProfiles)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetAllProfiles, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetAllProfiles, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -161,14 +173,18 @@ func (p *EuiccCardControllerProxy) GetProfile(
 	cardId string,
 	iccid string,
 	callback IGetProfileCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetProfile, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetProfile)
 	_compiledDescs := []string{
@@ -202,12 +218,20 @@ func (p *EuiccCardControllerProxy) GetProfile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetProfile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetProfile, TransactionIEuiccCardControllerGetProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetProfile, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetProfile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -216,14 +240,18 @@ func (p *EuiccCardControllerProxy) GetEnabledProfile(
 	cardId string,
 	portIndex int32,
 	callback IGetProfileCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEnabledProfile, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEnabledProfile)
 	_compiledDescs := []string{
@@ -257,12 +285,20 @@ func (p *EuiccCardControllerProxy) GetEnabledProfile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEnabledProfile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEnabledProfile, TransactionIEuiccCardControllerGetEnabledProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEnabledProfile, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEnabledProfile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -272,14 +308,18 @@ func (p *EuiccCardControllerProxy) DisableProfile(
 	iccid string,
 	refresh bool,
 	callback IDisableProfileCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerDisableProfile, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerDisableProfile)
 	_compiledDescs := []string{
@@ -317,12 +357,20 @@ func (p *EuiccCardControllerProxy) DisableProfile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerDisableProfile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerDisableProfile, TransactionIEuiccCardControllerDisableProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerDisableProfile, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerDisableProfile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -333,14 +381,18 @@ func (p *EuiccCardControllerProxy) SwitchToProfile(
 	portIndex int32,
 	refresh bool,
 	callback ISwitchToProfileCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerSwitchToProfile, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerSwitchToProfile)
 	_compiledDescs := []string{
@@ -382,12 +434,20 @@ func (p *EuiccCardControllerProxy) SwitchToProfile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerSwitchToProfile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerSwitchToProfile, TransactionIEuiccCardControllerSwitchToProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerSwitchToProfile, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerSwitchToProfile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -397,14 +457,18 @@ func (p *EuiccCardControllerProxy) SetNickname(
 	iccid string,
 	nickname string,
 	callback ISetNicknameCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerSetNickname, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerSetNickname)
 	_compiledDescs := []string{
@@ -442,12 +506,20 @@ func (p *EuiccCardControllerProxy) SetNickname(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerSetNickname)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerSetNickname, TransactionIEuiccCardControllerSetNickname)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerSetNickname, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerSetNickname, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -456,14 +528,18 @@ func (p *EuiccCardControllerProxy) DeleteProfile(
 	cardId string,
 	iccid string,
 	callback IDeleteProfileCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerDeleteProfile, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerDeleteProfile)
 	_compiledDescs := []string{
@@ -497,12 +573,20 @@ func (p *EuiccCardControllerProxy) DeleteProfile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerDeleteProfile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerDeleteProfile, TransactionIEuiccCardControllerDeleteProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerDeleteProfile, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerDeleteProfile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -511,14 +595,18 @@ func (p *EuiccCardControllerProxy) ResetMemory(
 	cardId string,
 	options int32,
 	callback IResetMemoryCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerResetMemory, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerResetMemory)
 	_compiledDescs := []string{
@@ -552,12 +640,20 @@ func (p *EuiccCardControllerProxy) ResetMemory(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerResetMemory)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerResetMemory, TransactionIEuiccCardControllerResetMemory)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerResetMemory, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerResetMemory, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -565,14 +661,18 @@ func (p *EuiccCardControllerProxy) GetDefaultSmdpAddress(
 	ctx context.Context,
 	cardId string,
 	callback IGetDefaultSmdpAddressCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetDefaultSmdpAddress, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetDefaultSmdpAddress)
 	_compiledDescs := []string{
@@ -602,12 +702,20 @@ func (p *EuiccCardControllerProxy) GetDefaultSmdpAddress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetDefaultSmdpAddress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetDefaultSmdpAddress, TransactionIEuiccCardControllerGetDefaultSmdpAddress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetDefaultSmdpAddress, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetDefaultSmdpAddress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -615,14 +723,18 @@ func (p *EuiccCardControllerProxy) GetSmdsAddress(
 	ctx context.Context,
 	cardId string,
 	callback IGetSmdsAddressCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetSmdsAddress, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetSmdsAddress)
 	_compiledDescs := []string{
@@ -652,12 +764,20 @@ func (p *EuiccCardControllerProxy) GetSmdsAddress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetSmdsAddress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetSmdsAddress, TransactionIEuiccCardControllerGetSmdsAddress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetSmdsAddress, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetSmdsAddress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -666,14 +786,18 @@ func (p *EuiccCardControllerProxy) SetDefaultSmdpAddress(
 	cardId string,
 	address string,
 	callback ISetDefaultSmdpAddressCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerSetDefaultSmdpAddress, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerSetDefaultSmdpAddress)
 	_compiledDescs := []string{
@@ -707,12 +831,20 @@ func (p *EuiccCardControllerProxy) SetDefaultSmdpAddress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerSetDefaultSmdpAddress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerSetDefaultSmdpAddress, TransactionIEuiccCardControllerSetDefaultSmdpAddress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerSetDefaultSmdpAddress, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerSetDefaultSmdpAddress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -720,14 +852,18 @@ func (p *EuiccCardControllerProxy) GetRulesAuthTable(
 	ctx context.Context,
 	cardId string,
 	callback IGetRulesAuthTableCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetRulesAuthTable, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetRulesAuthTable)
 	_compiledDescs := []string{
@@ -757,12 +893,20 @@ func (p *EuiccCardControllerProxy) GetRulesAuthTable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetRulesAuthTable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetRulesAuthTable, TransactionIEuiccCardControllerGetRulesAuthTable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetRulesAuthTable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetRulesAuthTable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -770,14 +914,18 @@ func (p *EuiccCardControllerProxy) GetEuiccChallenge(
 	ctx context.Context,
 	cardId string,
 	callback IGetEuiccChallengeCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEuiccChallenge, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccChallenge)
 	_compiledDescs := []string{
@@ -807,12 +955,20 @@ func (p *EuiccCardControllerProxy) GetEuiccChallenge(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccChallenge)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccChallenge, TransactionIEuiccCardControllerGetEuiccChallenge)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccChallenge, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEuiccChallenge, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -820,14 +976,18 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo1(
 	ctx context.Context,
 	cardId string,
 	callback IGetEuiccInfo1Callback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEuiccInfo1, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccInfo1)
 	_compiledDescs := []string{
@@ -857,12 +1017,20 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo1(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccInfo1)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccInfo1, TransactionIEuiccCardControllerGetEuiccInfo1)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccInfo1, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEuiccInfo1, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -870,14 +1038,18 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo2(
 	ctx context.Context,
 	cardId string,
 	callback IGetEuiccInfo2Callback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEuiccInfo2, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccInfo2)
 	_compiledDescs := []string{
@@ -907,12 +1079,20 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo2(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccInfo2)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccInfo2, TransactionIEuiccCardControllerGetEuiccInfo2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccInfo2, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEuiccInfo2, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -925,14 +1105,18 @@ func (p *EuiccCardControllerProxy) AuthenticateServer(
 	euiccCiPkIdToBeUsed []byte,
 	serverCertificatein []byte,
 	callback IAuthenticateServerCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerAuthenticateServer, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerAuthenticateServer)
 	_compiledDescs := []string{
@@ -949,10 +1133,26 @@ func (p *EuiccCardControllerProxy) AuthenticateServer(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
 		_data.WriteString16(matchingId)
-		_data.WriteByteArray(serverSigned1)
-		_data.WriteByteArray(serverSignature1)
-		_data.WriteByteArray(euiccCiPkIdToBeUsed)
-		_data.WriteByteArray(serverCertificatein)
+		if serverSigned1 == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(serverSigned1)
+		}
+		if serverSignature1 == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(serverSignature1)
+		}
+		if euiccCiPkIdToBeUsed == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(euiccCiPkIdToBeUsed)
+		}
+		if serverCertificatein == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(serverCertificatein)
+		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -967,13 +1167,29 @@ func (p *EuiccCardControllerProxy) AuthenticateServer(
 			case 2:
 				_data.WriteString16(matchingId)
 			case 3:
-				_data.WriteByteArray(serverSigned1)
+				if serverSigned1 == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(serverSigned1)
+				}
 			case 4:
-				_data.WriteByteArray(serverSignature1)
+				if serverSignature1 == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(serverSignature1)
+				}
 			case 5:
-				_data.WriteByteArray(euiccCiPkIdToBeUsed)
+				if euiccCiPkIdToBeUsed == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(euiccCiPkIdToBeUsed)
+				}
 			case 6:
-				_data.WriteByteArray(serverCertificatein)
+				if serverCertificatein == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(serverCertificatein)
+				}
 			case 7:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -982,12 +1198,20 @@ func (p *EuiccCardControllerProxy) AuthenticateServer(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerAuthenticateServer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerAuthenticateServer, TransactionIEuiccCardControllerAuthenticateServer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerAuthenticateServer, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerAuthenticateServer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -999,14 +1223,18 @@ func (p *EuiccCardControllerProxy) PrepareDownload(
 	smdpSignature2 []byte,
 	smdpCertificate []byte,
 	callback IPrepareDownloadCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerPrepareDownload, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerPrepareDownload)
 	_compiledDescs := []string{
@@ -1021,10 +1249,26 @@ func (p *EuiccCardControllerProxy) PrepareDownload(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
-		_data.WriteByteArray(hashCc)
-		_data.WriteByteArray(smdpSigned2)
-		_data.WriteByteArray(smdpSignature2)
-		_data.WriteByteArray(smdpCertificate)
+		if hashCc == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(hashCc)
+		}
+		if smdpSigned2 == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(smdpSigned2)
+		}
+		if smdpSignature2 == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(smdpSignature2)
+		}
+		if smdpCertificate == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(smdpCertificate)
+		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1037,13 +1281,29 @@ func (p *EuiccCardControllerProxy) PrepareDownload(
 			case 1:
 				_data.WriteString16(cardId)
 			case 2:
-				_data.WriteByteArray(hashCc)
+				if hashCc == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(hashCc)
+				}
 			case 3:
-				_data.WriteByteArray(smdpSigned2)
+				if smdpSigned2 == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(smdpSigned2)
+				}
 			case 4:
-				_data.WriteByteArray(smdpSignature2)
+				if smdpSignature2 == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(smdpSignature2)
+				}
 			case 5:
-				_data.WriteByteArray(smdpCertificate)
+				if smdpCertificate == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(smdpCertificate)
+				}
 			case 6:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1052,12 +1312,20 @@ func (p *EuiccCardControllerProxy) PrepareDownload(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerPrepareDownload)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerPrepareDownload, TransactionIEuiccCardControllerPrepareDownload)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerPrepareDownload, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerPrepareDownload, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1066,14 +1334,18 @@ func (p *EuiccCardControllerProxy) LoadBoundProfilePackage(
 	cardId string,
 	boundProfilePackage []byte,
 	callback ILoadBoundProfilePackageCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerLoadBoundProfilePackage, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerLoadBoundProfilePackage)
 	_compiledDescs := []string{
@@ -1085,7 +1357,11 @@ func (p *EuiccCardControllerProxy) LoadBoundProfilePackage(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
-		_data.WriteByteArray(boundProfilePackage)
+		if boundProfilePackage == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(boundProfilePackage)
+		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1098,7 +1374,11 @@ func (p *EuiccCardControllerProxy) LoadBoundProfilePackage(
 			case 1:
 				_data.WriteString16(cardId)
 			case 2:
-				_data.WriteByteArray(boundProfilePackage)
+				if boundProfilePackage == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(boundProfilePackage)
+				}
 			case 3:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1107,12 +1387,20 @@ func (p *EuiccCardControllerProxy) LoadBoundProfilePackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerLoadBoundProfilePackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerLoadBoundProfilePackage, TransactionIEuiccCardControllerLoadBoundProfilePackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerLoadBoundProfilePackage, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerLoadBoundProfilePackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1122,14 +1410,18 @@ func (p *EuiccCardControllerProxy) CancelSession(
 	transactionId []byte,
 	reason int32,
 	callback ICancelSessionCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerCancelSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerCancelSession)
 	_compiledDescs := []string{
@@ -1142,7 +1434,11 @@ func (p *EuiccCardControllerProxy) CancelSession(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
-		_data.WriteByteArray(transactionId)
+		if transactionId == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(transactionId)
+		}
 		_data.WriteInt32(reason)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
@@ -1156,7 +1452,11 @@ func (p *EuiccCardControllerProxy) CancelSession(
 			case 1:
 				_data.WriteString16(cardId)
 			case 2:
-				_data.WriteByteArray(transactionId)
+				if transactionId == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(transactionId)
+				}
 			case 3:
 				_data.WriteInt32(reason)
 			case 4:
@@ -1167,12 +1467,20 @@ func (p *EuiccCardControllerProxy) CancelSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerCancelSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerCancelSession, TransactionIEuiccCardControllerCancelSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerCancelSession, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerCancelSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1181,14 +1489,18 @@ func (p *EuiccCardControllerProxy) ListNotifications(
 	cardId string,
 	events int32,
 	callback IListNotificationsCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerListNotifications, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerListNotifications)
 	_compiledDescs := []string{
@@ -1222,12 +1534,20 @@ func (p *EuiccCardControllerProxy) ListNotifications(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerListNotifications)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerListNotifications, TransactionIEuiccCardControllerListNotifications)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerListNotifications, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerListNotifications, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1236,14 +1556,18 @@ func (p *EuiccCardControllerProxy) RetrieveNotificationList(
 	cardId string,
 	events int32,
 	callback IRetrieveNotificationListCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerRetrieveNotificationList, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerRetrieveNotificationList)
 	_compiledDescs := []string{
@@ -1277,12 +1601,20 @@ func (p *EuiccCardControllerProxy) RetrieveNotificationList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerRetrieveNotificationList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerRetrieveNotificationList, TransactionIEuiccCardControllerRetrieveNotificationList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerRetrieveNotificationList, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerRetrieveNotificationList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1291,14 +1623,18 @@ func (p *EuiccCardControllerProxy) RetrieveNotification(
 	cardId string,
 	seqNumber int32,
 	callback IRetrieveNotificationCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerRetrieveNotification, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerRetrieveNotification)
 	_compiledDescs := []string{
@@ -1332,12 +1668,20 @@ func (p *EuiccCardControllerProxy) RetrieveNotification(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerRetrieveNotification)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerRetrieveNotification, TransactionIEuiccCardControllerRetrieveNotification)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerRetrieveNotification, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerRetrieveNotification, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1346,14 +1690,18 @@ func (p *EuiccCardControllerProxy) RemoveNotificationFromList(
 	cardId string,
 	seqNumber int32,
 	callback IRemoveNotificationFromListCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerRemoveNotificationFromList, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerRemoveNotificationFromList)
 	_compiledDescs := []string{
@@ -1387,12 +1735,20 @@ func (p *EuiccCardControllerProxy) RemoveNotificationFromList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerRemoveNotificationFromList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerRemoveNotificationFromList, TransactionIEuiccCardControllerRemoveNotificationFromList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerRemoveNotificationFromList, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerRemoveNotificationFromList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

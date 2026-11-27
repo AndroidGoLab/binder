@@ -43,10 +43,13 @@ var _ ITestService = (*TestServiceProxy)(nil)
 func (p *TestServiceProxy) RepeatData(
 	ctx context.Context,
 	token bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestService+"."+MethodITestServiceRepeatData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITestService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestService, MethodITestServiceRepeatData)
 	_compiledDescs := []string{
@@ -64,16 +67,26 @@ func (p *TestServiceProxy) RepeatData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestService, MethodITestServiceRepeatData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestService, MethodITestServiceRepeatData, TransactionITestServiceRepeatData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITestService, MethodITestServiceRepeatData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestService+"."+MethodITestServiceRepeatData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITestService+"."+MethodITestServiceRepeatData)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

@@ -68,9 +68,13 @@ func (p *VcnManagementServiceProxy) SetVcnConfig(
 	subscriptionGroup os.ParcelUuid,
 	config VcnConfig,
 	opPkgName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceSetVcnConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVcnManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceSetVcnConfig)
 	_compiledDescs := []string{
@@ -108,16 +112,26 @@ func (p *VcnManagementServiceProxy) SetVcnConfig(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceSetVcnConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnManagementService, MethodIVcnManagementServiceSetVcnConfig, TransactionIVcnManagementServiceSetVcnConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnManagementService, MethodIVcnManagementServiceSetVcnConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceSetVcnConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceSetVcnConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -130,9 +144,13 @@ func (p *VcnManagementServiceProxy) ClearVcnConfig(
 	ctx context.Context,
 	subscriptionGroup os.ParcelUuid,
 	opPkgName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceClearVcnConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVcnManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceClearVcnConfig)
 	_compiledDescs := []string{
@@ -160,16 +178,26 @@ func (p *VcnManagementServiceProxy) ClearVcnConfig(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceClearVcnConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnManagementService, MethodIVcnManagementServiceClearVcnConfig, TransactionIVcnManagementServiceClearVcnConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnManagementService, MethodIVcnManagementServiceClearVcnConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceClearVcnConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceClearVcnConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -181,10 +209,13 @@ func (p *VcnManagementServiceProxy) ClearVcnConfig(
 func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 	ctx context.Context,
 	opPkgName string,
-) ([]os.ParcelUuid, error) {
-	var _result []os.ParcelUuid
+) (_result []os.ParcelUuid, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetConfiguredSubscriptionGroups, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVcnManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceGetConfiguredSubscriptionGroups)
 	_compiledDescs := []string{
@@ -202,16 +233,26 @@ func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceGetConfiguredSubscriptionGroups)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnManagementService, MethodIVcnManagementServiceGetConfiguredSubscriptionGroups, TransactionIVcnManagementServiceGetConfiguredSubscriptionGroups)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnManagementService, MethodIVcnManagementServiceGetConfiguredSubscriptionGroups, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetConfiguredSubscriptionGroups, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetConfiguredSubscriptionGroups)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -246,13 +287,17 @@ func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 func (p *VcnManagementServiceProxy) AddVcnUnderlyingNetworkPolicyListener(
 	ctx context.Context,
 	listener IVcnUnderlyingNetworkPolicyListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVcnManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener)
 	_compiledDescs := []string{
@@ -274,16 +319,26 @@ func (p *VcnManagementServiceProxy) AddVcnUnderlyingNetworkPolicyListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnManagementService, MethodIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener, TransactionIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnManagementService, MethodIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -300,13 +355,17 @@ func (p *VcnManagementServiceProxy) AddVcnUnderlyingNetworkPolicyListener(
 func (p *VcnManagementServiceProxy) RemoveVcnUnderlyingNetworkPolicyListener(
 	ctx context.Context,
 	listener IVcnUnderlyingNetworkPolicyListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVcnManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener)
 	_compiledDescs := []string{
@@ -328,16 +387,26 @@ func (p *VcnManagementServiceProxy) RemoveVcnUnderlyingNetworkPolicyListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnManagementService, MethodIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener, TransactionIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnManagementService, MethodIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -355,8 +424,7 @@ func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 	ctx context.Context,
 	nc *net.NetworkCapabilities,
 	lp *net.LinkProperties,
-) (VcnUnderlyingNetworkPolicy, error) {
-	var _result VcnUnderlyingNetworkPolicy
+) (_result VcnUnderlyingNetworkPolicy, _err error) {
 	if nc != nil {
 		return _result, fmt.Errorf("android.net.NetworkCapabilities nc: %w", parcel.ErrIncompleteCodec)
 	}
@@ -364,7 +432,11 @@ func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 		return _result, fmt.Errorf("android.net.LinkProperties lp: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetUnderlyingNetworkPolicy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVcnManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceGetUnderlyingNetworkPolicy)
 	_compiledDescs := []string{
@@ -386,16 +458,26 @@ func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceGetUnderlyingNetworkPolicy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnManagementService, MethodIVcnManagementServiceGetUnderlyingNetworkPolicy, TransactionIVcnManagementServiceGetUnderlyingNetworkPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnManagementService, MethodIVcnManagementServiceGetUnderlyingNetworkPolicy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetUnderlyingNetworkPolicy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetUnderlyingNetworkPolicy)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -419,13 +501,17 @@ func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 	subscriptionGroup os.ParcelUuid,
 	callback IVcnStatusCallback,
 	opPkgName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceRegisterVcnStatusCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVcnManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceRegisterVcnStatusCallback)
 	_compiledDescs := []string{
@@ -461,16 +547,26 @@ func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceRegisterVcnStatusCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnManagementService, MethodIVcnManagementServiceRegisterVcnStatusCallback, TransactionIVcnManagementServiceRegisterVcnStatusCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnManagementService, MethodIVcnManagementServiceRegisterVcnStatusCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceRegisterVcnStatusCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceRegisterVcnStatusCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -487,13 +583,17 @@ func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 func (p *VcnManagementServiceProxy) UnregisterVcnStatusCallback(
 	ctx context.Context,
 	callback IVcnStatusCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceUnregisterVcnStatusCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVcnManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceUnregisterVcnStatusCallback)
 	_compiledDescs := []string{
@@ -515,16 +615,26 @@ func (p *VcnManagementServiceProxy) UnregisterVcnStatusCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceUnregisterVcnStatusCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnManagementService, MethodIVcnManagementServiceUnregisterVcnStatusCallback, TransactionIVcnManagementServiceUnregisterVcnStatusCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnManagementService, MethodIVcnManagementServiceUnregisterVcnStatusCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceUnregisterVcnStatusCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceUnregisterVcnStatusCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

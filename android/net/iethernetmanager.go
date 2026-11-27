@@ -81,22 +81,35 @@ var _ IEthernetManager = (*EthernetManagerProxy)(nil)
 
 func (p *EthernetManagerProxy) GetAvailableInterfaces(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerGetAvailableInterfaces)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerGetAvailableInterfaces, TransactionIEthernetManagerGetAvailableInterfaces)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerGetAvailableInterfaces, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -126,10 +139,13 @@ func (p *EthernetManagerProxy) GetAvailableInterfaces(
 func (p *EthernetManagerProxy) GetConfiguration(
 	ctx context.Context,
 	iface string,
-) (*IpConfiguration, error) {
-	var _result *IpConfiguration
+) (_result *IpConfiguration, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEthernetManager, MethodIEthernetManagerGetConfiguration)
 	_compiledDescs := []string{
@@ -147,16 +163,26 @@ func (p *EthernetManagerProxy) GetConfiguration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerGetConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerGetConfiguration, TransactionIEthernetManagerGetConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerGetConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -179,12 +205,16 @@ func (p *EthernetManagerProxy) SetConfiguration(
 	ctx context.Context,
 	iface string,
 	config *IpConfiguration,
-) error {
+) (_err error) {
 	if config != nil {
 		return fmt.Errorf("android.net.IpConfiguration config: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerSetConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEthernetManager, MethodIEthernetManagerSetConfiguration)
 	_compiledDescs := []string{
@@ -206,16 +236,26 @@ func (p *EthernetManagerProxy) SetConfiguration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerSetConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerSetConfiguration, TransactionIEthernetManagerSetConfiguration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerSetConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerSetConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerSetConfiguration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -227,10 +267,13 @@ func (p *EthernetManagerProxy) SetConfiguration(
 func (p *EthernetManagerProxy) IsAvailable(
 	ctx context.Context,
 	iface string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerIsAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEthernetManager, MethodIEthernetManagerIsAvailable)
 	_compiledDescs := []string{
@@ -248,16 +291,26 @@ func (p *EthernetManagerProxy) IsAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerIsAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerIsAvailable, TransactionIEthernetManagerIsAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerIsAvailable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerIsAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerIsAvailable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -274,13 +327,17 @@ func (p *EthernetManagerProxy) IsAvailable(
 func (p *EthernetManagerProxy) AddListener(
 	ctx context.Context,
 	listener IEthernetServiceListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerAddListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEthernetManager, MethodIEthernetManagerAddListener)
 	_compiledDescs := []string{
@@ -302,16 +359,26 @@ func (p *EthernetManagerProxy) AddListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerAddListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerAddListener, TransactionIEthernetManagerAddListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerAddListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerAddListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerAddListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -328,13 +395,17 @@ func (p *EthernetManagerProxy) AddListener(
 func (p *EthernetManagerProxy) RemoveListener(
 	ctx context.Context,
 	listener IEthernetServiceListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerRemoveListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEthernetManager, MethodIEthernetManagerRemoveListener)
 	_compiledDescs := []string{
@@ -356,16 +427,26 @@ func (p *EthernetManagerProxy) RemoveListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerRemoveListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerRemoveListener, TransactionIEthernetManagerRemoveListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerRemoveListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerRemoveListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerRemoveListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -382,9 +463,13 @@ func (p *EthernetManagerProxy) RemoveListener(
 func (p *EthernetManagerProxy) SetIncludeTestInterfaces(
 	ctx context.Context,
 	include bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerSetIncludeTestInterfaces, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEthernetManager, MethodIEthernetManagerSetIncludeTestInterfaces)
 	_compiledDescs := []string{
@@ -402,16 +487,26 @@ func (p *EthernetManagerProxy) SetIncludeTestInterfaces(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerSetIncludeTestInterfaces)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerSetIncludeTestInterfaces, TransactionIEthernetManagerSetIncludeTestInterfaces)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerSetIncludeTestInterfaces, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerSetIncludeTestInterfaces, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerSetIncludeTestInterfaces)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -423,13 +518,17 @@ func (p *EthernetManagerProxy) SetIncludeTestInterfaces(
 func (p *EthernetManagerProxy) RequestTetheredInterface(
 	ctx context.Context,
 	callback ITetheredInterfaceCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerRequestTetheredInterface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEthernetManager, MethodIEthernetManagerRequestTetheredInterface)
 	_compiledDescs := []string{
@@ -451,16 +550,26 @@ func (p *EthernetManagerProxy) RequestTetheredInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerRequestTetheredInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerRequestTetheredInterface, TransactionIEthernetManagerRequestTetheredInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerRequestTetheredInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerRequestTetheredInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerRequestTetheredInterface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -477,13 +586,17 @@ func (p *EthernetManagerProxy) RequestTetheredInterface(
 func (p *EthernetManagerProxy) ReleaseTetheredInterface(
 	ctx context.Context,
 	callback ITetheredInterfaceCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerReleaseTetheredInterface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEthernetManager, MethodIEthernetManagerReleaseTetheredInterface)
 	_compiledDescs := []string{
@@ -505,16 +618,26 @@ func (p *EthernetManagerProxy) ReleaseTetheredInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerReleaseTetheredInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerReleaseTetheredInterface, TransactionIEthernetManagerReleaseTetheredInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerReleaseTetheredInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerReleaseTetheredInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerReleaseTetheredInterface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -533,16 +656,20 @@ func (p *EthernetManagerProxy) UpdateConfiguration(
 	iface string,
 	request *EthernetNetworkUpdateRequest,
 	listener INetworkInterfaceOutcomeReceiver,
-) error {
+) (_err error) {
 	if request != nil {
 		return fmt.Errorf("android.net.EthernetNetworkUpdateRequest request: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerUpdateConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEthernetManager, MethodIEthernetManagerUpdateConfiguration)
 	_compiledDescs := []string{
@@ -572,16 +699,26 @@ func (p *EthernetManagerProxy) UpdateConfiguration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerUpdateConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerUpdateConfiguration, TransactionIEthernetManagerUpdateConfiguration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerUpdateConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerUpdateConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerUpdateConfiguration)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -599,13 +736,17 @@ func (p *EthernetManagerProxy) EnableInterface(
 	ctx context.Context,
 	iface string,
 	listener INetworkInterfaceOutcomeReceiver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerEnableInterface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEthernetManager, MethodIEthernetManagerEnableInterface)
 	_compiledDescs := []string{
@@ -631,16 +772,26 @@ func (p *EthernetManagerProxy) EnableInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerEnableInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerEnableInterface, TransactionIEthernetManagerEnableInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerEnableInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerEnableInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerEnableInterface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -658,13 +809,17 @@ func (p *EthernetManagerProxy) DisableInterface(
 	ctx context.Context,
 	iface string,
 	listener INetworkInterfaceOutcomeReceiver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerDisableInterface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEthernetManager, MethodIEthernetManagerDisableInterface)
 	_compiledDescs := []string{
@@ -690,16 +845,26 @@ func (p *EthernetManagerProxy) DisableInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerDisableInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerDisableInterface, TransactionIEthernetManagerDisableInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerDisableInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerDisableInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerDisableInterface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -716,9 +881,13 @@ func (p *EthernetManagerProxy) DisableInterface(
 func (p *EthernetManagerProxy) SetEthernetEnabled(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerSetEthernetEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEthernetManager, MethodIEthernetManagerSetEthernetEnabled)
 	_compiledDescs := []string{
@@ -736,16 +905,26 @@ func (p *EthernetManagerProxy) SetEthernetEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerSetEthernetEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerSetEthernetEnabled, TransactionIEthernetManagerSetEthernetEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerSetEthernetEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerSetEthernetEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerSetEthernetEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -756,22 +935,35 @@ func (p *EthernetManagerProxy) SetEthernetEnabled(
 
 func (p *EthernetManagerProxy) GetInterfaceList(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerGetInterfaceList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerGetInterfaceList, TransactionIEthernetManagerGetInterfaceList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerGetInterfaceList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

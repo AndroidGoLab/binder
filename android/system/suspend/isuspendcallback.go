@@ -44,9 +44,13 @@ func (p *SuspendCallbackProxy) NotifyWakeup(
 	ctx context.Context,
 	success bool,
 	wakeupReasons []string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendCallback+"."+MethodISuspendCallbackNotifyWakeup, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISuspendCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISuspendCallback, MethodISuspendCallbackNotifyWakeup)
 	_compiledDescs := []string{
@@ -55,9 +59,7 @@ func (p *SuspendCallbackProxy) NotifyWakeup(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(success)
-		if wakeupReasons == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(wakeupReasons)))
 			for _, _item := range wakeupReasons {
 				_data.WriteString16(_item)
@@ -70,9 +72,7 @@ func (p *SuspendCallbackProxy) NotifyWakeup(
 			case 0:
 				_data.WriteBool(success)
 			case 1:
-				if wakeupReasons == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(wakeupReasons)))
 					for _, _item := range wakeupReasons {
 						_data.WriteString16(_item)
@@ -82,16 +82,26 @@ func (p *SuspendCallbackProxy) NotifyWakeup(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendCallback, MethodISuspendCallbackNotifyWakeup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuspendCallback, MethodISuspendCallbackNotifyWakeup, TransactionISuspendCallbackNotifyWakeup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendCallback, MethodISuspendCallbackNotifyWakeup, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendCallback+"."+MethodISuspendCallbackNotifyWakeup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuspendCallback+"."+MethodISuspendCallbackNotifyWakeup)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

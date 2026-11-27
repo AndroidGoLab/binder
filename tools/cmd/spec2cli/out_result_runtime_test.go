@@ -47,7 +47,7 @@ func TestGeneratedCLIRejectsIncompleteOut(t *testing.T) {
 	gc := &genContext{iface: iface, ifaceAlias: "endpoint", importAliases: map[string]string{iface.ImportPath: "endpoint"}, aliasCounts: map[string]int{"endpoint": 1}}
 	var src bytes.Buffer
 	src.WriteString(outRuntimeImports)
-	writeMethodCmd(&src, iface, "endpoint", methodInfo{Name: "Get", ReturnType: "*Mode", Params: []paramInfo{{Name: "output", Type: "*Mode", IsOut: true}}}, gc)
+	writeMethodCmd(&src, iface, "endpoint", methodInfo{Name: "Get", ReturnType: "*Mode", Params: []paramInfo{{Name: "output", Type: "*Mode", IsOut: true, IsDestination: true}}}, gc)
 	src.WriteString(outRuntimeWitness)
 	require.NoError(t, os.WriteFile(filepath.Join(root, "out_test.go"), src.Bytes(), 0o644))
 	cmd := exec.CommandContext(t.Context(), "go", "test", "-p=1", ".")
@@ -143,7 +143,8 @@ func TestOut(t *testing.T) {
 		cmd.SetArgs([]string{"--service-name=mode"})
 		err := cmd.ExecuteContext(conn.WithTransport(t.Context(), &transport{marker: marker}))
 		if marker == 0 {
-			if err != nil || out.String() != "{\"result\":null}\n" {
+			// The out value prints next to the result.
+			if err != nil || out.String() != "{\"output\":null,\"result\":null}\n" {
 				t.Fatalf("null OUT: %v %q", err, out.String())
 			}
 			continue

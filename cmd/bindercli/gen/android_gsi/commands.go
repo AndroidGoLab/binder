@@ -1248,14 +1248,17 @@ func newCmdAndroidGsiIGsiService_GetAvbPublicKey() *cobra.Command {
 			svcProxy := gsi.NewGsiServiceProxy(svc)
 
 			var flagDst gsi.AvbPublicKey
-			result, err := svcProxy.GetAvbPublicKey(ctx, flagDst)
+			result, err := svcProxy.GetAvbPublicKey(ctx, &flagDst)
 			if err != nil {
 				return fmt.Errorf("android.gsi.IGsiService.GetAvbPublicKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"dst":    flagDst,
+			})
 			return nil
 		},
 	}
@@ -1556,14 +1559,17 @@ func newCmdAndroidGsiIImageService_MapImageDevice() *cobra.Command {
 			}
 
 			var flagMapping gsi.MappedImage
-			err = svcProxy.MapImageDevice(ctx, flagName, flagTimeout_ms, flagMapping)
+			err = svcProxy.MapImageDevice(ctx, flagName, flagTimeout_ms, &flagMapping)
 			if err != nil {
 				return fmt.Errorf("android.gsi.IImageService.MapImageDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":  "ok",
+				"mapping": flagMapping,
+			})
 			return nil
 		},
 	}
@@ -1759,14 +1765,17 @@ func newCmdAndroidGsiIImageService_GetAvbPublicKey() *cobra.Command {
 			}
 
 			var flagDst gsi.AvbPublicKey
-			result, err := svcProxy.GetAvbPublicKey(ctx, flagName, flagDst)
+			result, err := svcProxy.GetAvbPublicKey(ctx, flagName, &flagDst)
 			if err != nil {
 				return fmt.Errorf("android.gsi.IImageService.GetAvbPublicKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"dst":    flagDst,
+			})
 			return nil
 		},
 	}

@@ -43,9 +43,13 @@ var _ IGetDownloadableSubscriptionMetadataCallback = (*GetDownloadableSubscripti
 func (p *GetDownloadableSubscriptionMetadataCallbackProxy) OnComplete(
 	ctx context.Context,
 	result GetDownloadableSubscriptionMetadataResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetDownloadableSubscriptionMetadataCallback+"."+MethodIGetDownloadableSubscriptionMetadataCallbackOnComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGetDownloadableSubscriptionMetadataCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetDownloadableSubscriptionMetadataCallback, MethodIGetDownloadableSubscriptionMetadataCallbackOnComplete)
 	_compiledDescs := []string{
@@ -69,12 +73,20 @@ func (p *GetDownloadableSubscriptionMetadataCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetDownloadableSubscriptionMetadataCallback, MethodIGetDownloadableSubscriptionMetadataCallbackOnComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetDownloadableSubscriptionMetadataCallback, MethodIGetDownloadableSubscriptionMetadataCallbackOnComplete, TransactionIGetDownloadableSubscriptionMetadataCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetDownloadableSubscriptionMetadataCallback, MethodIGetDownloadableSubscriptionMetadataCallbackOnComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetDownloadableSubscriptionMetadataCallback+"."+MethodIGetDownloadableSubscriptionMetadataCallbackOnComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -42,17 +42,29 @@ var _ IOnSubscriptionsChangedListener = (*OnSubscriptionsChangedListenerProxy)(n
 
 func (p *OnSubscriptionsChangedListenerProxy) OnSubscriptionsChanged(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnSubscriptionsChangedListener+"."+MethodIOnSubscriptionsChangedListenerOnSubscriptionsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOnSubscriptionsChangedListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnSubscriptionsChangedListener, MethodIOnSubscriptionsChangedListenerOnSubscriptionsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnSubscriptionsChangedListener, MethodIOnSubscriptionsChangedListenerOnSubscriptionsChanged, TransactionIOnSubscriptionsChangedListenerOnSubscriptionsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnSubscriptionsChangedListener, MethodIOnSubscriptionsChangedListenerOnSubscriptionsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnSubscriptionsChangedListener+"."+MethodIOnSubscriptionsChangedListenerOnSubscriptionsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

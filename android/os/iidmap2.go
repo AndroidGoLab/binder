@@ -70,11 +70,14 @@ var _ IIdmap2 = (*Idmap2Proxy)(nil)
 func (p *Idmap2Proxy) GetIdmapPath(
 	ctx context.Context,
 	overlayApkPath string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2GetIdmapPath, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2GetIdmapPath)
 	_compiledDescs := []string{
@@ -96,16 +99,26 @@ func (p *Idmap2Proxy) GetIdmapPath(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2GetIdmapPath)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2GetIdmapPath, TransactionIIdmap2GetIdmapPath)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2GetIdmapPath, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2GetIdmapPath, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdmap2+"."+MethodIIdmap2GetIdmapPath)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -122,11 +135,14 @@ func (p *Idmap2Proxy) GetIdmapPath(
 func (p *Idmap2Proxy) RemoveIdmap(
 	ctx context.Context,
 	overlayApkPath string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2RemoveIdmap, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2RemoveIdmap)
 	_compiledDescs := []string{
@@ -148,16 +164,26 @@ func (p *Idmap2Proxy) RemoveIdmap(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2RemoveIdmap)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2RemoveIdmap, TransactionIIdmap2RemoveIdmap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2RemoveIdmap, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2RemoveIdmap, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdmap2+"."+MethodIIdmap2RemoveIdmap)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -178,11 +204,14 @@ func (p *Idmap2Proxy) VerifyIdmap(
 	overlayName string,
 	fulfilledPolicies int32,
 	enforceOverlayable bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2VerifyIdmap, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2VerifyIdmap)
 	_compiledDescs := []string{
@@ -220,16 +249,26 @@ func (p *Idmap2Proxy) VerifyIdmap(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2VerifyIdmap)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2VerifyIdmap, TransactionIIdmap2VerifyIdmap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2VerifyIdmap, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2VerifyIdmap, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdmap2+"."+MethodIIdmap2VerifyIdmap)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -250,11 +289,14 @@ func (p *Idmap2Proxy) CreateIdmap(
 	overlayName string,
 	fulfilledPolicies int32,
 	enforceOverlayable bool,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2CreateIdmap, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2CreateIdmap)
 	_compiledDescs := []string{
@@ -292,16 +334,26 @@ func (p *Idmap2Proxy) CreateIdmap(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2CreateIdmap)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2CreateIdmap, TransactionIIdmap2CreateIdmap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2CreateIdmap, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2CreateIdmap, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdmap2+"."+MethodIIdmap2CreateIdmap)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -318,10 +370,13 @@ func (p *Idmap2Proxy) CreateIdmap(
 func (p *Idmap2Proxy) CreateFabricatedOverlay(
 	ctx context.Context,
 	overlay FabricatedOverlayInternal,
-) (FabricatedOverlayInfo, error) {
-	var _result FabricatedOverlayInfo
+) (_result FabricatedOverlayInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2CreateFabricatedOverlay)
 	_compiledDescs := []string{
@@ -345,16 +400,26 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2CreateFabricatedOverlay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2CreateFabricatedOverlay, TransactionIIdmap2CreateFabricatedOverlay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2CreateFabricatedOverlay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -376,10 +441,13 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 	ctx context.Context,
 	path string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2DeleteFabricatedOverlay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2DeleteFabricatedOverlay)
 	_compiledDescs := []string{
@@ -397,16 +465,26 @@ func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2DeleteFabricatedOverlay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2DeleteFabricatedOverlay, TransactionIIdmap2DeleteFabricatedOverlay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2DeleteFabricatedOverlay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2DeleteFabricatedOverlay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdmap2+"."+MethodIIdmap2DeleteFabricatedOverlay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -422,22 +500,35 @@ func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 
 func (p *Idmap2Proxy) AcquireFabricatedOverlayIterator(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2AcquireFabricatedOverlayIterator, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2AcquireFabricatedOverlayIterator)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2AcquireFabricatedOverlayIterator, TransactionIIdmap2AcquireFabricatedOverlayIterator)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2AcquireFabricatedOverlayIterator, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2AcquireFabricatedOverlayIterator, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdmap2+"."+MethodIIdmap2AcquireFabricatedOverlayIterator)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -454,9 +545,13 @@ func (p *Idmap2Proxy) AcquireFabricatedOverlayIterator(
 func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 	ctx context.Context,
 	iteratorId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2ReleaseFabricatedOverlayIterator, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2ReleaseFabricatedOverlayIterator)
 	_compiledDescs := []string{
@@ -474,16 +569,26 @@ func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2ReleaseFabricatedOverlayIterator)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2ReleaseFabricatedOverlayIterator, TransactionIIdmap2ReleaseFabricatedOverlayIterator)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2ReleaseFabricatedOverlayIterator, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2ReleaseFabricatedOverlayIterator, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdmap2+"."+MethodIIdmap2ReleaseFabricatedOverlayIterator)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -495,10 +600,13 @@ func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 	ctx context.Context,
 	iteratorId int32,
-) ([]FabricatedOverlayInfo, error) {
-	var _result []FabricatedOverlayInfo
+) (_result []FabricatedOverlayInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2NextFabricatedOverlayInfos)
 	_compiledDescs := []string{
@@ -516,16 +624,26 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2NextFabricatedOverlayInfos)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2NextFabricatedOverlayInfos, TransactionIIdmap2NextFabricatedOverlayInfos)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2NextFabricatedOverlayInfos, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -560,10 +678,13 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 func (p *Idmap2Proxy) DumpIdmap(
 	ctx context.Context,
 	overlayApkPath string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2DumpIdmap, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2DumpIdmap)
 	_compiledDescs := []string{
@@ -581,16 +702,26 @@ func (p *Idmap2Proxy) DumpIdmap(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2DumpIdmap)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2DumpIdmap, TransactionIIdmap2DumpIdmap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2DumpIdmap, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdmap2+"."+MethodIIdmap2DumpIdmap, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdmap2+"."+MethodIIdmap2DumpIdmap)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

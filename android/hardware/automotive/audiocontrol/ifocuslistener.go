@@ -54,9 +54,13 @@ func (p *FocusListenerProxy) AbandonAudioFocus(
 	ctx context.Context,
 	usage string,
 	zoneId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFocusListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocus)
 	_compiledDescs := []string{
@@ -78,12 +82,20 @@ func (p *FocusListenerProxy) AbandonAudioFocus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocus, TransactionIFocusListenerAbandonAudioFocus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocus, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -92,9 +104,13 @@ func (p *FocusListenerProxy) RequestAudioFocus(
 	usage string,
 	zoneId int32,
 	focusGain AudioFocusChange,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFocusListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocus)
 	_compiledDescs := []string{
@@ -120,12 +136,20 @@ func (p *FocusListenerProxy) RequestAudioFocus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocus, TransactionIFocusListenerRequestAudioFocus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocus, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -133,9 +157,13 @@ func (p *FocusListenerProxy) AbandonAudioFocusWithMetaData(
 	ctx context.Context,
 	playbackMetaData common.PlaybackTrackMetadata,
 	zoneId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocusWithMetaData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFocusListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocusWithMetaData)
 	_compiledDescs := []string{
@@ -163,12 +191,20 @@ func (p *FocusListenerProxy) AbandonAudioFocusWithMetaData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocusWithMetaData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocusWithMetaData, TransactionIFocusListenerAbandonAudioFocusWithMetaData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocusWithMetaData, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocusWithMetaData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -177,9 +213,13 @@ func (p *FocusListenerProxy) RequestAudioFocusWithMetaData(
 	playbackMetaData common.PlaybackTrackMetadata,
 	zoneId int32,
 	focusGain AudioFocusChange,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocusWithMetaData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFocusListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocusWithMetaData)
 	_compiledDescs := []string{
@@ -211,12 +251,20 @@ func (p *FocusListenerProxy) RequestAudioFocusWithMetaData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocusWithMetaData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocusWithMetaData, TransactionIFocusListenerRequestAudioFocusWithMetaData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocusWithMetaData, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocusWithMetaData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

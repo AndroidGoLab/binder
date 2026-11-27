@@ -45,49 +45,81 @@ var _ IBrailleDisplayConnection = (*BrailleDisplayConnectionProxy)(nil)
 
 func (p *BrailleDisplayConnectionProxy) Disconnect(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBrailleDisplayConnection+"."+MethodIBrailleDisplayConnectionDisconnect, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBrailleDisplayConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBrailleDisplayConnection, MethodIBrailleDisplayConnectionDisconnect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBrailleDisplayConnection, MethodIBrailleDisplayConnectionDisconnect, TransactionIBrailleDisplayConnectionDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBrailleDisplayConnection, MethodIBrailleDisplayConnectionDisconnect, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBrailleDisplayConnection+"."+MethodIBrailleDisplayConnectionDisconnect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BrailleDisplayConnectionProxy) Write(
 	ctx context.Context,
 	output []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBrailleDisplayConnection+"."+MethodIBrailleDisplayConnectionWrite, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBrailleDisplayConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBrailleDisplayConnection, MethodIBrailleDisplayConnectionWrite)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(output)
+		if output == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(output)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(output)
+				if output == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(output)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBrailleDisplayConnection, MethodIBrailleDisplayConnectionWrite)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBrailleDisplayConnection, MethodIBrailleDisplayConnectionWrite, TransactionIBrailleDisplayConnectionWrite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBrailleDisplayConnection, MethodIBrailleDisplayConnectionWrite, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBrailleDisplayConnection+"."+MethodIBrailleDisplayConnectionWrite, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

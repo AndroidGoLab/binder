@@ -59,14 +59,17 @@ func (p *MediaHTTPConnectionProxy) Connect(
 	ctx context.Context,
 	uri string,
 	headers string,
-) (binder.IBinder, error) {
-	var _result binder.IBinder
+) (_result binder.IBinder, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionConnect, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionConnect)
 	_compiledDescs := []string{
@@ -88,16 +91,26 @@ func (p *MediaHTTPConnectionProxy) Connect(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionConnect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionConnect, TransactionIMediaHTTPConnectionConnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionConnect, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionConnect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionConnect)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -119,21 +132,35 @@ func (p *MediaHTTPConnectionProxy) Connect(
 
 func (p *MediaHTTPConnectionProxy) Disconnect(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionDisconnect, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionDisconnect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionDisconnect, TransactionIMediaHTTPConnectionDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionDisconnect, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionDisconnect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionDisconnect)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -146,10 +173,13 @@ func (p *MediaHTTPConnectionProxy) ReadAt(
 	ctx context.Context,
 	offset int64,
 	size int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionReadAt, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionReadAt)
 	_compiledDescs := []string{
@@ -171,16 +201,26 @@ func (p *MediaHTTPConnectionProxy) ReadAt(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionReadAt)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionReadAt, TransactionIMediaHTTPConnectionReadAt)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionReadAt, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionReadAt, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionReadAt)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -196,22 +236,35 @@ func (p *MediaHTTPConnectionProxy) ReadAt(
 
 func (p *MediaHTTPConnectionProxy) GetSize(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetSize, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetSize)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetSize, TransactionIMediaHTTPConnectionGetSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetSize, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetSize, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetSize)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -227,22 +280,35 @@ func (p *MediaHTTPConnectionProxy) GetSize(
 
 func (p *MediaHTTPConnectionProxy) GetMIMEType(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetMIMEType, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetMIMEType)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetMIMEType, TransactionIMediaHTTPConnectionGetMIMEType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetMIMEType, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetMIMEType, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetMIMEType)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -258,22 +324,35 @@ func (p *MediaHTTPConnectionProxy) GetMIMEType(
 
 func (p *MediaHTTPConnectionProxy) GetUri(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetUri, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetUri)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetUri, TransactionIMediaHTTPConnectionGetUri)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetUri, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetUri, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetUri)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

@@ -115,11 +115,14 @@ func (p *ShortcutServiceProxy) SetDynamicShortcuts(
 	ctx context.Context,
 	packageName string,
 	shortcutInfoList ParceledListSlice,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceSetDynamicShortcuts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceSetDynamicShortcuts)
 	_compiledDescs := []string{
@@ -151,16 +154,26 @@ func (p *ShortcutServiceProxy) SetDynamicShortcuts(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceSetDynamicShortcuts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceSetDynamicShortcuts, TransactionIShortcutServiceSetDynamicShortcuts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceSetDynamicShortcuts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceSetDynamicShortcuts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceSetDynamicShortcuts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -178,11 +191,14 @@ func (p *ShortcutServiceProxy) AddDynamicShortcuts(
 	ctx context.Context,
 	packageName string,
 	shortcutInfoList ParceledListSlice,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceAddDynamicShortcuts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceAddDynamicShortcuts)
 	_compiledDescs := []string{
@@ -214,16 +230,26 @@ func (p *ShortcutServiceProxy) AddDynamicShortcuts(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceAddDynamicShortcuts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceAddDynamicShortcuts, TransactionIShortcutServiceAddDynamicShortcuts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceAddDynamicShortcuts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceAddDynamicShortcuts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceAddDynamicShortcuts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -241,10 +267,14 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 	ctx context.Context,
 	packageName string,
 	shortcutIds []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveDynamicShortcuts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveDynamicShortcuts)
 	_compiledDescs := []string{
@@ -254,9 +284,7 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if shortcutIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(shortcutIds)))
 			for _, _item := range shortcutIds {
 				_data.WriteString16(_item)
@@ -270,9 +298,7 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if shortcutIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(shortcutIds)))
 					for _, _item := range shortcutIds {
 						_data.WriteString16(_item)
@@ -284,16 +310,26 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveDynamicShortcuts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceRemoveDynamicShortcuts, TransactionIShortcutServiceRemoveDynamicShortcuts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceRemoveDynamicShortcuts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveDynamicShortcuts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveDynamicShortcuts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -305,10 +341,14 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 func (p *ShortcutServiceProxy) RemoveAllDynamicShortcuts(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveAllDynamicShortcuts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveAllDynamicShortcuts)
 	_compiledDescs := []string{
@@ -330,16 +370,26 @@ func (p *ShortcutServiceProxy) RemoveAllDynamicShortcuts(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveAllDynamicShortcuts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceRemoveAllDynamicShortcuts, TransactionIShortcutServiceRemoveAllDynamicShortcuts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceRemoveAllDynamicShortcuts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveAllDynamicShortcuts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveAllDynamicShortcuts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -352,11 +402,14 @@ func (p *ShortcutServiceProxy) UpdateShortcuts(
 	ctx context.Context,
 	packageName string,
 	shortcuts ParceledListSlice,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceUpdateShortcuts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceUpdateShortcuts)
 	_compiledDescs := []string{
@@ -388,16 +441,26 @@ func (p *ShortcutServiceProxy) UpdateShortcuts(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceUpdateShortcuts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceUpdateShortcuts, TransactionIShortcutServiceUpdateShortcuts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceUpdateShortcuts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceUpdateShortcuts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceUpdateShortcuts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -417,14 +480,18 @@ func (p *ShortcutServiceProxy) RequestPinShortcut(
 	shortcut ShortcutInfo,
 	resultIntent content.IntentSender,
 	ret infra.AndroidFuture,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceRequestPinShortcut, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceRequestPinShortcut)
 	_compiledDescs := []string{
@@ -476,16 +543,26 @@ func (p *ShortcutServiceProxy) RequestPinShortcut(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceRequestPinShortcut)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceRequestPinShortcut, TransactionIShortcutServiceRequestPinShortcut)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceRequestPinShortcut, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceRequestPinShortcut, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceRequestPinShortcut)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -504,14 +581,18 @@ func (p *ShortcutServiceProxy) CreateShortcutResultIntent(
 	packageName string,
 	shortcut ShortcutInfo,
 	ret infra.AndroidFuture,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceCreateShortcutResultIntent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceCreateShortcutResultIntent)
 	_compiledDescs := []string{
@@ -553,16 +634,26 @@ func (p *ShortcutServiceProxy) CreateShortcutResultIntent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceCreateShortcutResultIntent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceCreateShortcutResultIntent, TransactionIShortcutServiceCreateShortcutResultIntent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceCreateShortcutResultIntent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceCreateShortcutResultIntent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceCreateShortcutResultIntent)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -582,14 +673,18 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 	shortcutIds []string,
 	disabledMessage string,
 	disabledMessageResId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceDisableShortcuts, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceDisableShortcuts)
 	_compiledDescs := []string{
@@ -601,9 +696,7 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if shortcutIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(shortcutIds)))
 			for _, _item := range shortcutIds {
 				_data.WriteString16(_item)
@@ -619,9 +712,7 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if shortcutIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(shortcutIds)))
 					for _, _item := range shortcutIds {
 						_data.WriteString16(_item)
@@ -637,16 +728,26 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceDisableShortcuts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceDisableShortcuts, TransactionIShortcutServiceDisableShortcuts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceDisableShortcuts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceDisableShortcuts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceDisableShortcuts)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -664,10 +765,14 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 	ctx context.Context,
 	packageName string,
 	shortcutIds []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceEnableShortcuts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceEnableShortcuts)
 	_compiledDescs := []string{
@@ -677,9 +782,7 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if shortcutIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(shortcutIds)))
 			for _, _item := range shortcutIds {
 				_data.WriteString16(_item)
@@ -693,9 +796,7 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if shortcutIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(shortcutIds)))
 					for _, _item := range shortcutIds {
 						_data.WriteString16(_item)
@@ -707,16 +808,26 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceEnableShortcuts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceEnableShortcuts, TransactionIShortcutServiceEnableShortcuts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceEnableShortcuts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceEnableShortcuts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceEnableShortcuts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -728,11 +839,14 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 func (p *ShortcutServiceProxy) GetMaxShortcutCountPerActivity(
 	ctx context.Context,
 	packageName string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetMaxShortcutCountPerActivity, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceGetMaxShortcutCountPerActivity)
 	_compiledDescs := []string{
@@ -754,16 +868,26 @@ func (p *ShortcutServiceProxy) GetMaxShortcutCountPerActivity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetMaxShortcutCountPerActivity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceGetMaxShortcutCountPerActivity, TransactionIShortcutServiceGetMaxShortcutCountPerActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetMaxShortcutCountPerActivity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetMaxShortcutCountPerActivity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceGetMaxShortcutCountPerActivity)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -780,11 +904,14 @@ func (p *ShortcutServiceProxy) GetMaxShortcutCountPerActivity(
 func (p *ShortcutServiceProxy) GetRemainingCallCount(
 	ctx context.Context,
 	packageName string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetRemainingCallCount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceGetRemainingCallCount)
 	_compiledDescs := []string{
@@ -806,16 +933,26 @@ func (p *ShortcutServiceProxy) GetRemainingCallCount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetRemainingCallCount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceGetRemainingCallCount, TransactionIShortcutServiceGetRemainingCallCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetRemainingCallCount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetRemainingCallCount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceGetRemainingCallCount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -832,11 +969,14 @@ func (p *ShortcutServiceProxy) GetRemainingCallCount(
 func (p *ShortcutServiceProxy) GetRateLimitResetTime(
 	ctx context.Context,
 	packageName string,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetRateLimitResetTime, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceGetRateLimitResetTime)
 	_compiledDescs := []string{
@@ -858,16 +998,26 @@ func (p *ShortcutServiceProxy) GetRateLimitResetTime(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetRateLimitResetTime)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceGetRateLimitResetTime, TransactionIShortcutServiceGetRateLimitResetTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetRateLimitResetTime, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetRateLimitResetTime, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceGetRateLimitResetTime)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -884,11 +1034,14 @@ func (p *ShortcutServiceProxy) GetRateLimitResetTime(
 func (p *ShortcutServiceProxy) GetIconMaxDimensions(
 	ctx context.Context,
 	packageName string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetIconMaxDimensions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceGetIconMaxDimensions)
 	_compiledDescs := []string{
@@ -910,16 +1063,26 @@ func (p *ShortcutServiceProxy) GetIconMaxDimensions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetIconMaxDimensions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceGetIconMaxDimensions, TransactionIShortcutServiceGetIconMaxDimensions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetIconMaxDimensions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetIconMaxDimensions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceGetIconMaxDimensions)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -937,10 +1100,14 @@ func (p *ShortcutServiceProxy) ReportShortcutUsed(
 	ctx context.Context,
 	packageName string,
 	shortcutId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceReportShortcutUsed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceReportShortcutUsed)
 	_compiledDescs := []string{
@@ -966,16 +1133,26 @@ func (p *ShortcutServiceProxy) ReportShortcutUsed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceReportShortcutUsed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceReportShortcutUsed, TransactionIShortcutServiceReportShortcutUsed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceReportShortcutUsed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceReportShortcutUsed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceReportShortcutUsed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -986,21 +1163,35 @@ func (p *ShortcutServiceProxy) ReportShortcutUsed(
 
 func (p *ShortcutServiceProxy) ResetThrottling(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceResetThrottling, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceResetThrottling)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceResetThrottling, TransactionIShortcutServiceResetThrottling)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceResetThrottling, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceResetThrottling, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceResetThrottling)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1012,10 +1203,14 @@ func (p *ShortcutServiceProxy) ResetThrottling(
 func (p *ShortcutServiceProxy) OnApplicationActive(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceOnApplicationActive, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceOnApplicationActive)
 	_compiledDescs := []string{
@@ -1037,22 +1232,33 @@ func (p *ShortcutServiceProxy) OnApplicationActive(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceOnApplicationActive)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceOnApplicationActive, TransactionIShortcutServiceOnApplicationActive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceOnApplicationActive, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceOnApplicationActive, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ShortcutServiceProxy) GetBackupPayload(
 	ctx context.Context,
 	user int32,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceGetBackupPayload)
 	_compiledDescs := []string{
@@ -1070,16 +1276,26 @@ func (p *ShortcutServiceProxy) GetBackupPayload(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetBackupPayload)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceGetBackupPayload, TransactionIShortcutServiceGetBackupPayload)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetBackupPayload, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1097,9 +1313,13 @@ func (p *ShortcutServiceProxy) ApplyRestore(
 	ctx context.Context,
 	payload []byte,
 	user int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceApplyRestore, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceApplyRestore)
 	_compiledDescs := []string{
@@ -1107,30 +1327,48 @@ func (p *ShortcutServiceProxy) ApplyRestore(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(payload)
+		if payload == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(payload)
+		}
 		_data.WriteInt32(user)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(payload)
+				if payload == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(payload)
+				}
 			case 1:
 				_data.WriteInt32(user)
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceApplyRestore)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceApplyRestore, TransactionIShortcutServiceApplyRestore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceApplyRestore, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceApplyRestore, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceApplyRestore)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1143,10 +1381,13 @@ func (p *ShortcutServiceProxy) IsRequestPinItemSupported(
 	ctx context.Context,
 	user int32,
 	requestType int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceIsRequestPinItemSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceIsRequestPinItemSupported)
 	_compiledDescs := []string{
@@ -1168,16 +1409,26 @@ func (p *ShortcutServiceProxy) IsRequestPinItemSupported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceIsRequestPinItemSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceIsRequestPinItemSupported, TransactionIShortcutServiceIsRequestPinItemSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceIsRequestPinItemSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceIsRequestPinItemSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceIsRequestPinItemSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1195,11 +1446,14 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 	ctx context.Context,
 	packageName string,
 	filter content.IntentFilter,
-) (ParceledListSlice, error) {
-	var _result ParceledListSlice
+) (_result ParceledListSlice, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceGetShareTargets)
 	_compiledDescs := []string{
@@ -1231,16 +1485,26 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetShareTargets)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceGetShareTargets, TransactionIShortcutServiceGetShareTargets)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetShareTargets, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1263,11 +1527,14 @@ func (p *ShortcutServiceProxy) HasShareTargets(
 	ctx context.Context,
 	packageName string,
 	packageToCheck string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceHasShareTargets, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceHasShareTargets)
 	_compiledDescs := []string{
@@ -1293,16 +1560,26 @@ func (p *ShortcutServiceProxy) HasShareTargets(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceHasShareTargets)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceHasShareTargets, TransactionIShortcutServiceHasShareTargets)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceHasShareTargets, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceHasShareTargets, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceHasShareTargets)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1320,10 +1597,14 @@ func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 	ctx context.Context,
 	packageName string,
 	shortcutIds []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveLongLivedShortcuts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveLongLivedShortcuts)
 	_compiledDescs := []string{
@@ -1333,9 +1614,7 @@ func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if shortcutIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(shortcutIds)))
 			for _, _item := range shortcutIds {
 				_data.WriteString16(_item)
@@ -1349,9 +1628,7 @@ func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if shortcutIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(shortcutIds)))
 					for _, _item := range shortcutIds {
 						_data.WriteString16(_item)
@@ -1363,16 +1640,26 @@ func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveLongLivedShortcuts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceRemoveLongLivedShortcuts, TransactionIShortcutServiceRemoveLongLivedShortcuts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceRemoveLongLivedShortcuts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveLongLivedShortcuts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveLongLivedShortcuts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1385,11 +1672,14 @@ func (p *ShortcutServiceProxy) GetShortcuts(
 	ctx context.Context,
 	packageName string,
 	matchFlags int32,
-) (ParceledListSlice, error) {
-	var _result ParceledListSlice
+) (_result ParceledListSlice, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceGetShortcuts)
 	_compiledDescs := []string{
@@ -1415,16 +1705,26 @@ func (p *ShortcutServiceProxy) GetShortcuts(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetShortcuts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceGetShortcuts, TransactionIShortcutServiceGetShortcuts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetShortcuts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1447,10 +1747,14 @@ func (p *ShortcutServiceProxy) PushDynamicShortcut(
 	ctx context.Context,
 	packageName string,
 	shortcut ShortcutInfo,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServicePushDynamicShortcut, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServicePushDynamicShortcut)
 	_compiledDescs := []string{
@@ -1482,16 +1786,26 @@ func (p *ShortcutServiceProxy) PushDynamicShortcut(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServicePushDynamicShortcut)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServicePushDynamicShortcut, TransactionIShortcutServicePushDynamicShortcut)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServicePushDynamicShortcut, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServicePushDynamicShortcut, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShortcutService+"."+MethodIShortcutServicePushDynamicShortcut)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

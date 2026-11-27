@@ -60,7 +60,7 @@ func main() {
 	// exposed (Java-only Parcelable), but the call itself succeeds and
 	// confirms the service is responsive.
 	memInfo := genApp.ActivityManagerMemoryInfo{}
-	err = am.GetMemoryInfo(ctx, memInfo)
+	err = am.GetMemoryInfo(ctx, &memInfo)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "GetMemoryInfo: %v\n", err)
 	} else {
@@ -102,7 +102,7 @@ func main() {
 
 	// Our own memory state
 	myState := genApp.ActivityManagerRunningAppProcessInfo{}
-	err = am.GetMyMemoryState(ctx, myState)
+	err = am.GetMyMemoryState(ctx, &myState)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "GetMyMemoryState: %v\n", err)
 	} else {

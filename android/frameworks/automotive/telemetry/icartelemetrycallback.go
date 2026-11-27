@@ -43,18 +43,20 @@ var _ ICarTelemetryCallback = (*CarTelemetryCallbackProxy)(nil)
 func (p *CarTelemetryCallbackProxy) OnChange(
 	ctx context.Context,
 	ids []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarTelemetryCallback+"."+MethodICarTelemetryCallbackOnChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarTelemetryCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarTelemetryCallback, MethodICarTelemetryCallbackOnChange)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if ids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(ids)))
 			for _, _item := range ids {
 				_data.WriteInt32(_item)
@@ -65,9 +67,7 @@ func (p *CarTelemetryCallbackProxy) OnChange(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if ids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(ids)))
 					for _, _item := range ids {
 						_data.WriteInt32(_item)
@@ -77,16 +77,26 @@ func (p *CarTelemetryCallbackProxy) OnChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarTelemetryCallback, MethodICarTelemetryCallbackOnChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarTelemetryCallback, MethodICarTelemetryCallbackOnChange, TransactionICarTelemetryCallbackOnChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarTelemetryCallback, MethodICarTelemetryCallbackOnChange, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarTelemetryCallback+"."+MethodICarTelemetryCallbackOnChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarTelemetryCallback+"."+MethodICarTelemetryCallbackOnChange)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

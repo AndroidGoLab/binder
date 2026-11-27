@@ -57,22 +57,35 @@ var _ IWifiApIface = (*WifiApIfaceProxy)(nil)
 
 func (p *WifiApIfaceProxy) GetName(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiApIface+"."+MethodIWifiApIfaceGetName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiApIface)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiApIface, MethodIWifiApIfaceGetName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceGetName, TransactionIWifiApIfaceGetName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiApIface, MethodIWifiApIfaceGetName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiApIface+"."+MethodIWifiApIfaceGetName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiApIface+"."+MethodIWifiApIfaceGetName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -88,22 +101,35 @@ func (p *WifiApIfaceProxy) GetName(
 
 func (p *WifiApIfaceProxy) GetBridgedInstances(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiApIface+"."+MethodIWifiApIfaceGetBridgedInstances, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiApIface)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiApIface, MethodIWifiApIfaceGetBridgedInstances)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceGetBridgedInstances, TransactionIWifiApIfaceGetBridgedInstances)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiApIface, MethodIWifiApIfaceGetBridgedInstances, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiApIface+"."+MethodIWifiApIfaceGetBridgedInstances, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiApIface+"."+MethodIWifiApIfaceGetBridgedInstances)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -132,22 +158,35 @@ func (p *WifiApIfaceProxy) GetBridgedInstances(
 
 func (p *WifiApIfaceProxy) GetFactoryMacAddress(
 	ctx context.Context,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiApIface+"."+MethodIWifiApIfaceGetFactoryMacAddress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiApIface)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiApIface, MethodIWifiApIfaceGetFactoryMacAddress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceGetFactoryMacAddress, TransactionIWifiApIfaceGetFactoryMacAddress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiApIface, MethodIWifiApIfaceGetFactoryMacAddress, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiApIface+"."+MethodIWifiApIfaceGetFactoryMacAddress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiApIface+"."+MethodIWifiApIfaceGetFactoryMacAddress)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -164,36 +203,58 @@ func (p *WifiApIfaceProxy) GetFactoryMacAddress(
 func (p *WifiApIfaceProxy) SetCountryCode(
 	ctx context.Context,
 	code []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiApIface+"."+MethodIWifiApIfaceSetCountryCode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiApIface)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiApIface, MethodIWifiApIfaceSetCountryCode)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(code)
+		if code == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(code)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(code)
+				if code == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(code)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiApIface, MethodIWifiApIfaceSetCountryCode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceSetCountryCode, TransactionIWifiApIfaceSetCountryCode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiApIface, MethodIWifiApIfaceSetCountryCode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiApIface+"."+MethodIWifiApIfaceSetCountryCode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiApIface+"."+MethodIWifiApIfaceSetCountryCode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -204,21 +265,35 @@ func (p *WifiApIfaceProxy) SetCountryCode(
 
 func (p *WifiApIfaceProxy) ResetToFactoryMacAddress(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiApIface+"."+MethodIWifiApIfaceResetToFactoryMacAddress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiApIface)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiApIface, MethodIWifiApIfaceResetToFactoryMacAddress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceResetToFactoryMacAddress, TransactionIWifiApIfaceResetToFactoryMacAddress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiApIface, MethodIWifiApIfaceResetToFactoryMacAddress, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiApIface+"."+MethodIWifiApIfaceResetToFactoryMacAddress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiApIface+"."+MethodIWifiApIfaceResetToFactoryMacAddress)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -230,36 +305,58 @@ func (p *WifiApIfaceProxy) ResetToFactoryMacAddress(
 func (p *WifiApIfaceProxy) SetMacAddress(
 	ctx context.Context,
 	mac []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiApIface+"."+MethodIWifiApIfaceSetMacAddress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiApIface)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiApIface, MethodIWifiApIfaceSetMacAddress)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(mac)
+		if mac == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(mac)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(mac)
+				if mac == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(mac)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiApIface, MethodIWifiApIfaceSetMacAddress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceSetMacAddress, TransactionIWifiApIfaceSetMacAddress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiApIface, MethodIWifiApIfaceSetMacAddress, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiApIface+"."+MethodIWifiApIfaceSetMacAddress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiApIface+"."+MethodIWifiApIfaceSetMacAddress)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

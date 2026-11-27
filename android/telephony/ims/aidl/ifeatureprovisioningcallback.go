@@ -48,9 +48,13 @@ func (p *FeatureProvisioningCallbackProxy) OnFeatureProvisioningChanged(
 	capability int32,
 	tech int32,
 	isProvisioned bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureProvisioningCallback+"."+MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFeatureProvisioningCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged)
 	_compiledDescs := []string{
@@ -76,12 +80,20 @@ func (p *FeatureProvisioningCallbackProxy) OnFeatureProvisioningChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged, TransactionIFeatureProvisioningCallbackOnFeatureProvisioningChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureProvisioningCallback+"."+MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -90,9 +102,13 @@ func (p *FeatureProvisioningCallbackProxy) OnRcsFeatureProvisioningChanged(
 	capability int32,
 	tech int32,
 	isProvisioned bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureProvisioningCallback+"."+MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFeatureProvisioningCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged)
 	_compiledDescs := []string{
@@ -118,12 +134,20 @@ func (p *FeatureProvisioningCallbackProxy) OnRcsFeatureProvisioningChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged, TransactionIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureProvisioningCallback+"."+MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

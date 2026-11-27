@@ -51,9 +51,13 @@ func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 	direction Direction,
 	lmpEventId LmpEventId,
 	connEventCounter uint16,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnEventGenerated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLmpEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnEventGenerated)
 	_compiledDescs := []string{
@@ -70,7 +74,11 @@ func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 			return _err
 		}
 		_data.WritePaddedByte(byte(addressType))
-		_data.WriteByteArray(address)
+		if address == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(address)
+		}
 		_data.WritePaddedByte(byte(direction))
 		_data.WritePaddedByte(byte(lmpEventId))
 		_data.WriteInt32(int32(connEventCounter))
@@ -86,7 +94,11 @@ func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 			case 1:
 				_data.WritePaddedByte(byte(addressType))
 			case 2:
-				_data.WriteByteArray(address)
+				if address == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(address)
+				}
 			case 3:
 				_data.WritePaddedByte(byte(direction))
 			case 4:
@@ -97,16 +109,26 @@ func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnEventGenerated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnEventGenerated, TransactionIBluetoothLmpEventCallbackOnEventGenerated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnEventGenerated, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnEventGenerated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnEventGenerated)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -118,9 +140,13 @@ func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 func (p *BluetoothLmpEventCallbackProxy) OnRegistered(
 	ctx context.Context,
 	status bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnRegistered, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLmpEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnRegistered)
 	_compiledDescs := []string{
@@ -138,16 +164,26 @@ func (p *BluetoothLmpEventCallbackProxy) OnRegistered(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnRegistered)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnRegistered, TransactionIBluetoothLmpEventCallbackOnRegistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnRegistered, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnRegistered, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnRegistered)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

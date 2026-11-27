@@ -81,10 +81,13 @@ func (p *BlobStoreManagerProxy) CreateSession(
 	ctx context.Context,
 	handle BlobHandle,
 	packageName string,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerCreateSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerCreateSession)
 	_compiledDescs := []string{
@@ -112,16 +115,26 @@ func (p *BlobStoreManagerProxy) CreateSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerCreateSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerCreateSession, TransactionIBlobStoreManagerCreateSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerCreateSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerCreateSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerCreateSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -139,14 +152,17 @@ func (p *BlobStoreManagerProxy) OpenSession(
 	ctx context.Context,
 	sessionId int64,
 	packageName string,
-) (IBlobStoreSession, error) {
-	var _result IBlobStoreSession
+) (_result IBlobStoreSession, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenSession)
 	_compiledDescs := []string{
@@ -168,16 +184,26 @@ func (p *BlobStoreManagerProxy) OpenSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenSession, TransactionIBlobStoreManagerOpenSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -203,10 +229,13 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 	ctx context.Context,
 	handle BlobHandle,
 	packageName string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenBlob)
 	_compiledDescs := []string{
@@ -234,16 +263,26 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenBlob)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenBlob, TransactionIBlobStoreManagerOpenBlob)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenBlob, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -261,9 +300,13 @@ func (p *BlobStoreManagerProxy) AbandonSession(
 	ctx context.Context,
 	sessionId int64,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerAbandonSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerAbandonSession)
 	_compiledDescs := []string{
@@ -285,16 +328,26 @@ func (p *BlobStoreManagerProxy) AbandonSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerAbandonSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerAbandonSession, TransactionIBlobStoreManagerAbandonSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerAbandonSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerAbandonSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerAbandonSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -310,13 +363,17 @@ func (p *BlobStoreManagerProxy) AcquireLease(
 	description string,
 	leaseTimeoutMillis int64,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerAcquireLease, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerAcquireLease)
 	_compiledDescs := []string{
@@ -356,16 +413,26 @@ func (p *BlobStoreManagerProxy) AcquireLease(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerAcquireLease)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerAcquireLease, TransactionIBlobStoreManagerAcquireLease)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerAcquireLease, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerAcquireLease, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerAcquireLease)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -383,9 +450,13 @@ func (p *BlobStoreManagerProxy) ReleaseLease(
 	ctx context.Context,
 	handle BlobHandle,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerReleaseLease, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseLease)
 	_compiledDescs := []string{
@@ -413,16 +484,26 @@ func (p *BlobStoreManagerProxy) ReleaseLease(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseLease)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseLease, TransactionIBlobStoreManagerReleaseLease)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseLease, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerReleaseLease, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerReleaseLease)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -434,9 +515,13 @@ func (p *BlobStoreManagerProxy) ReleaseLease(
 func (p *BlobStoreManagerProxy) ReleaseAllLeases(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerReleaseAllLeases, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseAllLeases)
 	_compiledDescs := []string{
@@ -454,16 +539,26 @@ func (p *BlobStoreManagerProxy) ReleaseAllLeases(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseAllLeases)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseAllLeases, TransactionIBlobStoreManagerReleaseAllLeases)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseAllLeases, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerReleaseAllLeases, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerReleaseAllLeases)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -475,10 +570,13 @@ func (p *BlobStoreManagerProxy) ReleaseAllLeases(
 func (p *BlobStoreManagerProxy) GetRemainingLeaseQuotaBytes(
 	ctx context.Context,
 	packageName string,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes)
 	_compiledDescs := []string{
@@ -496,16 +594,26 @@ func (p *BlobStoreManagerProxy) GetRemainingLeaseQuotaBytes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes, TransactionIBlobStoreManagerGetRemainingLeaseQuotaBytes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -522,13 +630,17 @@ func (p *BlobStoreManagerProxy) GetRemainingLeaseQuotaBytes(
 func (p *BlobStoreManagerProxy) WaitForIdle(
 	ctx context.Context,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerWaitForIdle, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerWaitForIdle)
 	_compiledDescs := []string{
@@ -552,16 +664,26 @@ func (p *BlobStoreManagerProxy) WaitForIdle(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerWaitForIdle)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerWaitForIdle, TransactionIBlobStoreManagerWaitForIdle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerWaitForIdle, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerWaitForIdle, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerWaitForIdle)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -577,11 +699,14 @@ func (p *BlobStoreManagerProxy) WaitForIdle(
 
 func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 	ctx context.Context,
-) ([]BlobInfo, error) {
-	var _result []BlobInfo
+) (_result []BlobInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerQueryBlobsForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerQueryBlobsForUser)
 	_compiledDescs := []string{
@@ -599,16 +724,26 @@ func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerQueryBlobsForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerQueryBlobsForUser, TransactionIBlobStoreManagerQueryBlobsForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerQueryBlobsForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerQueryBlobsForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerQueryBlobsForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -643,9 +778,13 @@ func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 func (p *BlobStoreManagerProxy) DeleteBlob(
 	ctx context.Context,
 	blobId int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerDeleteBlob, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerDeleteBlob)
 	_compiledDescs := []string{
@@ -663,16 +802,26 @@ func (p *BlobStoreManagerProxy) DeleteBlob(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerDeleteBlob)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerDeleteBlob, TransactionIBlobStoreManagerDeleteBlob)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerDeleteBlob, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerDeleteBlob, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerDeleteBlob)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -684,10 +833,13 @@ func (p *BlobStoreManagerProxy) DeleteBlob(
 func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 	ctx context.Context,
 	packageName string,
-) ([]BlobHandle, error) {
-	var _result []BlobHandle
+) (_result []BlobHandle, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeasedBlobs, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeasedBlobs)
 	_compiledDescs := []string{
@@ -705,16 +857,26 @@ func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeasedBlobs)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeasedBlobs, TransactionIBlobStoreManagerGetLeasedBlobs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeasedBlobs, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeasedBlobs, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeasedBlobs)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -750,10 +912,13 @@ func (p *BlobStoreManagerProxy) GetLeaseInfo(
 	ctx context.Context,
 	blobHandle BlobHandle,
 	packageName string,
-) (LeaseInfo, error) {
-	var _result LeaseInfo
+) (_result LeaseInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeaseInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeaseInfo)
 	_compiledDescs := []string{
@@ -781,16 +946,26 @@ func (p *BlobStoreManagerProxy) GetLeaseInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeaseInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeaseInfo, TransactionIBlobStoreManagerGetLeaseInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeaseInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeaseInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeaseInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

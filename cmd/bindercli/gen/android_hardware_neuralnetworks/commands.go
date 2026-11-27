@@ -1586,14 +1586,18 @@ func newCmdAndroidHardwareNeuralnetworksIFencedExecutionCallback_GetExecutionInf
 
 			var flagTimingLaunched neuralnetworks.Timing
 			var flagTimingFenced neuralnetworks.Timing
-			result, err := svcProxy.GetExecutionInfo(ctx, flagTimingLaunched, flagTimingFenced)
+			result, err := svcProxy.GetExecutionInfo(ctx, &flagTimingLaunched, &flagTimingFenced)
 			if err != nil {
 				return fmt.Errorf("android.hardware.neuralnetworks.IFencedExecutionCallback.GetExecutionInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":         result,
+				"timingLaunched": flagTimingLaunched,
+				"timingFenced":   flagTimingFenced,
+			})
 			return nil
 		},
 	}

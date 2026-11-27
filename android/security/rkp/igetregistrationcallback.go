@@ -49,13 +49,17 @@ var _ IGetRegistrationCallback = (*GetRegistrationCallbackProxy)(nil)
 func (p *GetRegistrationCallbackProxy) OnSuccess(
 	ctx context.Context,
 	registration IRegistration,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnSuccess, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGetRegistrationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnSuccess)
 	_compiledDescs := []string{
@@ -77,37 +81,61 @@ func (p *GetRegistrationCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnSuccess, TransactionIGetRegistrationCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnSuccess, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *GetRegistrationCallbackProxy) OnCancel(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnCancel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGetRegistrationCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnCancel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnCancel, TransactionIGetRegistrationCallbackOnCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnCancel, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnCancel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *GetRegistrationCallbackProxy) OnError(
 	ctx context.Context,
 	error_ string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGetRegistrationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnError)
 	_compiledDescs := []string{
@@ -125,12 +153,20 @@ func (p *GetRegistrationCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnError, TransactionIGetRegistrationCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -46,14 +46,17 @@ var _ IClientManager = (*ClientManagerProxy)(nil)
 func (p *ClientManagerProxy) RegisterSender(
 	ctx context.Context,
 	bufferPool IAccessor,
-) (IClientManagerRegistration, error) {
-	var _result IClientManagerRegistration
+) (_result IClientManagerRegistration, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientManager+"."+MethodIClientManagerRegisterSender, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIClientManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClientManager, MethodIClientManagerRegisterSender)
 	_compiledDescs := []string{
@@ -75,16 +78,26 @@ func (p *ClientManagerProxy) RegisterSender(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClientManager, MethodIClientManagerRegisterSender)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClientManager, MethodIClientManagerRegisterSender, TransactionIClientManagerRegisterSender)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClientManager, MethodIClientManagerRegisterSender, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientManager+"."+MethodIClientManagerRegisterSender, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClientManager+"."+MethodIClientManagerRegisterSender)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -111,14 +124,17 @@ func (p *ClientManagerProxy) RegisterSender(
 func (p *ClientManagerProxy) RegisterPassiveSender(
 	ctx context.Context,
 	bufferPool IAccessor,
-) (IClientManagerRegistration, error) {
-	var _result IClientManagerRegistration
+) (_result IClientManagerRegistration, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientManager+"."+MethodIClientManagerRegisterPassiveSender, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIClientManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClientManager, MethodIClientManagerRegisterPassiveSender)
 	_compiledDescs := []string{
@@ -140,16 +156,26 @@ func (p *ClientManagerProxy) RegisterPassiveSender(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClientManager, MethodIClientManagerRegisterPassiveSender)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClientManager, MethodIClientManagerRegisterPassiveSender, TransactionIClientManagerRegisterPassiveSender)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClientManager, MethodIClientManagerRegisterPassiveSender, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientManager+"."+MethodIClientManagerRegisterPassiveSender, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIClientManager+"."+MethodIClientManagerRegisterPassiveSender)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

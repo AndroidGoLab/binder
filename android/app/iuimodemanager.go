@@ -121,13 +121,17 @@ var _ IUiModeManager = (*UiModeManagerProxy)(nil)
 func (p *UiModeManagerProxy) AddCallback(
 	ctx context.Context,
 	callback IUiModeManagerCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerAddCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerAddCallback)
 	_compiledDescs := []string{
@@ -149,16 +153,26 @@ func (p *UiModeManagerProxy) AddCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerAddCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerAddCallback, TransactionIUiModeManagerAddCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerAddCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerAddCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerAddCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -176,10 +190,14 @@ func (p *UiModeManagerProxy) EnableCarMode(
 	ctx context.Context,
 	flags int32,
 	priority int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerEnableCarMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerEnableCarMode)
 	_compiledDescs := []string{
@@ -205,16 +223,26 @@ func (p *UiModeManagerProxy) EnableCarMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerEnableCarMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerEnableCarMode, TransactionIUiModeManagerEnableCarMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerEnableCarMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerEnableCarMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerEnableCarMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -226,9 +254,13 @@ func (p *UiModeManagerProxy) EnableCarMode(
 func (p *UiModeManagerProxy) DisableCarMode(
 	ctx context.Context,
 	flags int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerDisableCarMode)
 	_compiledDescs := []string{
@@ -246,16 +278,26 @@ func (p *UiModeManagerProxy) DisableCarMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerDisableCarMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerDisableCarMode, TransactionIUiModeManagerDisableCarMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerDisableCarMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -267,10 +309,14 @@ func (p *UiModeManagerProxy) DisableCarMode(
 func (p *UiModeManagerProxy) DisableCarModeByCallingPackage(
 	ctx context.Context,
 	flags int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarModeByCallingPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerDisableCarModeByCallingPackage)
 	_compiledDescs := []string{
@@ -292,16 +338,26 @@ func (p *UiModeManagerProxy) DisableCarModeByCallingPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerDisableCarModeByCallingPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerDisableCarModeByCallingPackage, TransactionIUiModeManagerDisableCarModeByCallingPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerDisableCarModeByCallingPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarModeByCallingPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarModeByCallingPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -312,22 +368,35 @@ func (p *UiModeManagerProxy) DisableCarModeByCallingPackage(
 
 func (p *UiModeManagerProxy) GetCurrentModeType(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCurrentModeType, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetCurrentModeType)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetCurrentModeType, TransactionIUiModeManagerGetCurrentModeType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetCurrentModeType, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCurrentModeType, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCurrentModeType)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -344,9 +413,13 @@ func (p *UiModeManagerProxy) GetCurrentModeType(
 func (p *UiModeManagerProxy) SetNightMode(
 	ctx context.Context,
 	mode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightMode)
 	_compiledDescs := []string{
@@ -364,16 +437,26 @@ func (p *UiModeManagerProxy) SetNightMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerSetNightMode, TransactionIUiModeManagerSetNightMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetNightMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -384,22 +467,35 @@ func (p *UiModeManagerProxy) SetNightMode(
 
 func (p *UiModeManagerProxy) GetNightMode(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetNightMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetNightMode, TransactionIUiModeManagerGetNightMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetNightMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -416,9 +512,13 @@ func (p *UiModeManagerProxy) GetNightMode(
 func (p *UiModeManagerProxy) SetNightModeCustomType(
 	ctx context.Context,
 	nightModeCustomType int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeCustomType, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeCustomType)
 	_compiledDescs := []string{
@@ -436,16 +536,26 @@ func (p *UiModeManagerProxy) SetNightModeCustomType(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeCustomType)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeCustomType, TransactionIUiModeManagerSetNightModeCustomType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeCustomType, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeCustomType, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeCustomType)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -456,22 +566,35 @@ func (p *UiModeManagerProxy) SetNightModeCustomType(
 
 func (p *UiModeManagerProxy) GetNightModeCustomType(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightModeCustomType, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetNightModeCustomType)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetNightModeCustomType, TransactionIUiModeManagerGetNightModeCustomType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetNightModeCustomType, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightModeCustomType, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightModeCustomType)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -488,9 +611,13 @@ func (p *UiModeManagerProxy) GetNightModeCustomType(
 func (p *UiModeManagerProxy) SetAttentionModeThemeOverlay(
 	ctx context.Context,
 	attentionModeThemeOverlayType int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetAttentionModeThemeOverlay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetAttentionModeThemeOverlay)
 	_compiledDescs := []string{
@@ -508,16 +635,26 @@ func (p *UiModeManagerProxy) SetAttentionModeThemeOverlay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetAttentionModeThemeOverlay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerSetAttentionModeThemeOverlay, TransactionIUiModeManagerSetAttentionModeThemeOverlay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetAttentionModeThemeOverlay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetAttentionModeThemeOverlay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetAttentionModeThemeOverlay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -528,22 +665,35 @@ func (p *UiModeManagerProxy) SetAttentionModeThemeOverlay(
 
 func (p *UiModeManagerProxy) GetAttentionModeThemeOverlay(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetAttentionModeThemeOverlay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetAttentionModeThemeOverlay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetAttentionModeThemeOverlay, TransactionIUiModeManagerGetAttentionModeThemeOverlay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetAttentionModeThemeOverlay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetAttentionModeThemeOverlay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetAttentionModeThemeOverlay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -560,9 +710,13 @@ func (p *UiModeManagerProxy) GetAttentionModeThemeOverlay(
 func (p *UiModeManagerProxy) SetApplicationNightMode(
 	ctx context.Context,
 	mode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetApplicationNightMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetApplicationNightMode)
 	_compiledDescs := []string{
@@ -580,16 +734,26 @@ func (p *UiModeManagerProxy) SetApplicationNightMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetApplicationNightMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerSetApplicationNightMode, TransactionIUiModeManagerSetApplicationNightMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetApplicationNightMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetApplicationNightMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetApplicationNightMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -600,22 +764,35 @@ func (p *UiModeManagerProxy) SetApplicationNightMode(
 
 func (p *UiModeManagerProxy) IsUiModeLocked(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerIsUiModeLocked, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerIsUiModeLocked)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerIsUiModeLocked, TransactionIUiModeManagerIsUiModeLocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerIsUiModeLocked, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerIsUiModeLocked, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerIsUiModeLocked)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -631,22 +808,35 @@ func (p *UiModeManagerProxy) IsUiModeLocked(
 
 func (p *UiModeManagerProxy) IsNightModeLocked(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerIsNightModeLocked, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerIsNightModeLocked)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerIsNightModeLocked, TransactionIUiModeManagerIsNightModeLocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerIsNightModeLocked, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerIsNightModeLocked, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerIsNightModeLocked)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -664,10 +854,13 @@ func (p *UiModeManagerProxy) SetNightModeActivatedForCustomMode(
 	ctx context.Context,
 	nightModeCustom int32,
 	active bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivatedForCustomMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivatedForCustomMode)
 	_compiledDescs := []string{
@@ -689,16 +882,26 @@ func (p *UiModeManagerProxy) SetNightModeActivatedForCustomMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivatedForCustomMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivatedForCustomMode, TransactionIUiModeManagerSetNightModeActivatedForCustomMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivatedForCustomMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivatedForCustomMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivatedForCustomMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -715,10 +918,13 @@ func (p *UiModeManagerProxy) SetNightModeActivatedForCustomMode(
 func (p *UiModeManagerProxy) SetNightModeActivated(
 	ctx context.Context,
 	active bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivated)
 	_compiledDescs := []string{
@@ -736,16 +942,26 @@ func (p *UiModeManagerProxy) SetNightModeActivated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivated, TransactionIUiModeManagerSetNightModeActivated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivated, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivated)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -761,22 +977,35 @@ func (p *UiModeManagerProxy) SetNightModeActivated(
 
 func (p *UiModeManagerProxy) GetCustomNightModeStart(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeStart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeStart, TransactionIUiModeManagerGetCustomNightModeStart)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeStart, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeStart)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -793,9 +1022,13 @@ func (p *UiModeManagerProxy) GetCustomNightModeStart(
 func (p *UiModeManagerProxy) SetCustomNightModeStart(
 	ctx context.Context,
 	time int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeStart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeStart)
 	_compiledDescs := []string{
@@ -813,16 +1046,26 @@ func (p *UiModeManagerProxy) SetCustomNightModeStart(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeStart, TransactionIUiModeManagerSetCustomNightModeStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeStart, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeStart)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -833,22 +1076,35 @@ func (p *UiModeManagerProxy) SetCustomNightModeStart(
 
 func (p *UiModeManagerProxy) GetCustomNightModeEnd(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeEnd, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeEnd)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeEnd, TransactionIUiModeManagerGetCustomNightModeEnd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeEnd, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeEnd, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeEnd)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -865,9 +1121,13 @@ func (p *UiModeManagerProxy) GetCustomNightModeEnd(
 func (p *UiModeManagerProxy) SetCustomNightModeEnd(
 	ctx context.Context,
 	time int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeEnd, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeEnd)
 	_compiledDescs := []string{
@@ -885,16 +1145,26 @@ func (p *UiModeManagerProxy) SetCustomNightModeEnd(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeEnd)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeEnd, TransactionIUiModeManagerSetCustomNightModeEnd)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeEnd, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeEnd, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeEnd)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -907,15 +1177,18 @@ func (p *UiModeManagerProxy) RequestProjection(
 	ctx context.Context,
 	binder_ binder.IBinder,
 	projectionType int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerRequestProjection, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerRequestProjection)
 	_compiledDescs := []string{
@@ -945,16 +1218,26 @@ func (p *UiModeManagerProxy) RequestProjection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerRequestProjection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerRequestProjection, TransactionIUiModeManagerRequestProjection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerRequestProjection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerRequestProjection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerRequestProjection)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -976,11 +1259,14 @@ func (p *UiModeManagerProxy) RequestProjection(
 func (p *UiModeManagerProxy) ReleaseProjection(
 	ctx context.Context,
 	projectionType int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerReleaseProjection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerReleaseProjection)
 	_compiledDescs := []string{
@@ -1002,16 +1288,26 @@ func (p *UiModeManagerProxy) ReleaseProjection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerReleaseProjection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerReleaseProjection, TransactionIUiModeManagerReleaseProjection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerReleaseProjection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerReleaseProjection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerReleaseProjection)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1029,13 +1325,17 @@ func (p *UiModeManagerProxy) AddOnProjectionStateChangedListener(
 	ctx context.Context,
 	listener IOnProjectionStateChangedListener,
 	projectionType int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerAddOnProjectionStateChangedListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerAddOnProjectionStateChangedListener)
 	_compiledDescs := []string{
@@ -1061,16 +1361,26 @@ func (p *UiModeManagerProxy) AddOnProjectionStateChangedListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerAddOnProjectionStateChangedListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerAddOnProjectionStateChangedListener, TransactionIUiModeManagerAddOnProjectionStateChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerAddOnProjectionStateChangedListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerAddOnProjectionStateChangedListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerAddOnProjectionStateChangedListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1087,13 +1397,17 @@ func (p *UiModeManagerProxy) AddOnProjectionStateChangedListener(
 func (p *UiModeManagerProxy) RemoveOnProjectionStateChangedListener(
 	ctx context.Context,
 	listener IOnProjectionStateChangedListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerRemoveOnProjectionStateChangedListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerRemoveOnProjectionStateChangedListener)
 	_compiledDescs := []string{
@@ -1115,16 +1429,26 @@ func (p *UiModeManagerProxy) RemoveOnProjectionStateChangedListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerRemoveOnProjectionStateChangedListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerRemoveOnProjectionStateChangedListener, TransactionIUiModeManagerRemoveOnProjectionStateChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerRemoveOnProjectionStateChangedListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerRemoveOnProjectionStateChangedListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerRemoveOnProjectionStateChangedListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1141,10 +1465,13 @@ func (p *UiModeManagerProxy) RemoveOnProjectionStateChangedListener(
 func (p *UiModeManagerProxy) GetProjectingPackages(
 	ctx context.Context,
 	projectionType int32,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetProjectingPackages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetProjectingPackages)
 	_compiledDescs := []string{
@@ -1162,16 +1489,26 @@ func (p *UiModeManagerProxy) GetProjectingPackages(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetProjectingPackages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetProjectingPackages, TransactionIUiModeManagerGetProjectingPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetProjectingPackages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetProjectingPackages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetProjectingPackages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1200,22 +1537,35 @@ func (p *UiModeManagerProxy) GetProjectingPackages(
 
 func (p *UiModeManagerProxy) GetActiveProjectionTypes(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetActiveProjectionTypes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetActiveProjectionTypes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetActiveProjectionTypes, TransactionIUiModeManagerGetActiveProjectionTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetActiveProjectionTypes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetActiveProjectionTypes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetActiveProjectionTypes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1231,22 +1581,35 @@ func (p *UiModeManagerProxy) GetActiveProjectionTypes(
 
 func (p *UiModeManagerProxy) GetContrast(
 	ctx context.Context,
-) (float32, error) {
-	var _result float32
+) (_result float32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetContrast, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetContrast)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetContrast, TransactionIUiModeManagerGetContrast)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetContrast, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetContrast, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetContrast)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

@@ -48,42 +48,70 @@ var _ IMediaRouterClient = (*MediaRouterClientProxy)(nil)
 
 func (p *MediaRouterClientProxy) OnStateChanged(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterClient)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnStateChanged, TransactionIMediaRouterClientOnStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterClient, MethodIMediaRouterClientOnStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MediaRouterClientProxy) OnRestoreRoute(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnRestoreRoute, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterClient)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnRestoreRoute)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnRestoreRoute, TransactionIMediaRouterClientOnRestoreRoute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterClient, MethodIMediaRouterClientOnRestoreRoute, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnRestoreRoute, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MediaRouterClientProxy) OnGroupRouteSelected(
 	ctx context.Context,
 	routeId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnGroupRouteSelected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnGroupRouteSelected)
 	_compiledDescs := []string{
@@ -101,12 +129,20 @@ func (p *MediaRouterClientProxy) OnGroupRouteSelected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnGroupRouteSelected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnGroupRouteSelected, TransactionIMediaRouterClientOnGroupRouteSelected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterClient, MethodIMediaRouterClientOnGroupRouteSelected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnGroupRouteSelected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

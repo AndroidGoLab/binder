@@ -44,7 +44,7 @@ type avbAbsentService struct{ IDynamicSystemService }
 // GetAvbPublicKey reports a missing key.
 //
 // Example: the caller sees false, not the out argument's presence marker.
-func (avbAbsentService) GetAvbPublicKey(context.Context, gsi.AvbPublicKey) (bool, error) {
+func (avbAbsentService) GetAvbPublicKey(context.Context, *gsi.AvbPublicKey) (bool, error) {
 	return false, nil
 }
 
@@ -62,19 +62,21 @@ func TestGetAvbPublicKeyReplyOrder(t *testing.T) {
 		key := gsi.AvbPublicKey{Bytes: []byte{1, 2, 3}, Sha1: []byte{4}}
 		require.NoError(t, key.MarshalParcel(ctx, reply))
 		proxy := NewDynamicSystemServiceProxy(binder.NewProxyBinder(&avbReplyTransport{reply: reply}, binder.CallerIdentity{}, 1))
-		got, err := proxy.GetAvbPublicKey(ctx, gsi.AvbPublicKey{})
+		var gotKey gsi.AvbPublicKey
+		got, err := proxy.GetAvbPublicKey(ctx, &gotKey)
 		require.NoError(t, err)
 		require.Equal(t, want, got)
+		require.Equal(t, key, gotKey)
 	}
 	reply := parcel.New()
 	binder.WriteStatus(reply, nil)
 	reply.WriteBool(false)
 	reply.WriteInt32(1)
 	proxy := NewDynamicSystemServiceProxy(binder.NewProxyBinder(&avbReplyTransport{reply: reply}, binder.CallerIdentity{}, 1))
-	_, err := proxy.GetAvbPublicKey(ctx, gsi.AvbPublicKey{})
+	_, err := proxy.GetAvbPublicKey(ctx, &gsi.AvbPublicKey{})
 	require.Error(t, err)
 	proxy = NewDynamicSystemServiceProxy(binder.NewProxyBinder(&avbReplyTransport{stub: &DynamicSystemServiceStub{Impl: avbAbsentService{}}}, binder.CallerIdentity{}, 1))
-	got, err := proxy.GetAvbPublicKey(ctx, gsi.AvbPublicKey{})
+	got, err := proxy.GetAvbPublicKey(ctx, &gsi.AvbPublicKey{})
 	require.NoError(t, err)
 	require.False(t, got)
 }

@@ -50,9 +50,13 @@ func (p *HciProxyCallbacksProxy) StartStream(
 	ctx context.Context,
 	handle int32,
 	configuration StreamConfiguration,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStartStream, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHciProxyCallbacks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStartStream)
 	_compiledDescs := []string{
@@ -80,21 +84,33 @@ func (p *HciProxyCallbacksProxy) StartStream(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStartStream)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStartStream, TransactionIHciProxyCallbacksStartStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStartStream, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStartStream, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *HciProxyCallbacksProxy) StopStream(
 	ctx context.Context,
 	handle int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStopStream, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHciProxyCallbacks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStopStream)
 	_compiledDescs := []string{
@@ -112,12 +128,20 @@ func (p *HciProxyCallbacksProxy) StopStream(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStopStream)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStopStream, TransactionIHciProxyCallbacksStopStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStopStream, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStopStream, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -127,9 +151,13 @@ func (p *HciProxyCallbacksProxy) LinkFeedback(
 	sequence_number int32,
 	anchor_point_delay int32,
 	sdu_input_status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksLinkFeedback, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHciProxyCallbacks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksLinkFeedback)
 	_compiledDescs := []string{
@@ -159,12 +187,20 @@ func (p *HciProxyCallbacksProxy) LinkFeedback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksLinkFeedback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksLinkFeedback, TransactionIHciProxyCallbacksLinkFeedback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksLinkFeedback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksLinkFeedback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

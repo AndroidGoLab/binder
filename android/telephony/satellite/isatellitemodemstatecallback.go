@@ -43,9 +43,13 @@ var _ ISatelliteModemStateCallback = (*SatelliteModemStateCallbackProxy)(nil)
 func (p *SatelliteModemStateCallbackProxy) OnSatelliteModemStateChanged(
 	ctx context.Context,
 	state int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteModemStateCallback+"."+MethodISatelliteModemStateCallbackOnSatelliteModemStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISatelliteModemStateCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatelliteModemStateCallback, MethodISatelliteModemStateCallbackOnSatelliteModemStateChanged)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *SatelliteModemStateCallbackProxy) OnSatelliteModemStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteModemStateCallback, MethodISatelliteModemStateCallbackOnSatelliteModemStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteModemStateCallback, MethodISatelliteModemStateCallbackOnSatelliteModemStateChanged, TransactionISatelliteModemStateCallbackOnSatelliteModemStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteModemStateCallback, MethodISatelliteModemStateCallbackOnSatelliteModemStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteModemStateCallback+"."+MethodISatelliteModemStateCallbackOnSatelliteModemStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

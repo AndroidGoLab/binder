@@ -45,17 +45,29 @@ var _ ISetEnabledProvidersCallback = (*SetEnabledProvidersCallbackProxy)(nil)
 
 func (p *SetEnabledProvidersCallbackProxy) OnResponse(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISetEnabledProvidersCallback+"."+MethodISetEnabledProvidersCallbackOnResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISetEnabledProvidersCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnResponse, TransactionISetEnabledProvidersCallbackOnResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISetEnabledProvidersCallback+"."+MethodISetEnabledProvidersCallbackOnResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -63,9 +75,13 @@ func (p *SetEnabledProvidersCallbackProxy) OnError(
 	ctx context.Context,
 	errorType string,
 	message string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISetEnabledProvidersCallback+"."+MethodISetEnabledProvidersCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISetEnabledProvidersCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnError)
 	_compiledDescs := []string{
@@ -87,12 +103,20 @@ func (p *SetEnabledProvidersCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnError, TransactionISetEnabledProvidersCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISetEnabledProvidersCallback+"."+MethodISetEnabledProvidersCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

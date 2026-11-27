@@ -44,13 +44,17 @@ func (p *RemoteLockscreenValidationServiceProxy) ValidateLockscreenGuess(
 	ctx context.Context,
 	guess []byte,
 	callback IRemoteLockscreenValidationCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteLockscreenValidationService+"."+MethodIRemoteLockscreenValidationServiceValidateLockscreenGuess, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRemoteLockscreenValidationService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteLockscreenValidationService, MethodIRemoteLockscreenValidationServiceValidateLockscreenGuess)
 	_compiledDescs := []string{
@@ -58,7 +62,11 @@ func (p *RemoteLockscreenValidationServiceProxy) ValidateLockscreenGuess(
 		"Landroid/service/remotelockscreenvalidation/IRemoteLockscreenValidationCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(guess)
+		if guess == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(guess)
+		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -67,7 +75,11 @@ func (p *RemoteLockscreenValidationServiceProxy) ValidateLockscreenGuess(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(guess)
+				if guess == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(guess)
+				}
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -76,16 +88,26 @@ func (p *RemoteLockscreenValidationServiceProxy) ValidateLockscreenGuess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteLockscreenValidationService, MethodIRemoteLockscreenValidationServiceValidateLockscreenGuess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteLockscreenValidationService, MethodIRemoteLockscreenValidationServiceValidateLockscreenGuess, TransactionIRemoteLockscreenValidationServiceValidateLockscreenGuess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteLockscreenValidationService, MethodIRemoteLockscreenValidationServiceValidateLockscreenGuess, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteLockscreenValidationService+"."+MethodIRemoteLockscreenValidationServiceValidateLockscreenGuess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteLockscreenValidationService+"."+MethodIRemoteLockscreenValidationServiceValidateLockscreenGuess)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

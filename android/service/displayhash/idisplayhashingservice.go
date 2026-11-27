@@ -60,13 +60,17 @@ func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 	bounds graphics.Rect,
 	hashAlgorithm string,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGenerateDisplayHash, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayHashingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGenerateDisplayHash)
 	_compiledDescs := []string{
@@ -77,7 +81,11 @@ func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 		"Landroid/os/RemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(salt)
+		if salt == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(salt)
+		}
 		_data.WriteInt32(1)
 		if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -96,7 +104,11 @@ func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(salt)
+				if salt == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(salt)
+				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
@@ -118,12 +130,20 @@ func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGenerateDisplayHash)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGenerateDisplayHash, TransactionIDisplayHashingServiceGenerateDisplayHash)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGenerateDisplayHash, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGenerateDisplayHash, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -132,13 +152,17 @@ func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 	salt []byte,
 	displayHash viewDisplayhash.DisplayHash,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceVerifyDisplayHash, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayHashingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceVerifyDisplayHash)
 	_compiledDescs := []string{
@@ -147,7 +171,11 @@ func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 		"Landroid/os/RemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(salt)
+		if salt == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(salt)
+		}
 		_data.WriteInt32(1)
 		if _err := displayHash.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -161,7 +189,11 @@ func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(salt)
+				if salt == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(salt)
+				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := displayHash.MarshalParcel(ctx, _data); _err != nil {
@@ -176,25 +208,37 @@ func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceVerifyDisplayHash)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceVerifyDisplayHash, TransactionIDisplayHashingServiceVerifyDisplayHash)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayHashingService, MethodIDisplayHashingServiceVerifyDisplayHash, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceVerifyDisplayHash, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DisplayHashingServiceProxy) GetDisplayHashAlgorithms(
 	ctx context.Context,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGetDisplayHashAlgorithms, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayHashingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGetDisplayHashAlgorithms)
 	_compiledDescs := []string{
@@ -218,25 +262,37 @@ func (p *DisplayHashingServiceProxy) GetDisplayHashAlgorithms(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGetDisplayHashAlgorithms)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGetDisplayHashAlgorithms, TransactionIDisplayHashingServiceGetDisplayHashAlgorithms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGetDisplayHashAlgorithms, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGetDisplayHashAlgorithms, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DisplayHashingServiceProxy) GetIntervalBetweenRequestsMillis(
 	ctx context.Context,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGetIntervalBetweenRequestsMillis, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayHashingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGetIntervalBetweenRequestsMillis)
 	_compiledDescs := []string{
@@ -260,12 +316,20 @@ func (p *DisplayHashingServiceProxy) GetIntervalBetweenRequestsMillis(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGetIntervalBetweenRequestsMillis)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGetIntervalBetweenRequestsMillis, TransactionIDisplayHashingServiceGetIntervalBetweenRequestsMillis)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGetIntervalBetweenRequestsMillis, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGetIntervalBetweenRequestsMillis, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

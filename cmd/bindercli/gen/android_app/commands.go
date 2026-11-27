@@ -10220,14 +10220,17 @@ func newCmdAndroidAppIActivityManager_GetMemoryInfo() *cobra.Command {
 			svcProxy := app.NewActivityManagerProxy(svc)
 
 			var flagOutInfo app.ActivityManagerMemoryInfo
-			err = svcProxy.GetMemoryInfo(ctx, flagOutInfo)
+			err = svcProxy.GetMemoryInfo(ctx, &flagOutInfo)
 			if err != nil {
 				return fmt.Errorf("android.app.IActivityManager.GetMemoryInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":  "ok",
+				"outInfo": flagOutInfo,
+			})
 			return nil
 		},
 	}
@@ -13236,14 +13239,17 @@ func newCmdAndroidAppIActivityManager_GetMyMemoryState() *cobra.Command {
 			svcProxy := app.NewActivityManagerProxy(svc)
 
 			var flagOutInfo app.ActivityManagerRunningAppProcessInfo
-			err = svcProxy.GetMyMemoryState(ctx, flagOutInfo)
+			err = svcProxy.GetMyMemoryState(ctx, &flagOutInfo)
 			if err != nil {
 				return fmt.Errorf("android.app.IActivityManager.GetMyMemoryState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":  "ok",
+				"outInfo": flagOutInfo,
+			})
 			return nil
 		},
 	}
@@ -42368,14 +42374,17 @@ func newCmdAndroidAppINotificationManager_PullStats() *cobra.Command {
 			}
 
 			var flagStats []int32
-			result, err := svcProxy.PullStats(ctx, flagStartNs, flagReport, flagDoAgg, flagStats)
+			result, err := svcProxy.PullStats(ctx, flagStartNs, flagReport, flagDoAgg, &flagStats)
 			if err != nil {
 				return fmt.Errorf("android.app.INotificationManager.PullStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"stats":  flagStats,
+			})
 			return nil
 		},
 	}
@@ -49155,14 +49164,17 @@ func newCmdAndroidAppIWallpaperManager_SetWallpaper() *cobra.Command {
 			}
 			var flagCompletion app.IWallpaperManagerCallback = app.NewWallpaperManagerCallbackProxy(flagCompletionBinder)
 
-			result, err := svcProxy.SetWallpaper(ctx, flagName, flagScreenOrientations, flagCrops, flagAllowBackup, flagExtras, flagWhich, flagCompletion)
+			result, err := svcProxy.SetWallpaper(ctx, flagName, flagScreenOrientations, flagCrops, flagAllowBackup, &flagExtras, flagWhich, flagCompletion)
 			if err != nil {
 				return fmt.Errorf("android.app.IWallpaperManager.SetWallpaper: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"extras": flagExtras,
+			})
 			return nil
 		},
 	}
@@ -49328,14 +49340,17 @@ func newCmdAndroidAppIWallpaperManager_GetWallpaper() *cobra.Command {
 			}
 
 			var flagOutParams os2.Bundle
-			result, err := svcProxy.GetWallpaper(ctx, flagCallingPkg, flagCb, flagWhich, flagOutParams)
+			result, err := svcProxy.GetWallpaper(ctx, flagCallingPkg, flagCb, flagWhich, &flagOutParams)
 			if err != nil {
 				return fmt.Errorf("android.app.IWallpaperManager.GetWallpaper: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":    result,
+				"outParams": flagOutParams,
+			})
 			return nil
 		},
 	}
@@ -49403,14 +49418,17 @@ func newCmdAndroidAppIWallpaperManager_GetWallpaperWithFeature() *cobra.Command 
 				return fmt.Errorf("reading flag getCropped: %w", err)
 			}
 
-			result, err := svcProxy.GetWallpaperWithFeature(ctx, flagCallingPkg, flagCb, flagWhich, flagOutParams, flagGetCropped)
+			result, err := svcProxy.GetWallpaperWithFeature(ctx, flagCallingPkg, flagCb, flagWhich, &flagOutParams, flagGetCropped)
 			if err != nil {
 				return fmt.Errorf("android.app.IWallpaperManager.GetWallpaperWithFeature: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":    result,
+				"outParams": flagOutParams,
+			})
 			return nil
 		},
 	}

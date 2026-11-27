@@ -118,9 +118,13 @@ func (p *KeyguardServiceProxy) SetOccluded(
 	ctx context.Context,
 	isOccluded bool,
 	animate bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetOccluded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetOccluded)
 	_compiledDescs := []string{
@@ -142,25 +146,37 @@ func (p *KeyguardServiceProxy) SetOccluded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetOccluded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceSetOccluded, TransactionIKeyguardServiceSetOccluded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceSetOccluded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetOccluded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) AddStateMonitorCallback(
 	ctx context.Context,
 	callback IKeyguardStateCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceAddStateMonitorCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceAddStateMonitorCallback)
 	_compiledDescs := []string{
@@ -182,25 +198,37 @@ func (p *KeyguardServiceProxy) AddStateMonitorCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceAddStateMonitorCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceAddStateMonitorCallback, TransactionIKeyguardServiceAddStateMonitorCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceAddStateMonitorCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceAddStateMonitorCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) VerifyUnlock(
 	ctx context.Context,
 	callback IKeyguardExitCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceVerifyUnlock, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceVerifyUnlock)
 	_compiledDescs := []string{
@@ -222,12 +250,20 @@ func (p *KeyguardServiceProxy) VerifyUnlock(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceVerifyUnlock)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceVerifyUnlock, TransactionIKeyguardServiceVerifyUnlock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceVerifyUnlock, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceVerifyUnlock, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -235,13 +271,17 @@ func (p *KeyguardServiceProxy) Dismiss(
 	ctx context.Context,
 	callback IKeyguardDismissCallback,
 	message string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismiss, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDismiss)
 	_compiledDescs := []string{
@@ -267,53 +307,89 @@ func (p *KeyguardServiceProxy) Dismiss(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDismiss)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceDismiss, TransactionIKeyguardServiceDismiss)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceDismiss, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismiss, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) OnDreamingStarted(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStarted, TransactionIKeyguardServiceOnDreamingStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) OnDreamingStopped(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStopped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStopped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStopped, TransactionIKeyguardServiceOnDreamingStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStopped, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStopped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) OnStartedGoingToSleep(
 	ctx context.Context,
 	pmSleepReason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedGoingToSleep, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedGoingToSleep)
 	_compiledDescs := []string{
@@ -331,12 +407,20 @@ func (p *KeyguardServiceProxy) OnStartedGoingToSleep(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedGoingToSleep)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedGoingToSleep, TransactionIKeyguardServiceOnStartedGoingToSleep)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedGoingToSleep, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedGoingToSleep, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -344,9 +428,13 @@ func (p *KeyguardServiceProxy) OnFinishedGoingToSleep(
 	ctx context.Context,
 	pmSleepReason int32,
 	cameraGestureTriggered bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedGoingToSleep, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedGoingToSleep)
 	_compiledDescs := []string{
@@ -368,12 +456,20 @@ func (p *KeyguardServiceProxy) OnFinishedGoingToSleep(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedGoingToSleep)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedGoingToSleep, TransactionIKeyguardServiceOnFinishedGoingToSleep)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedGoingToSleep, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedGoingToSleep, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -381,9 +477,13 @@ func (p *KeyguardServiceProxy) OnStartedWakingUp(
 	ctx context.Context,
 	pmWakeReason int32,
 	cameraGestureTriggered bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedWakingUp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedWakingUp)
 	_compiledDescs := []string{
@@ -405,41 +505,65 @@ func (p *KeyguardServiceProxy) OnStartedWakingUp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedWakingUp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedWakingUp, TransactionIKeyguardServiceOnStartedWakingUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedWakingUp, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedWakingUp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) OnFinishedWakingUp(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedWakingUp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedWakingUp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedWakingUp, TransactionIKeyguardServiceOnFinishedWakingUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedWakingUp, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedWakingUp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) OnScreenTurningOn(
 	ctx context.Context,
 	callback IKeyguardDrawnCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOn, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOn)
 	_compiledDescs := []string{
@@ -461,69 +585,117 @@ func (p *KeyguardServiceProxy) OnScreenTurningOn(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOn, TransactionIKeyguardServiceOnScreenTurningOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOn, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) OnScreenTurnedOn(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOn, TransactionIKeyguardServiceOnScreenTurnedOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOn, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) OnScreenTurningOff(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOff, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOff)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOff, TransactionIKeyguardServiceOnScreenTurningOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOff, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOff, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) OnScreenTurnedOff(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOff, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOff)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOff, TransactionIKeyguardServiceOnScreenTurnedOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOff, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOff, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) SetKeyguardEnabled(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetKeyguardEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetKeyguardEnabled)
 	_compiledDescs := []string{
@@ -541,37 +713,65 @@ func (p *KeyguardServiceProxy) SetKeyguardEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetKeyguardEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceSetKeyguardEnabled, TransactionIKeyguardServiceSetKeyguardEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceSetKeyguardEnabled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetKeyguardEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) OnSystemReady(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemReady, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemReady)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemReady, TransactionIKeyguardServiceOnSystemReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemReady, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemReady, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) DoKeyguardTimeout(
 	ctx context.Context,
 	options types.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceDoKeyguardTimeout, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDoKeyguardTimeout)
 	_compiledDescs := []string{
@@ -595,21 +795,33 @@ func (p *KeyguardServiceProxy) DoKeyguardTimeout(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDoKeyguardTimeout)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceDoKeyguardTimeout, TransactionIKeyguardServiceDoKeyguardTimeout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceDoKeyguardTimeout, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceDoKeyguardTimeout, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) SetSwitchingUser(
 	ctx context.Context,
 	switching bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetSwitchingUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetSwitchingUser)
 	_compiledDescs := []string{
@@ -627,21 +839,33 @@ func (p *KeyguardServiceProxy) SetSwitchingUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetSwitchingUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceSetSwitchingUser, TransactionIKeyguardServiceSetSwitchingUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceSetSwitchingUser, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetSwitchingUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) SetCurrentUser(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetCurrentUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetCurrentUser)
 	_compiledDescs := []string{
@@ -659,28 +883,48 @@ func (p *KeyguardServiceProxy) SetCurrentUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetCurrentUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceSetCurrentUser, TransactionIKeyguardServiceSetCurrentUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceSetCurrentUser, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetCurrentUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) OnBootCompleted(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnBootCompleted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnBootCompleted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnBootCompleted, TransactionIKeyguardServiceOnBootCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnBootCompleted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnBootCompleted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -688,9 +932,13 @@ func (p *KeyguardServiceProxy) StartKeyguardExitAnimation(
 	ctx context.Context,
 	startTime int64,
 	fadeoutDuration int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceStartKeyguardExitAnimation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceStartKeyguardExitAnimation)
 	_compiledDescs := []string{
@@ -712,41 +960,65 @@ func (p *KeyguardServiceProxy) StartKeyguardExitAnimation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceStartKeyguardExitAnimation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceStartKeyguardExitAnimation, TransactionIKeyguardServiceStartKeyguardExitAnimation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceStartKeyguardExitAnimation, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceStartKeyguardExitAnimation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) OnShortPowerPressedGoHome(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnShortPowerPressedGoHome, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnShortPowerPressedGoHome)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnShortPowerPressedGoHome, TransactionIKeyguardServiceOnShortPowerPressedGoHome)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnShortPowerPressedGoHome, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnShortPowerPressedGoHome, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) DismissKeyguardToLaunch(
 	ctx context.Context,
 	intentToLaunch contentTypes.Intent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismissKeyguardToLaunch, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDismissKeyguardToLaunch)
 	_compiledDescs := []string{
@@ -770,21 +1042,33 @@ func (p *KeyguardServiceProxy) DismissKeyguardToLaunch(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDismissKeyguardToLaunch)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceDismissKeyguardToLaunch, TransactionIKeyguardServiceDismissKeyguardToLaunch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceDismissKeyguardToLaunch, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismissKeyguardToLaunch, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) OnSystemKeyPressed(
 	ctx context.Context,
 	keycode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemKeyPressed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemKeyPressed)
 	_compiledDescs := []string{
@@ -802,28 +1086,48 @@ func (p *KeyguardServiceProxy) OnSystemKeyPressed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemKeyPressed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemKeyPressed, TransactionIKeyguardServiceOnSystemKeyPressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemKeyPressed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemKeyPressed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardServiceProxy) ShowDismissibleKeyguard(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceShowDismissibleKeyguard, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceShowDismissibleKeyguard)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceShowDismissibleKeyguard, TransactionIKeyguardServiceShowDismissibleKeyguard)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceShowDismissibleKeyguard, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceShowDismissibleKeyguard, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

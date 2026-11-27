@@ -77,22 +77,35 @@ var _ IBootControl = (*BootControlProxy)(nil)
 
 func (p *BootControlProxy) GetActiveBootSlot(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetActiveBootSlot, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBootControl, MethodIBootControlGetActiveBootSlot)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetActiveBootSlot, TransactionIBootControlGetActiveBootSlot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlGetActiveBootSlot, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetActiveBootSlot, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBootControl+"."+MethodIBootControlGetActiveBootSlot)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -108,22 +121,35 @@ func (p *BootControlProxy) GetActiveBootSlot(
 
 func (p *BootControlProxy) GetCurrentSlot(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetCurrentSlot, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBootControl, MethodIBootControlGetCurrentSlot)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetCurrentSlot, TransactionIBootControlGetCurrentSlot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlGetCurrentSlot, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetCurrentSlot, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBootControl+"."+MethodIBootControlGetCurrentSlot)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -139,22 +165,35 @@ func (p *BootControlProxy) GetCurrentSlot(
 
 func (p *BootControlProxy) GetNumberSlots(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetNumberSlots, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBootControl, MethodIBootControlGetNumberSlots)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetNumberSlots, TransactionIBootControlGetNumberSlots)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlGetNumberSlots, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetNumberSlots, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBootControl+"."+MethodIBootControlGetNumberSlots)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -170,22 +209,35 @@ func (p *BootControlProxy) GetNumberSlots(
 
 func (p *BootControlProxy) GetSnapshotMergeStatus(
 	ctx context.Context,
-) (MergeStatus, error) {
-	var _result MergeStatus
+) (_result MergeStatus, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBootControl, MethodIBootControlGetSnapshotMergeStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetSnapshotMergeStatus, TransactionIBootControlGetSnapshotMergeStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlGetSnapshotMergeStatus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -203,10 +255,13 @@ func (p *BootControlProxy) GetSnapshotMergeStatus(
 func (p *BootControlProxy) GetSuffix(
 	ctx context.Context,
 	slot int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetSuffix, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBootControl, MethodIBootControlGetSuffix)
 	_compiledDescs := []string{
@@ -224,16 +279,26 @@ func (p *BootControlProxy) GetSuffix(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBootControl, MethodIBootControlGetSuffix)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetSuffix, TransactionIBootControlGetSuffix)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlGetSuffix, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetSuffix, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBootControl+"."+MethodIBootControlGetSuffix)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -250,10 +315,13 @@ func (p *BootControlProxy) GetSuffix(
 func (p *BootControlProxy) IsSlotBootable(
 	ctx context.Context,
 	slot int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlIsSlotBootable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBootControl, MethodIBootControlIsSlotBootable)
 	_compiledDescs := []string{
@@ -271,16 +339,26 @@ func (p *BootControlProxy) IsSlotBootable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBootControl, MethodIBootControlIsSlotBootable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlIsSlotBootable, TransactionIBootControlIsSlotBootable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlIsSlotBootable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlIsSlotBootable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBootControl+"."+MethodIBootControlIsSlotBootable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -297,10 +375,13 @@ func (p *BootControlProxy) IsSlotBootable(
 func (p *BootControlProxy) IsSlotMarkedSuccessful(
 	ctx context.Context,
 	slot int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlIsSlotMarkedSuccessful, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBootControl, MethodIBootControlIsSlotMarkedSuccessful)
 	_compiledDescs := []string{
@@ -318,16 +399,26 @@ func (p *BootControlProxy) IsSlotMarkedSuccessful(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBootControl, MethodIBootControlIsSlotMarkedSuccessful)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlIsSlotMarkedSuccessful, TransactionIBootControlIsSlotMarkedSuccessful)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlIsSlotMarkedSuccessful, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlIsSlotMarkedSuccessful, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBootControl+"."+MethodIBootControlIsSlotMarkedSuccessful)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -343,21 +434,35 @@ func (p *BootControlProxy) IsSlotMarkedSuccessful(
 
 func (p *BootControlProxy) MarkBootSuccessful(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlMarkBootSuccessful, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBootControl, MethodIBootControlMarkBootSuccessful)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlMarkBootSuccessful, TransactionIBootControlMarkBootSuccessful)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlMarkBootSuccessful, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlMarkBootSuccessful, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBootControl+"."+MethodIBootControlMarkBootSuccessful)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -369,9 +474,13 @@ func (p *BootControlProxy) MarkBootSuccessful(
 func (p *BootControlProxy) SetActiveBootSlot(
 	ctx context.Context,
 	slot int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlSetActiveBootSlot, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBootControl, MethodIBootControlSetActiveBootSlot)
 	_compiledDescs := []string{
@@ -389,16 +498,26 @@ func (p *BootControlProxy) SetActiveBootSlot(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBootControl, MethodIBootControlSetActiveBootSlot)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlSetActiveBootSlot, TransactionIBootControlSetActiveBootSlot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlSetActiveBootSlot, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlSetActiveBootSlot, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBootControl+"."+MethodIBootControlSetActiveBootSlot)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -410,9 +529,13 @@ func (p *BootControlProxy) SetActiveBootSlot(
 func (p *BootControlProxy) SetSlotAsUnbootable(
 	ctx context.Context,
 	slot int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlSetSlotAsUnbootable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBootControl, MethodIBootControlSetSlotAsUnbootable)
 	_compiledDescs := []string{
@@ -430,16 +553,26 @@ func (p *BootControlProxy) SetSlotAsUnbootable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBootControl, MethodIBootControlSetSlotAsUnbootable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlSetSlotAsUnbootable, TransactionIBootControlSetSlotAsUnbootable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlSetSlotAsUnbootable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlSetSlotAsUnbootable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBootControl+"."+MethodIBootControlSetSlotAsUnbootable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -451,9 +584,13 @@ func (p *BootControlProxy) SetSlotAsUnbootable(
 func (p *BootControlProxy) SetSnapshotMergeStatus(
 	ctx context.Context,
 	status MergeStatus,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlSetSnapshotMergeStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBootControl, MethodIBootControlSetSnapshotMergeStatus)
 	_compiledDescs := []string{
@@ -471,16 +608,26 @@ func (p *BootControlProxy) SetSnapshotMergeStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBootControl, MethodIBootControlSetSnapshotMergeStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlSetSnapshotMergeStatus, TransactionIBootControlSetSnapshotMergeStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlSetSnapshotMergeStatus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlSetSnapshotMergeStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBootControl+"."+MethodIBootControlSetSnapshotMergeStatus)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -71,22 +71,35 @@ var _ IIdentityCredentialStore = (*IdentityCredentialStoreProxy)(nil)
 
 func (p *IdentityCredentialStoreProxy) GetHardwareInformation(
 	ctx context.Context,
-) (HardwareInformation, error) {
-	var _result HardwareInformation
+) (_result HardwareInformation, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetHardwareInformation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredentialStore)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetHardwareInformation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetHardwareInformation, TransactionIIdentityCredentialStoreGetHardwareInformation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetHardwareInformation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetHardwareInformation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetHardwareInformation)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -109,14 +122,17 @@ func (p *IdentityCredentialStoreProxy) CreateCredential(
 	ctx context.Context,
 	docType string,
 	testCredential bool,
-) (IWritableIdentityCredential, error) {
-	var _result IWritableIdentityCredential
+) (_result IWritableIdentityCredential, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreateCredential, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredentialStore)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreCreateCredential)
 	_compiledDescs := []string{
@@ -138,16 +154,26 @@ func (p *IdentityCredentialStoreProxy) CreateCredential(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreCreateCredential)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreCreateCredential, TransactionIIdentityCredentialStoreCreateCredential)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreCreateCredential, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreateCredential, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreateCredential)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -173,14 +199,17 @@ func (p *IdentityCredentialStoreProxy) GetCredential(
 	ctx context.Context,
 	cipherSuite CipherSuite,
 	credentialData []byte,
-) (IIdentityCredential, error) {
-	var _result IIdentityCredential
+) (_result IIdentityCredential, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetCredential, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredentialStore)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetCredential)
 	_compiledDescs := []string{
@@ -189,7 +218,11 @@ func (p *IdentityCredentialStoreProxy) GetCredential(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cipherSuite))
-		_data.WriteByteArray(credentialData)
+		if credentialData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(credentialData)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -197,21 +230,35 @@ func (p *IdentityCredentialStoreProxy) GetCredential(
 			case 0:
 				_data.WriteInt32(int32(cipherSuite))
 			case 1:
-				_data.WriteByteArray(credentialData)
+				if credentialData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(credentialData)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetCredential)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetCredential, TransactionIIdentityCredentialStoreGetCredential)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetCredential, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetCredential, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetCredential)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -236,14 +283,17 @@ func (p *IdentityCredentialStoreProxy) GetCredential(
 func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 	ctx context.Context,
 	cipherSuite CipherSuite,
-) (IPresentationSession, error) {
-	var _result IPresentationSession
+) (_result IPresentationSession, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreatePresentationSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredentialStore)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreCreatePresentationSession)
 	_compiledDescs := []string{
@@ -261,16 +311,26 @@ func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreCreatePresentationSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreCreatePresentationSession, TransactionIIdentityCredentialStoreCreatePresentationSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreCreatePresentationSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreatePresentationSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreCreatePresentationSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -294,26 +354,39 @@ func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 
 func (p *IdentityCredentialStoreProxy) GetRemotelyProvisionedComponent(
 	ctx context.Context,
-) (keymint.IRemotelyProvisionedComponent, error) {
-	var _result keymint.IRemotelyProvisionedComponent
+) (_result keymint.IRemotelyProvisionedComponent, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredentialStore)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, TransactionIIdentityCredentialStoreGetRemotelyProvisionedComponent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredentialStore+"."+MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

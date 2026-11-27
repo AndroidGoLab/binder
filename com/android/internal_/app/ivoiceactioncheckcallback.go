@@ -43,18 +43,20 @@ var _ IVoiceActionCheckCallback = (*VoiceActionCheckCallbackProxy)(nil)
 func (p *VoiceActionCheckCallbackProxy) OnComplete(
 	ctx context.Context,
 	voiceActions []string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceActionCheckCallback+"."+MethodIVoiceActionCheckCallbackOnComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceActionCheckCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceActionCheckCallback, MethodIVoiceActionCheckCallbackOnComplete)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if voiceActions == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(voiceActions)))
 			for _, _item := range voiceActions {
 				_data.WriteString16(_item)
@@ -65,9 +67,7 @@ func (p *VoiceActionCheckCallbackProxy) OnComplete(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if voiceActions == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(voiceActions)))
 					for _, _item := range voiceActions {
 						_data.WriteString16(_item)
@@ -77,12 +77,20 @@ func (p *VoiceActionCheckCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceActionCheckCallback, MethodIVoiceActionCheckCallbackOnComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceActionCheckCallback, MethodIVoiceActionCheckCallbackOnComplete, TransactionIVoiceActionCheckCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceActionCheckCallback, MethodIVoiceActionCheckCallbackOnComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceActionCheckCallback+"."+MethodIVoiceActionCheckCallbackOnComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

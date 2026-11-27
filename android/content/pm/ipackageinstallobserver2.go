@@ -48,13 +48,17 @@ var _ IPackageInstallObserver2 = (*PackageInstallObserver2Proxy)(nil)
 func (p *PackageInstallObserver2Proxy) OnUserActionRequired(
 	ctx context.Context,
 	intent content.Intent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallObserver2+"."+MethodIPackageInstallObserver2OnUserActionRequired, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallObserver2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnUserActionRequired)
 	_compiledDescs := []string{
@@ -78,12 +82,20 @@ func (p *PackageInstallObserver2Proxy) OnUserActionRequired(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnUserActionRequired)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnUserActionRequired, TransactionIPackageInstallObserver2OnUserActionRequired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnUserActionRequired, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallObserver2+"."+MethodIPackageInstallObserver2OnUserActionRequired, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -93,9 +105,17 @@ func (p *PackageInstallObserver2Proxy) OnPackageInstalled(
 	returnCode int32,
 	msg string,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallObserver2+"."+MethodIPackageInstallObserver2OnPackageInstalled, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPackageInstallObserver2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnPackageInstalled)
 	_compiledDescs := []string{
@@ -131,12 +151,20 @@ func (p *PackageInstallObserver2Proxy) OnPackageInstalled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnPackageInstalled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnPackageInstalled, TransactionIPackageInstallObserver2OnPackageInstalled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnPackageInstalled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallObserver2+"."+MethodIPackageInstallObserver2OnPackageInstalled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

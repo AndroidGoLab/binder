@@ -58,22 +58,35 @@ var _ IFusedGeofenceHardware = (*FusedGeofenceHardwareProxy)(nil)
 
 func (p *FusedGeofenceHardwareProxy) IsSupported(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareIsSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFusedGeofenceHardware)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareIsSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareIsSupported, TransactionIFusedGeofenceHardwareIsSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareIsSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareIsSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareIsSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -90,18 +103,20 @@ func (p *FusedGeofenceHardwareProxy) IsSupported(
 func (p *FusedGeofenceHardwareProxy) AddGeofences(
 	ctx context.Context,
 	geofenceRequestsArray []types.GeofenceHardwareRequestParcelable,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareAddGeofences, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFusedGeofenceHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareAddGeofences)
 	_compiledDescs := []string{
 		"[Landroid/hardware/location/GeofenceHardwareRequestParcelable;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if geofenceRequestsArray == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(geofenceRequestsArray)))
 			for _, _item := range geofenceRequestsArray {
 				_data.WriteInt32(1)
@@ -115,9 +130,7 @@ func (p *FusedGeofenceHardwareProxy) AddGeofences(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if geofenceRequestsArray == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(geofenceRequestsArray)))
 					for _, _item := range geofenceRequestsArray {
 						_data.WriteInt32(1)
@@ -130,16 +143,26 @@ func (p *FusedGeofenceHardwareProxy) AddGeofences(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareAddGeofences)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareAddGeofences, TransactionIFusedGeofenceHardwareAddGeofences)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareAddGeofences, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareAddGeofences, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareAddGeofences)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -151,18 +174,20 @@ func (p *FusedGeofenceHardwareProxy) AddGeofences(
 func (p *FusedGeofenceHardwareProxy) RemoveGeofences(
 	ctx context.Context,
 	geofenceIds []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareRemoveGeofences, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFusedGeofenceHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareRemoveGeofences)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if geofenceIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(geofenceIds)))
 			for _, _item := range geofenceIds {
 				_data.WriteInt32(_item)
@@ -173,9 +198,7 @@ func (p *FusedGeofenceHardwareProxy) RemoveGeofences(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if geofenceIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(geofenceIds)))
 					for _, _item := range geofenceIds {
 						_data.WriteInt32(_item)
@@ -185,16 +208,26 @@ func (p *FusedGeofenceHardwareProxy) RemoveGeofences(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareRemoveGeofences)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareRemoveGeofences, TransactionIFusedGeofenceHardwareRemoveGeofences)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareRemoveGeofences, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareRemoveGeofences, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareRemoveGeofences)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -206,9 +239,13 @@ func (p *FusedGeofenceHardwareProxy) RemoveGeofences(
 func (p *FusedGeofenceHardwareProxy) PauseMonitoringGeofence(
 	ctx context.Context,
 	geofenceId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwarePauseMonitoringGeofence, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFusedGeofenceHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwarePauseMonitoringGeofence)
 	_compiledDescs := []string{
@@ -226,16 +263,26 @@ func (p *FusedGeofenceHardwareProxy) PauseMonitoringGeofence(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwarePauseMonitoringGeofence)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwarePauseMonitoringGeofence, TransactionIFusedGeofenceHardwarePauseMonitoringGeofence)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwarePauseMonitoringGeofence, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwarePauseMonitoringGeofence, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwarePauseMonitoringGeofence)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -248,9 +295,13 @@ func (p *FusedGeofenceHardwareProxy) ResumeMonitoringGeofence(
 	ctx context.Context,
 	geofenceId int32,
 	monitorTransitions int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareResumeMonitoringGeofence, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFusedGeofenceHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareResumeMonitoringGeofence)
 	_compiledDescs := []string{
@@ -272,16 +323,26 @@ func (p *FusedGeofenceHardwareProxy) ResumeMonitoringGeofence(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareResumeMonitoringGeofence)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareResumeMonitoringGeofence, TransactionIFusedGeofenceHardwareResumeMonitoringGeofence)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareResumeMonitoringGeofence, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareResumeMonitoringGeofence, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareResumeMonitoringGeofence)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -298,9 +359,13 @@ func (p *FusedGeofenceHardwareProxy) ModifyGeofenceOptions(
 	notificationResponsiveness int32,
 	unknownTimer int32,
 	sourcesToUse int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareModifyGeofenceOptions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFusedGeofenceHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareModifyGeofenceOptions)
 	_compiledDescs := []string{
@@ -338,16 +403,26 @@ func (p *FusedGeofenceHardwareProxy) ModifyGeofenceOptions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareModifyGeofenceOptions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareModifyGeofenceOptions, TransactionIFusedGeofenceHardwareModifyGeofenceOptions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareModifyGeofenceOptions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareModifyGeofenceOptions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareModifyGeofenceOptions)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

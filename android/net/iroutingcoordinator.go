@@ -62,12 +62,16 @@ func (p *RoutingCoordinatorProxy) AddRoute(
 	ctx context.Context,
 	netId int32,
 	route *RouteInfo,
-) error {
+) (_err error) {
 	if route != nil {
 		return fmt.Errorf("android.net.RouteInfo route: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddRoute, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddRoute)
 	_compiledDescs := []string{
@@ -89,16 +93,26 @@ func (p *RoutingCoordinatorProxy) AddRoute(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddRoute)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddRoute, TransactionIRoutingCoordinatorAddRoute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddRoute, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddRoute, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddRoute)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -111,12 +125,16 @@ func (p *RoutingCoordinatorProxy) RemoveRoute(
 	ctx context.Context,
 	netId int32,
 	route *RouteInfo,
-) error {
+) (_err error) {
 	if route != nil {
 		return fmt.Errorf("android.net.RouteInfo route: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveRoute, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveRoute)
 	_compiledDescs := []string{
@@ -138,16 +156,26 @@ func (p *RoutingCoordinatorProxy) RemoveRoute(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveRoute)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveRoute, TransactionIRoutingCoordinatorRemoveRoute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveRoute, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveRoute, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveRoute)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -160,12 +188,16 @@ func (p *RoutingCoordinatorProxy) UpdateRoute(
 	ctx context.Context,
 	netId int32,
 	route *RouteInfo,
-) error {
+) (_err error) {
 	if route != nil {
 		return fmt.Errorf("android.net.RouteInfo route: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorUpdateRoute, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorUpdateRoute)
 	_compiledDescs := []string{
@@ -187,16 +219,26 @@ func (p *RoutingCoordinatorProxy) UpdateRoute(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorUpdateRoute)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorUpdateRoute, TransactionIRoutingCoordinatorUpdateRoute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorUpdateRoute, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorUpdateRoute, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorUpdateRoute)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -209,9 +251,13 @@ func (p *RoutingCoordinatorProxy) AddInterfaceToNetwork(
 	ctx context.Context,
 	netId int32,
 	iface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceToNetwork, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceToNetwork)
 	_compiledDescs := []string{
@@ -233,16 +279,26 @@ func (p *RoutingCoordinatorProxy) AddInterfaceToNetwork(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceToNetwork)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceToNetwork, TransactionIRoutingCoordinatorAddInterfaceToNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceToNetwork, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceToNetwork, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceToNetwork)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -255,9 +311,13 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceFromNetwork(
 	ctx context.Context,
 	netId int32,
 	iface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceFromNetwork, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceFromNetwork)
 	_compiledDescs := []string{
@@ -279,16 +339,26 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceFromNetwork(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceFromNetwork)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceFromNetwork, TransactionIRoutingCoordinatorRemoveInterfaceFromNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceFromNetwork, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceFromNetwork, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceFromNetwork)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -301,9 +371,13 @@ func (p *RoutingCoordinatorProxy) AddInterfaceForward(
 	ctx context.Context,
 	fromIface string,
 	toIface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceForward, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceForward)
 	_compiledDescs := []string{
@@ -325,16 +399,26 @@ func (p *RoutingCoordinatorProxy) AddInterfaceForward(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceForward)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceForward, TransactionIRoutingCoordinatorAddInterfaceForward)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceForward, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceForward, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceForward)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -347,9 +431,13 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceForward(
 	ctx context.Context,
 	fromIface string,
 	toIface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceForward, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceForward)
 	_compiledDescs := []string{
@@ -371,16 +459,26 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceForward(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceForward)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceForward, TransactionIRoutingCoordinatorRemoveInterfaceForward)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceForward, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceForward, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceForward)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

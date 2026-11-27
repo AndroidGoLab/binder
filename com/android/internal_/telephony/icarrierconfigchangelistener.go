@@ -46,9 +46,13 @@ func (p *CarrierConfigChangeListenerProxy) OnCarrierConfigChanged(
 	subId int32,
 	carrierId int32,
 	specificCarrierId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigChangeListener+"."+MethodICarrierConfigChangeListenerOnCarrierConfigChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarrierConfigChangeListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierConfigChangeListener, MethodICarrierConfigChangeListenerOnCarrierConfigChanged)
 	_compiledDescs := []string{
@@ -78,12 +82,20 @@ func (p *CarrierConfigChangeListenerProxy) OnCarrierConfigChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigChangeListener, MethodICarrierConfigChangeListenerOnCarrierConfigChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierConfigChangeListener, MethodICarrierConfigChangeListenerOnCarrierConfigChanged, TransactionICarrierConfigChangeListenerOnCarrierConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigChangeListener, MethodICarrierConfigChangeListenerOnCarrierConfigChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigChangeListener+"."+MethodICarrierConfigChangeListenerOnCarrierConfigChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

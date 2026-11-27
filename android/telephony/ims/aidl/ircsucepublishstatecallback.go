@@ -44,9 +44,13 @@ var _ IRcsUcePublishStateCallback = (*RcsUcePublishStateCallbackProxy)(nil)
 func (p *RcsUcePublishStateCallbackProxy) OnPublishUpdated(
 	ctx context.Context,
 	attributes ims.PublishAttributes,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsUcePublishStateCallback+"."+MethodIRcsUcePublishStateCallbackOnPublishUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRcsUcePublishStateCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRcsUcePublishStateCallback, MethodIRcsUcePublishStateCallbackOnPublishUpdated)
 	_compiledDescs := []string{
@@ -70,12 +74,20 @@ func (p *RcsUcePublishStateCallbackProxy) OnPublishUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsUcePublishStateCallback, MethodIRcsUcePublishStateCallbackOnPublishUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRcsUcePublishStateCallback, MethodIRcsUcePublishStateCallbackOnPublishUpdated, TransactionIRcsUcePublishStateCallbackOnPublishUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsUcePublishStateCallback, MethodIRcsUcePublishStateCallbackOnPublishUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsUcePublishStateCallback+"."+MethodIRcsUcePublishStateCallbackOnPublishUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

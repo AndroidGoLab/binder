@@ -53,9 +53,13 @@ var _ IPrintSpoolerClient = (*PrintSpoolerClientProxy)(nil)
 func (p *PrintSpoolerClientProxy) OnPrintJobQueued(
 	ctx context.Context,
 	printJob PrintJobInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnPrintJobQueued, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintSpoolerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobQueued)
 	_compiledDescs := []string{
@@ -79,21 +83,33 @@ func (p *PrintSpoolerClientProxy) OnPrintJobQueued(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobQueued)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobQueued, TransactionIPrintSpoolerClientOnPrintJobQueued)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobQueued, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnPrintJobQueued, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PrintSpoolerClientProxy) OnAllPrintJobsForServiceHandled(
 	ctx context.Context,
 	printService content.ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintSpoolerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled)
 	_compiledDescs := []string{
@@ -117,37 +133,61 @@ func (p *PrintSpoolerClientProxy) OnAllPrintJobsForServiceHandled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled, TransactionIPrintSpoolerClientOnAllPrintJobsForServiceHandled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PrintSpoolerClientProxy) OnAllPrintJobsHandled(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnAllPrintJobsHandled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintSpoolerClient)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsHandled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsHandled, TransactionIPrintSpoolerClientOnAllPrintJobsHandled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsHandled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnAllPrintJobsHandled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PrintSpoolerClientProxy) OnPrintJobStateChanged(
 	ctx context.Context,
 	printJob PrintJobInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnPrintJobStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintSpoolerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobStateChanged)
 	_compiledDescs := []string{
@@ -171,12 +211,20 @@ func (p *PrintSpoolerClientProxy) OnPrintJobStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobStateChanged, TransactionIPrintSpoolerClientOnPrintJobStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnPrintJobStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

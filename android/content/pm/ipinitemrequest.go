@@ -56,22 +56,35 @@ var _ IPinItemRequest = (*PinItemRequestProxy)(nil)
 
 func (p *PinItemRequestProxy) IsValid(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestIsValid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPinItemRequest)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPinItemRequest, MethodIPinItemRequestIsValid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPinItemRequest, MethodIPinItemRequestIsValid, TransactionIPinItemRequestIsValid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPinItemRequest, MethodIPinItemRequestIsValid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestIsValid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPinItemRequest+"."+MethodIPinItemRequestIsValid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -88,10 +101,17 @@ func (p *PinItemRequestProxy) IsValid(
 func (p *PinItemRequestProxy) Accept(
 	ctx context.Context,
 	options os.Bundle,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestAccept, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPinItemRequest)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPinItemRequest, MethodIPinItemRequestAccept)
 	_compiledDescs := []string{
@@ -115,16 +135,31 @@ func (p *PinItemRequestProxy) Accept(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPinItemRequest, MethodIPinItemRequestAccept)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPinItemRequest, MethodIPinItemRequestAccept, TransactionIPinItemRequestAccept)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPinItemRequest, MethodIPinItemRequestAccept, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestAccept, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPinItemRequest+"."+MethodIPinItemRequestAccept)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -140,22 +175,35 @@ func (p *PinItemRequestProxy) Accept(
 
 func (p *PinItemRequestProxy) GetShortcutInfo(
 	ctx context.Context,
-) (ShortcutInfo, error) {
-	var _result ShortcutInfo
+) (_result ShortcutInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPinItemRequest)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPinItemRequest, MethodIPinItemRequestGetShortcutInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPinItemRequest, MethodIPinItemRequestGetShortcutInfo, TransactionIPinItemRequestGetShortcutInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPinItemRequest, MethodIPinItemRequestGetShortcutInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -176,22 +224,35 @@ func (p *PinItemRequestProxy) GetShortcutInfo(
 
 func (p *PinItemRequestProxy) GetAppWidgetProviderInfo(
 	ctx context.Context,
-) (appwidget.AppWidgetProviderInfo, error) {
-	var _result appwidget.AppWidgetProviderInfo
+) (_result appwidget.AppWidgetProviderInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPinItemRequest)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPinItemRequest, MethodIPinItemRequestGetAppWidgetProviderInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPinItemRequest, MethodIPinItemRequestGetAppWidgetProviderInfo, TransactionIPinItemRequestGetAppWidgetProviderInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPinItemRequest, MethodIPinItemRequestGetAppWidgetProviderInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -212,22 +273,44 @@ func (p *PinItemRequestProxy) GetAppWidgetProviderInfo(
 
 func (p *PinItemRequestProxy) GetExtras(
 	ctx context.Context,
-) (os.Bundle, error) {
-	var _result os.Bundle
+) (_result os.Bundle, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetExtras, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPinItemRequest)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPinItemRequest, MethodIPinItemRequestGetExtras)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPinItemRequest, MethodIPinItemRequestGetExtras, TransactionIPinItemRequestGetExtras)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPinItemRequest, MethodIPinItemRequestGetExtras, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetExtras, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetExtras)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -294,12 +377,23 @@ func (s *PinItemRequestStub) OnTransaction(
 		}
 		_result, _err := s.Impl.Accept(ctx, _arg_options)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPinItemRequestGetShortcutInfo:
 		_result, _err := s.Impl.GetShortcutInfo(ctx)
@@ -330,8 +424,18 @@ func (s *PinItemRequestStub) OnTransaction(
 	case TransactionIPinItemRequestGetExtras:
 		_result, _err := s.Impl.GetExtras(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -339,6 +443,7 @@ func (s *PinItemRequestStub) OnTransaction(
 		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

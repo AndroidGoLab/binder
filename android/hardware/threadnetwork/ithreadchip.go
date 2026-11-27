@@ -58,13 +58,17 @@ var _ IThreadChip = (*ThreadChipProxy)(nil)
 func (p *ThreadChipProxy) Open(
 	ctx context.Context,
 	callback IThreadChipCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThreadChip+"."+MethodIThreadChipOpen, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIThreadChip)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThreadChip, MethodIThreadChipOpen)
 	_compiledDescs := []string{
@@ -86,16 +90,26 @@ func (p *ThreadChipProxy) Open(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThreadChip, MethodIThreadChipOpen)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipOpen, TransactionIThreadChipOpen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThreadChip, MethodIThreadChipOpen, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThreadChip+"."+MethodIThreadChipOpen, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThreadChip+"."+MethodIThreadChipOpen)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -111,21 +125,35 @@ func (p *ThreadChipProxy) Open(
 
 func (p *ThreadChipProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThreadChip+"."+MethodIThreadChipClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIThreadChip)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThreadChip, MethodIThreadChipClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipClose, TransactionIThreadChipClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThreadChip, MethodIThreadChipClose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThreadChip+"."+MethodIThreadChipClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThreadChip+"."+MethodIThreadChipClose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -136,21 +164,35 @@ func (p *ThreadChipProxy) Close(
 
 func (p *ThreadChipProxy) HardwareReset(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThreadChip+"."+MethodIThreadChipHardwareReset, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIThreadChip)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThreadChip, MethodIThreadChipHardwareReset)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipHardwareReset, TransactionIThreadChipHardwareReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThreadChip, MethodIThreadChipHardwareReset, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThreadChip+"."+MethodIThreadChipHardwareReset, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThreadChip+"."+MethodIThreadChipHardwareReset)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -162,36 +204,58 @@ func (p *ThreadChipProxy) HardwareReset(
 func (p *ThreadChipProxy) SendSpinelFrame(
 	ctx context.Context,
 	frame []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThreadChip+"."+MethodIThreadChipSendSpinelFrame, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIThreadChip)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThreadChip, MethodIThreadChipSendSpinelFrame)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(frame)
+		if frame == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(frame)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(frame)
+				if frame == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(frame)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThreadChip, MethodIThreadChipSendSpinelFrame)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipSendSpinelFrame, TransactionIThreadChipSendSpinelFrame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThreadChip, MethodIThreadChipSendSpinelFrame, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThreadChip+"."+MethodIThreadChipSendSpinelFrame, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIThreadChip+"."+MethodIThreadChipSendSpinelFrame)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

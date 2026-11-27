@@ -47,9 +47,13 @@ var _ IGeocodeCallback = (*GeocodeCallbackProxy)(nil)
 func (p *GeocodeCallbackProxy) OnError(
 	ctx context.Context,
 	error_ string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeocodeCallback+"."+MethodIGeocodeCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGeocodeCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeocodeCallback, MethodIGeocodeCallbackOnError)
 	_compiledDescs := []string{
@@ -67,30 +71,40 @@ func (p *GeocodeCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeocodeCallback, MethodIGeocodeCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGeocodeCallback, MethodIGeocodeCallbackOnError, TransactionIGeocodeCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGeocodeCallback, MethodIGeocodeCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeocodeCallback+"."+MethodIGeocodeCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *GeocodeCallbackProxy) OnResults(
 	ctx context.Context,
 	results []types.Address,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeocodeCallback+"."+MethodIGeocodeCallbackOnResults, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGeocodeCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeocodeCallback, MethodIGeocodeCallbackOnResults)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if results == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(results)))
 			for _, _item := range results {
 				_data.WriteInt32(1)
@@ -104,9 +118,7 @@ func (p *GeocodeCallbackProxy) OnResults(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if results == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(results)))
 					for _, _item := range results {
 						_data.WriteInt32(1)
@@ -119,12 +131,20 @@ func (p *GeocodeCallbackProxy) OnResults(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeocodeCallback, MethodIGeocodeCallbackOnResults)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGeocodeCallback, MethodIGeocodeCallbackOnResults, TransactionIGeocodeCallbackOnResults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGeocodeCallback, MethodIGeocodeCallbackOnResults, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeocodeCallback+"."+MethodIGeocodeCallbackOnResults, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

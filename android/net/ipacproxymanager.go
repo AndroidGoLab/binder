@@ -49,13 +49,17 @@ var _ IPacProxyManager = (*PacProxyManagerProxy)(nil)
 func (p *PacProxyManagerProxy) AddListener(
 	ctx context.Context,
 	listener IPacProxyInstalledListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyManager+"."+MethodIPacProxyManagerAddListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPacProxyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerAddListener)
 	_compiledDescs := []string{
@@ -77,16 +81,26 @@ func (p *PacProxyManagerProxy) AddListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerAddListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPacProxyManager, MethodIPacProxyManagerAddListener, TransactionIPacProxyManagerAddListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPacProxyManager, MethodIPacProxyManagerAddListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyManager+"."+MethodIPacProxyManagerAddListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerAddListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -103,13 +117,17 @@ func (p *PacProxyManagerProxy) AddListener(
 func (p *PacProxyManagerProxy) RemoveListener(
 	ctx context.Context,
 	listener IPacProxyInstalledListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyManager+"."+MethodIPacProxyManagerRemoveListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPacProxyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerRemoveListener)
 	_compiledDescs := []string{
@@ -131,16 +149,26 @@ func (p *PacProxyManagerProxy) RemoveListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerRemoveListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPacProxyManager, MethodIPacProxyManagerRemoveListener, TransactionIPacProxyManagerRemoveListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPacProxyManager, MethodIPacProxyManagerRemoveListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyManager+"."+MethodIPacProxyManagerRemoveListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerRemoveListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -157,12 +185,16 @@ func (p *PacProxyManagerProxy) RemoveListener(
 func (p *PacProxyManagerProxy) SetCurrentProxyScriptUrl(
 	ctx context.Context,
 	proxyInfo *ProxyInfo,
-) error {
+) (_err error) {
 	if proxyInfo != nil {
 		return fmt.Errorf("android.net.ProxyInfo proxyInfo: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyManager+"."+MethodIPacProxyManagerSetCurrentProxyScriptUrl, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPacProxyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerSetCurrentProxyScriptUrl)
 	_compiledDescs := []string{
@@ -180,16 +212,26 @@ func (p *PacProxyManagerProxy) SetCurrentProxyScriptUrl(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerSetCurrentProxyScriptUrl)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPacProxyManager, MethodIPacProxyManagerSetCurrentProxyScriptUrl, TransactionIPacProxyManagerSetCurrentProxyScriptUrl)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPacProxyManager, MethodIPacProxyManagerSetCurrentProxyScriptUrl, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyManager+"."+MethodIPacProxyManagerSetCurrentProxyScriptUrl, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerSetCurrentProxyScriptUrl)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

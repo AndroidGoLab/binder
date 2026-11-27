@@ -45,22 +45,35 @@ var _ IFingerprint = (*FingerprintProxy)(nil)
 
 func (p *FingerprintProxy) GetSensorProps(
 	ctx context.Context,
-) ([]SensorProps, error) {
-	var _result []SensorProps
+) (_result []SensorProps, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprint+"."+MethodIFingerprintGetSensorProps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprint)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprint, MethodIFingerprintGetSensorProps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprint, MethodIFingerprintGetSensorProps, TransactionIFingerprintGetSensorProps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprint, MethodIFingerprintGetSensorProps, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprint+"."+MethodIFingerprintGetSensorProps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFingerprint+"."+MethodIFingerprintGetSensorProps)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -96,15 +109,18 @@ func (p *FingerprintProxy) CreateSession(
 	ctx context.Context,
 	sensorId int32,
 	cb ISessionCallback,
-) (ISession, error) {
-	var _result ISession
+) (_result ISession, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprint+"."+MethodIFingerprintCreateSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIFingerprint)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprint, MethodIFingerprintCreateSession)
 	_compiledDescs := []string{
@@ -134,16 +150,26 @@ func (p *FingerprintProxy) CreateSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprint, MethodIFingerprintCreateSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprint, MethodIFingerprintCreateSession, TransactionIFingerprintCreateSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprint, MethodIFingerprintCreateSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprint+"."+MethodIFingerprintCreateSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFingerprint+"."+MethodIFingerprintCreateSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

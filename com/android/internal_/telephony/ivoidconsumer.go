@@ -42,17 +42,29 @@ var _ IVoidConsumer = (*VoidConsumerProxy)(nil)
 
 func (p *VoidConsumerProxy) Accept(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoidConsumer+"."+MethodIVoidConsumerAccept, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVoidConsumer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoidConsumer, MethodIVoidConsumerAccept)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoidConsumer, MethodIVoidConsumerAccept, TransactionIVoidConsumerAccept)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoidConsumer, MethodIVoidConsumerAccept, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoidConsumer+"."+MethodIVoidConsumerAccept, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

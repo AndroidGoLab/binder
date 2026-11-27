@@ -5031,14 +5031,17 @@ func newCmdAndroidLocationILocationManager_SendExtraCommand() *cobra.Command {
 
 			var flagExtras os2.Bundle
 
-			err = svcProxy.SendExtraCommand(ctx, flagProvider, flagCommand, flagExtras)
+			err = svcProxy.SendExtraCommand(ctx, flagProvider, flagCommand, &flagExtras)
 			if err != nil {
 				return fmt.Errorf("android.location.ILocationManager.SendExtraCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status": "ok",
+				"extras": flagExtras,
+			})
 			return nil
 		},
 	}

@@ -46,18 +46,20 @@ var _ INetworkScoreCache = (*NetworkScoreCacheProxy)(nil)
 func (p *NetworkScoreCacheProxy) UpdateScores(
 	ctx context.Context,
 	networks []ScoredNetwork,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreCache+"."+MethodINetworkScoreCacheUpdateScores, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreCache)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkScoreCache, MethodINetworkScoreCacheUpdateScores)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if networks == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(networks)))
 			for _, _item := range networks {
 				_data.WriteInt32(1)
@@ -71,9 +73,7 @@ func (p *NetworkScoreCacheProxy) UpdateScores(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if networks == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(networks)))
 					for _, _item := range networks {
 						_data.WriteInt32(1)
@@ -86,28 +86,48 @@ func (p *NetworkScoreCacheProxy) UpdateScores(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreCache, MethodINetworkScoreCacheUpdateScores)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreCache, MethodINetworkScoreCacheUpdateScores, TransactionINetworkScoreCacheUpdateScores)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreCache, MethodINetworkScoreCacheUpdateScores, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreCache+"."+MethodINetworkScoreCacheUpdateScores, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NetworkScoreCacheProxy) ClearScores(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreCache+"."+MethodINetworkScoreCacheClearScores, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreCache)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreCache, MethodINetworkScoreCacheClearScores)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreCache, MethodINetworkScoreCacheClearScores, TransactionINetworkScoreCacheClearScores)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreCache, MethodINetworkScoreCacheClearScores, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreCache+"."+MethodINetworkScoreCacheClearScores, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

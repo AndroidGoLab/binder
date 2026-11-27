@@ -68,9 +68,13 @@ var _ IPresenceListener = (*PresenceListenerProxy)(nil)
 func (p *PresenceListenerProxy) GetVersionCb(
 	ctx context.Context,
 	version string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerGetVersionCb, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPresenceListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPresenceListener, MethodIPresenceListenerGetVersionCb)
 	_compiledDescs := []string{
@@ -88,16 +92,26 @@ func (p *PresenceListenerProxy) GetVersionCb(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerGetVersionCb)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerGetVersionCb, TransactionIPresenceListenerGetVersionCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerGetVersionCb, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerGetVersionCb, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPresenceListener+"."+MethodIPresenceListenerGetVersionCb)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -109,9 +123,13 @@ func (p *PresenceListenerProxy) GetVersionCb(
 func (p *PresenceListenerProxy) ServiceAvailable(
 	ctx context.Context,
 	statusCode common.StatusCode,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerServiceAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPresenceListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPresenceListener, MethodIPresenceListenerServiceAvailable)
 	_compiledDescs := []string{
@@ -135,16 +153,26 @@ func (p *PresenceListenerProxy) ServiceAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerServiceAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerServiceAvailable, TransactionIPresenceListenerServiceAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerServiceAvailable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerServiceAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPresenceListener+"."+MethodIPresenceListenerServiceAvailable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -156,9 +184,13 @@ func (p *PresenceListenerProxy) ServiceAvailable(
 func (p *PresenceListenerProxy) ServiceUnAvailable(
 	ctx context.Context,
 	statusCode common.StatusCode,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerServiceUnAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPresenceListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPresenceListener, MethodIPresenceListenerServiceUnAvailable)
 	_compiledDescs := []string{
@@ -182,16 +214,26 @@ func (p *PresenceListenerProxy) ServiceUnAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerServiceUnAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerServiceUnAvailable, TransactionIPresenceListenerServiceUnAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerServiceUnAvailable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerServiceUnAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPresenceListener+"."+MethodIPresenceListenerServiceUnAvailable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -203,9 +245,13 @@ func (p *PresenceListenerProxy) ServiceUnAvailable(
 func (p *PresenceListenerProxy) PublishTriggering(
 	ctx context.Context,
 	publishTrigger PresPublishTriggerType,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerPublishTriggering, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPresenceListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPresenceListener, MethodIPresenceListenerPublishTriggering)
 	_compiledDescs := []string{
@@ -229,16 +275,26 @@ func (p *PresenceListenerProxy) PublishTriggering(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerPublishTriggering)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerPublishTriggering, TransactionIPresenceListenerPublishTriggering)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerPublishTriggering, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerPublishTriggering, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPresenceListener+"."+MethodIPresenceListenerPublishTriggering)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -250,9 +306,13 @@ func (p *PresenceListenerProxy) PublishTriggering(
 func (p *PresenceListenerProxy) CmdStatus(
 	ctx context.Context,
 	cmdStatus PresCmdStatus,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerCmdStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPresenceListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPresenceListener, MethodIPresenceListenerCmdStatus)
 	_compiledDescs := []string{
@@ -276,16 +336,26 @@ func (p *PresenceListenerProxy) CmdStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerCmdStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerCmdStatus, TransactionIPresenceListenerCmdStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerCmdStatus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerCmdStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPresenceListener+"."+MethodIPresenceListenerCmdStatus)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -297,9 +367,13 @@ func (p *PresenceListenerProxy) CmdStatus(
 func (p *PresenceListenerProxy) SipResponseReceived(
 	ctx context.Context,
 	sipResponse PresSipResponse,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerSipResponseReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPresenceListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPresenceListener, MethodIPresenceListenerSipResponseReceived)
 	_compiledDescs := []string{
@@ -323,16 +397,26 @@ func (p *PresenceListenerProxy) SipResponseReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerSipResponseReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerSipResponseReceived, TransactionIPresenceListenerSipResponseReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerSipResponseReceived, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerSipResponseReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPresenceListener+"."+MethodIPresenceListenerSipResponseReceived)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -345,9 +429,13 @@ func (p *PresenceListenerProxy) CapInfoReceived(
 	ctx context.Context,
 	presentityURI string,
 	tupleInfo []PresTupleInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerCapInfoReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPresenceListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPresenceListener, MethodIPresenceListenerCapInfoReceived)
 	_compiledDescs := []string{
@@ -356,9 +444,7 @@ func (p *PresenceListenerProxy) CapInfoReceived(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(presentityURI)
-		if tupleInfo == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(tupleInfo)))
 			for _, _item := range tupleInfo {
 				_data.WriteInt32(1)
@@ -374,9 +460,7 @@ func (p *PresenceListenerProxy) CapInfoReceived(
 			case 0:
 				_data.WriteString16(presentityURI)
 			case 1:
-				if tupleInfo == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(tupleInfo)))
 					for _, _item := range tupleInfo {
 						_data.WriteInt32(1)
@@ -389,16 +473,26 @@ func (p *PresenceListenerProxy) CapInfoReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerCapInfoReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerCapInfoReceived, TransactionIPresenceListenerCapInfoReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerCapInfoReceived, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerCapInfoReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPresenceListener+"."+MethodIPresenceListenerCapInfoReceived)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -411,9 +505,13 @@ func (p *PresenceListenerProxy) ListCapInfoReceived(
 	ctx context.Context,
 	rlmiInfo PresRlmiInfo,
 	resInfo []PresResInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerListCapInfoReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPresenceListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPresenceListener, MethodIPresenceListenerListCapInfoReceived)
 	_compiledDescs := []string{
@@ -425,9 +523,7 @@ func (p *PresenceListenerProxy) ListCapInfoReceived(
 		if _err := rlmiInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if resInfo == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(resInfo)))
 			for _, _item := range resInfo {
 				_data.WriteInt32(1)
@@ -446,9 +542,7 @@ func (p *PresenceListenerProxy) ListCapInfoReceived(
 					return _err
 				}
 			case 1:
-				if resInfo == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(resInfo)))
 					for _, _item := range resInfo {
 						_data.WriteInt32(1)
@@ -461,16 +555,26 @@ func (p *PresenceListenerProxy) ListCapInfoReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerListCapInfoReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerListCapInfoReceived, TransactionIPresenceListenerListCapInfoReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerListCapInfoReceived, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerListCapInfoReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPresenceListener+"."+MethodIPresenceListenerListCapInfoReceived)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -481,21 +585,35 @@ func (p *PresenceListenerProxy) ListCapInfoReceived(
 
 func (p *PresenceListenerProxy) UnpublishMessageSent(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerUnpublishMessageSent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPresenceListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerUnpublishMessageSent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerUnpublishMessageSent, TransactionIPresenceListenerUnpublishMessageSent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerUnpublishMessageSent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceListener+"."+MethodIPresenceListenerUnpublishMessageSent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPresenceListener+"."+MethodIPresenceListenerUnpublishMessageSent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -47,9 +47,13 @@ var _ IDomainSelector = (*DomainSelectorProxy)(nil)
 func (p *DomainSelectorProxy) ReselectDomain(
 	ctx context.Context,
 	attr androidTelephony.DomainSelectionServiceSelectionAttributes,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelector+"."+MethodIDomainSelectorReselectDomain, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDomainSelector)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainSelector, MethodIDomainSelectorReselectDomain)
 	_compiledDescs := []string{
@@ -73,28 +77,48 @@ func (p *DomainSelectorProxy) ReselectDomain(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainSelector, MethodIDomainSelectorReselectDomain)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainSelector, MethodIDomainSelectorReselectDomain, TransactionIDomainSelectorReselectDomain)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainSelector, MethodIDomainSelectorReselectDomain, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelector+"."+MethodIDomainSelectorReselectDomain, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DomainSelectorProxy) FinishSelection(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelector+"."+MethodIDomainSelectorFinishSelection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDomainSelector)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainSelector, MethodIDomainSelectorFinishSelection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainSelector, MethodIDomainSelectorFinishSelection, TransactionIDomainSelectorFinishSelection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainSelector, MethodIDomainSelectorFinishSelection, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelector+"."+MethodIDomainSelectorFinishSelection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -43,9 +43,13 @@ var _ ISpatializerOutputCallback = (*SpatializerOutputCallbackProxy)(nil)
 func (p *SpatializerOutputCallbackProxy) DispatchSpatializerOutputChanged(
 	ctx context.Context,
 	output int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerOutputCallback+"."+MethodISpatializerOutputCallbackDispatchSpatializerOutputChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializerOutputCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializerOutputCallback, MethodISpatializerOutputCallbackDispatchSpatializerOutputChanged)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *SpatializerOutputCallbackProxy) DispatchSpatializerOutputChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializerOutputCallback, MethodISpatializerOutputCallbackDispatchSpatializerOutputChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializerOutputCallback, MethodISpatializerOutputCallbackDispatchSpatializerOutputChanged, TransactionISpatializerOutputCallbackDispatchSpatializerOutputChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializerOutputCallback, MethodISpatializerOutputCallbackDispatchSpatializerOutputChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerOutputCallback+"."+MethodISpatializerOutputCallbackDispatchSpatializerOutputChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

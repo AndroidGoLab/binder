@@ -43,9 +43,13 @@ var _ ITunnelModeEnabledListener = (*TunnelModeEnabledListenerProxy)(nil)
 func (p *TunnelModeEnabledListenerProxy) OnTunnelModeEnabledChanged(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunnelModeEnabledListener+"."+MethodITunnelModeEnabledListenerOnTunnelModeEnabledChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunnelModeEnabledListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunnelModeEnabledListener, MethodITunnelModeEnabledListenerOnTunnelModeEnabledChanged)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *TunnelModeEnabledListenerProxy) OnTunnelModeEnabledChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunnelModeEnabledListener, MethodITunnelModeEnabledListenerOnTunnelModeEnabledChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunnelModeEnabledListener, MethodITunnelModeEnabledListenerOnTunnelModeEnabledChanged, TransactionITunnelModeEnabledListenerOnTunnelModeEnabledChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunnelModeEnabledListener, MethodITunnelModeEnabledListenerOnTunnelModeEnabledChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunnelModeEnabledListener+"."+MethodITunnelModeEnabledListenerOnTunnelModeEnabledChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

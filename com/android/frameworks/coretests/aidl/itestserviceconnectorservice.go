@@ -42,21 +42,35 @@ var _ ITestServiceConnectorService = (*TestServiceConnectorServiceProxy)(nil)
 
 func (p *TestServiceConnectorServiceProxy) CrashProcess(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestServiceConnectorService+"."+MethodITestServiceConnectorServiceCrashProcess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITestServiceConnectorService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestServiceConnectorService, MethodITestServiceConnectorServiceCrashProcess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestServiceConnectorService, MethodITestServiceConnectorServiceCrashProcess, TransactionITestServiceConnectorServiceCrashProcess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestServiceConnectorService, MethodITestServiceConnectorServiceCrashProcess, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestServiceConnectorService+"."+MethodITestServiceConnectorServiceCrashProcess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITestServiceConnectorService+"."+MethodITestServiceConnectorServiceCrashProcess)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

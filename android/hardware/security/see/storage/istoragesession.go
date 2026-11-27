@@ -57,21 +57,35 @@ var _ IStorageSession = (*StorageSessionProxy)(nil)
 
 func (p *StorageSessionProxy) CommitChanges(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionCommitChanges, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageSession, MethodIStorageSessionCommitChanges)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageSession, MethodIStorageSessionCommitChanges, TransactionIStorageSessionCommitChanges)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageSession, MethodIStorageSessionCommitChanges, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionCommitChanges, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageSession+"."+MethodIStorageSessionCommitChanges)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -82,21 +96,35 @@ func (p *StorageSessionProxy) CommitChanges(
 
 func (p *StorageSessionProxy) AbandonChanges(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionAbandonChanges, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageSession, MethodIStorageSessionAbandonChanges)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageSession, MethodIStorageSessionAbandonChanges, TransactionIStorageSessionAbandonChanges)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageSession, MethodIStorageSessionAbandonChanges, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionAbandonChanges, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageSession+"."+MethodIStorageSessionAbandonChanges)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -109,14 +137,17 @@ func (p *StorageSessionProxy) OpenFile(
 	ctx context.Context,
 	filePath string,
 	options OpenOptions,
-) (IFile, error) {
-	var _result IFile
+) (_result IFile, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStorageSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageSession, MethodIStorageSessionOpenFile)
 	_compiledDescs := []string{
@@ -144,16 +175,26 @@ func (p *StorageSessionProxy) OpenFile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageSession, MethodIStorageSessionOpenFile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageSession, MethodIStorageSessionOpenFile, TransactionIStorageSessionOpenFile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageSession, MethodIStorageSessionOpenFile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -179,9 +220,13 @@ func (p *StorageSessionProxy) DeleteFile(
 	ctx context.Context,
 	filePath string,
 	options DeleteOptions,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionDeleteFile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageSession, MethodIStorageSessionDeleteFile)
 	_compiledDescs := []string{
@@ -209,16 +254,26 @@ func (p *StorageSessionProxy) DeleteFile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageSession, MethodIStorageSessionDeleteFile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageSession, MethodIStorageSessionDeleteFile, TransactionIStorageSessionDeleteFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageSession, MethodIStorageSessionDeleteFile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionDeleteFile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageSession+"."+MethodIStorageSessionDeleteFile)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -232,9 +287,13 @@ func (p *StorageSessionProxy) RenameFile(
 	currentPath string,
 	destPath string,
 	options RenameOptions,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionRenameFile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageSession, MethodIStorageSessionRenameFile)
 	_compiledDescs := []string{
@@ -266,16 +325,26 @@ func (p *StorageSessionProxy) RenameFile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageSession, MethodIStorageSessionRenameFile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageSession, MethodIStorageSessionRenameFile, TransactionIStorageSessionRenameFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageSession, MethodIStorageSessionRenameFile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionRenameFile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageSession+"."+MethodIStorageSessionRenameFile)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -288,14 +357,17 @@ func (p *StorageSessionProxy) OpenDir(
 	ctx context.Context,
 	path string,
 	readIntegrity ReadIntegrity,
-) (IDir, error) {
-	var _result IDir
+) (_result IDir, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStorageSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageSession, MethodIStorageSessionOpenDir)
 	_compiledDescs := []string{
@@ -317,16 +389,26 @@ func (p *StorageSessionProxy) OpenDir(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageSession, MethodIStorageSessionOpenDir)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageSession, MethodIStorageSessionOpenDir, TransactionIStorageSessionOpenDir)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageSession, MethodIStorageSessionOpenDir, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

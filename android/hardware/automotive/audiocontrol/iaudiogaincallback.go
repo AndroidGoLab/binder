@@ -44,9 +44,13 @@ func (p *AudioGainCallbackProxy) OnAudioDeviceGainsChanged(
 	ctx context.Context,
 	reasons []Reasons,
 	gains []AudioGainConfigInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioGainCallback+"."+MethodIAudioGainCallbackOnAudioDeviceGainsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioGainCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioGainCallback, MethodIAudioGainCallbackOnAudioDeviceGainsChanged)
 	_compiledDescs := []string{
@@ -54,17 +58,13 @@ func (p *AudioGainCallbackProxy) OnAudioDeviceGainsChanged(
 		"[Landroid/hardware/automotive/audiocontrol/AudioGainConfigInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if reasons == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(reasons)))
 			for _, _item := range reasons {
 				_data.WriteInt32(int32(_item))
 			}
 		}
-		if gains == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(gains)))
 			for _, _item := range gains {
 				_data.WriteInt32(1)
@@ -78,18 +78,14 @@ func (p *AudioGainCallbackProxy) OnAudioDeviceGainsChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if reasons == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(reasons)))
 					for _, _item := range reasons {
 						_data.WriteInt32(int32(_item))
 					}
 				}
 			case 1:
-				if gains == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(gains)))
 					for _, _item := range gains {
 						_data.WriteInt32(1)
@@ -102,12 +98,20 @@ func (p *AudioGainCallbackProxy) OnAudioDeviceGainsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioGainCallback, MethodIAudioGainCallbackOnAudioDeviceGainsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioGainCallback, MethodIAudioGainCallbackOnAudioDeviceGainsChanged, TransactionIAudioGainCallbackOnAudioDeviceGainsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioGainCallback, MethodIAudioGainCallbackOnAudioDeviceGainsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioGainCallback+"."+MethodIAudioGainCallbackOnAudioDeviceGainsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

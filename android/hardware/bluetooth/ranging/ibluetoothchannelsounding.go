@@ -51,22 +51,35 @@ var _ IBluetoothChannelSounding = (*BluetoothChannelSoundingProxy)(nil)
 
 func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 	ctx context.Context,
-) ([]VendorSpecificData, error) {
-	var _result []VendorSpecificData
+) (_result []VendorSpecificData, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothChannelSounding)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetVendorSpecificData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetVendorSpecificData, TransactionIBluetoothChannelSoundingGetVendorSpecificData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetVendorSpecificData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -100,22 +113,35 @@ func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 
 func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 	ctx context.Context,
-) ([]SessionType, error) {
-	var _result []SessionType
+) (_result []SessionType, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothChannelSounding)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetSupportedSessionTypes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetSupportedSessionTypes, TransactionIBluetoothChannelSoundingGetSupportedSessionTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetSupportedSessionTypes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -145,22 +171,35 @@ func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 
 func (p *BluetoothChannelSoundingProxy) GetMaxSupportedCsSecurityLevel(
 	ctx context.Context,
-) (CsSecurityLevel, error) {
-	var _result CsSecurityLevel
+) (_result CsSecurityLevel, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothChannelSounding)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, TransactionIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -179,14 +218,17 @@ func (p *BluetoothChannelSoundingProxy) OpenSession(
 	ctx context.Context,
 	params BluetoothChannelSoundingParameters,
 	callback IBluetoothChannelSoundingSessionCallback,
-) (IBluetoothChannelSoundingSession, error) {
-	var _result IBluetoothChannelSoundingSession
+) (_result IBluetoothChannelSoundingSession, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothChannelSounding)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingOpenSession)
 	_compiledDescs := []string{
@@ -218,16 +260,26 @@ func (p *BluetoothChannelSoundingProxy) OpenSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingOpenSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingOpenSession, TransactionIBluetoothChannelSoundingOpenSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingOpenSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

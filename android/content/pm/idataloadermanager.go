@@ -52,14 +52,17 @@ func (p *DataLoaderManagerProxy) BindToDataLoader(
 	params DataLoaderParamsParcel,
 	bindDelayMs int64,
 	listener IDataLoaderStatusListener,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoaderManager+"."+MethodIDataLoaderManagerBindToDataLoader, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDataLoaderManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataLoaderManager, MethodIDataLoaderManagerBindToDataLoader)
 	_compiledDescs := []string{
@@ -99,16 +102,26 @@ func (p *DataLoaderManagerProxy) BindToDataLoader(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoaderManager, MethodIDataLoaderManagerBindToDataLoader)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataLoaderManager, MethodIDataLoaderManagerBindToDataLoader, TransactionIDataLoaderManagerBindToDataLoader)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoaderManager, MethodIDataLoaderManagerBindToDataLoader, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoaderManager+"."+MethodIDataLoaderManagerBindToDataLoader, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDataLoaderManager+"."+MethodIDataLoaderManagerBindToDataLoader)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -130,14 +143,17 @@ func (p *DataLoaderManagerProxy) BindToDataLoader(
 func (p *DataLoaderManagerProxy) GetDataLoader(
 	ctx context.Context,
 	dataLoaderId int32,
-) (IDataLoader, error) {
-	var _result IDataLoader
+) (_result IDataLoader, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoaderManager+"."+MethodIDataLoaderManagerGetDataLoader, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDataLoaderManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataLoaderManager, MethodIDataLoaderManagerGetDataLoader)
 	_compiledDescs := []string{
@@ -155,16 +171,26 @@ func (p *DataLoaderManagerProxy) GetDataLoader(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoaderManager, MethodIDataLoaderManagerGetDataLoader)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataLoaderManager, MethodIDataLoaderManagerGetDataLoader, TransactionIDataLoaderManagerGetDataLoader)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoaderManager, MethodIDataLoaderManagerGetDataLoader, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoaderManager+"."+MethodIDataLoaderManagerGetDataLoader, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDataLoaderManager+"."+MethodIDataLoaderManagerGetDataLoader)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -189,9 +215,13 @@ func (p *DataLoaderManagerProxy) GetDataLoader(
 func (p *DataLoaderManagerProxy) UnbindFromDataLoader(
 	ctx context.Context,
 	dataLoaderId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoaderManager+"."+MethodIDataLoaderManagerUnbindFromDataLoader, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataLoaderManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataLoaderManager, MethodIDataLoaderManagerUnbindFromDataLoader)
 	_compiledDescs := []string{
@@ -209,16 +239,26 @@ func (p *DataLoaderManagerProxy) UnbindFromDataLoader(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoaderManager, MethodIDataLoaderManagerUnbindFromDataLoader)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataLoaderManager, MethodIDataLoaderManagerUnbindFromDataLoader, TransactionIDataLoaderManagerUnbindFromDataLoader)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoaderManager, MethodIDataLoaderManagerUnbindFromDataLoader, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoaderManager+"."+MethodIDataLoaderManagerUnbindFromDataLoader, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDataLoaderManager+"."+MethodIDataLoaderManagerUnbindFromDataLoader)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

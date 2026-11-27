@@ -48,9 +48,17 @@ var _ IAssistDataReceiver = (*AssistDataReceiverProxy)(nil)
 func (p *AssistDataReceiverProxy) OnHandleAssistData(
 	ctx context.Context,
 	resultData os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAssistDataReceiver+"."+MethodIAssistDataReceiverOnHandleAssistData, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAssistDataReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAssistDataReceiver, MethodIAssistDataReceiverOnHandleAssistData)
 	_compiledDescs := []string{
@@ -74,21 +82,33 @@ func (p *AssistDataReceiverProxy) OnHandleAssistData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAssistDataReceiver, MethodIAssistDataReceiverOnHandleAssistData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAssistDataReceiver, MethodIAssistDataReceiverOnHandleAssistData, TransactionIAssistDataReceiverOnHandleAssistData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAssistDataReceiver, MethodIAssistDataReceiverOnHandleAssistData, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAssistDataReceiver+"."+MethodIAssistDataReceiverOnHandleAssistData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AssistDataReceiverProxy) OnHandleAssistScreenshot(
 	ctx context.Context,
 	screenshot graphics.Bitmap,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAssistDataReceiver+"."+MethodIAssistDataReceiverOnHandleAssistScreenshot, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAssistDataReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAssistDataReceiver, MethodIAssistDataReceiverOnHandleAssistScreenshot)
 	_compiledDescs := []string{
@@ -112,12 +132,20 @@ func (p *AssistDataReceiverProxy) OnHandleAssistScreenshot(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAssistDataReceiver, MethodIAssistDataReceiverOnHandleAssistScreenshot)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAssistDataReceiver, MethodIAssistDataReceiverOnHandleAssistScreenshot, TransactionIAssistDataReceiverOnHandleAssistScreenshot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAssistDataReceiver, MethodIAssistDataReceiverOnHandleAssistScreenshot, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAssistDataReceiver+"."+MethodIAssistDataReceiverOnHandleAssistScreenshot, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

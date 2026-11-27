@@ -56,17 +56,29 @@ var _ IIncidentReportStatusListener = (*IncidentReportStatusListenerProxy)(nil)
 
 func (p *IncidentReportStatusListenerProxy) OnReportStarted(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentReportStatusListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportStarted, TransactionIIncidentReportStatusListenerOnReportStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -74,9 +86,13 @@ func (p *IncidentReportStatusListenerProxy) OnReportSectionStatus(
 	ctx context.Context,
 	section int32,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportSectionStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentReportStatusListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportSectionStatus)
 	_compiledDescs := []string{
@@ -98,44 +114,76 @@ func (p *IncidentReportStatusListenerProxy) OnReportSectionStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportSectionStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportSectionStatus, TransactionIIncidentReportStatusListenerOnReportSectionStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportSectionStatus, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportSectionStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *IncidentReportStatusListenerProxy) OnReportFinished(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFinished, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentReportStatusListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFinished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFinished, TransactionIIncidentReportStatusListenerOnReportFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFinished, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFinished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *IncidentReportStatusListenerProxy) OnReportFailed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentReportStatusListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFailed, TransactionIIncidentReportStatusListenerOnReportFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

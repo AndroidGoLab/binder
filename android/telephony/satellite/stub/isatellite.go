@@ -110,13 +110,17 @@ var _ ISatellite = (*SatelliteProxy)(nil)
 func (p *SatelliteProxy) SetSatelliteListener(
 	ctx context.Context,
 	listener ISatelliteListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteSetSatelliteListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteSetSatelliteListener)
 	_compiledDescs := []string{
@@ -138,12 +142,20 @@ func (p *SatelliteProxy) SetSatelliteListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteSetSatelliteListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteSetSatelliteListener, TransactionISatelliteSetSatelliteListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteSetSatelliteListener, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteSetSatelliteListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -152,13 +164,17 @@ func (p *SatelliteProxy) RequestSatelliteListeningEnabled(
 	enable bool,
 	timeout int32,
 	resultCallback telephony.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestSatelliteListeningEnabled, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestSatelliteListeningEnabled)
 	_compiledDescs := []string{
@@ -188,12 +204,20 @@ func (p *SatelliteProxy) RequestSatelliteListeningEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestSatelliteListeningEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestSatelliteListeningEnabled, TransactionISatelliteRequestSatelliteListeningEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestSatelliteListeningEnabled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestSatelliteListeningEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -201,13 +225,17 @@ func (p *SatelliteProxy) EnableCellularModemWhileSatelliteModeIsOn(
 	ctx context.Context,
 	enabled bool,
 	errorCallback telephony.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteEnableCellularModemWhileSatelliteModeIsOn, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteEnableCellularModemWhileSatelliteModeIsOn)
 	_compiledDescs := []string{
@@ -233,12 +261,20 @@ func (p *SatelliteProxy) EnableCellularModemWhileSatelliteModeIsOn(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteEnableCellularModemWhileSatelliteModeIsOn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteEnableCellularModemWhileSatelliteModeIsOn, TransactionISatelliteEnableCellularModemWhileSatelliteModeIsOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteEnableCellularModemWhileSatelliteModeIsOn, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteEnableCellularModemWhileSatelliteModeIsOn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -248,13 +284,17 @@ func (p *SatelliteProxy) RequestSatelliteEnabled(
 	enableDemoMode bool,
 	isEmergency bool,
 	resultCallback telephony.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestSatelliteEnabled, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestSatelliteEnabled)
 	_compiledDescs := []string{
@@ -288,12 +328,20 @@ func (p *SatelliteProxy) RequestSatelliteEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestSatelliteEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestSatelliteEnabled, TransactionISatelliteRequestSatelliteEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestSatelliteEnabled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestSatelliteEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -301,13 +349,17 @@ func (p *SatelliteProxy) RequestIsSatelliteEnabled(
 	ctx context.Context,
 	resultCallback telephony.IIntegerConsumer,
 	callback telephony.IBooleanConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteEnabled, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestIsSatelliteEnabled)
 	_compiledDescs := []string{
@@ -337,12 +389,20 @@ func (p *SatelliteProxy) RequestIsSatelliteEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestIsSatelliteEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestIsSatelliteEnabled, TransactionISatelliteRequestIsSatelliteEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestIsSatelliteEnabled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -350,13 +410,17 @@ func (p *SatelliteProxy) RequestIsSatelliteSupported(
 	ctx context.Context,
 	resultCallback telephony.IIntegerConsumer,
 	callback telephony.IBooleanConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteSupported, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestIsSatelliteSupported)
 	_compiledDescs := []string{
@@ -386,12 +450,20 @@ func (p *SatelliteProxy) RequestIsSatelliteSupported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestIsSatelliteSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestIsSatelliteSupported, TransactionISatelliteRequestIsSatelliteSupported)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestIsSatelliteSupported, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -399,13 +471,17 @@ func (p *SatelliteProxy) RequestSatelliteCapabilities(
 	ctx context.Context,
 	resultCallback telephony.IIntegerConsumer,
 	callback ISatelliteCapabilitiesConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestSatelliteCapabilities, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestSatelliteCapabilities)
 	_compiledDescs := []string{
@@ -435,25 +511,37 @@ func (p *SatelliteProxy) RequestSatelliteCapabilities(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestSatelliteCapabilities)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestSatelliteCapabilities, TransactionISatelliteRequestSatelliteCapabilities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestSatelliteCapabilities, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestSatelliteCapabilities, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SatelliteProxy) StartSendingSatellitePointingInfo(
 	ctx context.Context,
 	resultCallback telephony.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteStartSendingSatellitePointingInfo, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteStartSendingSatellitePointingInfo)
 	_compiledDescs := []string{
@@ -475,25 +563,37 @@ func (p *SatelliteProxy) StartSendingSatellitePointingInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteStartSendingSatellitePointingInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteStartSendingSatellitePointingInfo, TransactionISatelliteStartSendingSatellitePointingInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteStartSendingSatellitePointingInfo, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteStartSendingSatellitePointingInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SatelliteProxy) StopSendingSatellitePointingInfo(
 	ctx context.Context,
 	resultCallback telephony.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteStopSendingSatellitePointingInfo, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteStopSendingSatellitePointingInfo)
 	_compiledDescs := []string{
@@ -515,12 +615,20 @@ func (p *SatelliteProxy) StopSendingSatellitePointingInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteStopSendingSatellitePointingInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteStopSendingSatellitePointingInfo, TransactionISatelliteStopSendingSatellitePointingInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteStopSendingSatellitePointingInfo, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteStopSendingSatellitePointingInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -529,13 +637,17 @@ func (p *SatelliteProxy) ProvisionSatelliteService(
 	token string,
 	provisionData []byte,
 	resultCallback telephony.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteProvisionSatelliteService, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteProvisionSatelliteService)
 	_compiledDescs := []string{
@@ -545,7 +657,11 @@ func (p *SatelliteProxy) ProvisionSatelliteService(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(token)
-		_data.WriteByteArray(provisionData)
+		if provisionData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(provisionData)
+		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -556,7 +672,11 @@ func (p *SatelliteProxy) ProvisionSatelliteService(
 			case 0:
 				_data.WriteString16(token)
 			case 1:
-				_data.WriteByteArray(provisionData)
+				if provisionData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(provisionData)
+				}
 			case 2:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -565,12 +685,20 @@ func (p *SatelliteProxy) ProvisionSatelliteService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteProvisionSatelliteService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteProvisionSatelliteService, TransactionISatelliteProvisionSatelliteService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteProvisionSatelliteService, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteProvisionSatelliteService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -578,13 +706,17 @@ func (p *SatelliteProxy) DeprovisionSatelliteService(
 	ctx context.Context,
 	token string,
 	resultCallback telephony.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteDeprovisionSatelliteService, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteDeprovisionSatelliteService)
 	_compiledDescs := []string{
@@ -610,12 +742,20 @@ func (p *SatelliteProxy) DeprovisionSatelliteService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteDeprovisionSatelliteService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteDeprovisionSatelliteService, TransactionISatelliteDeprovisionSatelliteService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteDeprovisionSatelliteService, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteDeprovisionSatelliteService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -623,13 +763,17 @@ func (p *SatelliteProxy) RequestIsSatelliteProvisioned(
 	ctx context.Context,
 	resultCallback telephony.IIntegerConsumer,
 	callback telephony.IBooleanConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteProvisioned, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestIsSatelliteProvisioned)
 	_compiledDescs := []string{
@@ -659,25 +803,37 @@ func (p *SatelliteProxy) RequestIsSatelliteProvisioned(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestIsSatelliteProvisioned)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestIsSatelliteProvisioned, TransactionISatelliteRequestIsSatelliteProvisioned)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestIsSatelliteProvisioned, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteProvisioned, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SatelliteProxy) PollPendingSatelliteDatagrams(
 	ctx context.Context,
 	resultCallback telephony.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatellitePollPendingSatelliteDatagrams, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatellitePollPendingSatelliteDatagrams)
 	_compiledDescs := []string{
@@ -699,12 +855,20 @@ func (p *SatelliteProxy) PollPendingSatelliteDatagrams(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatellitePollPendingSatelliteDatagrams)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatellitePollPendingSatelliteDatagrams, TransactionISatellitePollPendingSatelliteDatagrams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatellitePollPendingSatelliteDatagrams, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatellitePollPendingSatelliteDatagrams, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -713,13 +877,17 @@ func (p *SatelliteProxy) SendSatelliteDatagram(
 	datagram SatelliteDatagram,
 	isEmergency bool,
 	resultCallback telephony.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteSendSatelliteDatagram, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteSendSatelliteDatagram)
 	_compiledDescs := []string{
@@ -755,12 +923,20 @@ func (p *SatelliteProxy) SendSatelliteDatagram(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteSendSatelliteDatagram)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteSendSatelliteDatagram, TransactionISatelliteSendSatelliteDatagram)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteSendSatelliteDatagram, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteSendSatelliteDatagram, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -768,13 +944,17 @@ func (p *SatelliteProxy) RequestSatelliteModemState(
 	ctx context.Context,
 	resultCallback telephony.IIntegerConsumer,
 	callback telephony.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestSatelliteModemState, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestSatelliteModemState)
 	_compiledDescs := []string{
@@ -804,12 +984,20 @@ func (p *SatelliteProxy) RequestSatelliteModemState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestSatelliteModemState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestSatelliteModemState, TransactionISatelliteRequestSatelliteModemState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestSatelliteModemState, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestSatelliteModemState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -817,13 +1005,17 @@ func (p *SatelliteProxy) RequestTimeForNextSatelliteVisibility(
 	ctx context.Context,
 	resultCallback telephony.IIntegerConsumer,
 	callback telephony.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestTimeForNextSatelliteVisibility, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestTimeForNextSatelliteVisibility)
 	_compiledDescs := []string{
@@ -853,12 +1045,20 @@ func (p *SatelliteProxy) RequestTimeForNextSatelliteVisibility(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestTimeForNextSatelliteVisibility)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestTimeForNextSatelliteVisibility, TransactionISatelliteRequestTimeForNextSatelliteVisibility)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestTimeForNextSatelliteVisibility, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestTimeForNextSatelliteVisibility, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -868,13 +1068,17 @@ func (p *SatelliteProxy) SetSatellitePlmn(
 	carrierPlmnList []string,
 	allSatellitePlmnList []string,
 	resultCallback telephony.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteSetSatellitePlmn, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteSetSatellitePlmn)
 	_compiledDescs := []string{
@@ -885,17 +1089,13 @@ func (p *SatelliteProxy) SetSatellitePlmn(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(simSlot)
-		if carrierPlmnList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(carrierPlmnList)))
 			for _, _item := range carrierPlmnList {
 				_data.WriteString16(_item)
 			}
 		}
-		if allSatellitePlmnList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(allSatellitePlmnList)))
 			for _, _item := range allSatellitePlmnList {
 				_data.WriteString16(_item)
@@ -911,18 +1111,14 @@ func (p *SatelliteProxy) SetSatellitePlmn(
 			case 0:
 				_data.WriteInt32(simSlot)
 			case 1:
-				if carrierPlmnList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(carrierPlmnList)))
 					for _, _item := range carrierPlmnList {
 						_data.WriteString16(_item)
 					}
 				}
 			case 2:
-				if allSatellitePlmnList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(allSatellitePlmnList)))
 					for _, _item := range allSatellitePlmnList {
 						_data.WriteString16(_item)
@@ -936,12 +1132,20 @@ func (p *SatelliteProxy) SetSatellitePlmn(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteSetSatellitePlmn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteSetSatellitePlmn, TransactionISatelliteSetSatellitePlmn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteSetSatellitePlmn, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteSetSatellitePlmn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -950,13 +1154,17 @@ func (p *SatelliteProxy) SetSatelliteEnabledForCarrier(
 	simSlot int32,
 	satelliteEnabled bool,
 	callback telephony.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteSetSatelliteEnabledForCarrier, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteSetSatelliteEnabledForCarrier)
 	_compiledDescs := []string{
@@ -986,12 +1194,20 @@ func (p *SatelliteProxy) SetSatelliteEnabledForCarrier(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteSetSatelliteEnabledForCarrier)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteSetSatelliteEnabledForCarrier, TransactionISatelliteSetSatelliteEnabledForCarrier)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteSetSatelliteEnabledForCarrier, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteSetSatelliteEnabledForCarrier, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1000,13 +1216,17 @@ func (p *SatelliteProxy) RequestIsSatelliteEnabledForCarrier(
 	simSlot int32,
 	resultCallback telephony.IIntegerConsumer,
 	callback telephony.IBooleanConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteEnabledForCarrier, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestIsSatelliteEnabledForCarrier)
 	_compiledDescs := []string{
@@ -1040,12 +1260,20 @@ func (p *SatelliteProxy) RequestIsSatelliteEnabledForCarrier(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestIsSatelliteEnabledForCarrier)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestIsSatelliteEnabledForCarrier, TransactionISatelliteRequestIsSatelliteEnabledForCarrier)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestIsSatelliteEnabledForCarrier, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteEnabledForCarrier, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1053,13 +1281,17 @@ func (p *SatelliteProxy) RequestSignalStrength(
 	ctx context.Context,
 	resultCallback telephony.IIntegerConsumer,
 	callback INtnSignalStrengthConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestSignalStrength, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestSignalStrength)
 	_compiledDescs := []string{
@@ -1089,25 +1321,37 @@ func (p *SatelliteProxy) RequestSignalStrength(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestSignalStrength)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestSignalStrength, TransactionISatelliteRequestSignalStrength)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestSignalStrength, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteRequestSignalStrength, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SatelliteProxy) StartSendingNtnSignalStrength(
 	ctx context.Context,
 	resultCallback telephony.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteStartSendingNtnSignalStrength, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteStartSendingNtnSignalStrength)
 	_compiledDescs := []string{
@@ -1129,25 +1373,37 @@ func (p *SatelliteProxy) StartSendingNtnSignalStrength(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteStartSendingNtnSignalStrength)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteStartSendingNtnSignalStrength, TransactionISatelliteStartSendingNtnSignalStrength)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteStartSendingNtnSignalStrength, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteStartSendingNtnSignalStrength, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SatelliteProxy) StopSendingNtnSignalStrength(
 	ctx context.Context,
 	resultCallback telephony.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteStopSendingNtnSignalStrength, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteStopSendingNtnSignalStrength)
 	_compiledDescs := []string{
@@ -1169,25 +1425,37 @@ func (p *SatelliteProxy) StopSendingNtnSignalStrength(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteStopSendingNtnSignalStrength)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteStopSendingNtnSignalStrength, TransactionISatelliteStopSendingNtnSignalStrength)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteStopSendingNtnSignalStrength, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteStopSendingNtnSignalStrength, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SatelliteProxy) AbortSendingSatelliteDatagrams(
 	ctx context.Context,
 	resultCallback telephony.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteAbortSendingSatelliteDatagrams, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteAbortSendingSatelliteDatagrams)
 	_compiledDescs := []string{
@@ -1209,12 +1477,20 @@ func (p *SatelliteProxy) AbortSendingSatelliteDatagrams(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteAbortSendingSatelliteDatagrams)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteAbortSendingSatelliteDatagrams, TransactionISatelliteAbortSendingSatelliteDatagrams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteAbortSendingSatelliteDatagrams, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatellite+"."+MethodISatelliteAbortSendingSatelliteDatagrams, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

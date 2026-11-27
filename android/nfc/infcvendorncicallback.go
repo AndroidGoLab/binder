@@ -48,9 +48,13 @@ func (p *NfcVendorNciCallbackProxy) OnVendorResponseReceived(
 	gid int32,
 	oid int32,
 	payload []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcVendorNciCallback+"."+MethodINfcVendorNciCallbackOnVendorResponseReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcVendorNciCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorResponseReceived)
 	_compiledDescs := []string{
@@ -61,7 +65,11 @@ func (p *NfcVendorNciCallbackProxy) OnVendorResponseReceived(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(gid)
 		_data.WriteInt32(oid)
-		_data.WriteByteArray(payload)
+		if payload == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(payload)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -71,17 +79,29 @@ func (p *NfcVendorNciCallbackProxy) OnVendorResponseReceived(
 			case 1:
 				_data.WriteInt32(oid)
 			case 2:
-				_data.WriteByteArray(payload)
+				if payload == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(payload)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorResponseReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorResponseReceived, TransactionINfcVendorNciCallbackOnVendorResponseReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorResponseReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcVendorNciCallback+"."+MethodINfcVendorNciCallbackOnVendorResponseReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -90,9 +110,13 @@ func (p *NfcVendorNciCallbackProxy) OnVendorNotificationReceived(
 	gid int32,
 	oid int32,
 	payload []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcVendorNciCallback+"."+MethodINfcVendorNciCallbackOnVendorNotificationReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcVendorNciCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorNotificationReceived)
 	_compiledDescs := []string{
@@ -103,7 +127,11 @@ func (p *NfcVendorNciCallbackProxy) OnVendorNotificationReceived(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(gid)
 		_data.WriteInt32(oid)
-		_data.WriteByteArray(payload)
+		if payload == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(payload)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -113,17 +141,29 @@ func (p *NfcVendorNciCallbackProxy) OnVendorNotificationReceived(
 			case 1:
 				_data.WriteInt32(oid)
 			case 2:
-				_data.WriteByteArray(payload)
+				if payload == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(payload)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorNotificationReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorNotificationReceived, TransactionINfcVendorNciCallbackOnVendorNotificationReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorNotificationReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcVendorNciCallback+"."+MethodINfcVendorNciCallbackOnVendorNotificationReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -65,10 +65,13 @@ func (p *EffectProxy) Open(
 	ctx context.Context,
 	common ParameterCommon,
 	specific *ParameterSpecific,
-) (IEffectOpenEffectReturn, error) {
-	var _result IEffectOpenEffectReturn
+) (_result IEffectOpenEffectReturn, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectOpen, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEffect, MethodIEffectOpen)
 	_compiledDescs := []string{
@@ -110,16 +113,26 @@ func (p *EffectProxy) Open(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectOpen)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectOpen, TransactionIEffectOpen)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectOpen, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectOpen, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectOpen)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -140,21 +153,35 @@ func (p *EffectProxy) Open(
 
 func (p *EffectProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectClose, TransactionIEffectClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectClose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectClose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -165,22 +192,35 @@ func (p *EffectProxy) Close(
 
 func (p *EffectProxy) GetDescriptor(
 	ctx context.Context,
-) (Descriptor, error) {
-	var _result Descriptor
+) (_result Descriptor, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectGetDescriptor, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectGetDescriptor)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectGetDescriptor, TransactionIEffectGetDescriptor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectGetDescriptor, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectGetDescriptor, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectGetDescriptor)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -202,9 +242,13 @@ func (p *EffectProxy) GetDescriptor(
 func (p *EffectProxy) Command(
 	ctx context.Context,
 	commandId CommandId,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectCommand, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEffect, MethodIEffectCommand)
 	_compiledDescs := []string{
@@ -222,16 +266,26 @@ func (p *EffectProxy) Command(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectCommand)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectCommand, TransactionIEffectCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectCommand, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectCommand, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectCommand)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -242,22 +296,35 @@ func (p *EffectProxy) Command(
 
 func (p *EffectProxy) GetState(
 	ctx context.Context,
-) (State, error) {
-	var _result State
+) (_result State, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectGetState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectGetState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectGetState, TransactionIEffectGetState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectGetState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectGetState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectGetState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -275,9 +342,13 @@ func (p *EffectProxy) GetState(
 func (p *EffectProxy) SetParameter(
 	ctx context.Context,
 	param Parameter,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectSetParameter, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEffect, MethodIEffectSetParameter)
 	_compiledDescs := []string{
@@ -301,16 +372,26 @@ func (p *EffectProxy) SetParameter(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectSetParameter)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectSetParameter, TransactionIEffectSetParameter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectSetParameter, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectSetParameter, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectSetParameter)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -322,10 +403,13 @@ func (p *EffectProxy) SetParameter(
 func (p *EffectProxy) GetParameter(
 	ctx context.Context,
 	paramId ParameterId,
-) (Parameter, error) {
-	var _result Parameter
+) (_result Parameter, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectGetParameter, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEffect, MethodIEffectGetParameter)
 	_compiledDescs := []string{
@@ -349,16 +433,26 @@ func (p *EffectProxy) GetParameter(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectGetParameter)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectGetParameter, TransactionIEffectGetParameter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectGetParameter, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectGetParameter, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectGetParameter)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -379,22 +473,35 @@ func (p *EffectProxy) GetParameter(
 
 func (p *EffectProxy) Reopen(
 	ctx context.Context,
-) (IEffectOpenEffectReturn, error) {
-	var _result IEffectOpenEffectReturn
+) (_result IEffectOpenEffectReturn, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectReopen, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectReopen)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectReopen, TransactionIEffectReopen)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectReopen, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffect+"."+MethodIEffectReopen, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectReopen)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

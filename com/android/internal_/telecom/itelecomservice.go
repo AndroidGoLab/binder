@@ -267,10 +267,14 @@ var _ ITelecomService = (*TelecomServiceProxy)(nil)
 func (p *TelecomServiceProxy) ShowInCallScreen(
 	ctx context.Context,
 	showDialpad bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceShowInCallScreen, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceShowInCallScreen)
 	_compiledDescs := []string{
@@ -296,16 +300,26 @@ func (p *TelecomServiceProxy) ShowInCallScreen(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceShowInCallScreen)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceShowInCallScreen, TransactionITelecomServiceShowInCallScreen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceShowInCallScreen, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceShowInCallScreen, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceShowInCallScreen)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -317,11 +331,14 @@ func (p *TelecomServiceProxy) ShowInCallScreen(
 func (p *TelecomServiceProxy) GetDefaultOutgoingPhoneAccount(
 	ctx context.Context,
 	uriScheme string,
-) (androidTelecom.PhoneAccountHandle, error) {
-	var _result androidTelecom.PhoneAccountHandle
+) (_result androidTelecom.PhoneAccountHandle, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultOutgoingPhoneAccount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetDefaultOutgoingPhoneAccount)
 	_compiledDescs := []string{
@@ -347,16 +364,26 @@ func (p *TelecomServiceProxy) GetDefaultOutgoingPhoneAccount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetDefaultOutgoingPhoneAccount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetDefaultOutgoingPhoneAccount, TransactionITelecomServiceGetDefaultOutgoingPhoneAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetDefaultOutgoingPhoneAccount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultOutgoingPhoneAccount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultOutgoingPhoneAccount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -377,11 +404,14 @@ func (p *TelecomServiceProxy) GetDefaultOutgoingPhoneAccount(
 
 func (p *TelecomServiceProxy) GetUserSelectedOutgoingPhoneAccount(
 	ctx context.Context,
-) (androidTelecom.PhoneAccountHandle, error) {
-	var _result androidTelecom.PhoneAccountHandle
+) (_result androidTelecom.PhoneAccountHandle, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetUserSelectedOutgoingPhoneAccount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetUserSelectedOutgoingPhoneAccount)
 	_compiledDescs := []string{
@@ -399,16 +429,26 @@ func (p *TelecomServiceProxy) GetUserSelectedOutgoingPhoneAccount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetUserSelectedOutgoingPhoneAccount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetUserSelectedOutgoingPhoneAccount, TransactionITelecomServiceGetUserSelectedOutgoingPhoneAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetUserSelectedOutgoingPhoneAccount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetUserSelectedOutgoingPhoneAccount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetUserSelectedOutgoingPhoneAccount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -430,9 +470,13 @@ func (p *TelecomServiceProxy) GetUserSelectedOutgoingPhoneAccount(
 func (p *TelecomServiceProxy) SetUserSelectedOutgoingPhoneAccount(
 	ctx context.Context,
 	account androidTelecom.PhoneAccountHandle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetUserSelectedOutgoingPhoneAccount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceSetUserSelectedOutgoingPhoneAccount)
 	_compiledDescs := []string{
@@ -456,16 +500,26 @@ func (p *TelecomServiceProxy) SetUserSelectedOutgoingPhoneAccount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetUserSelectedOutgoingPhoneAccount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetUserSelectedOutgoingPhoneAccount, TransactionITelecomServiceSetUserSelectedOutgoingPhoneAccount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetUserSelectedOutgoingPhoneAccount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetUserSelectedOutgoingPhoneAccount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceSetUserSelectedOutgoingPhoneAccount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -478,11 +532,14 @@ func (p *TelecomServiceProxy) GetCallCapablePhoneAccounts(
 	ctx context.Context,
 	includeDisabledAccounts bool,
 	acrossProfiles bool,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCallCapablePhoneAccounts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetCallCapablePhoneAccounts)
 	_compiledDescs := []string{
@@ -512,16 +569,26 @@ func (p *TelecomServiceProxy) GetCallCapablePhoneAccounts(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetCallCapablePhoneAccounts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetCallCapablePhoneAccounts, TransactionITelecomServiceGetCallCapablePhoneAccounts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetCallCapablePhoneAccounts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCallCapablePhoneAccounts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetCallCapablePhoneAccounts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -542,11 +609,14 @@ func (p *TelecomServiceProxy) GetCallCapablePhoneAccounts(
 
 func (p *TelecomServiceProxy) GetSelfManagedPhoneAccounts(
 	ctx context.Context,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSelfManagedPhoneAccounts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetSelfManagedPhoneAccounts)
 	_compiledDescs := []string{
@@ -568,16 +638,26 @@ func (p *TelecomServiceProxy) GetSelfManagedPhoneAccounts(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetSelfManagedPhoneAccounts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetSelfManagedPhoneAccounts, TransactionITelecomServiceGetSelfManagedPhoneAccounts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetSelfManagedPhoneAccounts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSelfManagedPhoneAccounts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetSelfManagedPhoneAccounts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -598,11 +678,14 @@ func (p *TelecomServiceProxy) GetSelfManagedPhoneAccounts(
 
 func (p *TelecomServiceProxy) GetOwnSelfManagedPhoneAccounts(
 	ctx context.Context,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetOwnSelfManagedPhoneAccounts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetOwnSelfManagedPhoneAccounts)
 	_compiledDescs := []string{
@@ -624,16 +707,26 @@ func (p *TelecomServiceProxy) GetOwnSelfManagedPhoneAccounts(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetOwnSelfManagedPhoneAccounts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetOwnSelfManagedPhoneAccounts, TransactionITelecomServiceGetOwnSelfManagedPhoneAccounts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetOwnSelfManagedPhoneAccounts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetOwnSelfManagedPhoneAccounts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetOwnSelfManagedPhoneAccounts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -655,11 +748,14 @@ func (p *TelecomServiceProxy) GetOwnSelfManagedPhoneAccounts(
 func (p *TelecomServiceProxy) GetPhoneAccountsSupportingScheme(
 	ctx context.Context,
 	uriScheme string,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccountsSupportingScheme, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetPhoneAccountsSupportingScheme)
 	_compiledDescs := []string{
@@ -681,16 +777,26 @@ func (p *TelecomServiceProxy) GetPhoneAccountsSupportingScheme(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetPhoneAccountsSupportingScheme)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetPhoneAccountsSupportingScheme, TransactionITelecomServiceGetPhoneAccountsSupportingScheme)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetPhoneAccountsSupportingScheme, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccountsSupportingScheme, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccountsSupportingScheme)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -712,10 +818,13 @@ func (p *TelecomServiceProxy) GetPhoneAccountsSupportingScheme(
 func (p *TelecomServiceProxy) GetPhoneAccountsForPackage(
 	ctx context.Context,
 	packageName string,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccountsForPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetPhoneAccountsForPackage)
 	_compiledDescs := []string{
@@ -733,16 +842,26 @@ func (p *TelecomServiceProxy) GetPhoneAccountsForPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetPhoneAccountsForPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetPhoneAccountsForPackage, TransactionITelecomServiceGetPhoneAccountsForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetPhoneAccountsForPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccountsForPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccountsForPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -764,11 +883,14 @@ func (p *TelecomServiceProxy) GetPhoneAccountsForPackage(
 func (p *TelecomServiceProxy) GetPhoneAccount(
 	ctx context.Context,
 	account androidTelecom.PhoneAccountHandle,
-) (androidTelecom.PhoneAccount, error) {
-	var _result androidTelecom.PhoneAccount
+) (_result androidTelecom.PhoneAccount, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetPhoneAccount)
 	_compiledDescs := []string{
@@ -796,16 +918,26 @@ func (p *TelecomServiceProxy) GetPhoneAccount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetPhoneAccount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetPhoneAccount, TransactionITelecomServiceGetPhoneAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetPhoneAccount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -826,11 +958,14 @@ func (p *TelecomServiceProxy) GetPhoneAccount(
 
 func (p *TelecomServiceProxy) GetRegisteredPhoneAccounts(
 	ctx context.Context,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetRegisteredPhoneAccounts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetRegisteredPhoneAccounts)
 	_compiledDescs := []string{
@@ -852,16 +987,26 @@ func (p *TelecomServiceProxy) GetRegisteredPhoneAccounts(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetRegisteredPhoneAccounts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetRegisteredPhoneAccounts, TransactionITelecomServiceGetRegisteredPhoneAccounts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetRegisteredPhoneAccounts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetRegisteredPhoneAccounts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetRegisteredPhoneAccounts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -882,22 +1027,35 @@ func (p *TelecomServiceProxy) GetRegisteredPhoneAccounts(
 
 func (p *TelecomServiceProxy) GetAllPhoneAccountsCount(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccountsCount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccountsCount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccountsCount, TransactionITelecomServiceGetAllPhoneAccountsCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccountsCount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccountsCount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccountsCount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -913,22 +1071,35 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountsCount(
 
 func (p *TelecomServiceProxy) GetAllPhoneAccounts(
 	ctx context.Context,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccounts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccounts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccounts, TransactionITelecomServiceGetAllPhoneAccounts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccounts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccounts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccounts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -949,22 +1120,35 @@ func (p *TelecomServiceProxy) GetAllPhoneAccounts(
 
 func (p *TelecomServiceProxy) GetAllPhoneAccountHandles(
 	ctx context.Context,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccountHandles, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccountHandles)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccountHandles, TransactionITelecomServiceGetAllPhoneAccountHandles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccountHandles, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccountHandles, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccountHandles)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -986,11 +1170,14 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountHandles(
 func (p *TelecomServiceProxy) GetSimCallManager(
 	ctx context.Context,
 	subId int32,
-) (androidTelecom.PhoneAccountHandle, error) {
-	var _result androidTelecom.PhoneAccountHandle
+) (_result androidTelecom.PhoneAccountHandle, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSimCallManager, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetSimCallManager)
 	_compiledDescs := []string{
@@ -1012,16 +1199,26 @@ func (p *TelecomServiceProxy) GetSimCallManager(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetSimCallManager)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetSimCallManager, TransactionITelecomServiceGetSimCallManager)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetSimCallManager, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSimCallManager, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetSimCallManager)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1042,11 +1239,14 @@ func (p *TelecomServiceProxy) GetSimCallManager(
 
 func (p *TelecomServiceProxy) GetSimCallManagerForUser(
 	ctx context.Context,
-) (androidTelecom.PhoneAccountHandle, error) {
-	var _result androidTelecom.PhoneAccountHandle
+) (_result androidTelecom.PhoneAccountHandle, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSimCallManagerForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetSimCallManagerForUser)
 	_compiledDescs := []string{
@@ -1068,16 +1268,26 @@ func (p *TelecomServiceProxy) GetSimCallManagerForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetSimCallManagerForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetSimCallManagerForUser, TransactionITelecomServiceGetSimCallManagerForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetSimCallManagerForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSimCallManagerForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetSimCallManagerForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1099,10 +1309,14 @@ func (p *TelecomServiceProxy) GetSimCallManagerForUser(
 func (p *TelecomServiceProxy) RegisterPhoneAccount(
 	ctx context.Context,
 	metadata androidTelecom.PhoneAccount,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceRegisterPhoneAccount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceRegisterPhoneAccount)
 	_compiledDescs := []string{
@@ -1130,16 +1344,26 @@ func (p *TelecomServiceProxy) RegisterPhoneAccount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceRegisterPhoneAccount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceRegisterPhoneAccount, TransactionITelecomServiceRegisterPhoneAccount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceRegisterPhoneAccount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceRegisterPhoneAccount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceRegisterPhoneAccount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1151,10 +1375,14 @@ func (p *TelecomServiceProxy) RegisterPhoneAccount(
 func (p *TelecomServiceProxy) UnregisterPhoneAccount(
 	ctx context.Context,
 	account androidTelecom.PhoneAccountHandle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceUnregisterPhoneAccount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceUnregisterPhoneAccount)
 	_compiledDescs := []string{
@@ -1182,16 +1410,26 @@ func (p *TelecomServiceProxy) UnregisterPhoneAccount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceUnregisterPhoneAccount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceUnregisterPhoneAccount, TransactionITelecomServiceUnregisterPhoneAccount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceUnregisterPhoneAccount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceUnregisterPhoneAccount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceUnregisterPhoneAccount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1203,9 +1441,13 @@ func (p *TelecomServiceProxy) UnregisterPhoneAccount(
 func (p *TelecomServiceProxy) ClearAccounts(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceClearAccounts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceClearAccounts)
 	_compiledDescs := []string{
@@ -1223,16 +1465,26 @@ func (p *TelecomServiceProxy) ClearAccounts(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceClearAccounts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceClearAccounts, TransactionITelecomServiceClearAccounts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceClearAccounts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceClearAccounts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceClearAccounts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1245,11 +1497,14 @@ func (p *TelecomServiceProxy) IsVoiceMailNumber(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
 	number string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsVoiceMailNumber, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceIsVoiceMailNumber)
 	_compiledDescs := []string{
@@ -1285,16 +1540,26 @@ func (p *TelecomServiceProxy) IsVoiceMailNumber(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsVoiceMailNumber)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsVoiceMailNumber, TransactionITelecomServiceIsVoiceMailNumber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsVoiceMailNumber, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsVoiceMailNumber, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceIsVoiceMailNumber)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1311,11 +1576,14 @@ func (p *TelecomServiceProxy) IsVoiceMailNumber(
 func (p *TelecomServiceProxy) GetVoiceMailNumber(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetVoiceMailNumber, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetVoiceMailNumber)
 	_compiledDescs := []string{
@@ -1347,16 +1615,26 @@ func (p *TelecomServiceProxy) GetVoiceMailNumber(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetVoiceMailNumber)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetVoiceMailNumber, TransactionITelecomServiceGetVoiceMailNumber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetVoiceMailNumber, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetVoiceMailNumber, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetVoiceMailNumber)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1373,11 +1651,14 @@ func (p *TelecomServiceProxy) GetVoiceMailNumber(
 func (p *TelecomServiceProxy) GetLine1Number(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetLine1Number, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetLine1Number)
 	_compiledDescs := []string{
@@ -1409,16 +1690,26 @@ func (p *TelecomServiceProxy) GetLine1Number(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetLine1Number)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetLine1Number, TransactionITelecomServiceGetLine1Number)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetLine1Number, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetLine1Number, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetLine1Number)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1434,22 +1725,35 @@ func (p *TelecomServiceProxy) GetLine1Number(
 
 func (p *TelecomServiceProxy) GetDefaultPhoneApp(
 	ctx context.Context,
-) (content.ComponentName, error) {
-	var _result content.ComponentName
+) (_result content.ComponentName, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultPhoneApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetDefaultPhoneApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetDefaultPhoneApp, TransactionITelecomServiceGetDefaultPhoneApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetDefaultPhoneApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultPhoneApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultPhoneApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1470,11 +1774,14 @@ func (p *TelecomServiceProxy) GetDefaultPhoneApp(
 
 func (p *TelecomServiceProxy) GetDefaultDialerPackage(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultDialerPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetDefaultDialerPackage)
 	_compiledDescs := []string{
@@ -1492,16 +1799,26 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetDefaultDialerPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetDefaultDialerPackage, TransactionITelecomServiceGetDefaultDialerPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetDefaultDialerPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultDialerPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultDialerPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1517,11 +1834,14 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackage(
 
 func (p *TelecomServiceProxy) GetDefaultDialerPackageForUser(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultDialerPackageForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetDefaultDialerPackageForUser)
 	_compiledDescs := []string{
@@ -1539,16 +1859,26 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackageForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetDefaultDialerPackageForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetDefaultDialerPackageForUser, TransactionITelecomServiceGetDefaultDialerPackageForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetDefaultDialerPackageForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultDialerPackageForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultDialerPackageForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1564,11 +1894,14 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackageForUser(
 
 func (p *TelecomServiceProxy) GetSystemDialerPackage(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSystemDialerPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetSystemDialerPackage)
 	_compiledDescs := []string{
@@ -1586,16 +1919,26 @@ func (p *TelecomServiceProxy) GetSystemDialerPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetSystemDialerPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetSystemDialerPackage, TransactionITelecomServiceGetSystemDialerPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetSystemDialerPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSystemDialerPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetSystemDialerPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1611,22 +1954,35 @@ func (p *TelecomServiceProxy) GetSystemDialerPackage(
 
 func (p *TelecomServiceProxy) DumpCallAnalytics(
 	ctx context.Context,
-) (androidTelecom.TelecomAnalytics, error) {
-	var _result androidTelecom.TelecomAnalytics
+) (_result androidTelecom.TelecomAnalytics, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceDumpCallAnalytics, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceDumpCallAnalytics)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceDumpCallAnalytics, TransactionITelecomServiceDumpCallAnalytics)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceDumpCallAnalytics, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceDumpCallAnalytics, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceDumpCallAnalytics)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1647,10 +2003,14 @@ func (p *TelecomServiceProxy) DumpCallAnalytics(
 
 func (p *TelecomServiceProxy) SilenceRinger(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSilenceRinger, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceSilenceRinger)
 	_compiledDescs := []string{
@@ -1668,16 +2028,26 @@ func (p *TelecomServiceProxy) SilenceRinger(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSilenceRinger)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSilenceRinger, TransactionITelecomServiceSilenceRinger)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSilenceRinger, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSilenceRinger, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceSilenceRinger)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1688,11 +2058,14 @@ func (p *TelecomServiceProxy) SilenceRinger(
 
 func (p *TelecomServiceProxy) IsInCall(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInCall, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceIsInCall)
 	_compiledDescs := []string{
@@ -1714,16 +2087,26 @@ func (p *TelecomServiceProxy) IsInCall(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsInCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsInCall, TransactionITelecomServiceIsInCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsInCall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceIsInCall)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1739,11 +2122,14 @@ func (p *TelecomServiceProxy) IsInCall(
 
 func (p *TelecomServiceProxy) HasManageOngoingCallsPermission(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHasManageOngoingCallsPermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceHasManageOngoingCallsPermission)
 	_compiledDescs := []string{
@@ -1761,16 +2147,26 @@ func (p *TelecomServiceProxy) HasManageOngoingCallsPermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceHasManageOngoingCallsPermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceHasManageOngoingCallsPermission, TransactionITelecomServiceHasManageOngoingCallsPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceHasManageOngoingCallsPermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHasManageOngoingCallsPermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceHasManageOngoingCallsPermission)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1786,11 +2182,14 @@ func (p *TelecomServiceProxy) HasManageOngoingCallsPermission(
 
 func (p *TelecomServiceProxy) IsInManagedCall(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInManagedCall, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceIsInManagedCall)
 	_compiledDescs := []string{
@@ -1812,16 +2211,26 @@ func (p *TelecomServiceProxy) IsInManagedCall(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsInManagedCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsInManagedCall, TransactionITelecomServiceIsInManagedCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsInManagedCall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInManagedCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceIsInManagedCall)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1837,11 +2246,14 @@ func (p *TelecomServiceProxy) IsInManagedCall(
 
 func (p *TelecomServiceProxy) IsRinging(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsRinging, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceIsRinging)
 	_compiledDescs := []string{
@@ -1859,16 +2271,26 @@ func (p *TelecomServiceProxy) IsRinging(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsRinging)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsRinging, TransactionITelecomServiceIsRinging)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsRinging, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsRinging, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceIsRinging)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1884,22 +2306,35 @@ func (p *TelecomServiceProxy) IsRinging(
 
 func (p *TelecomServiceProxy) GetCallState(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCallState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetCallState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetCallState, TransactionITelecomServiceGetCallState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetCallState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCallState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetCallState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1915,11 +2350,14 @@ func (p *TelecomServiceProxy) GetCallState(
 
 func (p *TelecomServiceProxy) GetCallStateUsingPackage(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCallStateUsingPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetCallStateUsingPackage)
 	_compiledDescs := []string{
@@ -1941,16 +2379,26 @@ func (p *TelecomServiceProxy) GetCallStateUsingPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetCallStateUsingPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetCallStateUsingPackage, TransactionITelecomServiceGetCallStateUsingPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetCallStateUsingPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCallStateUsingPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetCallStateUsingPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1966,11 +2414,14 @@ func (p *TelecomServiceProxy) GetCallStateUsingPackage(
 
 func (p *TelecomServiceProxy) EndCall(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceEndCall, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceEndCall)
 	_compiledDescs := []string{
@@ -1988,16 +2439,26 @@ func (p *TelecomServiceProxy) EndCall(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceEndCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceEndCall, TransactionITelecomServiceEndCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceEndCall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceEndCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceEndCall)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2013,10 +2474,14 @@ func (p *TelecomServiceProxy) EndCall(
 
 func (p *TelecomServiceProxy) AcceptRingingCall(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAcceptRingingCall, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceAcceptRingingCall)
 	_compiledDescs := []string{
@@ -2034,16 +2499,26 @@ func (p *TelecomServiceProxy) AcceptRingingCall(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceAcceptRingingCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceAcceptRingingCall, TransactionITelecomServiceAcceptRingingCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceAcceptRingingCall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAcceptRingingCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceAcceptRingingCall)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2055,10 +2530,14 @@ func (p *TelecomServiceProxy) AcceptRingingCall(
 func (p *TelecomServiceProxy) AcceptRingingCallWithVideoState(
 	ctx context.Context,
 	videoState int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAcceptRingingCallWithVideoState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceAcceptRingingCallWithVideoState)
 	_compiledDescs := []string{
@@ -2080,16 +2559,26 @@ func (p *TelecomServiceProxy) AcceptRingingCallWithVideoState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceAcceptRingingCallWithVideoState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceAcceptRingingCallWithVideoState, TransactionITelecomServiceAcceptRingingCallWithVideoState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceAcceptRingingCallWithVideoState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAcceptRingingCallWithVideoState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceAcceptRingingCallWithVideoState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2100,10 +2589,14 @@ func (p *TelecomServiceProxy) AcceptRingingCallWithVideoState(
 
 func (p *TelecomServiceProxy) CancelMissedCallsNotification(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCancelMissedCallsNotification, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceCancelMissedCallsNotification)
 	_compiledDescs := []string{
@@ -2121,16 +2614,26 @@ func (p *TelecomServiceProxy) CancelMissedCallsNotification(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceCancelMissedCallsNotification)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceCancelMissedCallsNotification, TransactionITelecomServiceCancelMissedCallsNotification)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceCancelMissedCallsNotification, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCancelMissedCallsNotification, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceCancelMissedCallsNotification)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2142,11 +2645,14 @@ func (p *TelecomServiceProxy) CancelMissedCallsNotification(
 func (p *TelecomServiceProxy) HandlePinMmi(
 	ctx context.Context,
 	dialString string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHandlePinMmi, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceHandlePinMmi)
 	_compiledDescs := []string{
@@ -2168,16 +2674,26 @@ func (p *TelecomServiceProxy) HandlePinMmi(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceHandlePinMmi)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceHandlePinMmi, TransactionITelecomServiceHandlePinMmi)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceHandlePinMmi, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHandlePinMmi, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceHandlePinMmi)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2195,11 +2711,14 @@ func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
 	dialString string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHandlePinMmiForPhoneAccount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceHandlePinMmiForPhoneAccount)
 	_compiledDescs := []string{
@@ -2231,16 +2750,26 @@ func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceHandlePinMmiForPhoneAccount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceHandlePinMmiForPhoneAccount, TransactionITelecomServiceHandlePinMmiForPhoneAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceHandlePinMmiForPhoneAccount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHandlePinMmiForPhoneAccount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceHandlePinMmiForPhoneAccount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2257,11 +2786,14 @@ func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
-) (net.Uri, error) {
-	var _result net.Uri
+) (_result net.Uri, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAdnUriForPhoneAccount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetAdnUriForPhoneAccount)
 	_compiledDescs := []string{
@@ -2289,16 +2821,26 @@ func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetAdnUriForPhoneAccount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetAdnUriForPhoneAccount, TransactionITelecomServiceGetAdnUriForPhoneAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetAdnUriForPhoneAccount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAdnUriForPhoneAccount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetAdnUriForPhoneAccount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2319,11 +2861,14 @@ func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 
 func (p *TelecomServiceProxy) IsTtySupported(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsTtySupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceIsTtySupported)
 	_compiledDescs := []string{
@@ -2345,16 +2890,26 @@ func (p *TelecomServiceProxy) IsTtySupported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsTtySupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsTtySupported, TransactionITelecomServiceIsTtySupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsTtySupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsTtySupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceIsTtySupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2370,11 +2925,14 @@ func (p *TelecomServiceProxy) IsTtySupported(
 
 func (p *TelecomServiceProxy) GetCurrentTtyMode(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCurrentTtyMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetCurrentTtyMode)
 	_compiledDescs := []string{
@@ -2396,16 +2954,26 @@ func (p *TelecomServiceProxy) GetCurrentTtyMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetCurrentTtyMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetCurrentTtyMode, TransactionITelecomServiceGetCurrentTtyMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetCurrentTtyMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCurrentTtyMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceGetCurrentTtyMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2423,10 +2991,18 @@ func (p *TelecomServiceProxy) AddNewIncomingCall(
 	ctx context.Context,
 	phoneAccount androidTelecom.PhoneAccountHandle,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddNewIncomingCall, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceAddNewIncomingCall)
 	_compiledDescs := []string{
@@ -2464,16 +3040,31 @@ func (p *TelecomServiceProxy) AddNewIncomingCall(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceAddNewIncomingCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceAddNewIncomingCall, TransactionITelecomServiceAddNewIncomingCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceAddNewIncomingCall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddNewIncomingCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceAddNewIncomingCall)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2486,10 +3077,18 @@ func (p *TelecomServiceProxy) AddNewIncomingConference(
 	ctx context.Context,
 	phoneAccount androidTelecom.PhoneAccountHandle,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddNewIncomingConference, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceAddNewIncomingConference)
 	_compiledDescs := []string{
@@ -2527,16 +3126,31 @@ func (p *TelecomServiceProxy) AddNewIncomingConference(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceAddNewIncomingConference)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceAddNewIncomingConference, TransactionITelecomServiceAddNewIncomingConference)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceAddNewIncomingConference, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddNewIncomingConference, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceAddNewIncomingConference)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2549,9 +3163,17 @@ func (p *TelecomServiceProxy) AddNewUnknownCall(
 	ctx context.Context,
 	phoneAccount androidTelecom.PhoneAccountHandle,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddNewUnknownCall, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceAddNewUnknownCall)
 	_compiledDescs := []string{
@@ -2585,16 +3207,31 @@ func (p *TelecomServiceProxy) AddNewUnknownCall(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceAddNewUnknownCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceAddNewUnknownCall, TransactionITelecomServiceAddNewUnknownCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceAddNewUnknownCall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddNewUnknownCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceAddNewUnknownCall)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2607,10 +3244,18 @@ func (p *TelecomServiceProxy) StartConference(
 	ctx context.Context,
 	participants []net.Uri,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceStartConference, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceStartConference)
 	_compiledDescs := []string{
@@ -2619,9 +3264,7 @@ func (p *TelecomServiceProxy) StartConference(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if participants == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(participants)))
 			for _, _item := range participants {
 				_data.WriteInt32(1)
@@ -2640,9 +3283,7 @@ func (p *TelecomServiceProxy) StartConference(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if participants == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(participants)))
 					for _, _item := range participants {
 						_data.WriteInt32(1)
@@ -2662,16 +3303,31 @@ func (p *TelecomServiceProxy) StartConference(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceStartConference)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceStartConference, TransactionITelecomServiceStartConference)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceStartConference, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceStartConference, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceStartConference)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2684,10 +3340,18 @@ func (p *TelecomServiceProxy) PlaceCall(
 	ctx context.Context,
 	handle net.Uri,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServicePlaceCall, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServicePlaceCall)
 	_compiledDescs := []string{
@@ -2729,16 +3393,31 @@ func (p *TelecomServiceProxy) PlaceCall(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServicePlaceCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServicePlaceCall, TransactionITelecomServicePlaceCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServicePlaceCall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServicePlaceCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServicePlaceCall)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2751,10 +3430,13 @@ func (p *TelecomServiceProxy) EnablePhoneAccount(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
 	isEnabled bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceEnablePhoneAccount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceEnablePhoneAccount)
 	_compiledDescs := []string{
@@ -2782,16 +3464,26 @@ func (p *TelecomServiceProxy) EnablePhoneAccount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceEnablePhoneAccount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceEnablePhoneAccount, TransactionITelecomServiceEnablePhoneAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceEnablePhoneAccount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceEnablePhoneAccount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceEnablePhoneAccount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2808,10 +3500,13 @@ func (p *TelecomServiceProxy) EnablePhoneAccount(
 func (p *TelecomServiceProxy) SetDefaultDialer(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetDefaultDialer, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceSetDefaultDialer)
 	_compiledDescs := []string{
@@ -2829,16 +3524,26 @@ func (p *TelecomServiceProxy) SetDefaultDialer(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetDefaultDialer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetDefaultDialer, TransactionITelecomServiceSetDefaultDialer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetDefaultDialer, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetDefaultDialer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceSetDefaultDialer)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2854,21 +3559,35 @@ func (p *TelecomServiceProxy) SetDefaultDialer(
 
 func (p *TelecomServiceProxy) StopBlockSuppression(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceStopBlockSuppression, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceStopBlockSuppression)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceStopBlockSuppression, TransactionITelecomServiceStopBlockSuppression)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceStopBlockSuppression, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceStopBlockSuppression, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceStopBlockSuppression)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2879,15 +3598,18 @@ func (p *TelecomServiceProxy) StopBlockSuppression(
 
 func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 	ctx context.Context,
-) (content.Intent, error) {
-	var _result content.Intent
+) (_result content.Intent, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCreateManageBlockedNumbersIntent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceCreateManageBlockedNumbersIntent)
 	_compiledDescs := []string{
@@ -2905,16 +3627,26 @@ func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceCreateManageBlockedNumbersIntent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceCreateManageBlockedNumbersIntent, TransactionITelecomServiceCreateManageBlockedNumbersIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceCreateManageBlockedNumbersIntent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCreateManageBlockedNumbersIntent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceCreateManageBlockedNumbersIntent)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2941,14 +3673,17 @@ func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 	ctx context.Context,
 	number string,
-) (content.Intent, error) {
-	var _result content.Intent
+) (_result content.Intent, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCreateLaunchEmergencyDialerIntent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceCreateLaunchEmergencyDialerIntent)
 	_compiledDescs := []string{
@@ -2966,16 +3701,26 @@ func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceCreateLaunchEmergencyDialerIntent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceCreateLaunchEmergencyDialerIntent, TransactionITelecomServiceCreateLaunchEmergencyDialerIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceCreateLaunchEmergencyDialerIntent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCreateLaunchEmergencyDialerIntent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceCreateLaunchEmergencyDialerIntent)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3002,11 +3747,14 @@ func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 	ctx context.Context,
 	phoneAccountHandle androidTelecom.PhoneAccountHandle,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsIncomingCallPermitted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceIsIncomingCallPermitted)
 	_compiledDescs := []string{
@@ -3034,16 +3782,26 @@ func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsIncomingCallPermitted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsIncomingCallPermitted, TransactionITelecomServiceIsIncomingCallPermitted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsIncomingCallPermitted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsIncomingCallPermitted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceIsIncomingCallPermitted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3060,11 +3818,14 @@ func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 	ctx context.Context,
 	phoneAccountHandle androidTelecom.PhoneAccountHandle,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsOutgoingCallPermitted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceIsOutgoingCallPermitted)
 	_compiledDescs := []string{
@@ -3092,16 +3853,26 @@ func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsOutgoingCallPermitted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsOutgoingCallPermitted, TransactionITelecomServiceIsOutgoingCallPermitted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsOutgoingCallPermitted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsOutgoingCallPermitted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceIsOutgoingCallPermitted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3117,21 +3888,35 @@ func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 
 func (p *TelecomServiceProxy) WaitOnHandlers(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceWaitOnHandlers, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceWaitOnHandlers)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceWaitOnHandlers, TransactionITelecomServiceWaitOnHandlers)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceWaitOnHandlers, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceWaitOnHandlers, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceWaitOnHandlers)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3145,10 +3930,14 @@ func (p *TelecomServiceProxy) AcceptHandover(
 	srcAddr net.Uri,
 	videoState int32,
 	destAcct androidTelecom.PhoneAccountHandle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAcceptHandover, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceAcceptHandover)
 	_compiledDescs := []string{
@@ -3190,16 +3979,26 @@ func (p *TelecomServiceProxy) AcceptHandover(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceAcceptHandover)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceAcceptHandover, TransactionITelecomServiceAcceptHandover)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceAcceptHandover, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAcceptHandover, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceAcceptHandover)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3211,9 +4010,13 @@ func (p *TelecomServiceProxy) AcceptHandover(
 func (p *TelecomServiceProxy) SetTestEmergencyPhoneAccountPackageNameFilter(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter)
 	_compiledDescs := []string{
@@ -3231,16 +4034,26 @@ func (p *TelecomServiceProxy) SetTestEmergencyPhoneAccountPackageNameFilter(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter, TransactionITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3251,22 +4064,35 @@ func (p *TelecomServiceProxy) SetTestEmergencyPhoneAccountPackageNameFilter(
 
 func (p *TelecomServiceProxy) IsInEmergencyCall(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInEmergencyCall, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsInEmergencyCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsInEmergencyCall, TransactionITelecomServiceIsInEmergencyCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsInEmergencyCall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInEmergencyCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceIsInEmergencyCall)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3284,13 +4110,17 @@ func (p *TelecomServiceProxy) HandleCallIntent(
 	ctx context.Context,
 	intent content.Intent,
 	callingPackageProxy string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHandleCallIntent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceHandleCallIntent)
 	_compiledDescs := []string{
@@ -3318,16 +4148,26 @@ func (p *TelecomServiceProxy) HandleCallIntent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceHandleCallIntent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceHandleCallIntent, TransactionITelecomServiceHandleCallIntent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceHandleCallIntent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHandleCallIntent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceHandleCallIntent)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3343,21 +4183,35 @@ func (p *TelecomServiceProxy) HandleCallIntent(
 
 func (p *TelecomServiceProxy) CleanupStuckCalls(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCleanupStuckCalls, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceCleanupStuckCalls)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceCleanupStuckCalls, TransactionITelecomServiceCleanupStuckCalls)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceCleanupStuckCalls, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCleanupStuckCalls, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceCleanupStuckCalls)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3368,22 +4222,35 @@ func (p *TelecomServiceProxy) CleanupStuckCalls(
 
 func (p *TelecomServiceProxy) CleanupOrphanPhoneAccounts(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCleanupOrphanPhoneAccounts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceCleanupOrphanPhoneAccounts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceCleanupOrphanPhoneAccounts, TransactionITelecomServiceCleanupOrphanPhoneAccounts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceCleanupOrphanPhoneAccounts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCleanupOrphanPhoneAccounts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceCleanupOrphanPhoneAccounts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3400,10 +4267,13 @@ func (p *TelecomServiceProxy) CleanupOrphanPhoneAccounts(
 func (p *TelecomServiceProxy) IsNonUiInCallServiceBound(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsNonUiInCallServiceBound, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceIsNonUiInCallServiceBound)
 	_compiledDescs := []string{
@@ -3421,16 +4291,26 @@ func (p *TelecomServiceProxy) IsNonUiInCallServiceBound(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsNonUiInCallServiceBound)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsNonUiInCallServiceBound, TransactionITelecomServiceIsNonUiInCallServiceBound)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsNonUiInCallServiceBound, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsNonUiInCallServiceBound, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceIsNonUiInCallServiceBound)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3446,21 +4326,35 @@ func (p *TelecomServiceProxy) IsNonUiInCallServiceBound(
 
 func (p *TelecomServiceProxy) ResetCarMode(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceResetCarMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceResetCarMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceResetCarMode, TransactionITelecomServiceResetCarMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceResetCarMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceResetCarMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceResetCarMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3472,9 +4366,13 @@ func (p *TelecomServiceProxy) ResetCarMode(
 func (p *TelecomServiceProxy) SetTestDefaultCallRedirectionApp(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultCallRedirectionApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceSetTestDefaultCallRedirectionApp)
 	_compiledDescs := []string{
@@ -3492,16 +4390,26 @@ func (p *TelecomServiceProxy) SetTestDefaultCallRedirectionApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetTestDefaultCallRedirectionApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetTestDefaultCallRedirectionApp, TransactionITelecomServiceSetTestDefaultCallRedirectionApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetTestDefaultCallRedirectionApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultCallRedirectionApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultCallRedirectionApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3513,9 +4421,13 @@ func (p *TelecomServiceProxy) SetTestDefaultCallRedirectionApp(
 func (p *TelecomServiceProxy) RequestLogMark(
 	ctx context.Context,
 	message string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceRequestLogMark, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceRequestLogMark)
 	_compiledDescs := []string{
@@ -3533,16 +4445,26 @@ func (p *TelecomServiceProxy) RequestLogMark(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceRequestLogMark)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceRequestLogMark, TransactionITelecomServiceRequestLogMark)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceRequestLogMark, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceRequestLogMark, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceRequestLogMark)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3554,9 +4476,13 @@ func (p *TelecomServiceProxy) RequestLogMark(
 func (p *TelecomServiceProxy) SetTestPhoneAcctSuggestionComponent(
 	ctx context.Context,
 	flattenedComponentName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestPhoneAcctSuggestionComponent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceSetTestPhoneAcctSuggestionComponent)
 	_compiledDescs := []string{
@@ -3574,16 +4500,26 @@ func (p *TelecomServiceProxy) SetTestPhoneAcctSuggestionComponent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetTestPhoneAcctSuggestionComponent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetTestPhoneAcctSuggestionComponent, TransactionITelecomServiceSetTestPhoneAcctSuggestionComponent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetTestPhoneAcctSuggestionComponent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestPhoneAcctSuggestionComponent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceSetTestPhoneAcctSuggestionComponent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3595,9 +4531,13 @@ func (p *TelecomServiceProxy) SetTestPhoneAcctSuggestionComponent(
 func (p *TelecomServiceProxy) SetTestDefaultCallScreeningApp(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultCallScreeningApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceSetTestDefaultCallScreeningApp)
 	_compiledDescs := []string{
@@ -3615,16 +4555,26 @@ func (p *TelecomServiceProxy) SetTestDefaultCallScreeningApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetTestDefaultCallScreeningApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetTestDefaultCallScreeningApp, TransactionITelecomServiceSetTestDefaultCallScreeningApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetTestDefaultCallScreeningApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultCallScreeningApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultCallScreeningApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3637,9 +4587,13 @@ func (p *TelecomServiceProxy) AddOrRemoveTestCallCompanionApp(
 	ctx context.Context,
 	packageName string,
 	isAdded bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddOrRemoveTestCallCompanionApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceAddOrRemoveTestCallCompanionApp)
 	_compiledDescs := []string{
@@ -3661,16 +4615,26 @@ func (p *TelecomServiceProxy) AddOrRemoveTestCallCompanionApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceAddOrRemoveTestCallCompanionApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceAddOrRemoveTestCallCompanionApp, TransactionITelecomServiceAddOrRemoveTestCallCompanionApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceAddOrRemoveTestCallCompanionApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddOrRemoveTestCallCompanionApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceAddOrRemoveTestCallCompanionApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3682,9 +4646,13 @@ func (p *TelecomServiceProxy) AddOrRemoveTestCallCompanionApp(
 func (p *TelecomServiceProxy) SetSystemDialer(
 	ctx context.Context,
 	testComponentName content.ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetSystemDialer, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceSetSystemDialer)
 	_compiledDescs := []string{
@@ -3708,16 +4676,26 @@ func (p *TelecomServiceProxy) SetSystemDialer(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetSystemDialer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetSystemDialer, TransactionITelecomServiceSetSystemDialer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetSystemDialer, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetSystemDialer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceSetSystemDialer)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3729,9 +4707,13 @@ func (p *TelecomServiceProxy) SetSystemDialer(
 func (p *TelecomServiceProxy) SetTestDefaultDialer(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultDialer, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceSetTestDefaultDialer)
 	_compiledDescs := []string{
@@ -3749,16 +4731,26 @@ func (p *TelecomServiceProxy) SetTestDefaultDialer(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetTestDefaultDialer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetTestDefaultDialer, TransactionITelecomServiceSetTestDefaultDialer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetTestDefaultDialer, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultDialer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultDialer)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3770,9 +4762,13 @@ func (p *TelecomServiceProxy) SetTestDefaultDialer(
 func (p *TelecomServiceProxy) SetTestCallDiagnosticService(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestCallDiagnosticService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceSetTestCallDiagnosticService)
 	_compiledDescs := []string{
@@ -3790,16 +4786,26 @@ func (p *TelecomServiceProxy) SetTestCallDiagnosticService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetTestCallDiagnosticService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetTestCallDiagnosticService, TransactionITelecomServiceSetTestCallDiagnosticService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetTestCallDiagnosticService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestCallDiagnosticService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceSetTestCallDiagnosticService)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3813,11 +4819,14 @@ func (p *TelecomServiceProxy) IsInSelfManagedCall(
 	packageName string,
 	userHandle os.UserHandle,
 	detectForAllUsers bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInSelfManagedCall, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceIsInSelfManagedCall)
 	_compiledDescs := []string{
@@ -3853,16 +4862,26 @@ func (p *TelecomServiceProxy) IsInSelfManagedCall(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsInSelfManagedCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsInSelfManagedCall, TransactionITelecomServiceIsInSelfManagedCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsInSelfManagedCall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInSelfManagedCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceIsInSelfManagedCall)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3881,14 +4900,18 @@ func (p *TelecomServiceProxy) AddCall(
 	callAttributes androidTelecom.CallAttributes,
 	callback ICallEventCallback,
 	callId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddCall, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceAddCall)
 	_compiledDescs := []string{
@@ -3928,16 +4951,26 @@ func (p *TelecomServiceProxy) AddCall(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceAddCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceAddCall, TransactionITelecomServiceAddCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceAddCall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITelecomService+"."+MethodITelecomServiceAddCall)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -4776,11 +5809,22 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		_err := s.Impl.AddNewIncomingCall(ctx, _arg_phoneAccount, _arg_extras)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServiceAddNewIncomingConference:
 		var _arg_phoneAccount androidTelecom.PhoneAccountHandle
@@ -4812,11 +5856,22 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		_err := s.Impl.AddNewIncomingConference(ctx, _arg_phoneAccount, _arg_extras)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServiceAddNewUnknownCall:
 		var _arg_phoneAccount androidTelecom.PhoneAccountHandle
@@ -4845,11 +5900,22 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		_err := s.Impl.AddNewUnknownCall(ctx, _arg_phoneAccount, _arg_extras)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServiceStartConference:
 		var _arg_participants []net.Uri
@@ -4893,11 +5959,22 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		_err := s.Impl.StartConference(ctx, _arg_participants, _arg_extras)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServicePlaceCall:
 		var _arg_handle net.Uri
@@ -4932,11 +6009,22 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		_err := s.Impl.PlaceCall(ctx, _arg_handle, _arg_extras)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServiceEnablePhoneAccount:
 		var _arg_accountHandle androidTelecom.PhoneAccountHandle

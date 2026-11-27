@@ -47,13 +47,17 @@ func (p *SysuiUnlockAnimationControllerProxy) SetLauncherUnlockController(
 	ctx context.Context,
 	activityClass string,
 	callback ILauncherUnlockAnimationController,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISysuiUnlockAnimationController+"."+MethodISysuiUnlockAnimationControllerSetLauncherUnlockController, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISysuiUnlockAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerSetLauncherUnlockController)
 	_compiledDescs := []string{
@@ -79,21 +83,33 @@ func (p *SysuiUnlockAnimationControllerProxy) SetLauncherUnlockController(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerSetLauncherUnlockController)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerSetLauncherUnlockController, TransactionISysuiUnlockAnimationControllerSetLauncherUnlockController)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerSetLauncherUnlockController, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISysuiUnlockAnimationController+"."+MethodISysuiUnlockAnimationControllerSetLauncherUnlockController, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SysuiUnlockAnimationControllerProxy) OnLauncherSmartspaceStateUpdated(
 	ctx context.Context,
 	state SmartspaceState,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISysuiUnlockAnimationController+"."+MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISysuiUnlockAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated)
 	_compiledDescs := []string{
@@ -117,12 +133,20 @@ func (p *SysuiUnlockAnimationControllerProxy) OnLauncherSmartspaceStateUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated, TransactionISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISysuiUnlockAnimationController+"."+MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -55,13 +55,17 @@ var _ IAGnss = (*AGnssProxy)(nil)
 func (p *AGnssProxy) SetCallback(
 	ctx context.Context,
 	callback IAGnssCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAGnss)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAGnss, MethodIAGnssSetCallback)
 	_compiledDescs := []string{
@@ -83,16 +87,26 @@ func (p *AGnssProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAGnss, MethodIAGnssSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnss, MethodIAGnssSetCallback, TransactionIAGnssSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnss, MethodIAGnssSetCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAGnss+"."+MethodIAGnssSetCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -108,21 +122,35 @@ func (p *AGnssProxy) SetCallback(
 
 func (p *AGnssProxy) DataConnClosed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssDataConnClosed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAGnss, MethodIAGnssDataConnClosed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnss, MethodIAGnssDataConnClosed, TransactionIAGnssDataConnClosed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnss, MethodIAGnssDataConnClosed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssDataConnClosed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAGnss+"."+MethodIAGnssDataConnClosed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -133,21 +161,35 @@ func (p *AGnssProxy) DataConnClosed(
 
 func (p *AGnssProxy) DataConnFailed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssDataConnFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAGnss)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAGnss, MethodIAGnssDataConnFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnss, MethodIAGnssDataConnFailed, TransactionIAGnssDataConnFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnss, MethodIAGnssDataConnFailed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssDataConnFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAGnss+"."+MethodIAGnssDataConnFailed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -161,9 +203,13 @@ func (p *AGnssProxy) SetServer(
 	type_ IAGnssCallbackAGnssType,
 	hostname string,
 	port int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssSetServer, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAGnss)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAGnss, MethodIAGnssSetServer)
 	_compiledDescs := []string{
@@ -189,16 +235,26 @@ func (p *AGnssProxy) SetServer(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAGnss, MethodIAGnssSetServer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnss, MethodIAGnssSetServer, TransactionIAGnssSetServer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnss, MethodIAGnssSetServer, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssSetServer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAGnss+"."+MethodIAGnssSetServer)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -212,9 +268,13 @@ func (p *AGnssProxy) DataConnOpen(
 	networkHandle int64,
 	apn string,
 	apnIpType IAGnssApnIpType,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssDataConnOpen, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAGnss)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAGnss, MethodIAGnssDataConnOpen)
 	_compiledDescs := []string{
@@ -240,16 +300,26 @@ func (p *AGnssProxy) DataConnOpen(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAGnss, MethodIAGnssDataConnOpen)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnss, MethodIAGnssDataConnOpen, TransactionIAGnssDataConnOpen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnss, MethodIAGnssDataConnOpen, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnss+"."+MethodIAGnssDataConnOpen, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAGnss+"."+MethodIAGnssDataConnOpen)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

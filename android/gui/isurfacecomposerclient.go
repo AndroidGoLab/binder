@@ -79,14 +79,17 @@ func (p *SurfaceComposerClientProxy) CreateSurface(
 	flags int32,
 	parent binder.IBinder,
 	metadata LayerMetadata,
-) (CreateSurfaceResult, error) {
-	var _result CreateSurfaceResult
+) (_result CreateSurfaceResult, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientCreateSurface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientCreateSurface)
 	_compiledDescs := []string{
@@ -126,16 +129,26 @@ func (p *SurfaceComposerClientProxy) CreateSurface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientCreateSurface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientCreateSurface, TransactionISurfaceComposerClientCreateSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientCreateSurface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientCreateSurface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientCreateSurface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -162,13 +175,17 @@ func (p *SurfaceComposerClientProxy) CreateSurface(
 func (p *SurfaceComposerClientProxy) ClearLayerFrameStats(
 	ctx context.Context,
 	handle binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientClearLayerFrameStats, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientClearLayerFrameStats)
 	_compiledDescs := []string{
@@ -190,16 +207,26 @@ func (p *SurfaceComposerClientProxy) ClearLayerFrameStats(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientClearLayerFrameStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientClearLayerFrameStats, TransactionISurfaceComposerClientClearLayerFrameStats)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientClearLayerFrameStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientClearLayerFrameStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientClearLayerFrameStats)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -216,14 +243,17 @@ func (p *SurfaceComposerClientProxy) ClearLayerFrameStats(
 func (p *SurfaceComposerClientProxy) GetLayerFrameStats(
 	ctx context.Context,
 	handle binder.IBinder,
-) (FrameStats, error) {
-	var _result FrameStats
+) (_result FrameStats, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetLayerFrameStats, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetLayerFrameStats)
 	_compiledDescs := []string{
@@ -245,16 +275,26 @@ func (p *SurfaceComposerClientProxy) GetLayerFrameStats(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetLayerFrameStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetLayerFrameStats, TransactionISurfaceComposerClientGetLayerFrameStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetLayerFrameStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetLayerFrameStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetLayerFrameStats)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -281,14 +321,17 @@ func (p *SurfaceComposerClientProxy) GetLayerFrameStats(
 func (p *SurfaceComposerClientProxy) MirrorSurface(
 	ctx context.Context,
 	mirrorFromHandle binder.IBinder,
-) (CreateSurfaceResult, error) {
-	var _result CreateSurfaceResult
+) (_result CreateSurfaceResult, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorSurface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorSurface)
 	_compiledDescs := []string{
@@ -310,16 +353,26 @@ func (p *SurfaceComposerClientProxy) MirrorSurface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorSurface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorSurface, TransactionISurfaceComposerClientMirrorSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorSurface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorSurface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorSurface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -346,14 +399,17 @@ func (p *SurfaceComposerClientProxy) MirrorSurface(
 func (p *SurfaceComposerClientProxy) MirrorDisplay(
 	ctx context.Context,
 	displayId int64,
-) (CreateSurfaceResult, error) {
-	var _result CreateSurfaceResult
+) (_result CreateSurfaceResult, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorDisplay, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorDisplay)
 	_compiledDescs := []string{
@@ -371,16 +427,26 @@ func (p *SurfaceComposerClientProxy) MirrorDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorDisplay, TransactionISurfaceComposerClientMirrorDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorDisplay)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -406,22 +472,35 @@ func (p *SurfaceComposerClientProxy) MirrorDisplay(
 
 func (p *SurfaceComposerClientProxy) GetSchedulingPolicy(
 	ctx context.Context,
-) (SchedulingPolicy, error) {
-	var _result SchedulingPolicy
+) (_result SchedulingPolicy, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetSchedulingPolicy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetSchedulingPolicy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetSchedulingPolicy, TransactionISurfaceComposerClientGetSchedulingPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetSchedulingPolicy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetSchedulingPolicy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetSchedulingPolicy)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

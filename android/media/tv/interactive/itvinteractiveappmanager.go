@@ -219,15 +219,18 @@ var _ ITvInteractiveAppManager = (*TvInteractiveAppManagerProxy)(nil)
 
 func (p *TvInteractiveAppManagerProxy) GetTvInteractiveAppServiceList(
 	ctx context.Context,
-) ([]TvInteractiveAppServiceInfo, error) {
-	var _result []TvInteractiveAppServiceInfo
+) (_result []TvInteractiveAppServiceInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList)
 	_compiledDescs := []string{
@@ -245,16 +248,26 @@ func (p *TvInteractiveAppManagerProxy) GetTvInteractiveAppServiceList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList, TransactionITvInteractiveAppManagerGetTvInteractiveAppServiceList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -293,11 +306,14 @@ func (p *TvInteractiveAppManagerProxy) GetTvInteractiveAppServiceList(
 
 func (p *TvInteractiveAppManagerProxy) GetAppLinkInfoList(
 	ctx context.Context,
-) ([]AppLinkInfo, error) {
-	var _result []AppLinkInfo
+) (_result []AppLinkInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetAppLinkInfoList, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerGetAppLinkInfoList)
 	_compiledDescs := []string{
@@ -315,16 +331,26 @@ func (p *TvInteractiveAppManagerProxy) GetAppLinkInfoList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerGetAppLinkInfoList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerGetAppLinkInfoList, TransactionITvInteractiveAppManagerGetAppLinkInfoList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerGetAppLinkInfoList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetAppLinkInfoList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetAppLinkInfoList)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -360,10 +386,14 @@ func (p *TvInteractiveAppManagerProxy) RegisterAppLinkInfo(
 	ctx context.Context,
 	tiasId string,
 	info AppLinkInfo,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRegisterAppLinkInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRegisterAppLinkInfo)
 	_compiledDescs := []string{
@@ -395,16 +425,26 @@ func (p *TvInteractiveAppManagerProxy) RegisterAppLinkInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRegisterAppLinkInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRegisterAppLinkInfo, TransactionITvInteractiveAppManagerRegisterAppLinkInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRegisterAppLinkInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRegisterAppLinkInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRegisterAppLinkInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -417,10 +457,14 @@ func (p *TvInteractiveAppManagerProxy) UnregisterAppLinkInfo(
 	ctx context.Context,
 	tiasId string,
 	info AppLinkInfo,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerUnregisterAppLinkInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerUnregisterAppLinkInfo)
 	_compiledDescs := []string{
@@ -452,16 +496,26 @@ func (p *TvInteractiveAppManagerProxy) UnregisterAppLinkInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerUnregisterAppLinkInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerUnregisterAppLinkInfo, TransactionITvInteractiveAppManagerUnregisterAppLinkInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerUnregisterAppLinkInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerUnregisterAppLinkInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerUnregisterAppLinkInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -474,10 +528,18 @@ func (p *TvInteractiveAppManagerProxy) SendAppLinkCommand(
 	ctx context.Context,
 	tiasId string,
 	command os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendAppLinkCommand, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendAppLinkCommand)
 	_compiledDescs := []string{
@@ -509,16 +571,31 @@ func (p *TvInteractiveAppManagerProxy) SendAppLinkCommand(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendAppLinkCommand)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendAppLinkCommand, TransactionITvInteractiveAppManagerSendAppLinkCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendAppLinkCommand, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendAppLinkCommand, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendAppLinkCommand)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -530,14 +607,18 @@ func (p *TvInteractiveAppManagerProxy) SendAppLinkCommand(
 func (p *TvInteractiveAppManagerProxy) StartInteractiveApp(
 	ctx context.Context,
 	sessionToken binder.IBinder,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerStartInteractiveApp, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerStartInteractiveApp)
 	_compiledDescs := []string{
@@ -563,16 +644,26 @@ func (p *TvInteractiveAppManagerProxy) StartInteractiveApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerStartInteractiveApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerStartInteractiveApp, TransactionITvInteractiveAppManagerStartInteractiveApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerStartInteractiveApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerStartInteractiveApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerStartInteractiveApp)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -589,14 +680,18 @@ func (p *TvInteractiveAppManagerProxy) StartInteractiveApp(
 func (p *TvInteractiveAppManagerProxy) StopInteractiveApp(
 	ctx context.Context,
 	sessionToken binder.IBinder,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerStopInteractiveApp, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerStopInteractiveApp)
 	_compiledDescs := []string{
@@ -622,16 +717,26 @@ func (p *TvInteractiveAppManagerProxy) StopInteractiveApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerStopInteractiveApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerStopInteractiveApp, TransactionITvInteractiveAppManagerStopInteractiveApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerStopInteractiveApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerStopInteractiveApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerStopInteractiveApp)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -648,14 +753,18 @@ func (p *TvInteractiveAppManagerProxy) StopInteractiveApp(
 func (p *TvInteractiveAppManagerProxy) ResetInteractiveApp(
 	ctx context.Context,
 	sessionToken binder.IBinder,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerResetInteractiveApp, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerResetInteractiveApp)
 	_compiledDescs := []string{
@@ -681,16 +790,26 @@ func (p *TvInteractiveAppManagerProxy) ResetInteractiveApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerResetInteractiveApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerResetInteractiveApp, TransactionITvInteractiveAppManagerResetInteractiveApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerResetInteractiveApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerResetInteractiveApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerResetInteractiveApp)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -709,14 +828,18 @@ func (p *TvInteractiveAppManagerProxy) CreateBiInteractiveApp(
 	sessionToken binder.IBinder,
 	biIAppUri net.Uri,
 	params os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerCreateBiInteractiveApp, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerCreateBiInteractiveApp)
 	_compiledDescs := []string{
@@ -762,16 +885,26 @@ func (p *TvInteractiveAppManagerProxy) CreateBiInteractiveApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerCreateBiInteractiveApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerCreateBiInteractiveApp, TransactionITvInteractiveAppManagerCreateBiInteractiveApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerCreateBiInteractiveApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerCreateBiInteractiveApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerCreateBiInteractiveApp)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -789,14 +922,18 @@ func (p *TvInteractiveAppManagerProxy) DestroyBiInteractiveApp(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	biIAppId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerDestroyBiInteractiveApp, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerDestroyBiInteractiveApp)
 	_compiledDescs := []string{
@@ -826,16 +963,26 @@ func (p *TvInteractiveAppManagerProxy) DestroyBiInteractiveApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerDestroyBiInteractiveApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerDestroyBiInteractiveApp, TransactionITvInteractiveAppManagerDestroyBiInteractiveApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerDestroyBiInteractiveApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerDestroyBiInteractiveApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerDestroyBiInteractiveApp)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -853,14 +1000,18 @@ func (p *TvInteractiveAppManagerProxy) SetTeletextAppEnabled(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	enable bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSetTeletextAppEnabled, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSetTeletextAppEnabled)
 	_compiledDescs := []string{
@@ -890,16 +1041,26 @@ func (p *TvInteractiveAppManagerProxy) SetTeletextAppEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSetTeletextAppEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSetTeletextAppEnabled, TransactionITvInteractiveAppManagerSetTeletextAppEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSetTeletextAppEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSetTeletextAppEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSetTeletextAppEnabled)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -917,14 +1078,18 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentVideoBounds(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	bounds graphics.Rect,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentVideoBounds, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentVideoBounds)
 	_compiledDescs := []string{
@@ -960,16 +1125,26 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentVideoBounds(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentVideoBounds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentVideoBounds, TransactionITvInteractiveAppManagerSendCurrentVideoBounds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentVideoBounds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentVideoBounds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentVideoBounds)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -987,14 +1162,18 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelUri(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	channelUri net.Uri,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentChannelUri, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentChannelUri)
 	_compiledDescs := []string{
@@ -1030,16 +1209,26 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelUri(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentChannelUri)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentChannelUri, TransactionITvInteractiveAppManagerSendCurrentChannelUri)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentChannelUri, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentChannelUri, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentChannelUri)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1057,14 +1246,18 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelLcn(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	lcn int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentChannelLcn, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentChannelLcn)
 	_compiledDescs := []string{
@@ -1094,16 +1287,26 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelLcn(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentChannelLcn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentChannelLcn, TransactionITvInteractiveAppManagerSendCurrentChannelLcn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentChannelLcn, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentChannelLcn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentChannelLcn)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1121,14 +1324,18 @@ func (p *TvInteractiveAppManagerProxy) SendStreamVolume(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	volume float32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendStreamVolume, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendStreamVolume)
 	_compiledDescs := []string{
@@ -1158,16 +1365,26 @@ func (p *TvInteractiveAppManagerProxy) SendStreamVolume(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendStreamVolume)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendStreamVolume, TransactionITvInteractiveAppManagerSendStreamVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendStreamVolume, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendStreamVolume, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendStreamVolume)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1185,14 +1402,18 @@ func (p *TvInteractiveAppManagerProxy) SendTrackInfoList(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	tracks []tv.TvTrackInfo,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTrackInfoList, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTrackInfoList)
 	_compiledDescs := []string{
@@ -1204,9 +1425,7 @@ func (p *TvInteractiveAppManagerProxy) SendTrackInfoList(
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if tracks == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(tracks)))
 			for _, _item := range tracks {
 				_data.WriteInt32(1)
@@ -1225,9 +1444,7 @@ func (p *TvInteractiveAppManagerProxy) SendTrackInfoList(
 					return _err
 				}
 			case 1:
-				if tracks == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(tracks)))
 					for _, _item := range tracks {
 						_data.WriteInt32(1)
@@ -1242,16 +1459,26 @@ func (p *TvInteractiveAppManagerProxy) SendTrackInfoList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTrackInfoList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTrackInfoList, TransactionITvInteractiveAppManagerSendTrackInfoList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTrackInfoList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTrackInfoList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTrackInfoList)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1269,14 +1496,18 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentTvInputId(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	inputId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentTvInputId, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentTvInputId)
 	_compiledDescs := []string{
@@ -1306,16 +1537,26 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentTvInputId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentTvInputId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentTvInputId, TransactionITvInteractiveAppManagerSendCurrentTvInputId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentTvInputId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentTvInputId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentTvInputId)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1333,14 +1574,18 @@ func (p *TvInteractiveAppManagerProxy) SendTimeShiftMode(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	mode int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTimeShiftMode, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTimeShiftMode)
 	_compiledDescs := []string{
@@ -1370,16 +1615,26 @@ func (p *TvInteractiveAppManagerProxy) SendTimeShiftMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTimeShiftMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTimeShiftMode, TransactionITvInteractiveAppManagerSendTimeShiftMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTimeShiftMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTimeShiftMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTimeShiftMode)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1397,14 +1652,18 @@ func (p *TvInteractiveAppManagerProxy) SendAvailableSpeeds(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	speeds []float32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendAvailableSpeeds, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendAvailableSpeeds)
 	_compiledDescs := []string{
@@ -1416,9 +1675,7 @@ func (p *TvInteractiveAppManagerProxy) SendAvailableSpeeds(
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if speeds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(speeds)))
 			for _, _item := range speeds {
 				_data.WriteFloat32(_item)
@@ -1434,9 +1691,7 @@ func (p *TvInteractiveAppManagerProxy) SendAvailableSpeeds(
 					return _err
 				}
 			case 1:
-				if speeds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(speeds)))
 					for _, _item := range speeds {
 						_data.WriteFloat32(_item)
@@ -1448,16 +1703,26 @@ func (p *TvInteractiveAppManagerProxy) SendAvailableSpeeds(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendAvailableSpeeds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendAvailableSpeeds, TransactionITvInteractiveAppManagerSendAvailableSpeeds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendAvailableSpeeds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendAvailableSpeeds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendAvailableSpeeds)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1476,14 +1741,18 @@ func (p *TvInteractiveAppManagerProxy) SendSigningResult(
 	sessionToken binder.IBinder,
 	signingId string,
 	result []byte,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendSigningResult, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendSigningResult)
 	_compiledDescs := []string{
@@ -1497,7 +1766,11 @@ func (p *TvInteractiveAppManagerProxy) SendSigningResult(
 			return _err
 		}
 		_data.WriteString16(signingId)
-		_data.WriteByteArray(result)
+		if result == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(result)
+		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -1510,23 +1783,37 @@ func (p *TvInteractiveAppManagerProxy) SendSigningResult(
 			case 1:
 				_data.WriteString16(signingId)
 			case 2:
-				_data.WriteByteArray(result)
+				if result == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(result)
+				}
 			case 3:
 				_data.WriteInt32(_identity.UserID)
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendSigningResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendSigningResult, TransactionITvInteractiveAppManagerSendSigningResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendSigningResult, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendSigningResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendSigningResult)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1546,14 +1833,18 @@ func (p *TvInteractiveAppManagerProxy) SendCertificate(
 	host string,
 	port int32,
 	certBundle os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCertificate, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCertificate)
 	_compiledDescs := []string{
@@ -1597,16 +1888,26 @@ func (p *TvInteractiveAppManagerProxy) SendCertificate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCertificate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCertificate, TransactionITvInteractiveAppManagerSendCertificate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCertificate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCertificate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCertificate)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1624,14 +1925,18 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfo(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	recordingInfo tv.TvRecordingInfo,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTvRecordingInfo, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTvRecordingInfo)
 	_compiledDescs := []string{
@@ -1667,16 +1972,26 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTvRecordingInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTvRecordingInfo, TransactionITvInteractiveAppManagerSendTvRecordingInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTvRecordingInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTvRecordingInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTvRecordingInfo)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1694,14 +2009,18 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfoList(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	recordingInfoList []tv.TvRecordingInfo,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTvRecordingInfoList, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTvRecordingInfoList)
 	_compiledDescs := []string{
@@ -1713,9 +2032,7 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfoList(
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if recordingInfoList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(recordingInfoList)))
 			for _, _item := range recordingInfoList {
 				_data.WriteInt32(1)
@@ -1734,9 +2051,7 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfoList(
 					return _err
 				}
 			case 1:
-				if recordingInfoList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(recordingInfoList)))
 					for _, _item := range recordingInfoList {
 						_data.WriteInt32(1)
@@ -1751,16 +2066,26 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfoList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTvRecordingInfoList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTvRecordingInfoList, TransactionITvInteractiveAppManagerSendTvRecordingInfoList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTvRecordingInfoList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTvRecordingInfoList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTvRecordingInfoList)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1779,14 +2104,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyError(
 	sessionToken binder.IBinder,
 	errMsg string,
 	params os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyError, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyError)
 	_compiledDescs := []string{
@@ -1826,16 +2155,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyError, TransactionITvInteractiveAppManagerNotifyError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyError, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyError)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1853,14 +2192,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftPlaybackParams(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	params media.PlaybackParams,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftPlaybackParams, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftPlaybackParams)
 	_compiledDescs := []string{
@@ -1896,16 +2239,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftPlaybackParams(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftPlaybackParams)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftPlaybackParams, TransactionITvInteractiveAppManagerNotifyTimeShiftPlaybackParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftPlaybackParams, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftPlaybackParams, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftPlaybackParams)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1924,14 +2277,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStatusChanged(
 	sessionToken binder.IBinder,
 	inputId string,
 	status int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftStatusChanged)
 	_compiledDescs := []string{
@@ -1965,16 +2322,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftStatusChanged, TransactionITvInteractiveAppManagerNotifyTimeShiftStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftStatusChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftStatusChanged)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1993,14 +2360,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStartPositionChanged(
 	sessionToken binder.IBinder,
 	inputId string,
 	timeMs int64,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftStartPositionChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftStartPositionChanged)
 	_compiledDescs := []string{
@@ -2034,16 +2405,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStartPositionChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftStartPositionChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftStartPositionChanged, TransactionITvInteractiveAppManagerNotifyTimeShiftStartPositionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftStartPositionChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftStartPositionChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftStartPositionChanged)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2062,14 +2443,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftCurrentPositionChanged(
 	sessionToken binder.IBinder,
 	inputId string,
 	timeMs int64,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftCurrentPositionChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftCurrentPositionChanged)
 	_compiledDescs := []string{
@@ -2103,16 +2488,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftCurrentPositionChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftCurrentPositionChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftCurrentPositionChanged, TransactionITvInteractiveAppManagerNotifyTimeShiftCurrentPositionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftCurrentPositionChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftCurrentPositionChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftCurrentPositionChanged)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2131,14 +2526,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingConnectionFailed(
 	sessionToken binder.IBinder,
 	recordingId string,
 	inputId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingConnectionFailed, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingConnectionFailed)
 	_compiledDescs := []string{
@@ -2172,16 +2571,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingConnectionFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingConnectionFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingConnectionFailed, TransactionITvInteractiveAppManagerNotifyRecordingConnectionFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingConnectionFailed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingConnectionFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingConnectionFailed)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2200,14 +2609,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingDisconnected(
 	sessionToken binder.IBinder,
 	recordingId string,
 	inputId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingDisconnected, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingDisconnected)
 	_compiledDescs := []string{
@@ -2241,16 +2654,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingDisconnected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingDisconnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingDisconnected, TransactionITvInteractiveAppManagerNotifyRecordingDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingDisconnected, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingDisconnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingDisconnected)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2269,14 +2692,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingTuned(
 	sessionToken binder.IBinder,
 	recordingId string,
 	channelUri net.Uri,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingTuned, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingTuned)
 	_compiledDescs := []string{
@@ -2316,16 +2743,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingTuned(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingTuned)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingTuned, TransactionITvInteractiveAppManagerNotifyRecordingTuned)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingTuned, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingTuned, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingTuned)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2344,14 +2781,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingError(
 	sessionToken binder.IBinder,
 	recordingId string,
 	err int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingError, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingError)
 	_compiledDescs := []string{
@@ -2385,16 +2826,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingError, TransactionITvInteractiveAppManagerNotifyRecordingError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingError, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingError)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2413,14 +2864,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingScheduled(
 	sessionToken binder.IBinder,
 	recordingId string,
 	requestId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingScheduled, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingScheduled)
 	_compiledDescs := []string{
@@ -2454,16 +2909,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingScheduled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingScheduled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingScheduled, TransactionITvInteractiveAppManagerNotifyRecordingScheduled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingScheduled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingScheduled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingScheduled)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2483,14 +2948,18 @@ func (p *TvInteractiveAppManagerProxy) CreateSession(
 	iAppServiceId string,
 	type_ int32,
 	seq int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerCreateSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerCreateSession)
 	_compiledDescs := []string{
@@ -2528,16 +2997,26 @@ func (p *TvInteractiveAppManagerProxy) CreateSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerCreateSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerCreateSession, TransactionITvInteractiveAppManagerCreateSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerCreateSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerCreateSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerCreateSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2554,14 +3033,18 @@ func (p *TvInteractiveAppManagerProxy) CreateSession(
 func (p *TvInteractiveAppManagerProxy) ReleaseSession(
 	ctx context.Context,
 	sessionToken binder.IBinder,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerReleaseSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerReleaseSession)
 	_compiledDescs := []string{
@@ -2587,16 +3070,26 @@ func (p *TvInteractiveAppManagerProxy) ReleaseSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerReleaseSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerReleaseSession, TransactionITvInteractiveAppManagerReleaseSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerReleaseSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerReleaseSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerReleaseSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2614,14 +3107,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyTuned(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	channelUri net.Uri,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTuned, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTuned)
 	_compiledDescs := []string{
@@ -2657,16 +3154,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyTuned(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTuned)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTuned, TransactionITvInteractiveAppManagerNotifyTuned)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTuned, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTuned, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTuned)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2685,14 +3192,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyTrackSelected(
 	sessionToken binder.IBinder,
 	type_ int32,
 	trackId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTrackSelected, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTrackSelected)
 	_compiledDescs := []string{
@@ -2726,16 +3237,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyTrackSelected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTrackSelected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTrackSelected, TransactionITvInteractiveAppManagerNotifyTrackSelected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTrackSelected, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTrackSelected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTrackSelected)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2753,14 +3274,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyTracksChanged(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	tracks []tv.TvTrackInfo,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTracksChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTracksChanged)
 	_compiledDescs := []string{
@@ -2772,9 +3297,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyTracksChanged(
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if tracks == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(tracks)))
 			for _, _item := range tracks {
 				_data.WriteInt32(1)
@@ -2793,9 +3316,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyTracksChanged(
 					return _err
 				}
 			case 1:
-				if tracks == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(tracks)))
 					for _, _item := range tracks {
 						_data.WriteInt32(1)
@@ -2810,16 +3331,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyTracksChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTracksChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTracksChanged, TransactionITvInteractiveAppManagerNotifyTracksChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTracksChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTracksChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTracksChanged)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2836,14 +3367,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyTracksChanged(
 func (p *TvInteractiveAppManagerProxy) NotifyVideoAvailable(
 	ctx context.Context,
 	sessionToken binder.IBinder,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyVideoAvailable, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyVideoAvailable)
 	_compiledDescs := []string{
@@ -2869,16 +3404,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyVideoAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyVideoAvailable, TransactionITvInteractiveAppManagerNotifyVideoAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyVideoAvailable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyVideoAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyVideoAvailable)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2896,14 +3441,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoUnavailable(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	reason int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyVideoUnavailable, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyVideoUnavailable)
 	_compiledDescs := []string{
@@ -2933,16 +3482,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoUnavailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyVideoUnavailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyVideoUnavailable, TransactionITvInteractiveAppManagerNotifyVideoUnavailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyVideoUnavailable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyVideoUnavailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyVideoUnavailable)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2960,14 +3519,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoFreezeUpdated(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	isFrozen bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyVideoFreezeUpdated, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyVideoFreezeUpdated)
 	_compiledDescs := []string{
@@ -2997,16 +3560,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoFreezeUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyVideoFreezeUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyVideoFreezeUpdated, TransactionITvInteractiveAppManagerNotifyVideoFreezeUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyVideoFreezeUpdated, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyVideoFreezeUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyVideoFreezeUpdated)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3023,14 +3596,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoFreezeUpdated(
 func (p *TvInteractiveAppManagerProxy) NotifyContentAllowed(
 	ctx context.Context,
 	sessionToken binder.IBinder,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyContentAllowed, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyContentAllowed)
 	_compiledDescs := []string{
@@ -3056,16 +3633,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyContentAllowed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyContentAllowed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyContentAllowed, TransactionITvInteractiveAppManagerNotifyContentAllowed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyContentAllowed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyContentAllowed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyContentAllowed)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3083,14 +3670,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyContentBlocked(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	rating string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyContentBlocked, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyContentBlocked)
 	_compiledDescs := []string{
@@ -3120,16 +3711,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyContentBlocked(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyContentBlocked)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyContentBlocked, TransactionITvInteractiveAppManagerNotifyContentBlocked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyContentBlocked, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyContentBlocked, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyContentBlocked)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3147,14 +3748,18 @@ func (p *TvInteractiveAppManagerProxy) NotifySignalStrength(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	stength int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifySignalStrength, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifySignalStrength)
 	_compiledDescs := []string{
@@ -3184,16 +3789,26 @@ func (p *TvInteractiveAppManagerProxy) NotifySignalStrength(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifySignalStrength)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifySignalStrength, TransactionITvInteractiveAppManagerNotifySignalStrength)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifySignalStrength, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifySignalStrength, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifySignalStrength)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3212,14 +3827,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStarted(
 	sessionToken binder.IBinder,
 	recordingId string,
 	requestId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingStarted, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingStarted)
 	_compiledDescs := []string{
@@ -3253,16 +3872,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingStarted, TransactionITvInteractiveAppManagerNotifyRecordingStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingStarted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingStarted)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3280,14 +3909,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStopped(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	recordingId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingStopped, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingStopped)
 	_compiledDescs := []string{
@@ -3317,16 +3950,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStopped(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingStopped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingStopped, TransactionITvInteractiveAppManagerNotifyRecordingStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingStopped, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingStopped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingStopped)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3345,14 +3988,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyTvMessage(
 	sessionToken binder.IBinder,
 	type_ int32,
 	data os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTvMessage, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTvMessage)
 	_compiledDescs := []string{
@@ -3392,16 +4039,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyTvMessage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTvMessage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTvMessage, TransactionITvInteractiveAppManagerNotifyTvMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTvMessage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTvMessage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTvMessage)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3419,14 +4076,18 @@ func (p *TvInteractiveAppManagerProxy) SetSurface(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	surface view.Surface,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSetSurface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSetSurface)
 	_compiledDescs := []string{
@@ -3462,16 +4123,26 @@ func (p *TvInteractiveAppManagerProxy) SetSurface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSetSurface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSetSurface, TransactionITvInteractiveAppManagerSetSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSetSurface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSetSurface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSetSurface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3491,14 +4162,18 @@ func (p *TvInteractiveAppManagerProxy) DispatchSurfaceChanged(
 	format int32,
 	width int32,
 	height int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerDispatchSurfaceChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerDispatchSurfaceChanged)
 	_compiledDescs := []string{
@@ -3536,16 +4211,26 @@ func (p *TvInteractiveAppManagerProxy) DispatchSurfaceChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerDispatchSurfaceChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerDispatchSurfaceChanged, TransactionITvInteractiveAppManagerDispatchSurfaceChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerDispatchSurfaceChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerDispatchSurfaceChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerDispatchSurfaceChanged)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3564,13 +4249,17 @@ func (p *TvInteractiveAppManagerProxy) NotifyBroadcastInfoResponse(
 	sessionToken binder.IBinder,
 	response tv.BroadcastInfoResponse,
 	UserId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyBroadcastInfoResponse, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyBroadcastInfoResponse)
 	_compiledDescs := []string{
@@ -3606,16 +4295,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyBroadcastInfoResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyBroadcastInfoResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyBroadcastInfoResponse, TransactionITvInteractiveAppManagerNotifyBroadcastInfoResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyBroadcastInfoResponse, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyBroadcastInfoResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyBroadcastInfoResponse)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3634,13 +4333,17 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdResponse(
 	sessionToken binder.IBinder,
 	response tv.AdResponse,
 	UserId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyAdResponse, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyAdResponse)
 	_compiledDescs := []string{
@@ -3676,16 +4379,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyAdResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyAdResponse, TransactionITvInteractiveAppManagerNotifyAdResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyAdResponse, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyAdResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyAdResponse)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3703,14 +4416,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdBufferConsumed(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	buffer tv.AdBuffer,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyAdBufferConsumed, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyAdBufferConsumed)
 	_compiledDescs := []string{
@@ -3746,16 +4463,26 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdBufferConsumed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyAdBufferConsumed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyAdBufferConsumed, TransactionITvInteractiveAppManagerNotifyAdBufferConsumed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyAdBufferConsumed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyAdBufferConsumed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyAdBufferConsumed)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3773,14 +4500,18 @@ func (p *TvInteractiveAppManagerProxy) SendSelectedTrackInfo(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	tracks []tv.TvTrackInfo,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendSelectedTrackInfo, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendSelectedTrackInfo)
 	_compiledDescs := []string{
@@ -3792,9 +4523,7 @@ func (p *TvInteractiveAppManagerProxy) SendSelectedTrackInfo(
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if tracks == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(tracks)))
 			for _, _item := range tracks {
 				_data.WriteInt32(1)
@@ -3813,9 +4542,7 @@ func (p *TvInteractiveAppManagerProxy) SendSelectedTrackInfo(
 					return _err
 				}
 			case 1:
-				if tracks == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(tracks)))
 					for _, _item := range tracks {
 						_data.WriteInt32(1)
@@ -3830,16 +4557,26 @@ func (p *TvInteractiveAppManagerProxy) SendSelectedTrackInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendSelectedTrackInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendSelectedTrackInfo, TransactionITvInteractiveAppManagerSendSelectedTrackInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendSelectedTrackInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendSelectedTrackInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendSelectedTrackInfo)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3858,14 +4595,18 @@ func (p *TvInteractiveAppManagerProxy) CreateMediaView(
 	sessionToken binder.IBinder,
 	windowToken binder.IBinder,
 	frame graphics.Rect,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerCreateMediaView, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerCreateMediaView)
 	_compiledDescs := []string{
@@ -3909,16 +4650,26 @@ func (p *TvInteractiveAppManagerProxy) CreateMediaView(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerCreateMediaView)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerCreateMediaView, TransactionITvInteractiveAppManagerCreateMediaView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerCreateMediaView, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerCreateMediaView, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerCreateMediaView)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3936,14 +4687,18 @@ func (p *TvInteractiveAppManagerProxy) RelayoutMediaView(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	frame graphics.Rect,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRelayoutMediaView, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRelayoutMediaView)
 	_compiledDescs := []string{
@@ -3979,16 +4734,26 @@ func (p *TvInteractiveAppManagerProxy) RelayoutMediaView(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRelayoutMediaView)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRelayoutMediaView, TransactionITvInteractiveAppManagerRelayoutMediaView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRelayoutMediaView, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRelayoutMediaView, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRelayoutMediaView)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -4005,14 +4770,18 @@ func (p *TvInteractiveAppManagerProxy) RelayoutMediaView(
 func (p *TvInteractiveAppManagerProxy) RemoveMediaView(
 	ctx context.Context,
 	sessionToken binder.IBinder,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRemoveMediaView, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRemoveMediaView)
 	_compiledDescs := []string{
@@ -4038,16 +4807,26 @@ func (p *TvInteractiveAppManagerProxy) RemoveMediaView(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRemoveMediaView)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRemoveMediaView, TransactionITvInteractiveAppManagerRemoveMediaView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRemoveMediaView, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRemoveMediaView, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRemoveMediaView)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -4064,14 +4843,18 @@ func (p *TvInteractiveAppManagerProxy) RemoveMediaView(
 func (p *TvInteractiveAppManagerProxy) RegisterCallback(
 	ctx context.Context,
 	callback ITvInteractiveAppManagerCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRegisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRegisterCallback)
 	_compiledDescs := []string{
@@ -4097,16 +4880,26 @@ func (p *TvInteractiveAppManagerProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRegisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRegisterCallback, TransactionITvInteractiveAppManagerRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRegisterCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRegisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRegisterCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -4123,14 +4916,18 @@ func (p *TvInteractiveAppManagerProxy) RegisterCallback(
 func (p *TvInteractiveAppManagerProxy) UnregisterCallback(
 	ctx context.Context,
 	callback ITvInteractiveAppManagerCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerUnregisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerUnregisterCallback)
 	_compiledDescs := []string{
@@ -4156,16 +4953,26 @@ func (p *TvInteractiveAppManagerProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerUnregisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerUnregisterCallback, TransactionITvInteractiveAppManagerUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerUnregisterCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerUnregisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerUnregisterCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -4337,11 +5144,22 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SendAppLinkCommand(ctx, _arg_tiasId, _arg_command)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerStartInteractiveApp:
 		var _arg_sessionToken binder.IBinder

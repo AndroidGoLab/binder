@@ -449,14 +449,17 @@ func newCmdAndroidHardwarePowerIPower_CreateHintSessionWithConfig() *cobra.Comma
 			flagTag := power.SessionTag(flagTagRaw)
 
 			var flagConfig power.SessionConfig
-			result, err := svcProxy.CreateHintSessionWithConfig(ctx, flagTgid, flagUid, flagThreadIds, flagDurationNanos, flagTag, flagConfig)
+			result, err := svcProxy.CreateHintSessionWithConfig(ctx, flagTgid, flagUid, flagThreadIds, flagDurationNanos, flagTag, &flagConfig)
 			if err != nil {
 				return fmt.Errorf("android.hardware.power.IPower.CreateHintSessionWithConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"config": flagConfig,
+			})
 			return nil
 		},
 	}

@@ -55,10 +55,13 @@ var _ IVirtualDeviceManagerNative = (*VirtualDeviceManagerNativeProxy)(nil)
 func (p *VirtualDeviceManagerNativeProxy) GetDeviceIdsForUid(
 	ctx context.Context,
 	uid int32,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceManagerNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDeviceManagerNative, MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid)
 	_compiledDescs := []string{
@@ -76,16 +79,26 @@ func (p *VirtualDeviceManagerNativeProxy) GetDeviceIdsForUid(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDeviceManagerNative, MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDeviceManagerNative, MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid, TransactionIVirtualDeviceManagerNativeGetDeviceIdsForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDeviceManagerNative, MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -116,10 +129,13 @@ func (p *VirtualDeviceManagerNativeProxy) GetDevicePolicy(
 	ctx context.Context,
 	deviceId int32,
 	policyType int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDevicePolicy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceManagerNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDeviceManagerNative, MethodIVirtualDeviceManagerNativeGetDevicePolicy)
 	_compiledDescs := []string{
@@ -141,16 +157,26 @@ func (p *VirtualDeviceManagerNativeProxy) GetDevicePolicy(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDeviceManagerNative, MethodIVirtualDeviceManagerNativeGetDevicePolicy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDeviceManagerNative, MethodIVirtualDeviceManagerNativeGetDevicePolicy, TransactionIVirtualDeviceManagerNativeGetDevicePolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDeviceManagerNative, MethodIVirtualDeviceManagerNativeGetDevicePolicy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDevicePolicy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDevicePolicy)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

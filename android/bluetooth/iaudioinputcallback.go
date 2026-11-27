@@ -58,9 +58,13 @@ var _ IAudioInputCallback = (*AudioInputCallbackProxy)(nil)
 func (p *AudioInputCallbackProxy) OnDescriptionChanged(
 	ctx context.Context,
 	description string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioInputCallback+"."+MethodIAudioInputCallbackOnDescriptionChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioInputCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnDescriptionChanged)
 	_compiledDescs := []string{
@@ -78,21 +82,33 @@ func (p *AudioInputCallbackProxy) OnDescriptionChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnDescriptionChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnDescriptionChanged, TransactionIAudioInputCallbackOnDescriptionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnDescriptionChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioInputCallback+"."+MethodIAudioInputCallbackOnDescriptionChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AudioInputCallbackProxy) OnStatusChanged(
 	ctx context.Context,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioInputCallback+"."+MethodIAudioInputCallbackOnStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioInputCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnStatusChanged)
 	_compiledDescs := []string{
@@ -110,12 +126,20 @@ func (p *AudioInputCallbackProxy) OnStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnStatusChanged, TransactionIAudioInputCallbackOnStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnStatusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioInputCallback+"."+MethodIAudioInputCallbackOnStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -124,9 +148,13 @@ func (p *AudioInputCallbackProxy) OnStateChanged(
 	gainSetting int32,
 	mute int32,
 	gainMode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioInputCallback+"."+MethodIAudioInputCallbackOnStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioInputCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnStateChanged)
 	_compiledDescs := []string{
@@ -152,60 +180,104 @@ func (p *AudioInputCallbackProxy) OnStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnStateChanged, TransactionIAudioInputCallbackOnStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioInputCallback+"."+MethodIAudioInputCallbackOnStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AudioInputCallbackProxy) OnSetGainSettingFailed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioInputCallback+"."+MethodIAudioInputCallbackOnSetGainSettingFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioInputCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetGainSettingFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetGainSettingFailed, TransactionIAudioInputCallbackOnSetGainSettingFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetGainSettingFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioInputCallback+"."+MethodIAudioInputCallbackOnSetGainSettingFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AudioInputCallbackProxy) OnSetGainModeFailed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioInputCallback+"."+MethodIAudioInputCallbackOnSetGainModeFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioInputCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetGainModeFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetGainModeFailed, TransactionIAudioInputCallbackOnSetGainModeFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetGainModeFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioInputCallback+"."+MethodIAudioInputCallbackOnSetGainModeFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AudioInputCallbackProxy) OnSetMuteFailed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioInputCallback+"."+MethodIAudioInputCallbackOnSetMuteFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioInputCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetMuteFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetMuteFailed, TransactionIAudioInputCallbackOnSetMuteFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetMuteFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioInputCallback+"."+MethodIAudioInputCallbackOnSetMuteFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -58,13 +58,17 @@ var _ IRemoteDisplayProvider = (*RemoteDisplayProviderProxy)(nil)
 func (p *RemoteDisplayProviderProxy) SetCallback(
 	ctx context.Context,
 	callback IRemoteDisplayCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRemoteDisplayProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetCallback)
 	_compiledDescs := []string{
@@ -86,21 +90,33 @@ func (p *RemoteDisplayProviderProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetCallback, TransactionIRemoteDisplayProviderSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RemoteDisplayProviderProxy) SetDiscoveryMode(
 	ctx context.Context,
 	mode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetDiscoveryMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteDisplayProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetDiscoveryMode)
 	_compiledDescs := []string{
@@ -118,21 +134,33 @@ func (p *RemoteDisplayProviderProxy) SetDiscoveryMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetDiscoveryMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetDiscoveryMode, TransactionIRemoteDisplayProviderSetDiscoveryMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetDiscoveryMode, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetDiscoveryMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RemoteDisplayProviderProxy) Connect(
 	ctx context.Context,
 	id string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderConnect, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteDisplayProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderConnect)
 	_compiledDescs := []string{
@@ -150,21 +178,33 @@ func (p *RemoteDisplayProviderProxy) Connect(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderConnect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderConnect, TransactionIRemoteDisplayProviderConnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderConnect, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderConnect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RemoteDisplayProviderProxy) Disconnect(
 	ctx context.Context,
 	id string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderDisconnect, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteDisplayProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderDisconnect)
 	_compiledDescs := []string{
@@ -182,12 +222,20 @@ func (p *RemoteDisplayProviderProxy) Disconnect(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderDisconnect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderDisconnect, TransactionIRemoteDisplayProviderDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderDisconnect, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderDisconnect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -195,9 +243,13 @@ func (p *RemoteDisplayProviderProxy) SetVolume(
 	ctx context.Context,
 	id string,
 	volume int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetVolume, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteDisplayProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetVolume)
 	_compiledDescs := []string{
@@ -219,12 +271,20 @@ func (p *RemoteDisplayProviderProxy) SetVolume(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetVolume)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetVolume, TransactionIRemoteDisplayProviderSetVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetVolume, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetVolume, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -232,9 +292,13 @@ func (p *RemoteDisplayProviderProxy) AdjustVolume(
 	ctx context.Context,
 	id string,
 	delta int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderAdjustVolume, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteDisplayProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderAdjustVolume)
 	_compiledDescs := []string{
@@ -256,12 +320,20 @@ func (p *RemoteDisplayProviderProxy) AdjustVolume(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderAdjustVolume)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderAdjustVolume, TransactionIRemoteDisplayProviderAdjustVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderAdjustVolume, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderAdjustVolume, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

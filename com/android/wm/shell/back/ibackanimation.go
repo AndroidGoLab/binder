@@ -53,13 +53,17 @@ func (p *BackAnimationProxy) SetBackToLauncherCallback(
 	ctx context.Context,
 	callback window.IOnBackInvokedCallback,
 	runner view.IRemoteAnimationRunner,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimation+"."+MethodIBackAnimationSetBackToLauncherCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackAnimation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackAnimation, MethodIBackAnimationSetBackToLauncherCallback)
 	_compiledDescs := []string{
@@ -89,16 +93,26 @@ func (p *BackAnimationProxy) SetBackToLauncherCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackAnimation, MethodIBackAnimationSetBackToLauncherCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackAnimation, MethodIBackAnimationSetBackToLauncherCallback, TransactionIBackAnimationSetBackToLauncherCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackAnimation, MethodIBackAnimationSetBackToLauncherCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimation+"."+MethodIBackAnimationSetBackToLauncherCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackAnimation+"."+MethodIBackAnimationSetBackToLauncherCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -114,21 +128,35 @@ func (p *BackAnimationProxy) SetBackToLauncherCallback(
 
 func (p *BackAnimationProxy) ClearBackToLauncherCallback(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimation+"."+MethodIBackAnimationClearBackToLauncherCallback, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackAnimation)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackAnimation, MethodIBackAnimationClearBackToLauncherCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackAnimation, MethodIBackAnimationClearBackToLauncherCallback, TransactionIBackAnimationClearBackToLauncherCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackAnimation, MethodIBackAnimationClearBackToLauncherCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimation+"."+MethodIBackAnimationClearBackToLauncherCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackAnimation+"."+MethodIBackAnimationClearBackToLauncherCallback)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -140,9 +168,13 @@ func (p *BackAnimationProxy) ClearBackToLauncherCallback(
 func (p *BackAnimationProxy) CustomizeStatusBarAppearance(
 	ctx context.Context,
 	appearance internalView.AppearanceRegion,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimation+"."+MethodIBackAnimationCustomizeStatusBarAppearance, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackAnimation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackAnimation, MethodIBackAnimationCustomizeStatusBarAppearance)
 	_compiledDescs := []string{
@@ -166,16 +198,26 @@ func (p *BackAnimationProxy) CustomizeStatusBarAppearance(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackAnimation, MethodIBackAnimationCustomizeStatusBarAppearance)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackAnimation, MethodIBackAnimationCustomizeStatusBarAppearance, TransactionIBackAnimationCustomizeStatusBarAppearance)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackAnimation, MethodIBackAnimationCustomizeStatusBarAppearance, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimation+"."+MethodIBackAnimationCustomizeStatusBarAppearance, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackAnimation+"."+MethodIBackAnimationCustomizeStatusBarAppearance)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

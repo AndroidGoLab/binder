@@ -46,9 +46,13 @@ var _ IEthernetServiceListener = (*EthernetServiceListenerProxy)(nil)
 func (p *EthernetServiceListenerProxy) OnEthernetStateChanged(
 	ctx context.Context,
 	state int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetServiceListener+"."+MethodIEthernetServiceListenerOnEthernetStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEthernetServiceListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnEthernetStateChanged)
 	_compiledDescs := []string{
@@ -66,12 +70,20 @@ func (p *EthernetServiceListenerProxy) OnEthernetStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnEthernetStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnEthernetStateChanged, TransactionIEthernetServiceListenerOnEthernetStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnEthernetStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetServiceListener+"."+MethodIEthernetServiceListenerOnEthernetStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -81,12 +93,16 @@ func (p *EthernetServiceListenerProxy) OnInterfaceStateChanged(
 	state int32,
 	role int32,
 	configuration *IpConfiguration,
-) error {
+) (_err error) {
 	if configuration != nil {
 		return fmt.Errorf("android.net.IpConfiguration configuration: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetServiceListener+"."+MethodIEthernetServiceListenerOnInterfaceStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEthernetServiceListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnInterfaceStateChanged)
 	_compiledDescs := []string{
@@ -116,12 +132,20 @@ func (p *EthernetServiceListenerProxy) OnInterfaceStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnInterfaceStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnInterfaceStateChanged, TransactionIEthernetServiceListenerOnInterfaceStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnInterfaceStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetServiceListener+"."+MethodIEthernetServiceListenerOnInterfaceStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

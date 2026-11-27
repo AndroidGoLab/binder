@@ -52,9 +52,13 @@ var _ IOnBackInvokedCallback = (*OnBackInvokedCallbackProxy)(nil)
 func (p *OnBackInvokedCallbackProxy) OnBackStarted(
 	ctx context.Context,
 	backMotionEvent BackMotionEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOnBackInvokedCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackStarted)
 	_compiledDescs := []string{
@@ -78,21 +82,33 @@ func (p *OnBackInvokedCallbackProxy) OnBackStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackStarted, TransactionIOnBackInvokedCallbackOnBackStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *OnBackInvokedCallbackProxy) OnBackProgressed(
 	ctx context.Context,
 	backMotionEvent BackMotionEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackProgressed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOnBackInvokedCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackProgressed)
 	_compiledDescs := []string{
@@ -116,44 +132,76 @@ func (p *OnBackInvokedCallbackProxy) OnBackProgressed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackProgressed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackProgressed, TransactionIOnBackInvokedCallbackOnBackProgressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackProgressed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackProgressed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *OnBackInvokedCallbackProxy) OnBackCancelled(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackCancelled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOnBackInvokedCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackCancelled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackCancelled, TransactionIOnBackInvokedCallbackOnBackCancelled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackCancelled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackCancelled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *OnBackInvokedCallbackProxy) OnBackInvoked(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackInvoked, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOnBackInvokedCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackInvoked)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackInvoked, TransactionIOnBackInvokedCallbackOnBackInvoked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackInvoked, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackInvoked, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

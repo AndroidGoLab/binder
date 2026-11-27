@@ -46,19 +46,20 @@ var _ IConnection = (*ConnectionProxy)(nil)
 func (p *ConnectionProxy) Fetch(
 	ctx context.Context,
 	fetchInfos []IConnectionFetchInfo,
-) ([]IConnectionFetchResult, error) {
-	var _result []IConnectionFetchResult
+) (_result []IConnectionFetchResult, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConnection+"."+MethodIConnectionFetch, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnection, MethodIConnectionFetch)
 	_compiledDescs := []string{
 		"[Landroid/hardware/media/bufferpool2/IConnection$FetchInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if fetchInfos == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(fetchInfos)))
 			for _, _item := range fetchInfos {
 				_data.WriteInt32(1)
@@ -72,9 +73,7 @@ func (p *ConnectionProxy) Fetch(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if fetchInfos == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(fetchInfos)))
 					for _, _item := range fetchInfos {
 						_data.WriteInt32(1)
@@ -87,16 +86,26 @@ func (p *ConnectionProxy) Fetch(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnection, MethodIConnectionFetch)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnection, MethodIConnectionFetch, TransactionIConnectionFetch)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnection, MethodIConnectionFetch, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConnection+"."+MethodIConnectionFetch, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnection+"."+MethodIConnectionFetch)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -130,21 +139,35 @@ func (p *ConnectionProxy) Fetch(
 
 func (p *ConnectionProxy) Sync(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConnection+"."+MethodIConnectionSync, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnection, MethodIConnectionSync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnection, MethodIConnectionSync, TransactionIConnectionSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnection, MethodIConnectionSync, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConnection+"."+MethodIConnectionSync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConnection+"."+MethodIConnectionSync)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

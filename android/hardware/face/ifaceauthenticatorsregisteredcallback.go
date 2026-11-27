@@ -43,18 +43,20 @@ var _ IFaceAuthenticatorsRegisteredCallback = (*FaceAuthenticatorsRegisteredCall
 func (p *FaceAuthenticatorsRegisteredCallbackProxy) OnAllAuthenticatorsRegistered(
 	ctx context.Context,
 	sensors []FaceSensorPropertiesInternal,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceAuthenticatorsRegisteredCallback+"."+MethodIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFaceAuthenticatorsRegisteredCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceAuthenticatorsRegisteredCallback, MethodIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if sensors == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(sensors)))
 			for _, _item := range sensors {
 				_data.WriteInt32(1)
@@ -68,9 +70,7 @@ func (p *FaceAuthenticatorsRegisteredCallbackProxy) OnAllAuthenticatorsRegistere
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if sensors == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(sensors)))
 					for _, _item := range sensors {
 						_data.WriteInt32(1)
@@ -83,12 +83,20 @@ func (p *FaceAuthenticatorsRegisteredCallbackProxy) OnAllAuthenticatorsRegistere
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceAuthenticatorsRegisteredCallback, MethodIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceAuthenticatorsRegisteredCallback, MethodIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered, TransactionIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceAuthenticatorsRegisteredCallback, MethodIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceAuthenticatorsRegisteredCallback+"."+MethodIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

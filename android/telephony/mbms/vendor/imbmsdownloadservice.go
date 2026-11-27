@@ -84,14 +84,17 @@ func (p *MbmsDownloadServiceProxy) Initialize(
 	ctx context.Context,
 	subId int32,
 	listener mbms.IMbmsDownloadSessionCallback,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceInitialize, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceInitialize)
 	_compiledDescs := []string{
@@ -117,16 +120,26 @@ func (p *MbmsDownloadServiceProxy) Initialize(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceInitialize)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceInitialize, TransactionIMbmsDownloadServiceInitialize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceInitialize, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceInitialize, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceInitialize)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -149,10 +162,13 @@ func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 	ctx context.Context,
 	subId int32,
 	serviceClasses []string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestUpdateFileServices, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestUpdateFileServices)
 	_compiledDescs := []string{
@@ -161,9 +177,7 @@ func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		if serviceClasses == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(serviceClasses)))
 			for _, _item := range serviceClasses {
 				_data.WriteString16(_item)
@@ -176,9 +190,7 @@ func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				if serviceClasses == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(serviceClasses)))
 					for _, _item := range serviceClasses {
 						_data.WriteString16(_item)
@@ -188,16 +200,26 @@ func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestUpdateFileServices)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestUpdateFileServices, TransactionIMbmsDownloadServiceRequestUpdateFileServices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestUpdateFileServices, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestUpdateFileServices, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestUpdateFileServices)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -215,10 +237,13 @@ func (p *MbmsDownloadServiceProxy) SetTempFileRootDirectory(
 	ctx context.Context,
 	subId int32,
 	rootDirectoryPath string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceSetTempFileRootDirectory, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceSetTempFileRootDirectory)
 	_compiledDescs := []string{
@@ -240,16 +265,26 @@ func (p *MbmsDownloadServiceProxy) SetTempFileRootDirectory(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceSetTempFileRootDirectory)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceSetTempFileRootDirectory, TransactionIMbmsDownloadServiceSetTempFileRootDirectory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceSetTempFileRootDirectory, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceSetTempFileRootDirectory, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceSetTempFileRootDirectory)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -267,10 +302,13 @@ func (p *MbmsDownloadServiceProxy) AddServiceAnnouncement(
 	ctx context.Context,
 	subId int32,
 	contents []byte,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddServiceAnnouncement, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddServiceAnnouncement)
 	_compiledDescs := []string{
@@ -279,7 +317,11 @@ func (p *MbmsDownloadServiceProxy) AddServiceAnnouncement(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		_data.WriteByteArray(contents)
+		if contents == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(contents)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -287,21 +329,35 @@ func (p *MbmsDownloadServiceProxy) AddServiceAnnouncement(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				_data.WriteByteArray(contents)
+				if contents == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(contents)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddServiceAnnouncement)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddServiceAnnouncement, TransactionIMbmsDownloadServiceAddServiceAnnouncement)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddServiceAnnouncement, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddServiceAnnouncement, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddServiceAnnouncement)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -318,10 +374,13 @@ func (p *MbmsDownloadServiceProxy) AddServiceAnnouncement(
 func (p *MbmsDownloadServiceProxy) Download(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDownload, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDownload)
 	_compiledDescs := []string{
@@ -345,16 +404,26 @@ func (p *MbmsDownloadServiceProxy) Download(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDownload)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDownload, TransactionIMbmsDownloadServiceDownload)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDownload, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDownload, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDownload)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -372,14 +441,17 @@ func (p *MbmsDownloadServiceProxy) AddStatusListener(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
 	listener mbms.IDownloadStatusListener,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddStatusListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddStatusListener)
 	_compiledDescs := []string{
@@ -411,16 +483,26 @@ func (p *MbmsDownloadServiceProxy) AddStatusListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddStatusListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddStatusListener, TransactionIMbmsDownloadServiceAddStatusListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddStatusListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddStatusListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddStatusListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -443,14 +525,17 @@ func (p *MbmsDownloadServiceProxy) RemoveStatusListener(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
 	listener mbms.IDownloadStatusListener,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveStatusListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveStatusListener)
 	_compiledDescs := []string{
@@ -482,16 +567,26 @@ func (p *MbmsDownloadServiceProxy) RemoveStatusListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveStatusListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveStatusListener, TransactionIMbmsDownloadServiceRemoveStatusListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveStatusListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveStatusListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveStatusListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -514,14 +609,17 @@ func (p *MbmsDownloadServiceProxy) AddProgressListener(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
 	listener mbms.IDownloadProgressListener,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddProgressListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddProgressListener)
 	_compiledDescs := []string{
@@ -553,16 +651,26 @@ func (p *MbmsDownloadServiceProxy) AddProgressListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddProgressListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddProgressListener, TransactionIMbmsDownloadServiceAddProgressListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddProgressListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddProgressListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddProgressListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -585,14 +693,17 @@ func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
 	listener mbms.IDownloadProgressListener,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveProgressListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveProgressListener)
 	_compiledDescs := []string{
@@ -624,16 +735,26 @@ func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveProgressListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveProgressListener, TransactionIMbmsDownloadServiceRemoveProgressListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveProgressListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveProgressListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveProgressListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -655,10 +776,13 @@ func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 func (p *MbmsDownloadServiceProxy) ListPendingDownloads(
 	ctx context.Context,
 	subscriptionId int32,
-) ([]mbms.DownloadRequest, error) {
-	var _result []mbms.DownloadRequest
+) (_result []mbms.DownloadRequest, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceListPendingDownloads)
 	_compiledDescs := []string{
@@ -676,16 +800,26 @@ func (p *MbmsDownloadServiceProxy) ListPendingDownloads(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceListPendingDownloads)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceListPendingDownloads, TransactionIMbmsDownloadServiceListPendingDownloads)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceListPendingDownloads, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -720,10 +854,13 @@ func (p *MbmsDownloadServiceProxy) ListPendingDownloads(
 func (p *MbmsDownloadServiceProxy) CancelDownload(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceCancelDownload, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceCancelDownload)
 	_compiledDescs := []string{
@@ -747,16 +884,26 @@ func (p *MbmsDownloadServiceProxy) CancelDownload(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceCancelDownload)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceCancelDownload, TransactionIMbmsDownloadServiceCancelDownload)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceCancelDownload, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceCancelDownload, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceCancelDownload)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -774,10 +921,13 @@ func (p *MbmsDownloadServiceProxy) RequestDownloadState(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
 	fileInfo mbms.FileInfo,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestDownloadState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestDownloadState)
 	_compiledDescs := []string{
@@ -811,16 +961,26 @@ func (p *MbmsDownloadServiceProxy) RequestDownloadState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestDownloadState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestDownloadState, TransactionIMbmsDownloadServiceRequestDownloadState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestDownloadState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestDownloadState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestDownloadState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -837,10 +997,13 @@ func (p *MbmsDownloadServiceProxy) RequestDownloadState(
 func (p *MbmsDownloadServiceProxy) ResetDownloadKnowledge(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceResetDownloadKnowledge, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceResetDownloadKnowledge)
 	_compiledDescs := []string{
@@ -864,16 +1027,26 @@ func (p *MbmsDownloadServiceProxy) ResetDownloadKnowledge(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceResetDownloadKnowledge)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceResetDownloadKnowledge, TransactionIMbmsDownloadServiceResetDownloadKnowledge)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceResetDownloadKnowledge, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceResetDownloadKnowledge, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceResetDownloadKnowledge)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -890,9 +1063,13 @@ func (p *MbmsDownloadServiceProxy) ResetDownloadKnowledge(
 func (p *MbmsDownloadServiceProxy) Dispose(
 	ctx context.Context,
 	subId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDispose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDispose)
 	_compiledDescs := []string{
@@ -910,16 +1087,26 @@ func (p *MbmsDownloadServiceProxy) Dispose(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDispose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDispose, TransactionIMbmsDownloadServiceDispose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDispose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDispose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDispose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

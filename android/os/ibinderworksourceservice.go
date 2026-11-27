@@ -54,22 +54,35 @@ var _ IBinderWorkSourceService = (*BinderWorkSourceServiceProxy)(nil)
 
 func (p *BinderWorkSourceServiceProxy) GetIncomingWorkSourceUid(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid, TransactionIBinderWorkSourceServiceGetIncomingWorkSourceUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -85,22 +98,35 @@ func (p *BinderWorkSourceServiceProxy) GetIncomingWorkSourceUid(
 
 func (p *BinderWorkSourceServiceProxy) GetBinderCallingUid(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetBinderCallingUid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetBinderCallingUid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetBinderCallingUid, TransactionIBinderWorkSourceServiceGetBinderCallingUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetBinderCallingUid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetBinderCallingUid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetBinderCallingUid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -116,22 +142,35 @@ func (p *BinderWorkSourceServiceProxy) GetBinderCallingUid(
 
 func (p *BinderWorkSourceServiceProxy) GetThreadLocalWorkSourceUid(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid, TransactionIBinderWorkSourceServiceGetThreadLocalWorkSourceUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -148,9 +187,13 @@ func (p *BinderWorkSourceServiceProxy) GetThreadLocalWorkSourceUid(
 func (p *BinderWorkSourceServiceProxy) SetWorkSourceProvider(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceSetWorkSourceProvider, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceSetWorkSourceProvider)
 	_compiledDescs := []string{
@@ -168,16 +211,26 @@ func (p *BinderWorkSourceServiceProxy) SetWorkSourceProvider(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceSetWorkSourceProvider)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceSetWorkSourceProvider, TransactionIBinderWorkSourceServiceSetWorkSourceProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceSetWorkSourceProvider, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceSetWorkSourceProvider, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceSetWorkSourceProvider)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -188,21 +241,35 @@ func (p *BinderWorkSourceServiceProxy) SetWorkSourceProvider(
 
 func (p *BinderWorkSourceServiceProxy) ClearWorkSourceProvider(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceClearWorkSourceProvider, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceClearWorkSourceProvider)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceClearWorkSourceProvider, TransactionIBinderWorkSourceServiceClearWorkSourceProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceClearWorkSourceProvider, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceClearWorkSourceProvider, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceClearWorkSourceProvider)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -46,12 +46,16 @@ var _ IOffloadEngine = (*OffloadEngineProxy)(nil)
 func (p *OffloadEngineProxy) OnOffloadServiceUpdated(
 	ctx context.Context,
 	info *OffloadServiceInfo,
-) error {
+) (_err error) {
 	if info != nil {
 		return fmt.Errorf("android.net.nsd.OffloadServiceInfo info: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffloadEngine+"."+MethodIOffloadEngineOnOffloadServiceUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOffloadEngine)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceUpdated)
 	_compiledDescs := []string{
@@ -69,24 +73,36 @@ func (p *OffloadEngineProxy) OnOffloadServiceUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceUpdated, TransactionIOffloadEngineOnOffloadServiceUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffloadEngine+"."+MethodIOffloadEngineOnOffloadServiceUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *OffloadEngineProxy) OnOffloadServiceRemoved(
 	ctx context.Context,
 	info *OffloadServiceInfo,
-) error {
+) (_err error) {
 	if info != nil {
 		return fmt.Errorf("android.net.nsd.OffloadServiceInfo info: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffloadEngine+"."+MethodIOffloadEngineOnOffloadServiceRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOffloadEngine)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceRemoved)
 	_compiledDescs := []string{
@@ -104,12 +120,20 @@ func (p *OffloadEngineProxy) OnOffloadServiceRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceRemoved, TransactionIOffloadEngineOnOffloadServiceRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffloadEngine+"."+MethodIOffloadEngineOnOffloadServiceRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

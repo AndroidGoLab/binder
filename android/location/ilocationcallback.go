@@ -43,9 +43,13 @@ var _ ILocationCallback = (*LocationCallbackProxy)(nil)
 func (p *LocationCallbackProxy) OnLocation(
 	ctx context.Context,
 	location *Location,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationCallback+"."+MethodILocationCallbackOnLocation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationCallback, MethodILocationCallbackOnLocation)
 	_compiledDescs := []string{
@@ -77,12 +81,20 @@ func (p *LocationCallbackProxy) OnLocation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationCallback, MethodILocationCallbackOnLocation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationCallback, MethodILocationCallbackOnLocation, TransactionILocationCallbackOnLocation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationCallback, MethodILocationCallbackOnLocation, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationCallback+"."+MethodILocationCallbackOnLocation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

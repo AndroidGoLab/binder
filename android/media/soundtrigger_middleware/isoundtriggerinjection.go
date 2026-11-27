@@ -78,13 +78,17 @@ var _ ISoundTriggerInjection = (*SoundTriggerInjectionProxy)(nil)
 func (p *SoundTriggerInjectionProxy) RegisterGlobalEventInjection(
 	ctx context.Context,
 	globalInjection IInjectGlobalEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionRegisterGlobalEventInjection, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionRegisterGlobalEventInjection)
 	_compiledDescs := []string{
@@ -106,25 +110,37 @@ func (p *SoundTriggerInjectionProxy) RegisterGlobalEventInjection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionRegisterGlobalEventInjection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionRegisterGlobalEventInjection, TransactionISoundTriggerInjectionRegisterGlobalEventInjection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionRegisterGlobalEventInjection, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionRegisterGlobalEventInjection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SoundTriggerInjectionProxy) OnRestarted(
 	ctx context.Context,
 	globalSession IInjectGlobalEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRestarted, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRestarted)
 	_compiledDescs := []string{
@@ -146,25 +162,37 @@ func (p *SoundTriggerInjectionProxy) OnRestarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRestarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRestarted, TransactionISoundTriggerInjectionOnRestarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRestarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRestarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SoundTriggerInjectionProxy) OnFrameworkDetached(
 	ctx context.Context,
 	globalSession IInjectGlobalEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnFrameworkDetached, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnFrameworkDetached)
 	_compiledDescs := []string{
@@ -186,12 +214,20 @@ func (p *SoundTriggerInjectionProxy) OnFrameworkDetached(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnFrameworkDetached)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnFrameworkDetached, TransactionISoundTriggerInjectionOnFrameworkDetached)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnFrameworkDetached, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnFrameworkDetached, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -199,13 +235,17 @@ func (p *SoundTriggerInjectionProxy) OnClientAttached(
 	ctx context.Context,
 	token binder.IBinder,
 	globalSession IInjectGlobalEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnClientAttached, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientAttached)
 	_compiledDescs := []string{
@@ -235,25 +275,37 @@ func (p *SoundTriggerInjectionProxy) OnClientAttached(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientAttached)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientAttached, TransactionISoundTriggerInjectionOnClientAttached)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientAttached, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnClientAttached, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SoundTriggerInjectionProxy) OnClientDetached(
 	ctx context.Context,
 	token binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnClientDetached, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientDetached)
 	_compiledDescs := []string{
@@ -275,12 +327,20 @@ func (p *SoundTriggerInjectionProxy) OnClientDetached(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientDetached)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientDetached, TransactionISoundTriggerInjectionOnClientDetached)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientDetached, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnClientDetached, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -290,13 +350,17 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelLoaded(
 	phrases []soundtrigger.Phrase,
 	modelInjection IInjectModelEvent,
 	globalSession IInjectGlobalEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnSoundModelLoaded, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelLoaded)
 	_compiledDescs := []string{
@@ -360,12 +424,20 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelLoaded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelLoaded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelLoaded, TransactionISoundTriggerInjectionOnSoundModelLoaded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelLoaded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnSoundModelLoaded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -374,13 +446,17 @@ func (p *SoundTriggerInjectionProxy) OnParamSet(
 	modelParam int32,
 	value int32,
 	modelSession IInjectModelEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnParamSet, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnParamSet)
 	_compiledDescs := []string{
@@ -410,12 +486,20 @@ func (p *SoundTriggerInjectionProxy) OnParamSet(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnParamSet)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnParamSet, TransactionISoundTriggerInjectionOnParamSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnParamSet, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnParamSet, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -425,13 +509,17 @@ func (p *SoundTriggerInjectionProxy) OnRecognitionStarted(
 	config soundtrigger.RecognitionConfig,
 	recognitionInjection IInjectRecognitionEvent,
 	modelSession IInjectModelEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRecognitionStarted, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStarted)
 	_compiledDescs := []string{
@@ -475,25 +563,37 @@ func (p *SoundTriggerInjectionProxy) OnRecognitionStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStarted, TransactionISoundTriggerInjectionOnRecognitionStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRecognitionStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SoundTriggerInjectionProxy) OnRecognitionStopped(
 	ctx context.Context,
 	recognitionSession IInjectRecognitionEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRecognitionStopped, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStopped)
 	_compiledDescs := []string{
@@ -515,25 +615,37 @@ func (p *SoundTriggerInjectionProxy) OnRecognitionStopped(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStopped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStopped, TransactionISoundTriggerInjectionOnRecognitionStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStopped, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRecognitionStopped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SoundTriggerInjectionProxy) OnSoundModelUnloaded(
 	ctx context.Context,
 	modelSession IInjectModelEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnSoundModelUnloaded, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelUnloaded)
 	_compiledDescs := []string{
@@ -555,28 +667,48 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelUnloaded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelUnloaded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelUnloaded, TransactionISoundTriggerInjectionOnSoundModelUnloaded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelUnloaded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnSoundModelUnloaded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SoundTriggerInjectionProxy) OnPreempted(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnPreempted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnPreempted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnPreempted, TransactionISoundTriggerInjectionOnPreempted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnPreempted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnPreempted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

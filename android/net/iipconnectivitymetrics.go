@@ -55,10 +55,13 @@ var _ IIpConnectivityMetrics = (*IpConnectivityMetricsProxy)(nil)
 func (p *IpConnectivityMetricsProxy) LogEvent(
 	ctx context.Context,
 	event ConnectivityMetricsEvent,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIpConnectivityMetrics)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogEvent)
 	_compiledDescs := []string{
@@ -82,16 +85,26 @@ func (p *IpConnectivityMetricsProxy) LogEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogEvent, TransactionIIpConnectivityMetricsLogEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogEvent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogEvent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -108,9 +121,13 @@ func (p *IpConnectivityMetricsProxy) LogEvent(
 func (p *IpConnectivityMetricsProxy) LogDefaultNetworkValidity(
 	ctx context.Context,
 	valid bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkValidity, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIpConnectivityMetrics)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkValidity)
 	_compiledDescs := []string{
@@ -128,16 +145,26 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkValidity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkValidity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkValidity, TransactionIIpConnectivityMetricsLogDefaultNetworkValidity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkValidity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkValidity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkValidity)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -157,7 +184,7 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 	previousScore int32,
 	previousLp *LinkProperties,
 	previousNc *NetworkCapabilities,
-) error {
+) (_err error) {
 	if lp != nil {
 		return fmt.Errorf("android.net.LinkProperties lp: %w", parcel.ErrIncompleteCodec)
 	}
@@ -171,7 +198,11 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 		return fmt.Errorf("android.net.NetworkCapabilities previousNc: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIpConnectivityMetrics)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkEvent)
 	_compiledDescs := []string{
@@ -233,16 +264,26 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkEvent, TransactionIIpConnectivityMetricsLogDefaultNetworkEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkEvent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkEvent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -255,14 +296,17 @@ func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 	ctx context.Context,
 	callerType int32,
 	callback INetdEventCallback,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsAddNetdEventCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIpConnectivityMetrics)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsAddNetdEventCallback)
 	_compiledDescs := []string{
@@ -288,16 +332,26 @@ func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsAddNetdEventCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsAddNetdEventCallback, TransactionIIpConnectivityMetricsAddNetdEventCallback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsAddNetdEventCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsAddNetdEventCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsAddNetdEventCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -319,10 +373,13 @@ func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 func (p *IpConnectivityMetricsProxy) RemoveNetdEventCallback(
 	ctx context.Context,
 	callerType int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsRemoveNetdEventCallback, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIpConnectivityMetrics)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsRemoveNetdEventCallback)
 	_compiledDescs := []string{
@@ -340,16 +397,26 @@ func (p *IpConnectivityMetricsProxy) RemoveNetdEventCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsRemoveNetdEventCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsRemoveNetdEventCallback, TransactionIIpConnectivityMetricsRemoveNetdEventCallback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsRemoveNetdEventCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsRemoveNetdEventCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsRemoveNetdEventCallback)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

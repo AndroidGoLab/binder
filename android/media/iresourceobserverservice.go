@@ -47,13 +47,17 @@ func (p *ResourceObserverServiceProxy) RegisterObserver(
 	ctx context.Context,
 	observer IResourceObserver,
 	filters []MediaObservableFilter,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceObserverService+"."+MethodIResourceObserverServiceRegisterObserver, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIResourceObserverService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceObserverService, MethodIResourceObserverServiceRegisterObserver)
 	_compiledDescs := []string{
@@ -64,9 +68,7 @@ func (p *ResourceObserverServiceProxy) RegisterObserver(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if filters == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(filters)))
 			for _, _item := range filters {
 				_data.WriteInt32(1)
@@ -84,9 +86,7 @@ func (p *ResourceObserverServiceProxy) RegisterObserver(
 					return _err
 				}
 			case 1:
-				if filters == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(filters)))
 					for _, _item := range filters {
 						_data.WriteInt32(1)
@@ -99,16 +99,26 @@ func (p *ResourceObserverServiceProxy) RegisterObserver(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceObserverService, MethodIResourceObserverServiceRegisterObserver)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceObserverService, MethodIResourceObserverServiceRegisterObserver, TransactionIResourceObserverServiceRegisterObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceObserverService, MethodIResourceObserverServiceRegisterObserver, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceObserverService+"."+MethodIResourceObserverServiceRegisterObserver, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIResourceObserverService+"."+MethodIResourceObserverServiceRegisterObserver)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -125,13 +135,17 @@ func (p *ResourceObserverServiceProxy) RegisterObserver(
 func (p *ResourceObserverServiceProxy) UnregisterObserver(
 	ctx context.Context,
 	observer IResourceObserver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceObserverService+"."+MethodIResourceObserverServiceUnregisterObserver, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIResourceObserverService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceObserverService, MethodIResourceObserverServiceUnregisterObserver)
 	_compiledDescs := []string{
@@ -153,16 +167,26 @@ func (p *ResourceObserverServiceProxy) UnregisterObserver(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceObserverService, MethodIResourceObserverServiceUnregisterObserver)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceObserverService, MethodIResourceObserverServiceUnregisterObserver, TransactionIResourceObserverServiceUnregisterObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceObserverService, MethodIResourceObserverServiceUnregisterObserver, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceObserverService+"."+MethodIResourceObserverServiceUnregisterObserver, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIResourceObserverService+"."+MethodIResourceObserverServiceUnregisterObserver)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

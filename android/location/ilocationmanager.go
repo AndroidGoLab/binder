@@ -204,7 +204,7 @@ type ILocationManager interface {
 	SetTestProviderLocation(ctx context.Context, provider string, location Location, packageName string) error
 	SetTestProviderEnabled(ctx context.Context, provider string, enabled bool, packageName string) error
 	GetGnssTimeMillis(ctx context.Context) (LocationTime, error)
-	SendExtraCommand(ctx context.Context, provider string, command string, extras os.Bundle) error
+	SendExtraCommand(ctx context.Context, provider string, command string, extras *os.Bundle) error
 	GetBackgroundThrottlingWhitelist(ctx context.Context) ([]string, error)
 	GetIgnoreSettingsAllowlist(ctx context.Context) (os.PackageTagsList, error)
 	GetAdasAllowlist(ctx context.Context) (os.PackageTagsList, error)
@@ -231,11 +231,14 @@ func (p *LocationManagerProxy) GetLastLocation(
 	provider string,
 	request LastLocationRequest,
 	packageName string,
-) (Location, error) {
-	var _result Location
+) (_result Location, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetLastLocation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerGetLastLocation)
 	_compiledDescs := []string{
@@ -271,16 +274,26 @@ func (p *LocationManagerProxy) GetLastLocation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerGetLastLocation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerGetLastLocation, TransactionILocationManagerGetLastLocation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerGetLastLocation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetLastLocation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetLastLocation)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -306,15 +319,18 @@ func (p *LocationManagerProxy) GetCurrentLocation(
 	callback ILocationCallback,
 	packageName string,
 	listenerId string,
-) (os.ICancellationSignal, error) {
-	var _result os.ICancellationSignal
+) (_result os.ICancellationSignal, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetCurrentLocation, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerGetCurrentLocation)
 	_compiledDescs := []string{
@@ -362,16 +378,26 @@ func (p *LocationManagerProxy) GetCurrentLocation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerGetCurrentLocation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerGetCurrentLocation, TransactionILocationManagerGetCurrentLocation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerGetCurrentLocation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetCurrentLocation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetCurrentLocation)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -400,14 +426,18 @@ func (p *LocationManagerProxy) RegisterLocationListener(
 	listener ILocationListener,
 	packageName string,
 	listenerId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRegisterLocationListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRegisterLocationListener)
 	_compiledDescs := []string{
@@ -455,16 +485,26 @@ func (p *LocationManagerProxy) RegisterLocationListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerRegisterLocationListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerRegisterLocationListener, TransactionILocationManagerRegisterLocationListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerRegisterLocationListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRegisterLocationListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerRegisterLocationListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -481,13 +521,17 @@ func (p *LocationManagerProxy) RegisterLocationListener(
 func (p *LocationManagerProxy) UnregisterLocationListener(
 	ctx context.Context,
 	listener ILocationListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerUnregisterLocationListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerUnregisterLocationListener)
 	_compiledDescs := []string{
@@ -509,16 +553,26 @@ func (p *LocationManagerProxy) UnregisterLocationListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerUnregisterLocationListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerUnregisterLocationListener, TransactionILocationManagerUnregisterLocationListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerUnregisterLocationListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerUnregisterLocationListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerUnregisterLocationListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -538,14 +592,18 @@ func (p *LocationManagerProxy) RegisterLocationPendingIntent(
 	request LocationRequest,
 	pendingIntent app.PendingIntent,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRegisterLocationPendingIntent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRegisterLocationPendingIntent)
 	_compiledDescs := []string{
@@ -591,16 +649,26 @@ func (p *LocationManagerProxy) RegisterLocationPendingIntent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerRegisterLocationPendingIntent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerRegisterLocationPendingIntent, TransactionILocationManagerRegisterLocationPendingIntent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerRegisterLocationPendingIntent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRegisterLocationPendingIntent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerRegisterLocationPendingIntent)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -617,13 +685,17 @@ func (p *LocationManagerProxy) RegisterLocationPendingIntent(
 func (p *LocationManagerProxy) UnregisterLocationPendingIntent(
 	ctx context.Context,
 	pendingIntent app.PendingIntent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerUnregisterLocationPendingIntent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerUnregisterLocationPendingIntent)
 	_compiledDescs := []string{
@@ -647,16 +719,26 @@ func (p *LocationManagerProxy) UnregisterLocationPendingIntent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerUnregisterLocationPendingIntent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerUnregisterLocationPendingIntent, TransactionILocationManagerUnregisterLocationPendingIntent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerUnregisterLocationPendingIntent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerUnregisterLocationPendingIntent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerUnregisterLocationPendingIntent)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -673,9 +755,13 @@ func (p *LocationManagerProxy) UnregisterLocationPendingIntent(
 func (p *LocationManagerProxy) InjectLocation(
 	ctx context.Context,
 	location Location,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerInjectLocation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerInjectLocation)
 	_compiledDescs := []string{
@@ -699,16 +785,26 @@ func (p *LocationManagerProxy) InjectLocation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerInjectLocation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerInjectLocation, TransactionILocationManagerInjectLocation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerInjectLocation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerInjectLocation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerInjectLocation)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -722,13 +818,17 @@ func (p *LocationManagerProxy) RequestListenerFlush(
 	provider string,
 	listener ILocationListener,
 	requestCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRequestListenerFlush, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRequestListenerFlush)
 	_compiledDescs := []string{
@@ -758,16 +858,26 @@ func (p *LocationManagerProxy) RequestListenerFlush(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerRequestListenerFlush)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerRequestListenerFlush, TransactionILocationManagerRequestListenerFlush)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerRequestListenerFlush, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRequestListenerFlush, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerRequestListenerFlush)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -786,13 +896,17 @@ func (p *LocationManagerProxy) RequestPendingIntentFlush(
 	provider string,
 	pendingIntent app.PendingIntent,
 	requestCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRequestPendingIntentFlush, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRequestPendingIntentFlush)
 	_compiledDescs := []string{
@@ -824,16 +938,26 @@ func (p *LocationManagerProxy) RequestPendingIntentFlush(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerRequestPendingIntentFlush)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerRequestPendingIntentFlush, TransactionILocationManagerRequestPendingIntentFlush)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerRequestPendingIntentFlush, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRequestPendingIntentFlush, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerRequestPendingIntentFlush)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -852,14 +976,18 @@ func (p *LocationManagerProxy) RequestGeofence(
 	geofence Geofence,
 	intent app.PendingIntent,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRequestGeofence, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRequestGeofence)
 	_compiledDescs := []string{
@@ -901,16 +1029,26 @@ func (p *LocationManagerProxy) RequestGeofence(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerRequestGeofence)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerRequestGeofence, TransactionILocationManagerRequestGeofence)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerRequestGeofence, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRequestGeofence, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerRequestGeofence)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -927,13 +1065,17 @@ func (p *LocationManagerProxy) RequestGeofence(
 func (p *LocationManagerProxy) RemoveGeofence(
 	ctx context.Context,
 	intent app.PendingIntent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRemoveGeofence, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRemoveGeofence)
 	_compiledDescs := []string{
@@ -957,16 +1099,26 @@ func (p *LocationManagerProxy) RemoveGeofence(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerRemoveGeofence)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerRemoveGeofence, TransactionILocationManagerRemoveGeofence)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerRemoveGeofence, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRemoveGeofence, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerRemoveGeofence)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -982,22 +1134,35 @@ func (p *LocationManagerProxy) RemoveGeofence(
 
 func (p *LocationManagerProxy) IsGeocodeAvailable(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsGeocodeAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerIsGeocodeAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerIsGeocodeAvailable, TransactionILocationManagerIsGeocodeAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerIsGeocodeAvailable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsGeocodeAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerIsGeocodeAvailable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1015,13 +1180,17 @@ func (p *LocationManagerProxy) ReverseGeocode(
 	ctx context.Context,
 	request locationProvider.ReverseGeocodeRequest,
 	callback locationProvider.IGeocodeCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerReverseGeocode, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerReverseGeocode)
 	_compiledDescs := []string{
@@ -1053,16 +1222,26 @@ func (p *LocationManagerProxy) ReverseGeocode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerReverseGeocode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerReverseGeocode, TransactionILocationManagerReverseGeocode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerReverseGeocode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerReverseGeocode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerReverseGeocode)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1080,13 +1259,17 @@ func (p *LocationManagerProxy) ForwardGeocode(
 	ctx context.Context,
 	request locationProvider.ForwardGeocodeRequest,
 	callback locationProvider.IGeocodeCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerForwardGeocode, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerForwardGeocode)
 	_compiledDescs := []string{
@@ -1118,16 +1301,26 @@ func (p *LocationManagerProxy) ForwardGeocode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerForwardGeocode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerForwardGeocode, TransactionILocationManagerForwardGeocode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerForwardGeocode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerForwardGeocode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerForwardGeocode)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1143,22 +1336,35 @@ func (p *LocationManagerProxy) ForwardGeocode(
 
 func (p *LocationManagerProxy) GetGnssCapabilities(
 	ctx context.Context,
-) (GnssCapabilities, error) {
-	var _result GnssCapabilities
+) (_result GnssCapabilities, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssCapabilities, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerGetGnssCapabilities)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerGetGnssCapabilities, TransactionILocationManagerGetGnssCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerGetGnssCapabilities, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssCapabilities, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetGnssCapabilities)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1179,22 +1385,35 @@ func (p *LocationManagerProxy) GetGnssCapabilities(
 
 func (p *LocationManagerProxy) GetGnssYearOfHardware(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssYearOfHardware, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerGetGnssYearOfHardware)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerGetGnssYearOfHardware, TransactionILocationManagerGetGnssYearOfHardware)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerGetGnssYearOfHardware, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssYearOfHardware, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetGnssYearOfHardware)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1210,22 +1429,35 @@ func (p *LocationManagerProxy) GetGnssYearOfHardware(
 
 func (p *LocationManagerProxy) GetGnssHardwareModelName(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssHardwareModelName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerGetGnssHardwareModelName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerGetGnssHardwareModelName, TransactionILocationManagerGetGnssHardwareModelName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerGetGnssHardwareModelName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssHardwareModelName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetGnssHardwareModelName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1241,22 +1473,35 @@ func (p *LocationManagerProxy) GetGnssHardwareModelName(
 
 func (p *LocationManagerProxy) GetGnssAntennaInfos(
 	ctx context.Context,
-) ([]GnssAntennaInfo, error) {
-	var _result []GnssAntennaInfo
+) (_result []GnssAntennaInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssAntennaInfos, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerGetGnssAntennaInfos)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerGetGnssAntennaInfos, TransactionILocationManagerGetGnssAntennaInfos)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerGetGnssAntennaInfos, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssAntennaInfos, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetGnssAntennaInfos)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1293,14 +1538,18 @@ func (p *LocationManagerProxy) RegisterGnssStatusCallback(
 	callback IGnssStatusListener,
 	packageName string,
 	listenerId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRegisterGnssStatusCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRegisterGnssStatusCallback)
 	_compiledDescs := []string{
@@ -1334,16 +1583,26 @@ func (p *LocationManagerProxy) RegisterGnssStatusCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerRegisterGnssStatusCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerRegisterGnssStatusCallback, TransactionILocationManagerRegisterGnssStatusCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerRegisterGnssStatusCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRegisterGnssStatusCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerRegisterGnssStatusCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1360,13 +1619,17 @@ func (p *LocationManagerProxy) RegisterGnssStatusCallback(
 func (p *LocationManagerProxy) UnregisterGnssStatusCallback(
 	ctx context.Context,
 	callback IGnssStatusListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerUnregisterGnssStatusCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerUnregisterGnssStatusCallback)
 	_compiledDescs := []string{
@@ -1388,16 +1651,26 @@ func (p *LocationManagerProxy) UnregisterGnssStatusCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerUnregisterGnssStatusCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerUnregisterGnssStatusCallback, TransactionILocationManagerUnregisterGnssStatusCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerUnregisterGnssStatusCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerUnregisterGnssStatusCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerUnregisterGnssStatusCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1416,14 +1689,18 @@ func (p *LocationManagerProxy) RegisterGnssNmeaCallback(
 	callback IGnssNmeaListener,
 	packageName string,
 	listenerId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRegisterGnssNmeaCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRegisterGnssNmeaCallback)
 	_compiledDescs := []string{
@@ -1457,16 +1734,26 @@ func (p *LocationManagerProxy) RegisterGnssNmeaCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerRegisterGnssNmeaCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerRegisterGnssNmeaCallback, TransactionILocationManagerRegisterGnssNmeaCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerRegisterGnssNmeaCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRegisterGnssNmeaCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerRegisterGnssNmeaCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1483,13 +1770,17 @@ func (p *LocationManagerProxy) RegisterGnssNmeaCallback(
 func (p *LocationManagerProxy) UnregisterGnssNmeaCallback(
 	ctx context.Context,
 	callback IGnssNmeaListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerUnregisterGnssNmeaCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerUnregisterGnssNmeaCallback)
 	_compiledDescs := []string{
@@ -1511,16 +1802,26 @@ func (p *LocationManagerProxy) UnregisterGnssNmeaCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerUnregisterGnssNmeaCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerUnregisterGnssNmeaCallback, TransactionILocationManagerUnregisterGnssNmeaCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerUnregisterGnssNmeaCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerUnregisterGnssNmeaCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerUnregisterGnssNmeaCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1540,14 +1841,18 @@ func (p *LocationManagerProxy) AddGnssMeasurementsListener(
 	listener IGnssMeasurementsListener,
 	packageName string,
 	listenerId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerAddGnssMeasurementsListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerAddGnssMeasurementsListener)
 	_compiledDescs := []string{
@@ -1591,16 +1896,26 @@ func (p *LocationManagerProxy) AddGnssMeasurementsListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerAddGnssMeasurementsListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerAddGnssMeasurementsListener, TransactionILocationManagerAddGnssMeasurementsListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerAddGnssMeasurementsListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerAddGnssMeasurementsListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerAddGnssMeasurementsListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1617,13 +1932,17 @@ func (p *LocationManagerProxy) AddGnssMeasurementsListener(
 func (p *LocationManagerProxy) RemoveGnssMeasurementsListener(
 	ctx context.Context,
 	listener IGnssMeasurementsListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRemoveGnssMeasurementsListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRemoveGnssMeasurementsListener)
 	_compiledDescs := []string{
@@ -1645,16 +1964,26 @@ func (p *LocationManagerProxy) RemoveGnssMeasurementsListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerRemoveGnssMeasurementsListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerRemoveGnssMeasurementsListener, TransactionILocationManagerRemoveGnssMeasurementsListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerRemoveGnssMeasurementsListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRemoveGnssMeasurementsListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerRemoveGnssMeasurementsListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1671,9 +2000,13 @@ func (p *LocationManagerProxy) RemoveGnssMeasurementsListener(
 func (p *LocationManagerProxy) InjectGnssMeasurementCorrections(
 	ctx context.Context,
 	corrections GnssMeasurementCorrections,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerInjectGnssMeasurementCorrections, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerInjectGnssMeasurementCorrections)
 	_compiledDescs := []string{
@@ -1697,16 +2030,26 @@ func (p *LocationManagerProxy) InjectGnssMeasurementCorrections(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerInjectGnssMeasurementCorrections)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerInjectGnssMeasurementCorrections, TransactionILocationManagerInjectGnssMeasurementCorrections)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerInjectGnssMeasurementCorrections, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerInjectGnssMeasurementCorrections, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerInjectGnssMeasurementCorrections)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1720,14 +2063,18 @@ func (p *LocationManagerProxy) AddGnssNavigationMessageListener(
 	listener IGnssNavigationMessageListener,
 	packageName string,
 	listenerId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerAddGnssNavigationMessageListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerAddGnssNavigationMessageListener)
 	_compiledDescs := []string{
@@ -1761,16 +2108,26 @@ func (p *LocationManagerProxy) AddGnssNavigationMessageListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerAddGnssNavigationMessageListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerAddGnssNavigationMessageListener, TransactionILocationManagerAddGnssNavigationMessageListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerAddGnssNavigationMessageListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerAddGnssNavigationMessageListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerAddGnssNavigationMessageListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1787,13 +2144,17 @@ func (p *LocationManagerProxy) AddGnssNavigationMessageListener(
 func (p *LocationManagerProxy) RemoveGnssNavigationMessageListener(
 	ctx context.Context,
 	listener IGnssNavigationMessageListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRemoveGnssNavigationMessageListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRemoveGnssNavigationMessageListener)
 	_compiledDescs := []string{
@@ -1815,16 +2176,26 @@ func (p *LocationManagerProxy) RemoveGnssNavigationMessageListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerRemoveGnssNavigationMessageListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerRemoveGnssNavigationMessageListener, TransactionILocationManagerRemoveGnssNavigationMessageListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerRemoveGnssNavigationMessageListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRemoveGnssNavigationMessageListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerRemoveGnssNavigationMessageListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1843,14 +2214,18 @@ func (p *LocationManagerProxy) AddGnssAntennaInfoListener(
 	listener IGnssAntennaInfoListener,
 	packageName string,
 	listenerId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerAddGnssAntennaInfoListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerAddGnssAntennaInfoListener)
 	_compiledDescs := []string{
@@ -1884,16 +2259,26 @@ func (p *LocationManagerProxy) AddGnssAntennaInfoListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerAddGnssAntennaInfoListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerAddGnssAntennaInfoListener, TransactionILocationManagerAddGnssAntennaInfoListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerAddGnssAntennaInfoListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerAddGnssAntennaInfoListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerAddGnssAntennaInfoListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1910,13 +2295,17 @@ func (p *LocationManagerProxy) AddGnssAntennaInfoListener(
 func (p *LocationManagerProxy) RemoveGnssAntennaInfoListener(
 	ctx context.Context,
 	listener IGnssAntennaInfoListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRemoveGnssAntennaInfoListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRemoveGnssAntennaInfoListener)
 	_compiledDescs := []string{
@@ -1938,16 +2327,26 @@ func (p *LocationManagerProxy) RemoveGnssAntennaInfoListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerRemoveGnssAntennaInfoListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerRemoveGnssAntennaInfoListener, TransactionILocationManagerRemoveGnssAntennaInfoListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerRemoveGnssAntennaInfoListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRemoveGnssAntennaInfoListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerRemoveGnssAntennaInfoListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1964,13 +2363,17 @@ func (p *LocationManagerProxy) RemoveGnssAntennaInfoListener(
 func (p *LocationManagerProxy) AddProviderRequestListener(
 	ctx context.Context,
 	listener locationProvider.IProviderRequestListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerAddProviderRequestListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerAddProviderRequestListener)
 	_compiledDescs := []string{
@@ -1992,16 +2395,26 @@ func (p *LocationManagerProxy) AddProviderRequestListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerAddProviderRequestListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerAddProviderRequestListener, TransactionILocationManagerAddProviderRequestListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerAddProviderRequestListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerAddProviderRequestListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerAddProviderRequestListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2018,13 +2431,17 @@ func (p *LocationManagerProxy) AddProviderRequestListener(
 func (p *LocationManagerProxy) RemoveProviderRequestListener(
 	ctx context.Context,
 	listener locationProvider.IProviderRequestListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRemoveProviderRequestListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRemoveProviderRequestListener)
 	_compiledDescs := []string{
@@ -2046,16 +2463,26 @@ func (p *LocationManagerProxy) RemoveProviderRequestListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerRemoveProviderRequestListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerRemoveProviderRequestListener, TransactionILocationManagerRemoveProviderRequestListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerRemoveProviderRequestListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRemoveProviderRequestListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerRemoveProviderRequestListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2071,22 +2498,35 @@ func (p *LocationManagerProxy) RemoveProviderRequestListener(
 
 func (p *LocationManagerProxy) GetGnssBatchSize(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssBatchSize, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerGetGnssBatchSize)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerGetGnssBatchSize, TransactionILocationManagerGetGnssBatchSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerGetGnssBatchSize, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssBatchSize, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetGnssBatchSize)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2106,14 +2546,18 @@ func (p *LocationManagerProxy) StartGnssBatch(
 	listener ILocationListener,
 	packageName string,
 	listenerId string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerStartGnssBatch, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerStartGnssBatch)
 	_compiledDescs := []string{
@@ -2151,16 +2595,26 @@ func (p *LocationManagerProxy) StartGnssBatch(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerStartGnssBatch)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerStartGnssBatch, TransactionILocationManagerStartGnssBatch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerStartGnssBatch, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerStartGnssBatch, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerStartGnssBatch)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2176,21 +2630,35 @@ func (p *LocationManagerProxy) StartGnssBatch(
 
 func (p *LocationManagerProxy) FlushGnssBatch(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerFlushGnssBatch, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerFlushGnssBatch)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerFlushGnssBatch, TransactionILocationManagerFlushGnssBatch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerFlushGnssBatch, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerFlushGnssBatch, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerFlushGnssBatch)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2201,21 +2669,35 @@ func (p *LocationManagerProxy) FlushGnssBatch(
 
 func (p *LocationManagerProxy) StopGnssBatch(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerStopGnssBatch, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerStopGnssBatch)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerStopGnssBatch, TransactionILocationManagerStopGnssBatch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerStopGnssBatch, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerStopGnssBatch, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerStopGnssBatch)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2227,10 +2709,13 @@ func (p *LocationManagerProxy) StopGnssBatch(
 func (p *LocationManagerProxy) HasProvider(
 	ctx context.Context,
 	provider string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerHasProvider, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerHasProvider)
 	_compiledDescs := []string{
@@ -2248,16 +2733,26 @@ func (p *LocationManagerProxy) HasProvider(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerHasProvider)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerHasProvider, TransactionILocationManagerHasProvider)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerHasProvider, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerHasProvider, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerHasProvider)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2273,22 +2768,35 @@ func (p *LocationManagerProxy) HasProvider(
 
 func (p *LocationManagerProxy) GetAllProviders(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetAllProviders, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerGetAllProviders)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerGetAllProviders, TransactionILocationManagerGetAllProviders)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerGetAllProviders, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetAllProviders, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetAllProviders)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2319,10 +2827,13 @@ func (p *LocationManagerProxy) GetProviders(
 	ctx context.Context,
 	criteria Criteria,
 	enabledOnly bool,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetProviders, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerGetProviders)
 	_compiledDescs := []string{
@@ -2350,16 +2861,26 @@ func (p *LocationManagerProxy) GetProviders(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerGetProviders)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerGetProviders, TransactionILocationManagerGetProviders)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerGetProviders, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetProviders, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetProviders)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2390,10 +2911,13 @@ func (p *LocationManagerProxy) GetBestProvider(
 	ctx context.Context,
 	criteria Criteria,
 	enabledOnly bool,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetBestProvider, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerGetBestProvider)
 	_compiledDescs := []string{
@@ -2421,16 +2945,26 @@ func (p *LocationManagerProxy) GetBestProvider(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerGetBestProvider)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerGetBestProvider, TransactionILocationManagerGetBestProvider)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerGetBestProvider, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetBestProvider, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetBestProvider)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2447,10 +2981,13 @@ func (p *LocationManagerProxy) GetBestProvider(
 func (p *LocationManagerProxy) GetProviderProperties(
 	ctx context.Context,
 	provider string,
-) (locationProvider.ProviderProperties, error) {
-	var _result locationProvider.ProviderProperties
+) (_result locationProvider.ProviderProperties, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetProviderProperties, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerGetProviderProperties)
 	_compiledDescs := []string{
@@ -2468,16 +3005,26 @@ func (p *LocationManagerProxy) GetProviderProperties(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerGetProviderProperties)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerGetProviderProperties, TransactionILocationManagerGetProviderProperties)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerGetProviderProperties, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetProviderProperties, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetProviderProperties)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2500,11 +3047,14 @@ func (p *LocationManagerProxy) IsProviderPackage(
 	ctx context.Context,
 	provider string,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsProviderPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerIsProviderPackage)
 	_compiledDescs := []string{
@@ -2530,16 +3080,26 @@ func (p *LocationManagerProxy) IsProviderPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerIsProviderPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerIsProviderPackage, TransactionILocationManagerIsProviderPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerIsProviderPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsProviderPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerIsProviderPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2556,10 +3116,13 @@ func (p *LocationManagerProxy) IsProviderPackage(
 func (p *LocationManagerProxy) GetProviderPackages(
 	ctx context.Context,
 	provider string,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetProviderPackages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerGetProviderPackages)
 	_compiledDescs := []string{
@@ -2577,16 +3140,26 @@ func (p *LocationManagerProxy) GetProviderPackages(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerGetProviderPackages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerGetProviderPackages, TransactionILocationManagerGetProviderPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerGetProviderPackages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetProviderPackages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetProviderPackages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2616,9 +3189,13 @@ func (p *LocationManagerProxy) GetProviderPackages(
 func (p *LocationManagerProxy) SetExtraLocationControllerPackage(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetExtraLocationControllerPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerSetExtraLocationControllerPackage)
 	_compiledDescs := []string{
@@ -2636,16 +3213,26 @@ func (p *LocationManagerProxy) SetExtraLocationControllerPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerSetExtraLocationControllerPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerSetExtraLocationControllerPackage, TransactionILocationManagerSetExtraLocationControllerPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerSetExtraLocationControllerPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetExtraLocationControllerPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerSetExtraLocationControllerPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2656,22 +3243,35 @@ func (p *LocationManagerProxy) SetExtraLocationControllerPackage(
 
 func (p *LocationManagerProxy) GetExtraLocationControllerPackage(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetExtraLocationControllerPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerGetExtraLocationControllerPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerGetExtraLocationControllerPackage, TransactionILocationManagerGetExtraLocationControllerPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerGetExtraLocationControllerPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetExtraLocationControllerPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetExtraLocationControllerPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2688,9 +3288,13 @@ func (p *LocationManagerProxy) GetExtraLocationControllerPackage(
 func (p *LocationManagerProxy) SetExtraLocationControllerPackageEnabled(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetExtraLocationControllerPackageEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerSetExtraLocationControllerPackageEnabled)
 	_compiledDescs := []string{
@@ -2708,16 +3312,26 @@ func (p *LocationManagerProxy) SetExtraLocationControllerPackageEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerSetExtraLocationControllerPackageEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerSetExtraLocationControllerPackageEnabled, TransactionILocationManagerSetExtraLocationControllerPackageEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerSetExtraLocationControllerPackageEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetExtraLocationControllerPackageEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerSetExtraLocationControllerPackageEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2728,22 +3342,35 @@ func (p *LocationManagerProxy) SetExtraLocationControllerPackageEnabled(
 
 func (p *LocationManagerProxy) IsExtraLocationControllerPackageEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsExtraLocationControllerPackageEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerIsExtraLocationControllerPackageEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerIsExtraLocationControllerPackageEnabled, TransactionILocationManagerIsExtraLocationControllerPackageEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerIsExtraLocationControllerPackageEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsExtraLocationControllerPackageEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerIsExtraLocationControllerPackageEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2760,11 +3387,14 @@ func (p *LocationManagerProxy) IsExtraLocationControllerPackageEnabled(
 func (p *LocationManagerProxy) IsProviderEnabledForUser(
 	ctx context.Context,
 	provider string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsProviderEnabledForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerIsProviderEnabledForUser)
 	_compiledDescs := []string{
@@ -2786,16 +3416,26 @@ func (p *LocationManagerProxy) IsProviderEnabledForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerIsProviderEnabledForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerIsProviderEnabledForUser, TransactionILocationManagerIsProviderEnabledForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerIsProviderEnabledForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsProviderEnabledForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerIsProviderEnabledForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2811,11 +3451,14 @@ func (p *LocationManagerProxy) IsProviderEnabledForUser(
 
 func (p *LocationManagerProxy) IsLocationEnabledForUser(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsLocationEnabledForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerIsLocationEnabledForUser)
 	_compiledDescs := []string{
@@ -2833,16 +3476,26 @@ func (p *LocationManagerProxy) IsLocationEnabledForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerIsLocationEnabledForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerIsLocationEnabledForUser, TransactionILocationManagerIsLocationEnabledForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerIsLocationEnabledForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsLocationEnabledForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerIsLocationEnabledForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2859,10 +3512,14 @@ func (p *LocationManagerProxy) IsLocationEnabledForUser(
 func (p *LocationManagerProxy) SetLocationEnabledForUser(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetLocationEnabledForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerSetLocationEnabledForUser)
 	_compiledDescs := []string{
@@ -2884,16 +3541,26 @@ func (p *LocationManagerProxy) SetLocationEnabledForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerSetLocationEnabledForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerSetLocationEnabledForUser, TransactionILocationManagerSetLocationEnabledForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerSetLocationEnabledForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetLocationEnabledForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerSetLocationEnabledForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2904,11 +3571,14 @@ func (p *LocationManagerProxy) SetLocationEnabledForUser(
 
 func (p *LocationManagerProxy) IsAdasGnssLocationEnabledForUser(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsAdasGnssLocationEnabledForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerIsAdasGnssLocationEnabledForUser)
 	_compiledDescs := []string{
@@ -2926,16 +3596,26 @@ func (p *LocationManagerProxy) IsAdasGnssLocationEnabledForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerIsAdasGnssLocationEnabledForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerIsAdasGnssLocationEnabledForUser, TransactionILocationManagerIsAdasGnssLocationEnabledForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerIsAdasGnssLocationEnabledForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsAdasGnssLocationEnabledForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerIsAdasGnssLocationEnabledForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2952,10 +3632,14 @@ func (p *LocationManagerProxy) IsAdasGnssLocationEnabledForUser(
 func (p *LocationManagerProxy) SetAdasGnssLocationEnabledForUser(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetAdasGnssLocationEnabledForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerSetAdasGnssLocationEnabledForUser)
 	_compiledDescs := []string{
@@ -2977,16 +3661,26 @@ func (p *LocationManagerProxy) SetAdasGnssLocationEnabledForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerSetAdasGnssLocationEnabledForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerSetAdasGnssLocationEnabledForUser, TransactionILocationManagerSetAdasGnssLocationEnabledForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerSetAdasGnssLocationEnabledForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetAdasGnssLocationEnabledForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerSetAdasGnssLocationEnabledForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2997,22 +3691,35 @@ func (p *LocationManagerProxy) SetAdasGnssLocationEnabledForUser(
 
 func (p *LocationManagerProxy) IsAutomotiveGnssSuspended(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsAutomotiveGnssSuspended, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerIsAutomotiveGnssSuspended)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerIsAutomotiveGnssSuspended, TransactionILocationManagerIsAutomotiveGnssSuspended)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerIsAutomotiveGnssSuspended, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsAutomotiveGnssSuspended, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerIsAutomotiveGnssSuspended)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3029,9 +3736,13 @@ func (p *LocationManagerProxy) IsAutomotiveGnssSuspended(
 func (p *LocationManagerProxy) SetAutomotiveGnssSuspended(
 	ctx context.Context,
 	suspended bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetAutomotiveGnssSuspended, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerSetAutomotiveGnssSuspended)
 	_compiledDescs := []string{
@@ -3049,16 +3760,26 @@ func (p *LocationManagerProxy) SetAutomotiveGnssSuspended(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerSetAutomotiveGnssSuspended)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerSetAutomotiveGnssSuspended, TransactionILocationManagerSetAutomotiveGnssSuspended)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerSetAutomotiveGnssSuspended, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetAutomotiveGnssSuspended, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerSetAutomotiveGnssSuspended)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3073,10 +3794,14 @@ func (p *LocationManagerProxy) AddTestProvider(
 	properties locationProvider.ProviderProperties,
 	locationTags []string,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerAddTestProvider, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerAddTestProvider)
 	_compiledDescs := []string{
@@ -3092,9 +3817,7 @@ func (p *LocationManagerProxy) AddTestProvider(
 		if _err := properties.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if locationTags == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(locationTags)))
 			for _, _item := range locationTags {
 				_data.WriteString16(_item)
@@ -3114,9 +3837,7 @@ func (p *LocationManagerProxy) AddTestProvider(
 					return _err
 				}
 			case 2:
-				if locationTags == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(locationTags)))
 					for _, _item := range locationTags {
 						_data.WriteString16(_item)
@@ -3130,16 +3851,26 @@ func (p *LocationManagerProxy) AddTestProvider(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerAddTestProvider)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerAddTestProvider, TransactionILocationManagerAddTestProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerAddTestProvider, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerAddTestProvider, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerAddTestProvider)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3152,10 +3883,14 @@ func (p *LocationManagerProxy) RemoveTestProvider(
 	ctx context.Context,
 	provider string,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRemoveTestProvider, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRemoveTestProvider)
 	_compiledDescs := []string{
@@ -3181,16 +3916,26 @@ func (p *LocationManagerProxy) RemoveTestProvider(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerRemoveTestProvider)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerRemoveTestProvider, TransactionILocationManagerRemoveTestProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerRemoveTestProvider, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRemoveTestProvider, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerRemoveTestProvider)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3204,10 +3949,14 @@ func (p *LocationManagerProxy) SetTestProviderLocation(
 	provider string,
 	location Location,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetTestProviderLocation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerSetTestProviderLocation)
 	_compiledDescs := []string{
@@ -3243,16 +3992,26 @@ func (p *LocationManagerProxy) SetTestProviderLocation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerSetTestProviderLocation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerSetTestProviderLocation, TransactionILocationManagerSetTestProviderLocation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerSetTestProviderLocation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetTestProviderLocation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerSetTestProviderLocation)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3266,10 +4025,14 @@ func (p *LocationManagerProxy) SetTestProviderEnabled(
 	provider string,
 	enabled bool,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetTestProviderEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerSetTestProviderEnabled)
 	_compiledDescs := []string{
@@ -3299,16 +4062,26 @@ func (p *LocationManagerProxy) SetTestProviderEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerSetTestProviderEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerSetTestProviderEnabled, TransactionILocationManagerSetTestProviderEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerSetTestProviderEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetTestProviderEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerSetTestProviderEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3319,22 +4092,35 @@ func (p *LocationManagerProxy) SetTestProviderEnabled(
 
 func (p *LocationManagerProxy) GetGnssTimeMillis(
 	ctx context.Context,
-) (LocationTime, error) {
-	var _result LocationTime
+) (_result LocationTime, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssTimeMillis, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerGetGnssTimeMillis)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerGetGnssTimeMillis, TransactionILocationManagerGetGnssTimeMillis)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerGetGnssTimeMillis, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssTimeMillis, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetGnssTimeMillis)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3357,10 +4143,21 @@ func (p *LocationManagerProxy) SendExtraCommand(
 	ctx context.Context,
 	provider string,
 	command string,
-	extras os.Bundle,
-) error {
+	extras *os.Bundle,
+) (_err error) {
+	if extras == nil {
+		return fmt.Errorf("%s: nil extras destination", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerSendExtraCommand)
 	_compiledDescs := []string{
@@ -3372,7 +4169,7 @@ func (p *LocationManagerProxy) SendExtraCommand(
 		_data.WriteString16(provider)
 		_data.WriteString16(command)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
+		if _err := (*extras).MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3385,23 +4182,38 @@ func (p *LocationManagerProxy) SendExtraCommand(
 				_data.WriteString16(command)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
+				if _err := (*extras).MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerSendExtraCommand)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerSendExtraCommand, TransactionILocationManagerSendExtraCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerSendExtraCommand, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3412,7 +4224,7 @@ func (p *LocationManagerProxy) SendExtraCommand(
 			return _err
 		}
 		if _nullInd != 0 {
-			if _err = extras.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*extras).UnmarshalParcel(_reply); _err != nil {
 				return _err
 			}
 		}
@@ -3423,22 +4235,35 @@ func (p *LocationManagerProxy) SendExtraCommand(
 
 func (p *LocationManagerProxy) GetBackgroundThrottlingWhitelist(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetBackgroundThrottlingWhitelist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerGetBackgroundThrottlingWhitelist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerGetBackgroundThrottlingWhitelist, TransactionILocationManagerGetBackgroundThrottlingWhitelist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerGetBackgroundThrottlingWhitelist, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetBackgroundThrottlingWhitelist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetBackgroundThrottlingWhitelist)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3467,22 +4292,35 @@ func (p *LocationManagerProxy) GetBackgroundThrottlingWhitelist(
 
 func (p *LocationManagerProxy) GetIgnoreSettingsAllowlist(
 	ctx context.Context,
-) (os.PackageTagsList, error) {
-	var _result os.PackageTagsList
+) (_result os.PackageTagsList, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetIgnoreSettingsAllowlist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerGetIgnoreSettingsAllowlist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerGetIgnoreSettingsAllowlist, TransactionILocationManagerGetIgnoreSettingsAllowlist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerGetIgnoreSettingsAllowlist, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetIgnoreSettingsAllowlist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetIgnoreSettingsAllowlist)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3503,22 +4341,35 @@ func (p *LocationManagerProxy) GetIgnoreSettingsAllowlist(
 
 func (p *LocationManagerProxy) GetAdasAllowlist(
 	ctx context.Context,
-) (os.PackageTagsList, error) {
-	var _result os.PackageTagsList
+) (_result os.PackageTagsList, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetAdasAllowlist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerGetAdasAllowlist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationManager, MethodILocationManagerGetAdasAllowlist, TransactionILocationManagerGetAdasAllowlist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerGetAdasAllowlist, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetAdasAllowlist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerGetAdasAllowlist)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -5134,10 +5985,20 @@ func (s *LocationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err = s.Impl.SendExtraCommand(ctx, _arg_provider, _arg_command, _arg_extras)
+		_err = s.Impl.SendExtraCommand(ctx, _arg_provider, _arg_command, &_arg_extras)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -5145,6 +6006,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _err := _arg_extras.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerGetBackgroundThrottlingWhitelist:
 		_result, _err := s.Impl.GetBackgroundThrottlingWhitelist(ctx)
@@ -5256,7 +6118,7 @@ type ILocationManagerServer interface {
 	SetTestProviderLocation(ctx context.Context, provider string, location Location, packageName string) error
 	SetTestProviderEnabled(ctx context.Context, provider string, enabled bool, packageName string) error
 	GetGnssTimeMillis(ctx context.Context) (LocationTime, error)
-	SendExtraCommand(ctx context.Context, provider string, command string, extras os.Bundle) error
+	SendExtraCommand(ctx context.Context, provider string, command string, extras *os.Bundle) error
 	GetBackgroundThrottlingWhitelist(ctx context.Context) ([]string, error)
 	GetIgnoreSettingsAllowlist(ctx context.Context) (os.PackageTagsList, error)
 	GetAdasAllowlist(ctx context.Context) (os.PackageTagsList, error)
@@ -5712,7 +6574,7 @@ func (w *locationManagerStubWrapper) SendExtraCommand(
 	ctx context.Context,
 	provider string,
 	command string,
-	extras os.Bundle,
+	extras *os.Bundle,
 ) error {
 	return w.impl.SendExtraCommand(ctx, provider, command, extras)
 }

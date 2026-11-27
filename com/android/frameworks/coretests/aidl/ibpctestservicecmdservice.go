@@ -54,21 +54,35 @@ var _ IBpcTestServiceCmdService = (*BpcTestServiceCmdServiceProxy)(nil)
 
 func (p *BpcTestServiceCmdServiceProxy) ForceGc(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceForceGc, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestServiceCmdService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceForceGc)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceForceGc, TransactionIBpcTestServiceCmdServiceForceGc)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceForceGc, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceForceGc, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceForceGc)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -80,10 +94,13 @@ func (p *BpcTestServiceCmdServiceProxy) ForceGc(
 func (p *BpcTestServiceCmdServiceProxy) GetBinderProxyCount(
 	ctx context.Context,
 	uid int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceGetBinderProxyCount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestServiceCmdService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceGetBinderProxyCount)
 	_compiledDescs := []string{
@@ -101,16 +118,26 @@ func (p *BpcTestServiceCmdServiceProxy) GetBinderProxyCount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceGetBinderProxyCount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceGetBinderProxyCount, TransactionIBpcTestServiceCmdServiceGetBinderProxyCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceGetBinderProxyCount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceGetBinderProxyCount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceGetBinderProxyCount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -128,9 +155,13 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyWatermarks(
 	ctx context.Context,
 	high int32,
 	low int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceSetBinderProxyWatermarks, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestServiceCmdService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceSetBinderProxyWatermarks)
 	_compiledDescs := []string{
@@ -152,16 +183,26 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyWatermarks(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceSetBinderProxyWatermarks)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceSetBinderProxyWatermarks, TransactionIBpcTestServiceCmdServiceSetBinderProxyWatermarks)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceSetBinderProxyWatermarks, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceSetBinderProxyWatermarks, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceSetBinderProxyWatermarks)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -173,9 +214,13 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyWatermarks(
 func (p *BpcTestServiceCmdServiceProxy) EnableBinderProxyLimit(
 	ctx context.Context,
 	enable bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceEnableBinderProxyLimit, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestServiceCmdService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceEnableBinderProxyLimit)
 	_compiledDescs := []string{
@@ -193,16 +238,26 @@ func (p *BpcTestServiceCmdServiceProxy) EnableBinderProxyLimit(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceEnableBinderProxyLimit)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceEnableBinderProxyLimit, TransactionIBpcTestServiceCmdServiceEnableBinderProxyLimit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceEnableBinderProxyLimit, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceEnableBinderProxyLimit, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceEnableBinderProxyLimit)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -214,13 +269,17 @@ func (p *BpcTestServiceCmdServiceProxy) EnableBinderProxyLimit(
 func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyCountCallback(
 	ctx context.Context,
 	observer IBpcCallbackObserver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceSetBinderProxyCountCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBpcTestServiceCmdService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceSetBinderProxyCountCallback)
 	_compiledDescs := []string{
@@ -242,16 +301,26 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyCountCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceSetBinderProxyCountCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceSetBinderProxyCountCallback, TransactionIBpcTestServiceCmdServiceSetBinderProxyCountCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceSetBinderProxyCountCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceSetBinderProxyCountCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceSetBinderProxyCountCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

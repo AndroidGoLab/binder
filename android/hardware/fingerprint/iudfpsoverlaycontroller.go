@@ -61,13 +61,17 @@ func (p *UdfpsOverlayControllerProxy) ShowUdfpsOverlay(
 	sensorId int32,
 	reason int32,
 	callback IUdfpsOverlayControllerCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerShowUdfpsOverlay, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerShowUdfpsOverlay)
 	_compiledDescs := []string{
@@ -101,21 +105,33 @@ func (p *UdfpsOverlayControllerProxy) ShowUdfpsOverlay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerShowUdfpsOverlay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerShowUdfpsOverlay, TransactionIUdfpsOverlayControllerShowUdfpsOverlay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerShowUdfpsOverlay, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerShowUdfpsOverlay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *UdfpsOverlayControllerProxy) HideUdfpsOverlay(
 	ctx context.Context,
 	sensorId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerHideUdfpsOverlay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerHideUdfpsOverlay)
 	_compiledDescs := []string{
@@ -133,12 +149,20 @@ func (p *UdfpsOverlayControllerProxy) HideUdfpsOverlay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerHideUdfpsOverlay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerHideUdfpsOverlay, TransactionIUdfpsOverlayControllerHideUdfpsOverlay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerHideUdfpsOverlay, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerHideUdfpsOverlay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -146,9 +170,13 @@ func (p *UdfpsOverlayControllerProxy) OnAcquired(
 	ctx context.Context,
 	sensorId int32,
 	acquiredInfo int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnAcquired, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnAcquired)
 	_compiledDescs := []string{
@@ -170,12 +198,20 @@ func (p *UdfpsOverlayControllerProxy) OnAcquired(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnAcquired)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnAcquired, TransactionIUdfpsOverlayControllerOnAcquired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnAcquired, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnAcquired, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -183,9 +219,13 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentProgress(
 	ctx context.Context,
 	sensorId int32,
 	remaining int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentProgress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentProgress)
 	_compiledDescs := []string{
@@ -207,21 +247,33 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentProgress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentProgress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentProgress, TransactionIUdfpsOverlayControllerOnEnrollmentProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentProgress, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentProgress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *UdfpsOverlayControllerProxy) OnEnrollmentHelp(
 	ctx context.Context,
 	sensorId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentHelp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentHelp)
 	_compiledDescs := []string{
@@ -239,12 +291,20 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentHelp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentHelp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentHelp, TransactionIUdfpsOverlayControllerOnEnrollmentHelp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentHelp, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentHelp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -252,9 +312,13 @@ func (p *UdfpsOverlayControllerProxy) SetDebugMessage(
 	ctx context.Context,
 	sensorId int32,
 	message string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerSetDebugMessage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerSetDebugMessage)
 	_compiledDescs := []string{
@@ -276,12 +340,20 @@ func (p *UdfpsOverlayControllerProxy) SetDebugMessage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerSetDebugMessage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerSetDebugMessage, TransactionIUdfpsOverlayControllerSetDebugMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerSetDebugMessage, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerSetDebugMessage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

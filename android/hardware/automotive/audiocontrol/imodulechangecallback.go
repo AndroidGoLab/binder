@@ -44,18 +44,20 @@ var _ IModuleChangeCallback = (*ModuleChangeCallbackProxy)(nil)
 func (p *ModuleChangeCallbackProxy) OnAudioPortsChanged(
 	ctx context.Context,
 	audioPorts []common.AudioPort,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModuleChangeCallback+"."+MethodIModuleChangeCallbackOnAudioPortsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIModuleChangeCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIModuleChangeCallback, MethodIModuleChangeCallbackOnAudioPortsChanged)
 	_compiledDescs := []string{
 		"[Landroid/media/audio/common/AudioPort;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if audioPorts == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(audioPorts)))
 			for _, _item := range audioPorts {
 				_data.WriteInt32(1)
@@ -69,9 +71,7 @@ func (p *ModuleChangeCallbackProxy) OnAudioPortsChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if audioPorts == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(audioPorts)))
 					for _, _item := range audioPorts {
 						_data.WriteInt32(1)
@@ -84,12 +84,20 @@ func (p *ModuleChangeCallbackProxy) OnAudioPortsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIModuleChangeCallback, MethodIModuleChangeCallbackOnAudioPortsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModuleChangeCallback, MethodIModuleChangeCallbackOnAudioPortsChanged, TransactionIModuleChangeCallbackOnAudioPortsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModuleChangeCallback, MethodIModuleChangeCallbackOnAudioPortsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModuleChangeCallback+"."+MethodIModuleChangeCallbackOnAudioPortsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

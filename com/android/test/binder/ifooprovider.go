@@ -48,26 +48,39 @@ var _ IFooProvider = (*FooProviderProxy)(nil)
 
 func (p *FooProviderProxy) CreateFoo(
 	ctx context.Context,
-) (IFoo, error) {
-	var _result IFoo
+) (_result IFoo, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIFooProvider)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFooProvider, MethodIFooProviderCreateFoo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFooProvider, MethodIFooProviderCreateFoo, TransactionIFooProviderCreateFoo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFooProvider, MethodIFooProviderCreateFoo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -91,22 +104,35 @@ func (p *FooProviderProxy) CreateFoo(
 
 func (p *FooProviderProxy) IsFooGarbageCollected(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFooProvider+"."+MethodIFooProviderIsFooGarbageCollected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFooProvider)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFooProvider, MethodIFooProviderIsFooGarbageCollected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFooProvider, MethodIFooProviderIsFooGarbageCollected, TransactionIFooProviderIsFooGarbageCollected)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFooProvider, MethodIFooProviderIsFooGarbageCollected, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFooProvider+"."+MethodIFooProviderIsFooGarbageCollected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFooProvider+"."+MethodIFooProviderIsFooGarbageCollected)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -122,17 +148,29 @@ func (p *FooProviderProxy) IsFooGarbageCollected(
 
 func (p *FooProviderProxy) KillProcess(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFooProvider+"."+MethodIFooProviderKillProcess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFooProvider)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFooProvider, MethodIFooProviderKillProcess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFooProvider, MethodIFooProviderKillProcess, TransactionIFooProviderKillProcess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFooProvider, MethodIFooProviderKillProcess, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFooProvider+"."+MethodIFooProviderKillProcess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

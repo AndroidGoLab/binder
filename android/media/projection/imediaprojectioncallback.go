@@ -48,17 +48,29 @@ var _ IMediaProjectionCallback = (*MediaProjectionCallbackProxy)(nil)
 
 func (p *MediaProjectionCallbackProxy) OnStop(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionCallback+"."+MethodIMediaProjectionCallbackOnStop, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnStop)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnStop, TransactionIMediaProjectionCallbackOnStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnStop, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionCallback+"."+MethodIMediaProjectionCallbackOnStop, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -66,9 +78,13 @@ func (p *MediaProjectionCallbackProxy) OnCapturedContentResize(
 	ctx context.Context,
 	width int32,
 	height int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionCallback+"."+MethodIMediaProjectionCallbackOnCapturedContentResize, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnCapturedContentResize)
 	_compiledDescs := []string{
@@ -90,21 +106,33 @@ func (p *MediaProjectionCallbackProxy) OnCapturedContentResize(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnCapturedContentResize)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnCapturedContentResize, TransactionIMediaProjectionCallbackOnCapturedContentResize)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnCapturedContentResize, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionCallback+"."+MethodIMediaProjectionCallbackOnCapturedContentResize, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MediaProjectionCallbackProxy) OnCapturedContentVisibilityChanged(
 	ctx context.Context,
 	isVisible bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionCallback+"."+MethodIMediaProjectionCallbackOnCapturedContentVisibilityChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnCapturedContentVisibilityChanged)
 	_compiledDescs := []string{
@@ -122,12 +150,20 @@ func (p *MediaProjectionCallbackProxy) OnCapturedContentVisibilityChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnCapturedContentVisibilityChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnCapturedContentVisibilityChanged, TransactionIMediaProjectionCallbackOnCapturedContentVisibilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnCapturedContentVisibilityChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionCallback+"."+MethodIMediaProjectionCallbackOnCapturedContentVisibilityChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

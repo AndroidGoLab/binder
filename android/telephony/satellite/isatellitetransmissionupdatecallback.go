@@ -52,9 +52,13 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnSendDatagramStateChanged(
 	state int32,
 	sendPendingCount int32,
 	errorCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISatelliteTransmissionUpdateCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged)
 	_compiledDescs := []string{
@@ -84,12 +88,20 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnSendDatagramStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged, TransactionISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -98,9 +110,13 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnReceiveDatagramStateChanged
 	state int32,
 	receivePendingCount int32,
 	errorCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISatelliteTransmissionUpdateCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged)
 	_compiledDescs := []string{
@@ -126,21 +142,33 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnReceiveDatagramStateChanged
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged, TransactionISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SatelliteTransmissionUpdateCallbackProxy) OnSatellitePositionChanged(
 	ctx context.Context,
 	pointingInfo PointingInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISatelliteTransmissionUpdateCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged)
 	_compiledDescs := []string{
@@ -164,12 +192,20 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnSatellitePositionChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged, TransactionISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

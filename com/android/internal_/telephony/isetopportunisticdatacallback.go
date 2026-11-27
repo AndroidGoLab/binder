@@ -43,9 +43,13 @@ var _ ISetOpportunisticDataCallback = (*SetOpportunisticDataCallbackProxy)(nil)
 func (p *SetOpportunisticDataCallbackProxy) OnComplete(
 	ctx context.Context,
 	result int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISetOpportunisticDataCallback+"."+MethodISetOpportunisticDataCallbackOnComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISetOpportunisticDataCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISetOpportunisticDataCallback, MethodISetOpportunisticDataCallbackOnComplete)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *SetOpportunisticDataCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISetOpportunisticDataCallback, MethodISetOpportunisticDataCallbackOnComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISetOpportunisticDataCallback, MethodISetOpportunisticDataCallbackOnComplete, TransactionISetOpportunisticDataCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISetOpportunisticDataCallback, MethodISetOpportunisticDataCallbackOnComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISetOpportunisticDataCallback+"."+MethodISetOpportunisticDataCallbackOnComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

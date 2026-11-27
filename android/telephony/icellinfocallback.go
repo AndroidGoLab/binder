@@ -46,18 +46,20 @@ var _ ICellInfoCallback = (*CellInfoCallbackProxy)(nil)
 func (p *CellInfoCallbackProxy) OnCellInfo(
 	ctx context.Context,
 	state []CellInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellInfoCallback+"."+MethodICellInfoCallbackOnCellInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICellInfoCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICellInfoCallback, MethodICellInfoCallbackOnCellInfo)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if state == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(state)))
 			for _, _item := range state {
 				_data.WriteInt32(1)
@@ -71,9 +73,7 @@ func (p *CellInfoCallbackProxy) OnCellInfo(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if state == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(state)))
 					for _, _item := range state {
 						_data.WriteInt32(1)
@@ -86,12 +86,20 @@ func (p *CellInfoCallbackProxy) OnCellInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellInfoCallback, MethodICellInfoCallbackOnCellInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICellInfoCallback, MethodICellInfoCallbackOnCellInfo, TransactionICellInfoCallbackOnCellInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICellInfoCallback, MethodICellInfoCallbackOnCellInfo, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellInfoCallback+"."+MethodICellInfoCallbackOnCellInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -100,9 +108,13 @@ func (p *CellInfoCallbackProxy) OnError(
 	errorCode int32,
 	exceptionName string,
 	message string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellInfoCallback+"."+MethodICellInfoCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICellInfoCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICellInfoCallback, MethodICellInfoCallbackOnError)
 	_compiledDescs := []string{
@@ -128,12 +140,20 @@ func (p *CellInfoCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellInfoCallback, MethodICellInfoCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICellInfoCallback, MethodICellInfoCallbackOnError, TransactionICellInfoCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICellInfoCallback, MethodICellInfoCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellInfoCallback+"."+MethodICellInfoCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

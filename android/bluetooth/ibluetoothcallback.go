@@ -59,9 +59,13 @@ func (p *BluetoothCallbackProxy) OnBluetoothStateChange(
 	ctx context.Context,
 	prevState int32,
 	newState int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCallback+"."+MethodIBluetoothCallbackOnBluetoothStateChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnBluetoothStateChange)
 	_compiledDescs := []string{
@@ -83,21 +87,33 @@ func (p *BluetoothCallbackProxy) OnBluetoothStateChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnBluetoothStateChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnBluetoothStateChange, TransactionIBluetoothCallbackOnBluetoothStateChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnBluetoothStateChange, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCallback+"."+MethodIBluetoothCallbackOnBluetoothStateChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BluetoothCallbackProxy) OnAdapterNameChange(
 	ctx context.Context,
 	name string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCallback+"."+MethodIBluetoothCallbackOnAdapterNameChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnAdapterNameChange)
 	_compiledDescs := []string{
@@ -115,21 +131,33 @@ func (p *BluetoothCallbackProxy) OnAdapterNameChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnAdapterNameChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnAdapterNameChange, TransactionIBluetoothCallbackOnAdapterNameChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnAdapterNameChange, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCallback+"."+MethodIBluetoothCallbackOnAdapterNameChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BluetoothCallbackProxy) OnAdapterAddressChange(
 	ctx context.Context,
 	address string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCallback+"."+MethodIBluetoothCallbackOnAdapterAddressChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnAdapterAddressChange)
 	_compiledDescs := []string{
@@ -147,25 +175,37 @@ func (p *BluetoothCallbackProxy) OnAdapterAddressChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnAdapterAddressChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnAdapterAddressChange, TransactionIBluetoothCallbackOnAdapterAddressChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnAdapterAddressChange, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCallback+"."+MethodIBluetoothCallbackOnAdapterAddressChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BluetoothCallbackProxy) SetAdapterServiceBinder(
 	ctx context.Context,
 	adapterServiceBinder binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCallback+"."+MethodIBluetoothCallbackSetAdapterServiceBinder, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackSetAdapterServiceBinder)
 	_compiledDescs := []string{
@@ -187,21 +227,33 @@ func (p *BluetoothCallbackProxy) SetAdapterServiceBinder(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackSetAdapterServiceBinder)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothCallback, MethodIBluetoothCallbackSetAdapterServiceBinder, TransactionIBluetoothCallbackSetAdapterServiceBinder)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothCallback, MethodIBluetoothCallbackSetAdapterServiceBinder, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCallback+"."+MethodIBluetoothCallbackSetAdapterServiceBinder, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BluetoothCallbackProxy) OnMediaProfileConnectionChange(
 	ctx context.Context,
 	connected bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCallback+"."+MethodIBluetoothCallbackOnMediaProfileConnectionChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnMediaProfileConnectionChange)
 	_compiledDescs := []string{
@@ -219,21 +271,33 @@ func (p *BluetoothCallbackProxy) OnMediaProfileConnectionChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnMediaProfileConnectionChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnMediaProfileConnectionChange, TransactionIBluetoothCallbackOnMediaProfileConnectionChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnMediaProfileConnectionChange, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCallback+"."+MethodIBluetoothCallbackOnMediaProfileConnectionChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BluetoothCallbackProxy) OnWatchConnectionChange(
 	ctx context.Context,
 	connected bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCallback+"."+MethodIBluetoothCallbackOnWatchConnectionChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnWatchConnectionChange)
 	_compiledDescs := []string{
@@ -251,12 +315,20 @@ func (p *BluetoothCallbackProxy) OnWatchConnectionChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnWatchConnectionChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnWatchConnectionChange, TransactionIBluetoothCallbackOnWatchConnectionChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnWatchConnectionChange, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCallback+"."+MethodIBluetoothCallbackOnWatchConnectionChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

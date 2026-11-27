@@ -52,9 +52,13 @@ var _ IEffectClient = (*EffectClientProxy)(nil)
 func (p *EffectClientProxy) ControlStatusChanged(
 	ctx context.Context,
 	controlGranted bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffectClient+"."+MethodIEffectClientControlStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffectClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEffectClient, MethodIEffectClientControlStatusChanged)
 	_compiledDescs := []string{
@@ -72,21 +76,33 @@ func (p *EffectClientProxy) ControlStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffectClient, MethodIEffectClientControlStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffectClient, MethodIEffectClientControlStatusChanged, TransactionIEffectClientControlStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffectClient, MethodIEffectClientControlStatusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffectClient+"."+MethodIEffectClientControlStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *EffectClientProxy) EnableStatusChanged(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffectClient+"."+MethodIEffectClientEnableStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffectClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEffectClient, MethodIEffectClientEnableStatusChanged)
 	_compiledDescs := []string{
@@ -104,12 +120,20 @@ func (p *EffectClientProxy) EnableStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffectClient, MethodIEffectClientEnableStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffectClient, MethodIEffectClientEnableStatusChanged, TransactionIEffectClientEnableStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffectClient, MethodIEffectClientEnableStatusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffectClient+"."+MethodIEffectClientEnableStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -118,9 +142,13 @@ func (p *EffectClientProxy) CommandExecuted(
 	cmdCode int32,
 	cmdData []byte,
 	replyData []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffectClient+"."+MethodIEffectClientCommandExecuted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffectClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEffectClient, MethodIEffectClientCommandExecuted)
 	_compiledDescs := []string{
@@ -130,8 +158,16 @@ func (p *EffectClientProxy) CommandExecuted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdCode)
-		_data.WriteByteArray(cmdData)
-		_data.WriteByteArray(replyData)
+		if cmdData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(cmdData)
+		}
+		if replyData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(replyData)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -139,28 +175,48 @@ func (p *EffectClientProxy) CommandExecuted(
 			case 0:
 				_data.WriteInt32(cmdCode)
 			case 1:
-				_data.WriteByteArray(cmdData)
+				if cmdData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(cmdData)
+				}
 			case 2:
-				_data.WriteByteArray(replyData)
+				if replyData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(replyData)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffectClient, MethodIEffectClientCommandExecuted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffectClient, MethodIEffectClientCommandExecuted, TransactionIEffectClientCommandExecuted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffectClient, MethodIEffectClientCommandExecuted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffectClient+"."+MethodIEffectClientCommandExecuted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *EffectClientProxy) FramesProcessed(
 	ctx context.Context,
 	frames int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffectClient+"."+MethodIEffectClientFramesProcessed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEffectClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEffectClient, MethodIEffectClientFramesProcessed)
 	_compiledDescs := []string{
@@ -178,12 +234,20 @@ func (p *EffectClientProxy) FramesProcessed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffectClient, MethodIEffectClientFramesProcessed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffectClient, MethodIEffectClientFramesProcessed, TransactionIEffectClientFramesProcessed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffectClient, MethodIEffectClientFramesProcessed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffectClient+"."+MethodIEffectClientFramesProcessed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -61,9 +61,13 @@ var _ ITextToSpeechCallback = (*TextToSpeechCallbackProxy)(nil)
 func (p *TextToSpeechCallbackProxy) OnStart(
 	ctx context.Context,
 	utteranceId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnStart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnStart)
 	_compiledDescs := []string{
@@ -81,21 +85,33 @@ func (p *TextToSpeechCallbackProxy) OnStart(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnStart, TransactionITextToSpeechCallbackOnStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnStart, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TextToSpeechCallbackProxy) OnSuccess(
 	ctx context.Context,
 	utteranceId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnSuccess)
 	_compiledDescs := []string{
@@ -113,12 +129,20 @@ func (p *TextToSpeechCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnSuccess, TransactionITextToSpeechCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnSuccess, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -126,9 +150,13 @@ func (p *TextToSpeechCallbackProxy) OnStop(
 	ctx context.Context,
 	utteranceId string,
 	isStarted bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnStop, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnStop)
 	_compiledDescs := []string{
@@ -150,12 +178,20 @@ func (p *TextToSpeechCallbackProxy) OnStop(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnStop)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnStop, TransactionITextToSpeechCallbackOnStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnStop, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnStop, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -163,9 +199,13 @@ func (p *TextToSpeechCallbackProxy) OnError(
 	ctx context.Context,
 	utteranceId string,
 	errorCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnError)
 	_compiledDescs := []string{
@@ -187,12 +227,20 @@ func (p *TextToSpeechCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnError, TransactionITextToSpeechCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -202,9 +250,13 @@ func (p *TextToSpeechCallbackProxy) OnBeginSynthesis(
 	sampleRateInHz int32,
 	audioFormat int32,
 	channelCount int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnBeginSynthesis, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnBeginSynthesis)
 	_compiledDescs := []string{
@@ -234,12 +286,20 @@ func (p *TextToSpeechCallbackProxy) OnBeginSynthesis(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnBeginSynthesis)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnBeginSynthesis, TransactionITextToSpeechCallbackOnBeginSynthesis)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnBeginSynthesis, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnBeginSynthesis, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -247,9 +307,13 @@ func (p *TextToSpeechCallbackProxy) OnAudioAvailable(
 	ctx context.Context,
 	utteranceId string,
 	audio []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnAudioAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnAudioAvailable)
 	_compiledDescs := []string{
@@ -258,7 +322,11 @@ func (p *TextToSpeechCallbackProxy) OnAudioAvailable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(utteranceId)
-		_data.WriteByteArray(audio)
+		if audio == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(audio)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -266,17 +334,29 @@ func (p *TextToSpeechCallbackProxy) OnAudioAvailable(
 			case 0:
 				_data.WriteString16(utteranceId)
 			case 1:
-				_data.WriteByteArray(audio)
+				if audio == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(audio)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnAudioAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnAudioAvailable, TransactionITextToSpeechCallbackOnAudioAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnAudioAvailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnAudioAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -286,9 +366,13 @@ func (p *TextToSpeechCallbackProxy) OnRangeStart(
 	start int32,
 	end int32,
 	frame int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnRangeStart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnRangeStart)
 	_compiledDescs := []string{
@@ -318,12 +402,20 @@ func (p *TextToSpeechCallbackProxy) OnRangeStart(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnRangeStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnRangeStart, TransactionITextToSpeechCallbackOnRangeStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnRangeStart, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnRangeStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

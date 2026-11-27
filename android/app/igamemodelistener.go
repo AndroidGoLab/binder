@@ -45,10 +45,14 @@ func (p *GameModeListenerProxy) OnGameModeChanged(
 	packageName string,
 	gameModeFrom int32,
 	gameModeTo int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameModeListener+"."+MethodIGameModeListenerOnGameModeChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGameModeListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameModeListener, MethodIGameModeListenerOnGameModeChanged)
 	_compiledDescs := []string{
@@ -78,16 +82,26 @@ func (p *GameModeListenerProxy) OnGameModeChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameModeListener, MethodIGameModeListenerOnGameModeChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameModeListener, MethodIGameModeListenerOnGameModeChanged, TransactionIGameModeListenerOnGameModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameModeListener, MethodIGameModeListenerOnGameModeChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameModeListener+"."+MethodIGameModeListenerOnGameModeChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGameModeListener+"."+MethodIGameModeListenerOnGameModeChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

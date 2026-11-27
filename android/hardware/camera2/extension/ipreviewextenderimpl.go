@@ -88,13 +88,17 @@ func (p *PreviewExtenderImplProxy) OnInit(
 	token binder.IBinder,
 	cameraId string,
 	cameraCharacteristics impl.CameraMetadataNative,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnInit, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnInit)
 	_compiledDescs := []string{
@@ -130,16 +134,26 @@ func (p *PreviewExtenderImplProxy) OnInit(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnInit)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnInit, TransactionIPreviewExtenderImplOnInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnInit, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnInit, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnInit)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -156,13 +170,17 @@ func (p *PreviewExtenderImplProxy) OnInit(
 func (p *PreviewExtenderImplProxy) OnDeInit(
 	ctx context.Context,
 	token binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDeInit, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDeInit)
 	_compiledDescs := []string{
@@ -184,16 +202,26 @@ func (p *PreviewExtenderImplProxy) OnDeInit(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDeInit)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDeInit, TransactionIPreviewExtenderImplOnDeInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDeInit, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDeInit, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDeInit)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -209,22 +237,35 @@ func (p *PreviewExtenderImplProxy) OnDeInit(
 
 func (p *PreviewExtenderImplProxy) OnPresetSession(
 	ctx context.Context,
-) (CaptureStageImpl, error) {
-	var _result CaptureStageImpl
+) (_result CaptureStageImpl, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnPresetSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnPresetSession, TransactionIPreviewExtenderImplOnPresetSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnPresetSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -245,22 +286,35 @@ func (p *PreviewExtenderImplProxy) OnPresetSession(
 
 func (p *PreviewExtenderImplProxy) OnEnableSession(
 	ctx context.Context,
-) (CaptureStageImpl, error) {
-	var _result CaptureStageImpl
+) (_result CaptureStageImpl, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnEnableSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnEnableSession, TransactionIPreviewExtenderImplOnEnableSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnEnableSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -281,22 +335,35 @@ func (p *PreviewExtenderImplProxy) OnEnableSession(
 
 func (p *PreviewExtenderImplProxy) OnDisableSession(
 	ctx context.Context,
-) (CaptureStageImpl, error) {
-	var _result CaptureStageImpl
+) (_result CaptureStageImpl, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDisableSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDisableSession, TransactionIPreviewExtenderImplOnDisableSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDisableSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -319,9 +386,13 @@ func (p *PreviewExtenderImplProxy) Init(
 	ctx context.Context,
 	cameraId string,
 	chars impl.CameraMetadataNative,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplInit, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplInit)
 	_compiledDescs := []string{
@@ -349,16 +420,26 @@ func (p *PreviewExtenderImplProxy) Init(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplInit)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplInit, TransactionIPreviewExtenderImplInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplInit, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplInit, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplInit)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -371,10 +452,13 @@ func (p *PreviewExtenderImplProxy) IsExtensionAvailable(
 	ctx context.Context,
 	cameraId string,
 	chars impl.CameraMetadataNative,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplIsExtensionAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplIsExtensionAvailable)
 	_compiledDescs := []string{
@@ -402,16 +486,26 @@ func (p *PreviewExtenderImplProxy) IsExtensionAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplIsExtensionAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplIsExtensionAvailable, TransactionIPreviewExtenderImplIsExtensionAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplIsExtensionAvailable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplIsExtensionAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplIsExtensionAvailable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -427,22 +521,35 @@ func (p *PreviewExtenderImplProxy) IsExtensionAvailable(
 
 func (p *PreviewExtenderImplProxy) GetCaptureStage(
 	ctx context.Context,
-) (CaptureStageImpl, error) {
-	var _result CaptureStageImpl
+) (_result CaptureStageImpl, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetCaptureStage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetCaptureStage, TransactionIPreviewExtenderImplGetCaptureStage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetCaptureStage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -463,22 +570,35 @@ func (p *PreviewExtenderImplProxy) GetCaptureStage(
 
 func (p *PreviewExtenderImplProxy) GetSessionType(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSessionType, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSessionType)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSessionType, TransactionIPreviewExtenderImplGetSessionType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSessionType, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSessionType, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSessionType)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -494,22 +614,35 @@ func (p *PreviewExtenderImplProxy) GetSessionType(
 
 func (p *PreviewExtenderImplProxy) GetProcessorType(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetProcessorType, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetProcessorType)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetProcessorType, TransactionIPreviewExtenderImplGetProcessorType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetProcessorType, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetProcessorType, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetProcessorType)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -525,26 +658,39 @@ func (p *PreviewExtenderImplProxy) GetProcessorType(
 
 func (p *PreviewExtenderImplProxy) GetPreviewImageProcessor(
 	ctx context.Context,
-) (IPreviewImageProcessorImpl, error) {
-	var _result IPreviewImageProcessorImpl
+) (_result IPreviewImageProcessorImpl, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetPreviewImageProcessor)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetPreviewImageProcessor, TransactionIPreviewExtenderImplGetPreviewImageProcessor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetPreviewImageProcessor, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -568,26 +714,39 @@ func (p *PreviewExtenderImplProxy) GetPreviewImageProcessor(
 
 func (p *PreviewExtenderImplProxy) GetRequestUpdateProcessor(
 	ctx context.Context,
-) (IRequestUpdateProcessorImpl, error) {
-	var _result IRequestUpdateProcessorImpl
+) (_result IRequestUpdateProcessorImpl, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetRequestUpdateProcessor)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetRequestUpdateProcessor, TransactionIPreviewExtenderImplGetRequestUpdateProcessor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetRequestUpdateProcessor, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -611,22 +770,35 @@ func (p *PreviewExtenderImplProxy) GetRequestUpdateProcessor(
 
 func (p *PreviewExtenderImplProxy) GetSupportedResolutions(
 	ctx context.Context,
-) ([]SizeList, error) {
-	var _result []SizeList
+) (_result []SizeList, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSupportedResolutions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSupportedResolutions, TransactionIPreviewExtenderImplGetSupportedResolutions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSupportedResolutions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

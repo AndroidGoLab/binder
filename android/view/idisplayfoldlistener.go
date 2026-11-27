@@ -44,9 +44,13 @@ func (p *DisplayFoldListenerProxy) OnDisplayFoldChanged(
 	ctx context.Context,
 	displayId int32,
 	folded bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayFoldListener+"."+MethodIDisplayFoldListenerOnDisplayFoldChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayFoldListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayFoldListener, MethodIDisplayFoldListenerOnDisplayFoldChanged)
 	_compiledDescs := []string{
@@ -68,12 +72,20 @@ func (p *DisplayFoldListenerProxy) OnDisplayFoldChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayFoldListener, MethodIDisplayFoldListenerOnDisplayFoldChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayFoldListener, MethodIDisplayFoldListenerOnDisplayFoldChanged, TransactionIDisplayFoldListenerOnDisplayFoldChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayFoldListener, MethodIDisplayFoldListenerOnDisplayFoldChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayFoldListener+"."+MethodIDisplayFoldListenerOnDisplayFoldChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

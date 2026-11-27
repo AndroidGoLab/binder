@@ -88,22 +88,35 @@ var _ IWifiScannerImpl = (*WifiScannerImplProxy)(nil)
 
 func (p *WifiScannerImplProxy) GetScanResults(
 	ctx context.Context,
-) ([]NativeScanResult, error) {
-	var _result []NativeScanResult
+) (_result []NativeScanResult, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetScanResults)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetScanResults, TransactionIWifiScannerImplGetScanResults)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetScanResults, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -127,22 +140,35 @@ func (p *WifiScannerImplProxy) GetScanResults(
 
 func (p *WifiScannerImplProxy) GetPnoScanResults(
 	ctx context.Context,
-) ([]NativeScanResult, error) {
-	var _result []NativeScanResult
+) (_result []NativeScanResult, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetPnoScanResults)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetPnoScanResults, TransactionIWifiScannerImplGetPnoScanResults)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetPnoScanResults, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -166,22 +192,35 @@ func (p *WifiScannerImplProxy) GetPnoScanResults(
 
 func (p *WifiScannerImplProxy) GetMaxSsidsPerScan(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetMaxSsidsPerScan, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetMaxSsidsPerScan)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetMaxSsidsPerScan, TransactionIWifiScannerImplGetMaxSsidsPerScan)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetMaxSsidsPerScan, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetMaxSsidsPerScan, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetMaxSsidsPerScan)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -198,14 +237,17 @@ func (p *WifiScannerImplProxy) GetMaxSsidsPerScan(
 func (p *WifiScannerImplProxy) Scan(
 	ctx context.Context,
 	scanSettings *SingleScanSettings,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScan, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScan)
 	_compiledDescs := []string{
@@ -218,16 +260,26 @@ func (p *WifiScannerImplProxy) Scan(
 		return _result, _err
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScan)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScan, TransactionIWifiScannerImplScan)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplScan, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScan, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScan)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -249,14 +301,17 @@ func (p *WifiScannerImplProxy) Scan(
 func (p *WifiScannerImplProxy) ScanRequest(
 	ctx context.Context,
 	scanSettings *SingleScanSettings,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScanRequest, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScanRequest)
 	_compiledDescs := []string{
@@ -269,16 +324,26 @@ func (p *WifiScannerImplProxy) ScanRequest(
 		return _result, _err
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScanRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScanRequest, TransactionIWifiScannerImplScanRequest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplScanRequest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScanRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScanRequest)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -300,13 +365,17 @@ func (p *WifiScannerImplProxy) ScanRequest(
 func (p *WifiScannerImplProxy) SubscribeScanEvents(
 	ctx context.Context,
 	handler IScanEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribeScanEvents, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribeScanEvents)
 	_compiledDescs := []string{
@@ -328,41 +397,65 @@ func (p *WifiScannerImplProxy) SubscribeScanEvents(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribeScanEvents)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribeScanEvents, TransactionIWifiScannerImplSubscribeScanEvents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribeScanEvents, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribeScanEvents, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WifiScannerImplProxy) UnsubscribeScanEvents(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribeScanEvents, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribeScanEvents)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribeScanEvents, TransactionIWifiScannerImplUnsubscribeScanEvents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribeScanEvents, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribeScanEvents, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WifiScannerImplProxy) SubscribePnoScanEvents(
 	ctx context.Context,
 	handler IPnoScanEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribePnoScanEvents, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribePnoScanEvents)
 	_compiledDescs := []string{
@@ -384,42 +477,65 @@ func (p *WifiScannerImplProxy) SubscribePnoScanEvents(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribePnoScanEvents)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribePnoScanEvents, TransactionIWifiScannerImplSubscribePnoScanEvents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribePnoScanEvents, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribePnoScanEvents, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WifiScannerImplProxy) UnsubscribePnoScanEvents(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribePnoScanEvents, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribePnoScanEvents)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribePnoScanEvents, TransactionIWifiScannerImplUnsubscribePnoScanEvents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribePnoScanEvents, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribePnoScanEvents, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WifiScannerImplProxy) StartPnoScan(
 	ctx context.Context,
 	pnoSettings *PnoSettings,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStartPnoScan, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplStartPnoScan)
 	_compiledDescs := []string{
@@ -432,16 +548,26 @@ func (p *WifiScannerImplProxy) StartPnoScan(
 		return _result, _err
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplStartPnoScan)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplStartPnoScan, TransactionIWifiScannerImplStartPnoScan)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplStartPnoScan, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStartPnoScan, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStartPnoScan)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -462,22 +588,35 @@ func (p *WifiScannerImplProxy) StartPnoScan(
 
 func (p *WifiScannerImplProxy) StopPnoScan(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStopPnoScan, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplStopPnoScan)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplStopPnoScan, TransactionIWifiScannerImplStopPnoScan)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplStopPnoScan, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStopPnoScan, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStopPnoScan)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -493,21 +632,35 @@ func (p *WifiScannerImplProxy) StopPnoScan(
 
 func (p *WifiScannerImplProxy) AbortScan(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplAbortScan, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplAbortScan)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplAbortScan, TransactionIWifiScannerImplAbortScan)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplAbortScan, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplAbortScan, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplAbortScan)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

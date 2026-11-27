@@ -54,22 +54,35 @@ var _ IOemLock = (*OemLockProxy)(nil)
 
 func (p *OemLockProxy) GetName(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLock+"."+MethodIOemLockGetName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOemLock)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemLock, MethodIOemLockGetName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOemLock, MethodIOemLockGetName, TransactionIOemLockGetName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOemLock, MethodIOemLockGetName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLock+"."+MethodIOemLockGetName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOemLock+"."+MethodIOemLockGetName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -85,22 +98,35 @@ func (p *OemLockProxy) GetName(
 
 func (p *OemLockProxy) IsOemUnlockAllowedByCarrier(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByCarrier, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOemLock)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemLock, MethodIOemLockIsOemUnlockAllowedByCarrier)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOemLock, MethodIOemLockIsOemUnlockAllowedByCarrier, TransactionIOemLockIsOemUnlockAllowedByCarrier)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOemLock, MethodIOemLockIsOemUnlockAllowedByCarrier, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByCarrier, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByCarrier)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -116,22 +142,35 @@ func (p *OemLockProxy) IsOemUnlockAllowedByCarrier(
 
 func (p *OemLockProxy) IsOemUnlockAllowedByDevice(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByDevice, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOemLock)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemLock, MethodIOemLockIsOemUnlockAllowedByDevice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOemLock, MethodIOemLockIsOemUnlockAllowedByDevice, TransactionIOemLockIsOemUnlockAllowedByDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOemLock, MethodIOemLockIsOemUnlockAllowedByDevice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByDevice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByDevice)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -149,10 +188,13 @@ func (p *OemLockProxy) SetOemUnlockAllowedByCarrier(
 	ctx context.Context,
 	allowed bool,
 	signature []byte,
-) (OemLockSecureStatus, error) {
-	var _result OemLockSecureStatus
+) (_result OemLockSecureStatus, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByCarrier, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOemLock)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOemLock, MethodIOemLockSetOemUnlockAllowedByCarrier)
 	_compiledDescs := []string{
@@ -161,7 +203,11 @@ func (p *OemLockProxy) SetOemUnlockAllowedByCarrier(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(allowed)
-		_data.WriteByteArray(signature)
+		if signature == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(signature)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -169,21 +215,35 @@ func (p *OemLockProxy) SetOemUnlockAllowedByCarrier(
 			case 0:
 				_data.WriteBool(allowed)
 			case 1:
-				_data.WriteByteArray(signature)
+				if signature == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(signature)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemLock, MethodIOemLockSetOemUnlockAllowedByCarrier)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOemLock, MethodIOemLockSetOemUnlockAllowedByCarrier, TransactionIOemLockSetOemUnlockAllowedByCarrier)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOemLock, MethodIOemLockSetOemUnlockAllowedByCarrier, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByCarrier, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByCarrier)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -201,9 +261,13 @@ func (p *OemLockProxy) SetOemUnlockAllowedByCarrier(
 func (p *OemLockProxy) SetOemUnlockAllowedByDevice(
 	ctx context.Context,
 	allowed bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByDevice, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOemLock)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOemLock, MethodIOemLockSetOemUnlockAllowedByDevice)
 	_compiledDescs := []string{
@@ -221,16 +285,26 @@ func (p *OemLockProxy) SetOemUnlockAllowedByDevice(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemLock, MethodIOemLockSetOemUnlockAllowedByDevice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOemLock, MethodIOemLockSetOemUnlockAllowedByDevice, TransactionIOemLockSetOemUnlockAllowedByDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOemLock, MethodIOemLockSetOemUnlockAllowedByDevice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByDevice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByDevice)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

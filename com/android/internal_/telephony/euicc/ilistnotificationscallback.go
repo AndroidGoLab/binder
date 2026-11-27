@@ -45,9 +45,13 @@ func (p *ListNotificationsCallbackProxy) OnComplete(
 	ctx context.Context,
 	resultCode int32,
 	notifications []telephonyEuicc.EuiccNotification,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIListNotificationsCallback+"."+MethodIListNotificationsCallbackOnComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIListNotificationsCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIListNotificationsCallback, MethodIListNotificationsCallbackOnComplete)
 	_compiledDescs := []string{
@@ -56,9 +60,7 @@ func (p *ListNotificationsCallbackProxy) OnComplete(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(resultCode)
-		if notifications == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(notifications)))
 			for _, _item := range notifications {
 				_data.WriteInt32(1)
@@ -74,9 +76,7 @@ func (p *ListNotificationsCallbackProxy) OnComplete(
 			case 0:
 				_data.WriteInt32(resultCode)
 			case 1:
-				if notifications == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(notifications)))
 					for _, _item := range notifications {
 						_data.WriteInt32(1)
@@ -89,12 +89,20 @@ func (p *ListNotificationsCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIListNotificationsCallback, MethodIListNotificationsCallbackOnComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIListNotificationsCallback, MethodIListNotificationsCallbackOnComplete, TransactionIListNotificationsCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIListNotificationsCallback, MethodIListNotificationsCallbackOnComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIListNotificationsCallback+"."+MethodIListNotificationsCallbackOnComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

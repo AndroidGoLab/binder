@@ -45,33 +45,57 @@ var _ IIncidentAuthListener = (*IncidentAuthListenerProxy)(nil)
 
 func (p *IncidentAuthListenerProxy) OnReportApproved(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentAuthListener+"."+MethodIIncidentAuthListenerOnReportApproved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentAuthListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentAuthListener, MethodIIncidentAuthListenerOnReportApproved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentAuthListener, MethodIIncidentAuthListenerOnReportApproved, TransactionIIncidentAuthListenerOnReportApproved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentAuthListener, MethodIIncidentAuthListenerOnReportApproved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentAuthListener+"."+MethodIIncidentAuthListenerOnReportApproved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *IncidentAuthListenerProxy) OnReportDenied(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentAuthListener+"."+MethodIIncidentAuthListenerOnReportDenied, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentAuthListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentAuthListener, MethodIIncidentAuthListenerOnReportDenied)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentAuthListener, MethodIIncidentAuthListenerOnReportDenied, TransactionIIncidentAuthListenerOnReportDenied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentAuthListener, MethodIIncidentAuthListenerOnReportDenied, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentAuthListener+"."+MethodIIncidentAuthListenerOnReportDenied, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

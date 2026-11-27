@@ -74,13 +74,17 @@ func (p *GraphicBufferSourceProxy) Configure(
 	ctx context.Context,
 	omxNode IOMXNode,
 	dataSpace int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceConfigure, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceConfigure)
 	_compiledDescs := []string{
@@ -106,16 +110,26 @@ func (p *GraphicBufferSourceProxy) Configure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceConfigure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceConfigure, TransactionIGraphicBufferSourceConfigure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceConfigure, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceConfigure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceConfigure)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -133,9 +147,13 @@ func (p *GraphicBufferSourceProxy) SetSuspend(
 	ctx context.Context,
 	suspend bool,
 	suspendTimeUs int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetSuspend, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetSuspend)
 	_compiledDescs := []string{
@@ -157,16 +175,26 @@ func (p *GraphicBufferSourceProxy) SetSuspend(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetSuspend)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetSuspend, TransactionIGraphicBufferSourceSetSuspend)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetSuspend, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetSuspend, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetSuspend)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -178,9 +206,13 @@ func (p *GraphicBufferSourceProxy) SetSuspend(
 func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 	ctx context.Context,
 	repeatAfterUs int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs)
 	_compiledDescs := []string{
@@ -198,16 +230,26 @@ func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs, TransactionIGraphicBufferSourceSetRepeatPreviousFrameDelayUs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -219,9 +261,13 @@ func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 func (p *GraphicBufferSourceProxy) SetMaxFps(
 	ctx context.Context,
 	maxFps float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetMaxFps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetMaxFps)
 	_compiledDescs := []string{
@@ -239,16 +285,26 @@ func (p *GraphicBufferSourceProxy) SetMaxFps(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetMaxFps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetMaxFps, TransactionIGraphicBufferSourceSetMaxFps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetMaxFps, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetMaxFps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetMaxFps)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -261,9 +317,13 @@ func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 	ctx context.Context,
 	fps float64,
 	captureFps float64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeLapseConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeLapseConfig)
 	_compiledDescs := []string{
@@ -285,16 +345,26 @@ func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeLapseConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeLapseConfig, TransactionIGraphicBufferSourceSetTimeLapseConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeLapseConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeLapseConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeLapseConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -306,9 +376,13 @@ func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 	ctx context.Context,
 	startTimeUs int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStartTimeUs, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStartTimeUs)
 	_compiledDescs := []string{
@@ -326,16 +400,26 @@ func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStartTimeUs)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStartTimeUs, TransactionIGraphicBufferSourceSetStartTimeUs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStartTimeUs, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStartTimeUs, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStartTimeUs)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -347,9 +431,13 @@ func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 	ctx context.Context,
 	stopTimeUs int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStopTimeUs, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStopTimeUs)
 	_compiledDescs := []string{
@@ -367,16 +455,26 @@ func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStopTimeUs)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStopTimeUs, TransactionIGraphicBufferSourceSetStopTimeUs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStopTimeUs, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStopTimeUs, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStopTimeUs)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -387,22 +485,35 @@ func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 
 func (p *GraphicBufferSourceProxy) GetStopTimeOffsetUs(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceGetStopTimeOffsetUs, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceGetStopTimeOffsetUs)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceGetStopTimeOffsetUs, TransactionIGraphicBufferSourceGetStopTimeOffsetUs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceGetStopTimeOffsetUs, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceGetStopTimeOffsetUs, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceGetStopTimeOffsetUs)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -419,9 +530,13 @@ func (p *GraphicBufferSourceProxy) GetStopTimeOffsetUs(
 func (p *GraphicBufferSourceProxy) SetColorAspects(
 	ctx context.Context,
 	aspects int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetColorAspects, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetColorAspects)
 	_compiledDescs := []string{
@@ -439,16 +554,26 @@ func (p *GraphicBufferSourceProxy) SetColorAspects(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetColorAspects)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetColorAspects, TransactionIGraphicBufferSourceSetColorAspects)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetColorAspects, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetColorAspects, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetColorAspects)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -460,9 +585,13 @@ func (p *GraphicBufferSourceProxy) SetColorAspects(
 func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 	ctx context.Context,
 	timeOffsetsUs int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeOffsetUs, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeOffsetUs)
 	_compiledDescs := []string{
@@ -480,16 +609,26 @@ func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeOffsetUs)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeOffsetUs, TransactionIGraphicBufferSourceSetTimeOffsetUs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeOffsetUs, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeOffsetUs, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeOffsetUs)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -500,21 +639,35 @@ func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 
 func (p *GraphicBufferSourceProxy) SignalEndOfInputStream(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSignalEndOfInputStream, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSignalEndOfInputStream)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSignalEndOfInputStream, TransactionIGraphicBufferSourceSignalEndOfInputStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSignalEndOfInputStream, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSignalEndOfInputStream, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSignalEndOfInputStream)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

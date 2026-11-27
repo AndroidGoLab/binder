@@ -43,9 +43,13 @@ var _ IWakeLockCallback = (*WakeLockCallbackProxy)(nil)
 func (p *WakeLockCallbackProxy) OnStateChanged(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWakeLockCallback+"."+MethodIWakeLockCallbackOnStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWakeLockCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWakeLockCallback, MethodIWakeLockCallbackOnStateChanged)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *WakeLockCallbackProxy) OnStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWakeLockCallback, MethodIWakeLockCallbackOnStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWakeLockCallback, MethodIWakeLockCallbackOnStateChanged, TransactionIWakeLockCallbackOnStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWakeLockCallback, MethodIWakeLockCallbackOnStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWakeLockCallback+"."+MethodIWakeLockCallbackOnStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

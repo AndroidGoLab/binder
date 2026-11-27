@@ -50,10 +50,13 @@ var _ IPdfRenderer = (*PdfRendererProxy)(nil)
 func (p *PdfRendererProxy) OpenDocument(
 	ctx context.Context,
 	source int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfRenderer+"."+MethodIPdfRendererOpenDocument, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPdfRenderer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPdfRenderer, MethodIPdfRendererOpenDocument)
 	_compiledDescs := []string{
@@ -71,16 +74,26 @@ func (p *PdfRendererProxy) OpenDocument(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfRenderer, MethodIPdfRendererOpenDocument)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPdfRenderer, MethodIPdfRendererOpenDocument, TransactionIPdfRendererOpenDocument)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfRenderer, MethodIPdfRendererOpenDocument, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfRenderer+"."+MethodIPdfRendererOpenDocument, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPdfRenderer+"."+MethodIPdfRendererOpenDocument)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -101,9 +114,13 @@ func (p *PdfRendererProxy) RenderPage(
 	bitmapHeight int32,
 	attributes print.PrintAttributes,
 	destination int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfRenderer+"."+MethodIPdfRendererRenderPage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPdfRenderer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPdfRenderer, MethodIPdfRendererRenderPage)
 	_compiledDescs := []string{
@@ -143,28 +160,48 @@ func (p *PdfRendererProxy) RenderPage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfRenderer, MethodIPdfRendererRenderPage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPdfRenderer, MethodIPdfRendererRenderPage, TransactionIPdfRendererRenderPage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfRenderer, MethodIPdfRendererRenderPage, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfRenderer+"."+MethodIPdfRendererRenderPage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PdfRendererProxy) CloseDocument(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfRenderer+"."+MethodIPdfRendererCloseDocument, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPdfRenderer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfRenderer, MethodIPdfRendererCloseDocument)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPdfRenderer, MethodIPdfRendererCloseDocument, TransactionIPdfRendererCloseDocument)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfRenderer, MethodIPdfRendererCloseDocument, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPdfRenderer+"."+MethodIPdfRendererCloseDocument, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -45,33 +45,57 @@ var _ IImsEcbmListener = (*ImsEcbmListenerProxy)(nil)
 
 func (p *ImsEcbmListenerProxy) EnteredECBM(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsEcbmListener+"."+MethodIImsEcbmListenerEnteredECBM, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsEcbmListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsEcbmListener, MethodIImsEcbmListenerEnteredECBM)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsEcbmListener, MethodIImsEcbmListenerEnteredECBM, TransactionIImsEcbmListenerEnteredECBM)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsEcbmListener, MethodIImsEcbmListenerEnteredECBM, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsEcbmListener+"."+MethodIImsEcbmListenerEnteredECBM, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsEcbmListenerProxy) ExitedECBM(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsEcbmListener+"."+MethodIImsEcbmListenerExitedECBM, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsEcbmListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsEcbmListener, MethodIImsEcbmListenerExitedECBM)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsEcbmListener, MethodIImsEcbmListenerExitedECBM, TransactionIImsEcbmListenerExitedECBM)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsEcbmListener, MethodIImsEcbmListenerExitedECBM, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsEcbmListener+"."+MethodIImsEcbmListenerExitedECBM, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

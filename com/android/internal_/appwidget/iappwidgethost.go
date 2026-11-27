@@ -58,9 +58,13 @@ func (p *AppWidgetHostProxy) UpdateAppWidget(
 	ctx context.Context,
 	appWidgetId int32,
 	views widget.RemoteViews,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostUpdateAppWidget, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetHost)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostUpdateAppWidget)
 	_compiledDescs := []string{
@@ -88,12 +92,20 @@ func (p *AppWidgetHostProxy) UpdateAppWidget(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostUpdateAppWidget)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetHost, MethodIAppWidgetHostUpdateAppWidget, TransactionIAppWidgetHostUpdateAppWidget)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetHost, MethodIAppWidgetHostUpdateAppWidget, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostUpdateAppWidget, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -101,9 +113,13 @@ func (p *AppWidgetHostProxy) ProviderChanged(
 	ctx context.Context,
 	appWidgetId int32,
 	info androidAppwidget.AppWidgetProviderInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProviderChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetHost)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostProviderChanged)
 	_compiledDescs := []string{
@@ -131,28 +147,48 @@ func (p *AppWidgetHostProxy) ProviderChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostProviderChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetHost, MethodIAppWidgetHostProviderChanged, TransactionIAppWidgetHostProviderChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetHost, MethodIAppWidgetHostProviderChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProviderChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AppWidgetHostProxy) ProvidersChanged(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProvidersChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetHost)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostProvidersChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetHost, MethodIAppWidgetHostProvidersChanged, TransactionIAppWidgetHostProvidersChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetHost, MethodIAppWidgetHostProvidersChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProvidersChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -160,9 +196,13 @@ func (p *AppWidgetHostProxy) ViewDataChanged(
 	ctx context.Context,
 	appWidgetId int32,
 	viewId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostViewDataChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetHost)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostViewDataChanged)
 	_compiledDescs := []string{
@@ -184,21 +224,33 @@ func (p *AppWidgetHostProxy) ViewDataChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostViewDataChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetHost, MethodIAppWidgetHostViewDataChanged, TransactionIAppWidgetHostViewDataChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetHost, MethodIAppWidgetHostViewDataChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostViewDataChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AppWidgetHostProxy) AppWidgetRemoved(
 	ctx context.Context,
 	appWidgetId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostAppWidgetRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetHost)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostAppWidgetRemoved)
 	_compiledDescs := []string{
@@ -216,12 +268,20 @@ func (p *AppWidgetHostProxy) AppWidgetRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostAppWidgetRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetHost, MethodIAppWidgetHostAppWidgetRemoved, TransactionIAppWidgetHostAppWidgetRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetHost, MethodIAppWidgetHostAppWidgetRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostAppWidgetRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -50,13 +50,17 @@ func (p *TransitionPlayerProxy) OnTransitionReady(
 	info TransitionInfo,
 	t types.SurfaceControlTransaction,
 	finishT types.SurfaceControlTransaction,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransitionPlayer+"."+MethodITransitionPlayerOnTransitionReady, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITransitionPlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransitionPlayer, MethodITransitionPlayerOnTransitionReady)
 	_compiledDescs := []string{
@@ -108,12 +112,20 @@ func (p *TransitionPlayerProxy) OnTransitionReady(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransitionPlayer, MethodITransitionPlayerOnTransitionReady)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransitionPlayer, MethodITransitionPlayerOnTransitionReady, TransactionITransitionPlayerOnTransitionReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransitionPlayer, MethodITransitionPlayerOnTransitionReady, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransitionPlayer+"."+MethodITransitionPlayerOnTransitionReady, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -121,13 +133,17 @@ func (p *TransitionPlayerProxy) RequestStartTransition(
 	ctx context.Context,
 	transitionToken binder.IBinder,
 	request TransitionRequestInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransitionPlayer+"."+MethodITransitionPlayerRequestStartTransition, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITransitionPlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransitionPlayer, MethodITransitionPlayerRequestStartTransition)
 	_compiledDescs := []string{
@@ -159,12 +175,20 @@ func (p *TransitionPlayerProxy) RequestStartTransition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransitionPlayer, MethodITransitionPlayerRequestStartTransition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransitionPlayer, MethodITransitionPlayerRequestStartTransition, TransactionITransitionPlayerRequestStartTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransitionPlayer, MethodITransitionPlayerRequestStartTransition, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransitionPlayer+"."+MethodITransitionPlayerRequestStartTransition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

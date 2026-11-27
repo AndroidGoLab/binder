@@ -189,11 +189,14 @@ func TestUseCase86_RemoteDiagnostics(t *testing.T) {
 		battery, err := genOs.GetBatteryPropertiesRegistrar(ctx, sm)
 		requireOrSkip(t, err)
 
-		cap, err := battery.GetProperty(ctx, 4, genOs.BatteryProperty{})
+		var prop genOs.BatteryProperty
+		status, err := battery.GetProperty(ctx, 4, &prop)
 		requireOrSkip(t, err)
-		assert.GreaterOrEqual(t, int64(cap), int64(0))
-		assert.LessOrEqual(t, int64(cap), int64(100))
-		t.Logf("Battery: %d%%", cap)
+		assert.Zero(t, status)
+		capacity := prop.ValueLong
+		assert.GreaterOrEqual(t, capacity, int64(0))
+		assert.LessOrEqual(t, capacity, int64(100))
+		t.Logf("Battery: %d%%", capacity)
 	})
 
 	// Display.
@@ -807,11 +810,11 @@ func TestUseCase100_VehicleTelematics(t *testing.T) {
 		battery, err := genOs.GetBatteryPropertiesRegistrar(ctx, sm)
 		requireOrSkip(t, err)
 
-		cap, err := battery.GetProperty(ctx, 4, genOs.BatteryProperty{})
+		cap, err := readBatteryProperty(ctx, battery, 4)
 		requireOrSkip(t, err)
 		t.Logf("Battery: %d%%", cap)
 
-		current, err := battery.GetProperty(ctx, 2, genOs.BatteryProperty{})
+		current, err := readBatteryProperty(ctx, battery, 2)
 		requireOrSkip(t, err)
 		t.Logf("Current: %d uA", current)
 	})

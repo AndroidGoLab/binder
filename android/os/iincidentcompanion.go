@@ -73,14 +73,18 @@ func (p *IncidentCompanionProxy) AuthorizeReport(
 	reportId string,
 	flags int32,
 	callback IIncidentAuthListener,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionAuthorizeReport, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIncidentCompanion)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionAuthorizeReport)
 	_compiledDescs := []string{
@@ -122,25 +126,37 @@ func (p *IncidentCompanionProxy) AuthorizeReport(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionAuthorizeReport)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionAuthorizeReport, TransactionIIncidentCompanionAuthorizeReport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionAuthorizeReport, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionAuthorizeReport, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *IncidentCompanionProxy) CancelAuthorization(
 	ctx context.Context,
 	callback IIncidentAuthListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionCancelAuthorization, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIncidentCompanion)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionCancelAuthorization)
 	_compiledDescs := []string{
@@ -162,12 +178,20 @@ func (p *IncidentCompanionProxy) CancelAuthorization(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionCancelAuthorization)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionCancelAuthorization, TransactionIIncidentCompanionCancelAuthorization)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionCancelAuthorization, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionCancelAuthorization, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -175,9 +199,13 @@ func (p *IncidentCompanionProxy) SendReportReadyBroadcast(
 	ctx context.Context,
 	pkg string,
 	cls string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionSendReportReadyBroadcast, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentCompanion)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionSendReportReadyBroadcast)
 	_compiledDescs := []string{
@@ -199,33 +227,54 @@ func (p *IncidentCompanionProxy) SendReportReadyBroadcast(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionSendReportReadyBroadcast)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionSendReportReadyBroadcast, TransactionIIncidentCompanionSendReportReadyBroadcast)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionSendReportReadyBroadcast, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionSendReportReadyBroadcast, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *IncidentCompanionProxy) GetPendingReports(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetPendingReports, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentCompanion)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionGetPendingReports)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionGetPendingReports, TransactionIIncidentCompanionGetPendingReports)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionGetPendingReports, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetPendingReports, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetPendingReports)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -255,9 +304,13 @@ func (p *IncidentCompanionProxy) GetPendingReports(
 func (p *IncidentCompanionProxy) ApproveReport(
 	ctx context.Context,
 	uri string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionApproveReport, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentCompanion)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionApproveReport)
 	_compiledDescs := []string{
@@ -275,16 +328,26 @@ func (p *IncidentCompanionProxy) ApproveReport(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionApproveReport)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionApproveReport, TransactionIIncidentCompanionApproveReport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionApproveReport, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionApproveReport, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionApproveReport)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -296,9 +359,13 @@ func (p *IncidentCompanionProxy) ApproveReport(
 func (p *IncidentCompanionProxy) DenyReport(
 	ctx context.Context,
 	uri string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionDenyReport, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentCompanion)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionDenyReport)
 	_compiledDescs := []string{
@@ -316,16 +383,26 @@ func (p *IncidentCompanionProxy) DenyReport(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionDenyReport)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionDenyReport, TransactionIIncidentCompanionDenyReport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionDenyReport, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionDenyReport, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionDenyReport)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -338,10 +415,13 @@ func (p *IncidentCompanionProxy) GetIncidentReportList(
 	ctx context.Context,
 	pkg string,
 	cls string,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReportList, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentCompanion)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionGetIncidentReportList)
 	_compiledDescs := []string{
@@ -363,16 +443,26 @@ func (p *IncidentCompanionProxy) GetIncidentReportList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionGetIncidentReportList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionGetIncidentReportList, TransactionIIncidentCompanionGetIncidentReportList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionGetIncidentReportList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReportList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReportList)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -404,10 +494,13 @@ func (p *IncidentCompanionProxy) GetIncidentReport(
 	pkg string,
 	cls string,
 	id string,
-) (IncidentManagerIncidentReport, error) {
-	var _result IncidentManagerIncidentReport
+) (_result IncidentManagerIncidentReport, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReport, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentCompanion)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionGetIncidentReport)
 	_compiledDescs := []string{
@@ -433,16 +526,26 @@ func (p *IncidentCompanionProxy) GetIncidentReport(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionGetIncidentReport)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionGetIncidentReport, TransactionIIncidentCompanionGetIncidentReport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionGetIncidentReport, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReport, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionGetIncidentReport)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -466,9 +569,13 @@ func (p *IncidentCompanionProxy) DeleteIncidentReports(
 	pkg string,
 	cls string,
 	id string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionDeleteIncidentReports, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentCompanion)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionDeleteIncidentReports)
 	_compiledDescs := []string{
@@ -494,16 +601,26 @@ func (p *IncidentCompanionProxy) DeleteIncidentReports(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionDeleteIncidentReports)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionDeleteIncidentReports, TransactionIIncidentCompanionDeleteIncidentReports)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionDeleteIncidentReports, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionDeleteIncidentReports, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionDeleteIncidentReports)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -515,9 +632,13 @@ func (p *IncidentCompanionProxy) DeleteIncidentReports(
 func (p *IncidentCompanionProxy) DeleteAllIncidentReports(
 	ctx context.Context,
 	pkg string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionDeleteAllIncidentReports, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentCompanion)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionDeleteAllIncidentReports)
 	_compiledDescs := []string{
@@ -535,16 +656,26 @@ func (p *IncidentCompanionProxy) DeleteAllIncidentReports(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionDeleteAllIncidentReports)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionDeleteAllIncidentReports, TransactionIIncidentCompanionDeleteAllIncidentReports)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionDeleteAllIncidentReports, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionDeleteAllIncidentReports, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncidentCompanion+"."+MethodIIncidentCompanionDeleteAllIncidentReports)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

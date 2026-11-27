@@ -43,9 +43,13 @@ var _ IBackupCallback = (*BackupCallbackProxy)(nil)
 func (p *BackupCallbackProxy) OperationComplete(
 	ctx context.Context,
 	result int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupCallback+"."+MethodIBackupCallbackOperationComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupCallback, MethodIBackupCallbackOperationComplete)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *BackupCallbackProxy) OperationComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupCallback, MethodIBackupCallbackOperationComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupCallback, MethodIBackupCallbackOperationComplete, TransactionIBackupCallbackOperationComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupCallback, MethodIBackupCallbackOperationComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupCallback+"."+MethodIBackupCallbackOperationComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -52,9 +52,13 @@ var _ IAccessibilityManagerClient = (*AccessibilityManagerClientProxy)(nil)
 func (p *AccessibilityManagerClientProxy) SetState(
 	ctx context.Context,
 	stateFlags int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientSetState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManagerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetState)
 	_compiledDescs := []string{
@@ -72,21 +76,33 @@ func (p *AccessibilityManagerClientProxy) SetState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetState, TransactionIAccessibilityManagerClientSetState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetState, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientSetState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AccessibilityManagerClientProxy) NotifyServicesStateChanged(
 	ctx context.Context,
 	updatedUiTimeout int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientNotifyServicesStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManagerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientNotifyServicesStateChanged)
 	_compiledDescs := []string{
@@ -104,21 +120,33 @@ func (p *AccessibilityManagerClientProxy) NotifyServicesStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientNotifyServicesStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientNotifyServicesStateChanged, TransactionIAccessibilityManagerClientNotifyServicesStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientNotifyServicesStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientNotifyServicesStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AccessibilityManagerClientProxy) SetRelevantEventTypes(
 	ctx context.Context,
 	eventTypes int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientSetRelevantEventTypes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManagerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetRelevantEventTypes)
 	_compiledDescs := []string{
@@ -136,12 +164,20 @@ func (p *AccessibilityManagerClientProxy) SetRelevantEventTypes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetRelevantEventTypes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetRelevantEventTypes, TransactionIAccessibilityManagerClientSetRelevantEventTypes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetRelevantEventTypes, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientSetRelevantEventTypes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -149,9 +185,13 @@ func (p *AccessibilityManagerClientProxy) SetFocusAppearance(
 	ctx context.Context,
 	strokeWidth int32,
 	color int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientSetFocusAppearance, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManagerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetFocusAppearance)
 	_compiledDescs := []string{
@@ -173,12 +213,20 @@ func (p *AccessibilityManagerClientProxy) SetFocusAppearance(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetFocusAppearance)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetFocusAppearance, TransactionIAccessibilityManagerClientSetFocusAppearance)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetFocusAppearance, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientSetFocusAppearance, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

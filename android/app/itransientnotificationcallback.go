@@ -45,33 +45,57 @@ var _ ITransientNotificationCallback = (*TransientNotificationCallbackProxy)(nil
 
 func (p *TransientNotificationCallbackProxy) OnToastShown(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastShown, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITransientNotificationCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastShown)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastShown, TransactionITransientNotificationCallbackOnToastShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastShown, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastShown, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TransientNotificationCallbackProxy) OnToastHidden(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastHidden, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITransientNotificationCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastHidden)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastHidden, TransactionITransientNotificationCallbackOnToastHidden)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastHidden, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastHidden, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

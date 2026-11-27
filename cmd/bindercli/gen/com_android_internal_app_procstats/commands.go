@@ -64,14 +64,17 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCurrentStats() *cobra.
 			svcProxy := procstats.NewProcessStatsProxy(svc)
 
 			var flagHistoric []int32
-			result, err := svcProxy.GetCurrentStats(ctx, flagHistoric)
+			result, err := svcProxy.GetCurrentStats(ctx, &flagHistoric)
 			if err != nil {
 				return fmt.Errorf("com.android.internal.app.procstats.IProcessStats.GetCurrentStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":   result,
+				"historic": flagHistoric,
+			})
 			return nil
 		},
 	}
@@ -216,14 +219,17 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCommittedStats() *cobr
 			}
 
 			var flagCommittedStats []int32
-			result, err := svcProxy.GetCommittedStats(ctx, flagHighWaterMarkMs, flagSection, flagDoAggregate, flagCommittedStats)
+			result, err := svcProxy.GetCommittedStats(ctx, flagHighWaterMarkMs, flagSection, flagDoAggregate, &flagCommittedStats)
 			if err != nil {
 				return fmt.Errorf("com.android.internal.app.procstats.IProcessStats.GetCommittedStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":         result,
+				"committedStats": flagCommittedStats,
+			})
 			return nil
 		},
 	}
@@ -282,14 +288,18 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCommittedStatsMerged()
 
 			var flagCommittedStats []int32
 			var flagMergedStats procstats.ProcessStats
-			result, err := svcProxy.GetCommittedStatsMerged(ctx, flagHighWaterMarkMs, flagSection, flagDoAggregate, flagCommittedStats, flagMergedStats)
+			result, err := svcProxy.GetCommittedStatsMerged(ctx, flagHighWaterMarkMs, flagSection, flagDoAggregate, &flagCommittedStats, &flagMergedStats)
 			if err != nil {
 				return fmt.Errorf("com.android.internal.app.procstats.IProcessStats.GetCommittedStatsMerged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":         result,
+				"committedStats": flagCommittedStats,
+				"mergedStats":    flagMergedStats,
+			})
 			return nil
 		},
 	}

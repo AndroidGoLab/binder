@@ -44,9 +44,13 @@ func (p *ProgressCallbackProxy) OnProgress(
 	ctx context.Context,
 	current int64,
 	total int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProgressCallback+"."+MethodIProgressCallbackOnProgress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProgressCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProgressCallback, MethodIProgressCallbackOnProgress)
 	_compiledDescs := []string{
@@ -68,16 +72,26 @@ func (p *ProgressCallbackProxy) OnProgress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProgressCallback, MethodIProgressCallbackOnProgress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProgressCallback, MethodIProgressCallbackOnProgress, TransactionIProgressCallbackOnProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProgressCallback, MethodIProgressCallbackOnProgress, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProgressCallback+"."+MethodIProgressCallbackOnProgress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProgressCallback+"."+MethodIProgressCallbackOnProgress)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

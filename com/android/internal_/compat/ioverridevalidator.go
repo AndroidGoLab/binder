@@ -44,10 +44,13 @@ func (p *OverrideValidatorProxy) GetOverrideAllowedState(
 	ctx context.Context,
 	changeId int64,
 	packageName string,
-) (OverrideAllowedState, error) {
-	var _result OverrideAllowedState
+) (_result OverrideAllowedState, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverrideValidator+"."+MethodIOverrideValidatorGetOverrideAllowedState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOverrideValidator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverrideValidator, MethodIOverrideValidatorGetOverrideAllowedState)
 	_compiledDescs := []string{
@@ -69,16 +72,26 @@ func (p *OverrideValidatorProxy) GetOverrideAllowedState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverrideValidator, MethodIOverrideValidatorGetOverrideAllowedState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverrideValidator, MethodIOverrideValidatorGetOverrideAllowedState, TransactionIOverrideValidatorGetOverrideAllowedState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverrideValidator, MethodIOverrideValidatorGetOverrideAllowedState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverrideValidator+"."+MethodIOverrideValidatorGetOverrideAllowedState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverrideValidator+"."+MethodIOverrideValidatorGetOverrideAllowedState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

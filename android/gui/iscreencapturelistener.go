@@ -43,13 +43,17 @@ var _ IScreenCaptureListener = (*ScreenCaptureListenerProxy)(nil)
 func (p *ScreenCaptureListenerProxy) OnScreenCaptureCompleted(
 	ctx context.Context,
 	captureResults ScreenCaptureResults,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScreenCaptureListener+"."+MethodIScreenCaptureListenerOnScreenCaptureCompleted, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIScreenCaptureListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScreenCaptureListener, MethodIScreenCaptureListenerOnScreenCaptureCompleted)
 	_compiledDescs := []string{
@@ -73,12 +77,20 @@ func (p *ScreenCaptureListenerProxy) OnScreenCaptureCompleted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScreenCaptureListener, MethodIScreenCaptureListenerOnScreenCaptureCompleted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScreenCaptureListener, MethodIScreenCaptureListenerOnScreenCaptureCompleted, TransactionIScreenCaptureListenerOnScreenCaptureCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScreenCaptureListener, MethodIScreenCaptureListenerOnScreenCaptureCompleted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScreenCaptureListener+"."+MethodIScreenCaptureListenerOnScreenCaptureCompleted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

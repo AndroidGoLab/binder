@@ -45,9 +45,13 @@ func (p *TvInteractiveAppServiceCallbackProxy) OnStateChanged(
 	type_ int32,
 	state int32,
 	error_ int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppServiceCallback+"."+MethodITvInteractiveAppServiceCallbackOnStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppServiceCallback, MethodITvInteractiveAppServiceCallbackOnStateChanged)
 	_compiledDescs := []string{
@@ -73,12 +77,20 @@ func (p *TvInteractiveAppServiceCallbackProxy) OnStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppServiceCallback, MethodITvInteractiveAppServiceCallbackOnStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppServiceCallback, MethodITvInteractiveAppServiceCallbackOnStateChanged, TransactionITvInteractiveAppServiceCallbackOnStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppServiceCallback, MethodITvInteractiveAppServiceCallbackOnStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppServiceCallback+"."+MethodITvInteractiveAppServiceCallbackOnStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

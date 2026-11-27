@@ -45,33 +45,57 @@ var _ ISearchManagerCallback = (*SearchManagerCallbackProxy)(nil)
 
 func (p *SearchManagerCallbackProxy) OnDismiss(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManagerCallback+"."+MethodISearchManagerCallbackOnDismiss, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISearchManagerCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnDismiss)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnDismiss, TransactionISearchManagerCallbackOnDismiss)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnDismiss, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManagerCallback+"."+MethodISearchManagerCallbackOnDismiss, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SearchManagerCallbackProxy) OnCancel(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManagerCallback+"."+MethodISearchManagerCallbackOnCancel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISearchManagerCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnCancel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnCancel, TransactionISearchManagerCallbackOnCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnCancel, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManagerCallback+"."+MethodISearchManagerCallbackOnCancel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

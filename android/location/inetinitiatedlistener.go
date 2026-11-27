@@ -44,10 +44,13 @@ func (p *NetInitiatedListenerProxy) SendNiResponse(
 	ctx context.Context,
 	notifId int32,
 	userResponse int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetInitiatedListener+"."+MethodINetInitiatedListenerSendNiResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetInitiatedListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetInitiatedListener, MethodINetInitiatedListenerSendNiResponse)
 	_compiledDescs := []string{
@@ -69,16 +72,26 @@ func (p *NetInitiatedListenerProxy) SendNiResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetInitiatedListener, MethodINetInitiatedListenerSendNiResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetInitiatedListener, MethodINetInitiatedListenerSendNiResponse, TransactionINetInitiatedListenerSendNiResponse)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetInitiatedListener, MethodINetInitiatedListenerSendNiResponse, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetInitiatedListener+"."+MethodINetInitiatedListenerSendNiResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetInitiatedListener+"."+MethodINetInitiatedListenerSendNiResponse)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

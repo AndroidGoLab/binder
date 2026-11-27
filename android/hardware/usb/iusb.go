@@ -66,9 +66,13 @@ func (p *UsbProxy) EnableContaminantPresenceDetection(
 	portName string,
 	enable bool,
 	transactionId int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsb+"."+MethodIUsbEnableContaminantPresenceDetection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsb)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsb, MethodIUsbEnableContaminantPresenceDetection)
 	_compiledDescs := []string{
@@ -94,12 +98,20 @@ func (p *UsbProxy) EnableContaminantPresenceDetection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsb, MethodIUsbEnableContaminantPresenceDetection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsb, MethodIUsbEnableContaminantPresenceDetection, TransactionIUsbEnableContaminantPresenceDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsb, MethodIUsbEnableContaminantPresenceDetection, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsb+"."+MethodIUsbEnableContaminantPresenceDetection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -108,9 +120,13 @@ func (p *UsbProxy) EnableUsbData(
 	portName string,
 	enable bool,
 	transactionId int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsb+"."+MethodIUsbEnableUsbData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsb)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsb, MethodIUsbEnableUsbData)
 	_compiledDescs := []string{
@@ -136,12 +152,20 @@ func (p *UsbProxy) EnableUsbData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsb, MethodIUsbEnableUsbData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsb, MethodIUsbEnableUsbData, TransactionIUsbEnableUsbData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsb, MethodIUsbEnableUsbData, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsb+"."+MethodIUsbEnableUsbData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -149,9 +173,13 @@ func (p *UsbProxy) EnableUsbDataWhileDocked(
 	ctx context.Context,
 	portName string,
 	transactionId int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsb+"."+MethodIUsbEnableUsbDataWhileDocked, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsb)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsb, MethodIUsbEnableUsbDataWhileDocked)
 	_compiledDescs := []string{
@@ -173,21 +201,33 @@ func (p *UsbProxy) EnableUsbDataWhileDocked(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsb, MethodIUsbEnableUsbDataWhileDocked)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsb, MethodIUsbEnableUsbDataWhileDocked, TransactionIUsbEnableUsbDataWhileDocked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsb, MethodIUsbEnableUsbDataWhileDocked, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsb+"."+MethodIUsbEnableUsbDataWhileDocked, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *UsbProxy) QueryPortStatus(
 	ctx context.Context,
 	transactionId int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsb+"."+MethodIUsbQueryPortStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsb)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsb, MethodIUsbQueryPortStatus)
 	_compiledDescs := []string{
@@ -205,25 +245,37 @@ func (p *UsbProxy) QueryPortStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsb, MethodIUsbQueryPortStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsb, MethodIUsbQueryPortStatus, TransactionIUsbQueryPortStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsb, MethodIUsbQueryPortStatus, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsb+"."+MethodIUsbQueryPortStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *UsbProxy) SetCallback(
 	ctx context.Context,
 	callback IUsbCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsb+"."+MethodIUsbSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsb)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsb, MethodIUsbSetCallback)
 	_compiledDescs := []string{
@@ -245,12 +297,20 @@ func (p *UsbProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsb, MethodIUsbSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsb, MethodIUsbSetCallback, TransactionIUsbSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsb, MethodIUsbSetCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsb+"."+MethodIUsbSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -259,9 +319,13 @@ func (p *UsbProxy) SwitchRole(
 	portName string,
 	role PortRole,
 	transactionId int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsb+"."+MethodIUsbSwitchRole, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsb)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsb, MethodIUsbSwitchRole)
 	_compiledDescs := []string{
@@ -293,12 +357,20 @@ func (p *UsbProxy) SwitchRole(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsb, MethodIUsbSwitchRole)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsb, MethodIUsbSwitchRole, TransactionIUsbSwitchRole)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsb, MethodIUsbSwitchRole, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsb+"."+MethodIUsbSwitchRole, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -307,9 +379,13 @@ func (p *UsbProxy) LimitPowerTransfer(
 	portName string,
 	limit bool,
 	transactionId int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsb+"."+MethodIUsbLimitPowerTransfer, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsb)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsb, MethodIUsbLimitPowerTransfer)
 	_compiledDescs := []string{
@@ -335,12 +411,20 @@ func (p *UsbProxy) LimitPowerTransfer(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsb, MethodIUsbLimitPowerTransfer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsb, MethodIUsbLimitPowerTransfer, TransactionIUsbLimitPowerTransfer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsb, MethodIUsbLimitPowerTransfer, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsb+"."+MethodIUsbLimitPowerTransfer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -348,9 +432,13 @@ func (p *UsbProxy) ResetUsbPort(
 	ctx context.Context,
 	portName string,
 	transactionId int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsb+"."+MethodIUsbResetUsbPort, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUsb)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsb, MethodIUsbResetUsbPort)
 	_compiledDescs := []string{
@@ -372,12 +460,20 @@ func (p *UsbProxy) ResetUsbPort(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsb, MethodIUsbResetUsbPort)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsb, MethodIUsbResetUsbPort, TransactionIUsbResetUsbPort)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsb, MethodIUsbResetUsbPort, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsb+"."+MethodIUsbResetUsbPort, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

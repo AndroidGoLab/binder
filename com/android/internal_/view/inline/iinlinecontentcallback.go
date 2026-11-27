@@ -52,9 +52,13 @@ func (p *InlineContentCallbackProxy) OnContent(
 	content view.SurfaceControlViewHostSurfacePackage,
 	width int32,
 	height int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentCallback+"."+MethodIInlineContentCallbackOnContent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInlineContentCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnContent)
 	_compiledDescs := []string{
@@ -86,44 +90,76 @@ func (p *InlineContentCallbackProxy) OnContent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnContent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnContent, TransactionIInlineContentCallbackOnContent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnContent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentCallback+"."+MethodIInlineContentCallbackOnContent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InlineContentCallbackProxy) OnClick(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentCallback+"."+MethodIInlineContentCallbackOnClick, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInlineContentCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnClick)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnClick, TransactionIInlineContentCallbackOnClick)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnClick, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentCallback+"."+MethodIInlineContentCallbackOnClick, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InlineContentCallbackProxy) OnLongClick(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentCallback+"."+MethodIInlineContentCallbackOnLongClick, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInlineContentCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnLongClick)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnLongClick, TransactionIInlineContentCallbackOnLongClick)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnLongClick, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentCallback+"."+MethodIInlineContentCallbackOnLongClick, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -1568,14 +1568,17 @@ func newCmdAndroidHardwareSecurityKeymintIRemotelyProvisionedComponent_GenerateE
 			}
 
 			var flagMacedPublicKey keymint.MacedPublicKey
-			result, err := svcProxy.GenerateEcdsaP256KeyPair(ctx, flagTestMode, flagMacedPublicKey)
+			result, err := svcProxy.GenerateEcdsaP256KeyPair(ctx, flagTestMode, &flagMacedPublicKey)
 			if err != nil {
 				return fmt.Errorf("android.hardware.security.keymint.IRemotelyProvisionedComponent.GenerateEcdsaP256KeyPair: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":         result,
+				"macedPublicKey": flagMacedPublicKey,
+			})
 			return nil
 		},
 	}
@@ -1649,14 +1652,18 @@ func newCmdAndroidHardwareSecurityKeymintIRemotelyProvisionedComponent_GenerateC
 
 			var flagDeviceInfo keymint.DeviceInfo
 			var flagProtectedData keymint.ProtectedData
-			result, err := svcProxy.GenerateCertificateRequest(ctx, flagTestMode, flagKeysToSign, flagEndpointEncryptionCertChain, flagChallenge, flagDeviceInfo, flagProtectedData)
+			result, err := svcProxy.GenerateCertificateRequest(ctx, flagTestMode, flagKeysToSign, flagEndpointEncryptionCertChain, flagChallenge, &flagDeviceInfo, &flagProtectedData)
 			if err != nil {
 				return fmt.Errorf("android.hardware.security.keymint.IRemotelyProvisionedComponent.GenerateCertificateRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":        result,
+				"deviceInfo":    flagDeviceInfo,
+				"protectedData": flagProtectedData,
+			})
 			return nil
 		},
 	}

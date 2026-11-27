@@ -43,9 +43,13 @@ var _ ILongConsumer = (*LongConsumerProxy)(nil)
 func (p *LongConsumerProxy) Accept(
 	ctx context.Context,
 	result int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILongConsumer+"."+MethodILongConsumerAccept, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILongConsumer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILongConsumer, MethodILongConsumerAccept)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *LongConsumerProxy) Accept(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILongConsumer, MethodILongConsumerAccept)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILongConsumer, MethodILongConsumerAccept, TransactionILongConsumerAccept)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILongConsumer, MethodILongConsumerAccept, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILongConsumer+"."+MethodILongConsumerAccept, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -101,10 +101,13 @@ func (p *MediaProjectionManagerProxy) HasProjectionPermission(
 	ctx context.Context,
 	processUid int32,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerHasProjectionPermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerHasProjectionPermission)
 	_compiledDescs := []string{
@@ -126,16 +129,26 @@ func (p *MediaProjectionManagerProxy) HasProjectionPermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerHasProjectionPermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerHasProjectionPermission, TransactionIMediaProjectionManagerHasProjectionPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerHasProjectionPermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerHasProjectionPermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerHasProjectionPermission)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -155,14 +168,17 @@ func (p *MediaProjectionManagerProxy) CreateProjection(
 	packageName string,
 	type_ int32,
 	permanentGrant bool,
-) (IMediaProjection, error) {
-	var _result IMediaProjection
+) (_result IMediaProjection, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerCreateProjection)
 	_compiledDescs := []string{
@@ -192,16 +208,26 @@ func (p *MediaProjectionManagerProxy) CreateProjection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerCreateProjection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerCreateProjection, TransactionIMediaProjectionManagerCreateProjection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerCreateProjection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -227,14 +253,17 @@ func (p *MediaProjectionManagerProxy) GetProjection(
 	ctx context.Context,
 	processUid int32,
 	packageName string,
-) (IMediaProjection, error) {
-	var _result IMediaProjection
+) (_result IMediaProjection, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerGetProjection)
 	_compiledDescs := []string{
@@ -256,16 +285,26 @@ func (p *MediaProjectionManagerProxy) GetProjection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerGetProjection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerGetProjection, TransactionIMediaProjectionManagerGetProjection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerGetProjection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -290,14 +329,17 @@ func (p *MediaProjectionManagerProxy) GetProjection(
 func (p *MediaProjectionManagerProxy) IsCurrentProjection(
 	ctx context.Context,
 	projection IMediaProjection,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerIsCurrentProjection, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerIsCurrentProjection)
 	_compiledDescs := []string{
@@ -319,16 +361,26 @@ func (p *MediaProjectionManagerProxy) IsCurrentProjection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerIsCurrentProjection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerIsCurrentProjection, TransactionIMediaProjectionManagerIsCurrentProjection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerIsCurrentProjection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerIsCurrentProjection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerIsCurrentProjection)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -350,13 +402,17 @@ func (p *MediaProjectionManagerProxy) IsCurrentProjection(
 func (p *MediaProjectionManagerProxy) RequestConsentForInvalidProjection(
 	ctx context.Context,
 	projection IMediaProjection,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerRequestConsentForInvalidProjection, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerRequestConsentForInvalidProjection)
 	_compiledDescs := []string{
@@ -378,16 +434,26 @@ func (p *MediaProjectionManagerProxy) RequestConsentForInvalidProjection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerRequestConsentForInvalidProjection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerRequestConsentForInvalidProjection, TransactionIMediaProjectionManagerRequestConsentForInvalidProjection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerRequestConsentForInvalidProjection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerRequestConsentForInvalidProjection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerRequestConsentForInvalidProjection)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -403,22 +469,35 @@ func (p *MediaProjectionManagerProxy) RequestConsentForInvalidProjection(
 
 func (p *MediaProjectionManagerProxy) GetActiveProjectionInfo(
 	ctx context.Context,
-) (MediaProjectionInfo, error) {
-	var _result MediaProjectionInfo
+) (_result MediaProjectionInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerGetActiveProjectionInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerGetActiveProjectionInfo, TransactionIMediaProjectionManagerGetActiveProjectionInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerGetActiveProjectionInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -439,21 +518,35 @@ func (p *MediaProjectionManagerProxy) GetActiveProjectionInfo(
 
 func (p *MediaProjectionManagerProxy) StopActiveProjection(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerStopActiveProjection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerStopActiveProjection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerStopActiveProjection, TransactionIMediaProjectionManagerStopActiveProjection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerStopActiveProjection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerStopActiveProjection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerStopActiveProjection)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -466,9 +559,13 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentResiz
 	ctx context.Context,
 	width int32,
 	height int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized)
 	_compiledDescs := []string{
@@ -490,16 +587,26 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentResiz
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized, TransactionIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -511,9 +618,13 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentResiz
 func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentVisibilityChanged(
 	ctx context.Context,
 	isVisible bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged)
 	_compiledDescs := []string{
@@ -531,16 +642,26 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentVisib
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged, TransactionIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -552,14 +673,17 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentVisib
 func (p *MediaProjectionManagerProxy) AddCallback(
 	ctx context.Context,
 	callback IMediaProjectionWatcherCallback,
-) (MediaProjectionInfo, error) {
-	var _result MediaProjectionInfo
+) (_result MediaProjectionInfo, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerAddCallback)
 	_compiledDescs := []string{
@@ -581,16 +705,26 @@ func (p *MediaProjectionManagerProxy) AddCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerAddCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerAddCallback, TransactionIMediaProjectionManagerAddCallback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerAddCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -617,13 +751,17 @@ func (p *MediaProjectionManagerProxy) AddCallback(
 func (p *MediaProjectionManagerProxy) RemoveCallback(
 	ctx context.Context,
 	callback IMediaProjectionWatcherCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerRemoveCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerRemoveCallback)
 	_compiledDescs := []string{
@@ -645,16 +783,26 @@ func (p *MediaProjectionManagerProxy) RemoveCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerRemoveCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerRemoveCallback, TransactionIMediaProjectionManagerRemoveCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerRemoveCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerRemoveCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerRemoveCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -672,14 +820,17 @@ func (p *MediaProjectionManagerProxy) SetContentRecordingSession(
 	ctx context.Context,
 	incomingSession view.ContentRecordingSession,
 	projection IMediaProjection,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerSetContentRecordingSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerSetContentRecordingSession)
 	_compiledDescs := []string{
@@ -711,16 +862,26 @@ func (p *MediaProjectionManagerProxy) SetContentRecordingSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerSetContentRecordingSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerSetContentRecordingSession, TransactionIMediaProjectionManagerSetContentRecordingSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerSetContentRecordingSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerSetContentRecordingSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerSetContentRecordingSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -743,13 +904,17 @@ func (p *MediaProjectionManagerProxy) SetUserReviewGrantedConsentResult(
 	ctx context.Context,
 	consentResult ReviewGrantedConsentResult,
 	projection IMediaProjection,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerSetUserReviewGrantedConsentResult, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerSetUserReviewGrantedConsentResult)
 	_compiledDescs := []string{
@@ -775,16 +940,26 @@ func (p *MediaProjectionManagerProxy) SetUserReviewGrantedConsentResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerSetUserReviewGrantedConsentResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerSetUserReviewGrantedConsentResult, TransactionIMediaProjectionManagerSetUserReviewGrantedConsentResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerSetUserReviewGrantedConsentResult, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerSetUserReviewGrantedConsentResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerSetUserReviewGrantedConsentResult)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -802,9 +977,13 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestInitiated(
 	ctx context.Context,
 	hostProcessUid int32,
 	sessionCreationSource int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestInitiated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestInitiated)
 	_compiledDescs := []string{
@@ -826,21 +1005,33 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestInitiated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestInitiated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestInitiated, TransactionIMediaProjectionManagerNotifyPermissionRequestInitiated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestInitiated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestInitiated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MediaProjectionManagerProxy) NotifyPermissionRequestDisplayed(
 	ctx context.Context,
 	hostProcessUid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestDisplayed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestDisplayed)
 	_compiledDescs := []string{
@@ -858,21 +1049,33 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestDisplayed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestDisplayed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestDisplayed, TransactionIMediaProjectionManagerNotifyPermissionRequestDisplayed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestDisplayed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestDisplayed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MediaProjectionManagerProxy) NotifyPermissionRequestCancelled(
 	ctx context.Context,
 	hostProcessUid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestCancelled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestCancelled)
 	_compiledDescs := []string{
@@ -890,21 +1093,33 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestCancelled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestCancelled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestCancelled, TransactionIMediaProjectionManagerNotifyPermissionRequestCancelled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestCancelled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestCancelled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MediaProjectionManagerProxy) NotifyAppSelectorDisplayed(
 	ctx context.Context,
 	hostProcessUid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyAppSelectorDisplayed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyAppSelectorDisplayed)
 	_compiledDescs := []string{
@@ -922,12 +1137,20 @@ func (p *MediaProjectionManagerProxy) NotifyAppSelectorDisplayed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyAppSelectorDisplayed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyAppSelectorDisplayed, TransactionIMediaProjectionManagerNotifyAppSelectorDisplayed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyAppSelectorDisplayed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyAppSelectorDisplayed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -936,9 +1159,13 @@ func (p *MediaProjectionManagerProxy) NotifyWindowingModeChanged(
 	contentToRecord int32,
 	targetProcessUid int32,
 	windowingMode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyWindowingModeChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyWindowingModeChanged)
 	_compiledDescs := []string{
@@ -964,16 +1191,26 @@ func (p *MediaProjectionManagerProxy) NotifyWindowingModeChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyWindowingModeChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyWindowingModeChanged, TransactionIMediaProjectionManagerNotifyWindowingModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyWindowingModeChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyWindowingModeChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyWindowingModeChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -128,21 +128,35 @@ var _ ICameraDeviceUser = (*CameraDeviceUserProxy)(nil)
 
 func (p *CameraDeviceUserProxy) Disconnect(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserDisconnect, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserDisconnect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserDisconnect, TransactionICameraDeviceUserDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserDisconnect, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserDisconnect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserDisconnect)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -155,10 +169,13 @@ func (p *CameraDeviceUserProxy) SubmitRequest(
 	ctx context.Context,
 	request CaptureRequest,
 	streaming bool,
-) (utils.SubmitInfo, error) {
-	var _result utils.SubmitInfo
+) (_result utils.SubmitInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSubmitRequest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserSubmitRequest)
 	_compiledDescs := []string{
@@ -186,16 +203,26 @@ func (p *CameraDeviceUserProxy) SubmitRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserSubmitRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserSubmitRequest, TransactionICameraDeviceUserSubmitRequest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserSubmitRequest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSubmitRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSubmitRequest)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -218,10 +245,13 @@ func (p *CameraDeviceUserProxy) SubmitRequestList(
 	ctx context.Context,
 	requestList []CaptureRequest,
 	streaming bool,
-) (utils.SubmitInfo, error) {
-	var _result utils.SubmitInfo
+) (_result utils.SubmitInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSubmitRequestList, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserSubmitRequestList)
 	_compiledDescs := []string{
@@ -229,9 +259,7 @@ func (p *CameraDeviceUserProxy) SubmitRequestList(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if requestList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(requestList)))
 			for _, _item := range requestList {
 				_data.WriteInt32(1)
@@ -246,9 +274,7 @@ func (p *CameraDeviceUserProxy) SubmitRequestList(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if requestList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(requestList)))
 					for _, _item := range requestList {
 						_data.WriteInt32(1)
@@ -263,16 +289,26 @@ func (p *CameraDeviceUserProxy) SubmitRequestList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserSubmitRequestList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserSubmitRequestList, TransactionICameraDeviceUserSubmitRequestList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserSubmitRequestList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSubmitRequestList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSubmitRequestList)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -294,10 +330,13 @@ func (p *CameraDeviceUserProxy) SubmitRequestList(
 func (p *CameraDeviceUserProxy) CancelRequest(
 	ctx context.Context,
 	requestId int32,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCancelRequest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserCancelRequest)
 	_compiledDescs := []string{
@@ -315,16 +354,26 @@ func (p *CameraDeviceUserProxy) CancelRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserCancelRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserCancelRequest, TransactionICameraDeviceUserCancelRequest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserCancelRequest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCancelRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCancelRequest)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -340,21 +389,35 @@ func (p *CameraDeviceUserProxy) CancelRequest(
 
 func (p *CameraDeviceUserProxy) BeginConfigure(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserBeginConfigure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserBeginConfigure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserBeginConfigure, TransactionICameraDeviceUserBeginConfigure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserBeginConfigure, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserBeginConfigure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserBeginConfigure)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -368,10 +431,13 @@ func (p *CameraDeviceUserProxy) EndConfigure(
 	operatingMode int32,
 	sessionParams impl.CameraMetadataNative,
 	startTimeMs int64,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserEndConfigure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserEndConfigure)
 	_compiledDescs := []string{
@@ -403,16 +469,26 @@ func (p *CameraDeviceUserProxy) EndConfigure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserEndConfigure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserEndConfigure, TransactionICameraDeviceUserEndConfigure)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserEndConfigure, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserEndConfigure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserEndConfigure)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -442,10 +518,13 @@ func (p *CameraDeviceUserProxy) EndConfigure(
 func (p *CameraDeviceUserProxy) IsSessionConfigurationSupported(
 	ctx context.Context,
 	sessionConfiguration params.SessionConfiguration,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserIsSessionConfigurationSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserIsSessionConfigurationSupported)
 	_compiledDescs := []string{
@@ -469,16 +548,26 @@ func (p *CameraDeviceUserProxy) IsSessionConfigurationSupported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserIsSessionConfigurationSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserIsSessionConfigurationSupported, TransactionICameraDeviceUserIsSessionConfigurationSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserIsSessionConfigurationSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserIsSessionConfigurationSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserIsSessionConfigurationSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -495,9 +584,13 @@ func (p *CameraDeviceUserProxy) IsSessionConfigurationSupported(
 func (p *CameraDeviceUserProxy) DeleteStream(
 	ctx context.Context,
 	streamId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserDeleteStream, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserDeleteStream)
 	_compiledDescs := []string{
@@ -515,16 +608,26 @@ func (p *CameraDeviceUserProxy) DeleteStream(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserDeleteStream)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserDeleteStream, TransactionICameraDeviceUserDeleteStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserDeleteStream, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserDeleteStream, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserDeleteStream)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -536,10 +639,13 @@ func (p *CameraDeviceUserProxy) DeleteStream(
 func (p *CameraDeviceUserProxy) CreateStream(
 	ctx context.Context,
 	outputConfiguration params.OutputConfiguration,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateStream, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserCreateStream)
 	_compiledDescs := []string{
@@ -563,16 +669,26 @@ func (p *CameraDeviceUserProxy) CreateStream(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserCreateStream)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserCreateStream, TransactionICameraDeviceUserCreateStream)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserCreateStream, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateStream, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateStream)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -592,10 +708,13 @@ func (p *CameraDeviceUserProxy) CreateInputStream(
 	height int32,
 	format int32,
 	isMultiResolution bool,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateInputStream, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserCreateInputStream)
 	_compiledDescs := []string{
@@ -625,16 +744,26 @@ func (p *CameraDeviceUserProxy) CreateInputStream(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserCreateInputStream)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserCreateInputStream, TransactionICameraDeviceUserCreateInputStream)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserCreateInputStream, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateInputStream, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateInputStream)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -650,22 +779,35 @@ func (p *CameraDeviceUserProxy) CreateInputStream(
 
 func (p *CameraDeviceUserProxy) GetInputSurface(
 	ctx context.Context,
-) (view.Surface, error) {
-	var _result view.Surface
+) (_result view.Surface, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetInputSurface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserGetInputSurface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserGetInputSurface, TransactionICameraDeviceUserGetInputSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserGetInputSurface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetInputSurface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetInputSurface)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -687,10 +829,13 @@ func (p *CameraDeviceUserProxy) GetInputSurface(
 func (p *CameraDeviceUserProxy) CreateDefaultRequest(
 	ctx context.Context,
 	templateId int32,
-) (impl.CameraMetadataNative, error) {
-	var _result impl.CameraMetadataNative
+) (_result impl.CameraMetadataNative, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateDefaultRequest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserCreateDefaultRequest)
 	_compiledDescs := []string{
@@ -708,16 +853,26 @@ func (p *CameraDeviceUserProxy) CreateDefaultRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserCreateDefaultRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserCreateDefaultRequest, TransactionICameraDeviceUserCreateDefaultRequest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserCreateDefaultRequest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateDefaultRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateDefaultRequest)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -738,22 +893,35 @@ func (p *CameraDeviceUserProxy) CreateDefaultRequest(
 
 func (p *CameraDeviceUserProxy) GetCameraInfo(
 	ctx context.Context,
-) (impl.CameraMetadataNative, error) {
-	var _result impl.CameraMetadataNative
+) (_result impl.CameraMetadataNative, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetCameraInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserGetCameraInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserGetCameraInfo, TransactionICameraDeviceUserGetCameraInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserGetCameraInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetCameraInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetCameraInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -774,21 +942,35 @@ func (p *CameraDeviceUserProxy) GetCameraInfo(
 
 func (p *CameraDeviceUserProxy) WaitUntilIdle(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserWaitUntilIdle, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserWaitUntilIdle)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserWaitUntilIdle, TransactionICameraDeviceUserWaitUntilIdle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserWaitUntilIdle, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserWaitUntilIdle, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserWaitUntilIdle)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -799,22 +981,35 @@ func (p *CameraDeviceUserProxy) WaitUntilIdle(
 
 func (p *CameraDeviceUserProxy) Flush(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserFlush, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserFlush)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserFlush, TransactionICameraDeviceUserFlush)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserFlush, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserFlush, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserFlush)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -831,9 +1026,13 @@ func (p *CameraDeviceUserProxy) Flush(
 func (p *CameraDeviceUserProxy) Prepare(
 	ctx context.Context,
 	streamId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserPrepare, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserPrepare)
 	_compiledDescs := []string{
@@ -851,16 +1050,26 @@ func (p *CameraDeviceUserProxy) Prepare(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserPrepare)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserPrepare, TransactionICameraDeviceUserPrepare)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserPrepare, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserPrepare, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserPrepare)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -872,9 +1081,13 @@ func (p *CameraDeviceUserProxy) Prepare(
 func (p *CameraDeviceUserProxy) TearDown(
 	ctx context.Context,
 	streamId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserTearDown, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserTearDown)
 	_compiledDescs := []string{
@@ -892,16 +1105,26 @@ func (p *CameraDeviceUserProxy) TearDown(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserTearDown)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserTearDown, TransactionICameraDeviceUserTearDown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserTearDown, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserTearDown, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserTearDown)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -914,9 +1137,13 @@ func (p *CameraDeviceUserProxy) Prepare2(
 	ctx context.Context,
 	maxCount int32,
 	streamId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserPrepare2, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserPrepare2)
 	_compiledDescs := []string{
@@ -938,16 +1165,26 @@ func (p *CameraDeviceUserProxy) Prepare2(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserPrepare2)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserPrepare2, TransactionICameraDeviceUserPrepare2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserPrepare2, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserPrepare2, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserPrepare2)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -960,9 +1197,13 @@ func (p *CameraDeviceUserProxy) UpdateOutputConfiguration(
 	ctx context.Context,
 	streamId int32,
 	outputConfiguration params.OutputConfiguration,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserUpdateOutputConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserUpdateOutputConfiguration)
 	_compiledDescs := []string{
@@ -990,16 +1231,26 @@ func (p *CameraDeviceUserProxy) UpdateOutputConfiguration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserUpdateOutputConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserUpdateOutputConfiguration, TransactionICameraDeviceUserUpdateOutputConfiguration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserUpdateOutputConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserUpdateOutputConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserUpdateOutputConfiguration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1012,9 +1263,13 @@ func (p *CameraDeviceUserProxy) FinalizeOutputConfigurations(
 	ctx context.Context,
 	streamId int32,
 	outputConfiguration params.OutputConfiguration,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserFinalizeOutputConfigurations, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserFinalizeOutputConfigurations)
 	_compiledDescs := []string{
@@ -1042,16 +1297,26 @@ func (p *CameraDeviceUserProxy) FinalizeOutputConfigurations(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserFinalizeOutputConfigurations)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserFinalizeOutputConfigurations, TransactionICameraDeviceUserFinalizeOutputConfigurations)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserFinalizeOutputConfigurations, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserFinalizeOutputConfigurations, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserFinalizeOutputConfigurations)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1063,9 +1328,13 @@ func (p *CameraDeviceUserProxy) FinalizeOutputConfigurations(
 func (p *CameraDeviceUserProxy) SetCameraAudioRestriction(
 	ctx context.Context,
 	mode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSetCameraAudioRestriction, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserSetCameraAudioRestriction)
 	_compiledDescs := []string{
@@ -1083,16 +1352,26 @@ func (p *CameraDeviceUserProxy) SetCameraAudioRestriction(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserSetCameraAudioRestriction)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserSetCameraAudioRestriction, TransactionICameraDeviceUserSetCameraAudioRestriction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserSetCameraAudioRestriction, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSetCameraAudioRestriction, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSetCameraAudioRestriction)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1103,22 +1382,35 @@ func (p *CameraDeviceUserProxy) SetCameraAudioRestriction(
 
 func (p *CameraDeviceUserProxy) GetGlobalAudioRestriction(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetGlobalAudioRestriction, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserGetGlobalAudioRestriction)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserGetGlobalAudioRestriction, TransactionICameraDeviceUserGetGlobalAudioRestriction)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserGetGlobalAudioRestriction, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetGlobalAudioRestriction, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetGlobalAudioRestriction)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1136,14 +1428,17 @@ func (p *CameraDeviceUserProxy) SwitchToOffline(
 	ctx context.Context,
 	callbacks ICameraDeviceCallbacks,
 	offlineOutputIds []int32,
-) (ICameraOfflineSession, error) {
-	var _result ICameraOfflineSession
+) (_result ICameraOfflineSession, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSwitchToOffline, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserSwitchToOffline)
 	_compiledDescs := []string{
@@ -1154,9 +1449,7 @@ func (p *CameraDeviceUserProxy) SwitchToOffline(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
-		if offlineOutputIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(offlineOutputIds)))
 			for _, _item := range offlineOutputIds {
 				_data.WriteInt32(_item)
@@ -1171,9 +1464,7 @@ func (p *CameraDeviceUserProxy) SwitchToOffline(
 					return _result, _err
 				}
 			case 1:
-				if offlineOutputIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(offlineOutputIds)))
 					for _, _item := range offlineOutputIds {
 						_data.WriteInt32(_item)
@@ -1183,16 +1474,26 @@ func (p *CameraDeviceUserProxy) SwitchToOffline(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserSwitchToOffline)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceUser, MethodICameraDeviceUserSwitchToOffline, TransactionICameraDeviceUserSwitchToOffline)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceUser, MethodICameraDeviceUserSwitchToOffline, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSwitchToOffline, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSwitchToOffline)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

@@ -103,11 +103,14 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForCategory(
 	ctx context.Context,
 	service content.ComponentName,
 	category string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultServiceForCategory, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultServiceForCategory)
 	_compiledDescs := []string{
@@ -139,16 +142,26 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForCategory(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultServiceForCategory)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultServiceForCategory, TransactionINfcCardEmulationIsDefaultServiceForCategory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultServiceForCategory, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultServiceForCategory, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultServiceForCategory)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -166,11 +179,14 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForAid(
 	ctx context.Context,
 	service content.ComponentName,
 	aid string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultServiceForAid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultServiceForAid)
 	_compiledDescs := []string{
@@ -202,16 +218,26 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForAid(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultServiceForAid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultServiceForAid, TransactionINfcCardEmulationIsDefaultServiceForAid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultServiceForAid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultServiceForAid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultServiceForAid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -229,11 +255,14 @@ func (p *NfcCardEmulationProxy) SetDefaultServiceForCategory(
 	ctx context.Context,
 	service content.ComponentName,
 	category string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetDefaultServiceForCategory, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetDefaultServiceForCategory)
 	_compiledDescs := []string{
@@ -265,16 +294,26 @@ func (p *NfcCardEmulationProxy) SetDefaultServiceForCategory(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetDefaultServiceForCategory)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetDefaultServiceForCategory, TransactionINfcCardEmulationSetDefaultServiceForCategory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationSetDefaultServiceForCategory, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetDefaultServiceForCategory, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetDefaultServiceForCategory)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -291,11 +330,14 @@ func (p *NfcCardEmulationProxy) SetDefaultServiceForCategory(
 func (p *NfcCardEmulationProxy) SetDefaultForNextTap(
 	ctx context.Context,
 	service content.ComponentName,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetDefaultForNextTap, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetDefaultForNextTap)
 	_compiledDescs := []string{
@@ -323,16 +365,26 @@ func (p *NfcCardEmulationProxy) SetDefaultForNextTap(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetDefaultForNextTap)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetDefaultForNextTap, TransactionINfcCardEmulationSetDefaultForNextTap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationSetDefaultForNextTap, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetDefaultForNextTap, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetDefaultForNextTap)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -350,11 +402,14 @@ func (p *NfcCardEmulationProxy) SetShouldDefaultToObserveModeForService(
 	ctx context.Context,
 	service content.ComponentName,
 	enable bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetShouldDefaultToObserveModeForService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetShouldDefaultToObserveModeForService)
 	_compiledDescs := []string{
@@ -386,16 +441,26 @@ func (p *NfcCardEmulationProxy) SetShouldDefaultToObserveModeForService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetShouldDefaultToObserveModeForService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetShouldDefaultToObserveModeForService, TransactionINfcCardEmulationSetShouldDefaultToObserveModeForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationSetShouldDefaultToObserveModeForService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetShouldDefaultToObserveModeForService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetShouldDefaultToObserveModeForService)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -413,11 +478,14 @@ func (p *NfcCardEmulationProxy) RegisterAidGroupForService(
 	ctx context.Context,
 	service content.ComponentName,
 	aidGroup cardemulation.AidGroup,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRegisterAidGroupForService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationRegisterAidGroupForService)
 	_compiledDescs := []string{
@@ -455,16 +523,26 @@ func (p *NfcCardEmulationProxy) RegisterAidGroupForService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationRegisterAidGroupForService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationRegisterAidGroupForService, TransactionINfcCardEmulationRegisterAidGroupForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationRegisterAidGroupForService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRegisterAidGroupForService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRegisterAidGroupForService)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -483,11 +561,14 @@ func (p *NfcCardEmulationProxy) RegisterPollingLoopFilterForService(
 	service content.ComponentName,
 	pollingLoopFilter string,
 	autoTransact bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRegisterPollingLoopFilterForService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationRegisterPollingLoopFilterForService)
 	_compiledDescs := []string{
@@ -523,16 +604,26 @@ func (p *NfcCardEmulationProxy) RegisterPollingLoopFilterForService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationRegisterPollingLoopFilterForService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationRegisterPollingLoopFilterForService, TransactionINfcCardEmulationRegisterPollingLoopFilterForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationRegisterPollingLoopFilterForService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRegisterPollingLoopFilterForService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRegisterPollingLoopFilterForService)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -550,11 +641,14 @@ func (p *NfcCardEmulationProxy) SetOffHostForService(
 	ctx context.Context,
 	service content.ComponentName,
 	offHostSecureElement string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetOffHostForService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetOffHostForService)
 	_compiledDescs := []string{
@@ -586,16 +680,26 @@ func (p *NfcCardEmulationProxy) SetOffHostForService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetOffHostForService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetOffHostForService, TransactionINfcCardEmulationSetOffHostForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationSetOffHostForService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetOffHostForService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetOffHostForService)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -612,11 +716,14 @@ func (p *NfcCardEmulationProxy) SetOffHostForService(
 func (p *NfcCardEmulationProxy) UnsetOffHostForService(
 	ctx context.Context,
 	service content.ComponentName,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationUnsetOffHostForService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationUnsetOffHostForService)
 	_compiledDescs := []string{
@@ -644,16 +751,26 @@ func (p *NfcCardEmulationProxy) UnsetOffHostForService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationUnsetOffHostForService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationUnsetOffHostForService, TransactionINfcCardEmulationUnsetOffHostForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationUnsetOffHostForService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationUnsetOffHostForService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationUnsetOffHostForService)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -671,11 +788,14 @@ func (p *NfcCardEmulationProxy) GetAidGroupForService(
 	ctx context.Context,
 	service content.ComponentName,
 	category string,
-) (cardemulation.AidGroup, error) {
-	var _result cardemulation.AidGroup
+) (_result cardemulation.AidGroup, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetAidGroupForService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetAidGroupForService)
 	_compiledDescs := []string{
@@ -707,16 +827,26 @@ func (p *NfcCardEmulationProxy) GetAidGroupForService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetAidGroupForService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetAidGroupForService, TransactionINfcCardEmulationGetAidGroupForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationGetAidGroupForService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetAidGroupForService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetAidGroupForService)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -739,11 +869,14 @@ func (p *NfcCardEmulationProxy) RemoveAidGroupForService(
 	ctx context.Context,
 	service content.ComponentName,
 	category string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRemoveAidGroupForService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationRemoveAidGroupForService)
 	_compiledDescs := []string{
@@ -775,16 +908,26 @@ func (p *NfcCardEmulationProxy) RemoveAidGroupForService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationRemoveAidGroupForService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationRemoveAidGroupForService, TransactionINfcCardEmulationRemoveAidGroupForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationRemoveAidGroupForService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRemoveAidGroupForService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRemoveAidGroupForService)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -801,15 +944,18 @@ func (p *NfcCardEmulationProxy) RemoveAidGroupForService(
 func (p *NfcCardEmulationProxy) GetServices(
 	ctx context.Context,
 	category string,
-) ([]cardemulation.ApduServiceInfo, error) {
-	var _result []cardemulation.ApduServiceInfo
+) (_result []cardemulation.ApduServiceInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetServices, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetServices)
 	_compiledDescs := []string{
@@ -831,16 +977,26 @@ func (p *NfcCardEmulationProxy) GetServices(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetServices)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetServices, TransactionINfcCardEmulationGetServices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationGetServices, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetServices, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetServices)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -880,10 +1036,13 @@ func (p *NfcCardEmulationProxy) GetServices(
 func (p *NfcCardEmulationProxy) SetPreferredService(
 	ctx context.Context,
 	service content.ComponentName,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetPreferredService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetPreferredService)
 	_compiledDescs := []string{
@@ -907,16 +1066,26 @@ func (p *NfcCardEmulationProxy) SetPreferredService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetPreferredService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetPreferredService, TransactionINfcCardEmulationSetPreferredService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationSetPreferredService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetPreferredService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetPreferredService)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -932,22 +1101,35 @@ func (p *NfcCardEmulationProxy) SetPreferredService(
 
 func (p *NfcCardEmulationProxy) UnsetPreferredService(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationUnsetPreferredService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationUnsetPreferredService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationUnsetPreferredService, TransactionINfcCardEmulationUnsetPreferredService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationUnsetPreferredService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationUnsetPreferredService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationUnsetPreferredService)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -963,22 +1145,35 @@ func (p *NfcCardEmulationProxy) UnsetPreferredService(
 
 func (p *NfcCardEmulationProxy) SupportsAidPrefixRegistration(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSupportsAidPrefixRegistration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSupportsAidPrefixRegistration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationSupportsAidPrefixRegistration, TransactionINfcCardEmulationSupportsAidPrefixRegistration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationSupportsAidPrefixRegistration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSupportsAidPrefixRegistration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSupportsAidPrefixRegistration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -994,15 +1189,18 @@ func (p *NfcCardEmulationProxy) SupportsAidPrefixRegistration(
 
 func (p *NfcCardEmulationProxy) GetPreferredPaymentService(
 	ctx context.Context,
-) (cardemulation.ApduServiceInfo, error) {
-	var _result cardemulation.ApduServiceInfo
+) (_result cardemulation.ApduServiceInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetPreferredPaymentService, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetPreferredPaymentService)
 	_compiledDescs := []string{
@@ -1020,16 +1218,26 @@ func (p *NfcCardEmulationProxy) GetPreferredPaymentService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetPreferredPaymentService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetPreferredPaymentService, TransactionINfcCardEmulationGetPreferredPaymentService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationGetPreferredPaymentService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetPreferredPaymentService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetPreferredPaymentService)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1057,11 +1265,14 @@ func (p *NfcCardEmulationProxy) SetServiceEnabledForCategoryOther(
 	ctx context.Context,
 	app content.ComponentName,
 	status bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetServiceEnabledForCategoryOther, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetServiceEnabledForCategoryOther)
 	_compiledDescs := []string{
@@ -1093,16 +1304,26 @@ func (p *NfcCardEmulationProxy) SetServiceEnabledForCategoryOther(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetServiceEnabledForCategoryOther)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetServiceEnabledForCategoryOther, TransactionINfcCardEmulationSetServiceEnabledForCategoryOther)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationSetServiceEnabledForCategoryOther, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetServiceEnabledForCategoryOther, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetServiceEnabledForCategoryOther)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1118,22 +1339,35 @@ func (p *NfcCardEmulationProxy) SetServiceEnabledForCategoryOther(
 
 func (p *NfcCardEmulationProxy) IsDefaultPaymentRegistered(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultPaymentRegistered, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultPaymentRegistered)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultPaymentRegistered, TransactionINfcCardEmulationIsDefaultPaymentRegistered)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultPaymentRegistered, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultPaymentRegistered, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultPaymentRegistered)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1151,11 +1385,14 @@ func (p *NfcCardEmulationProxy) OverrideRoutingTable(
 	ctx context.Context,
 	protocol string,
 	technology string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationOverrideRoutingTable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationOverrideRoutingTable)
 	_compiledDescs := []string{
@@ -1181,16 +1418,26 @@ func (p *NfcCardEmulationProxy) OverrideRoutingTable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationOverrideRoutingTable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationOverrideRoutingTable, TransactionINfcCardEmulationOverrideRoutingTable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationOverrideRoutingTable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationOverrideRoutingTable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationOverrideRoutingTable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1206,11 +1453,14 @@ func (p *NfcCardEmulationProxy) OverrideRoutingTable(
 
 func (p *NfcCardEmulationProxy) RecoverRoutingTable(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRecoverRoutingTable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationRecoverRoutingTable)
 	_compiledDescs := []string{
@@ -1228,16 +1478,26 @@ func (p *NfcCardEmulationProxy) RecoverRoutingTable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationRecoverRoutingTable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationRecoverRoutingTable, TransactionINfcCardEmulationRecoverRoutingTable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationRecoverRoutingTable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRecoverRoutingTable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRecoverRoutingTable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

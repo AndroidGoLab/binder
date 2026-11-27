@@ -58,21 +58,35 @@ var _ IVirtualTouchpadService = (*VirtualTouchpadServiceProxy)(nil)
 
 func (p *VirtualTouchpadServiceProxy) Attach(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceAttach, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualTouchpadService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceAttach)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceAttach, TransactionIVirtualTouchpadServiceAttach)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceAttach, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceAttach, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceAttach)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -83,21 +97,35 @@ func (p *VirtualTouchpadServiceProxy) Attach(
 
 func (p *VirtualTouchpadServiceProxy) Detach(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceDetach, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualTouchpadService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceDetach)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceDetach, TransactionIVirtualTouchpadServiceDetach)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceDetach, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceDetach, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceDetach)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -112,9 +140,13 @@ func (p *VirtualTouchpadServiceProxy) Touch(
 	x float32,
 	y float32,
 	pressure float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceTouch, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualTouchpadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceTouch)
 	_compiledDescs := []string{
@@ -144,16 +176,26 @@ func (p *VirtualTouchpadServiceProxy) Touch(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceTouch)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceTouch, TransactionIVirtualTouchpadServiceTouch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceTouch, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceTouch, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceTouch)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -166,9 +208,13 @@ func (p *VirtualTouchpadServiceProxy) ButtonState(
 	ctx context.Context,
 	touchpad int32,
 	buttons int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceButtonState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualTouchpadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceButtonState)
 	_compiledDescs := []string{
@@ -190,16 +236,26 @@ func (p *VirtualTouchpadServiceProxy) ButtonState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceButtonState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceButtonState, TransactionIVirtualTouchpadServiceButtonState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceButtonState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceButtonState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceButtonState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -213,9 +269,13 @@ func (p *VirtualTouchpadServiceProxy) Scroll(
 	touchpad int32,
 	x float32,
 	y float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceScroll, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualTouchpadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceScroll)
 	_compiledDescs := []string{
@@ -241,16 +301,26 @@ func (p *VirtualTouchpadServiceProxy) Scroll(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceScroll)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceScroll, TransactionIVirtualTouchpadServiceScroll)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceScroll, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceScroll, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceScroll)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

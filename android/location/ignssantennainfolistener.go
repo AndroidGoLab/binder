@@ -43,18 +43,20 @@ var _ IGnssAntennaInfoListener = (*GnssAntennaInfoListenerProxy)(nil)
 func (p *GnssAntennaInfoListenerProxy) OnGnssAntennaInfoChanged(
 	ctx context.Context,
 	antennaInfos []GnssAntennaInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssAntennaInfoListener+"."+MethodIGnssAntennaInfoListenerOnGnssAntennaInfoChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssAntennaInfoListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssAntennaInfoListener, MethodIGnssAntennaInfoListenerOnGnssAntennaInfoChanged)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if antennaInfos == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(antennaInfos)))
 			for _, _item := range antennaInfos {
 				_data.WriteInt32(1)
@@ -68,9 +70,7 @@ func (p *GnssAntennaInfoListenerProxy) OnGnssAntennaInfoChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if antennaInfos == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(antennaInfos)))
 					for _, _item := range antennaInfos {
 						_data.WriteInt32(1)
@@ -83,12 +83,20 @@ func (p *GnssAntennaInfoListenerProxy) OnGnssAntennaInfoChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssAntennaInfoListener, MethodIGnssAntennaInfoListenerOnGnssAntennaInfoChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssAntennaInfoListener, MethodIGnssAntennaInfoListenerOnGnssAntennaInfoChanged, TransactionIGnssAntennaInfoListenerOnGnssAntennaInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssAntennaInfoListener, MethodIGnssAntennaInfoListenerOnGnssAntennaInfoChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssAntennaInfoListener+"."+MethodIGnssAntennaInfoListenerOnGnssAntennaInfoChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

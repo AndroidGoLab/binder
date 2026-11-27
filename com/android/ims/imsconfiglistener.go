@@ -55,9 +55,13 @@ func (p *msConfigListenerProxy) OnGetFeatureResponse(
 	network int32,
 	value int32,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnGetFeatureResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorImsConfigListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorImsConfigListener, MethodImsConfigListenerOnGetFeatureResponse)
 	_compiledDescs := []string{
@@ -87,12 +91,20 @@ func (p *msConfigListenerProxy) OnGetFeatureResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorImsConfigListener, MethodImsConfigListenerOnGetFeatureResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorImsConfigListener, MethodImsConfigListenerOnGetFeatureResponse, TransactionImsConfigListenerOnGetFeatureResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorImsConfigListener, MethodImsConfigListenerOnGetFeatureResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnGetFeatureResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -102,9 +114,13 @@ func (p *msConfigListenerProxy) OnSetFeatureResponse(
 	network int32,
 	value int32,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnSetFeatureResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorImsConfigListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorImsConfigListener, MethodImsConfigListenerOnSetFeatureResponse)
 	_compiledDescs := []string{
@@ -134,12 +150,20 @@ func (p *msConfigListenerProxy) OnSetFeatureResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorImsConfigListener, MethodImsConfigListenerOnSetFeatureResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorImsConfigListener, MethodImsConfigListenerOnSetFeatureResponse, TransactionImsConfigListenerOnSetFeatureResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorImsConfigListener, MethodImsConfigListenerOnSetFeatureResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnSetFeatureResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -147,9 +171,13 @@ func (p *msConfigListenerProxy) OnGetVideoQuality(
 	ctx context.Context,
 	status int32,
 	quality int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnGetVideoQuality, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorImsConfigListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorImsConfigListener, MethodImsConfigListenerOnGetVideoQuality)
 	_compiledDescs := []string{
@@ -171,21 +199,33 @@ func (p *msConfigListenerProxy) OnGetVideoQuality(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorImsConfigListener, MethodImsConfigListenerOnGetVideoQuality)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorImsConfigListener, MethodImsConfigListenerOnGetVideoQuality, TransactionImsConfigListenerOnGetVideoQuality)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorImsConfigListener, MethodImsConfigListenerOnGetVideoQuality, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnGetVideoQuality, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *msConfigListenerProxy) OnSetVideoQuality(
 	ctx context.Context,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnSetVideoQuality, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorImsConfigListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorImsConfigListener, MethodImsConfigListenerOnSetVideoQuality)
 	_compiledDescs := []string{
@@ -203,12 +243,20 @@ func (p *msConfigListenerProxy) OnSetVideoQuality(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorImsConfigListener, MethodImsConfigListenerOnSetVideoQuality)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorImsConfigListener, MethodImsConfigListenerOnSetVideoQuality, TransactionImsConfigListenerOnSetVideoQuality)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorImsConfigListener, MethodImsConfigListenerOnSetVideoQuality, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnSetVideoQuality, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

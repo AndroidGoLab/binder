@@ -43,7 +43,7 @@ type IPower interface {
 	IsBoostSupported(ctx context.Context, type_ Boost) (bool, error)
 	CreateHintSession(ctx context.Context, tgid int32, uid int32, threadIds []int32, durationNanos int64) (IPowerHintSession, error)
 	GetHintSessionPreferredRate(ctx context.Context) (int64, error)
-	CreateHintSessionWithConfig(ctx context.Context, tgid int32, uid int32, threadIds []int32, durationNanos int64, tag SessionTag, config SessionConfig) (IPowerHintSession, error)
+	CreateHintSessionWithConfig(ctx context.Context, tgid int32, uid int32, threadIds []int32, durationNanos int64, tag SessionTag, config *SessionConfig) (IPowerHintSession, error)
 	GetSessionChannel(ctx context.Context, tgid int32, uid int32) (ChannelConfig, error)
 	CloseSessionChannel(ctx context.Context, tgid int32, uid int32) error
 }
@@ -68,9 +68,13 @@ func (p *PowerProxy) SetMode(
 	ctx context.Context,
 	type_ Mode,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerSetMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPower)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerSetMode)
 	_compiledDescs := []string{
@@ -92,22 +96,33 @@ func (p *PowerProxy) SetMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPower, MethodIPowerSetMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerSetMode, TransactionIPowerSetMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerSetMode, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerSetMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PowerProxy) IsModeSupported(
 	ctx context.Context,
 	type_ Mode,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerIsModeSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPower)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerIsModeSupported)
 	_compiledDescs := []string{
@@ -125,16 +140,26 @@ func (p *PowerProxy) IsModeSupported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPower, MethodIPowerIsModeSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerIsModeSupported, TransactionIPowerIsModeSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerIsModeSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerIsModeSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPower+"."+MethodIPowerIsModeSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -152,9 +177,13 @@ func (p *PowerProxy) SetBoost(
 	ctx context.Context,
 	type_ Boost,
 	durationMs int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerSetBoost, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPower)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerSetBoost)
 	_compiledDescs := []string{
@@ -176,22 +205,33 @@ func (p *PowerProxy) SetBoost(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPower, MethodIPowerSetBoost)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerSetBoost, TransactionIPowerSetBoost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerSetBoost, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerSetBoost, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PowerProxy) IsBoostSupported(
 	ctx context.Context,
 	type_ Boost,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerIsBoostSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPower)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerIsBoostSupported)
 	_compiledDescs := []string{
@@ -209,16 +249,26 @@ func (p *PowerProxy) IsBoostSupported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPower, MethodIPowerIsBoostSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerIsBoostSupported, TransactionIPowerIsBoostSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerIsBoostSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerIsBoostSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPower+"."+MethodIPowerIsBoostSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -238,14 +288,17 @@ func (p *PowerProxy) CreateHintSession(
 	uid int32,
 	threadIds []int32,
 	durationNanos int64,
-) (IPowerHintSession, error) {
-	var _result IPowerHintSession
+) (_result IPowerHintSession, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerCreateHintSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPower)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerCreateHintSession)
 	_compiledDescs := []string{
@@ -257,9 +310,7 @@ func (p *PowerProxy) CreateHintSession(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(tgid)
 		_data.WriteInt32(uid)
-		if threadIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(threadIds)))
 			for _, _item := range threadIds {
 				_data.WriteInt32(_item)
@@ -275,9 +326,7 @@ func (p *PowerProxy) CreateHintSession(
 			case 1:
 				_data.WriteInt32(uid)
 			case 2:
-				if threadIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(threadIds)))
 					for _, _item := range threadIds {
 						_data.WriteInt32(_item)
@@ -289,16 +338,26 @@ func (p *PowerProxy) CreateHintSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPower, MethodIPowerCreateHintSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerCreateHintSession, TransactionIPowerCreateHintSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerCreateHintSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerCreateHintSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPower+"."+MethodIPowerCreateHintSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -322,22 +381,35 @@ func (p *PowerProxy) CreateHintSession(
 
 func (p *PowerProxy) GetHintSessionPreferredRate(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerGetHintSessionPreferredRate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPower)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPower, MethodIPowerGetHintSessionPreferredRate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerGetHintSessionPreferredRate, TransactionIPowerGetHintSessionPreferredRate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerGetHintSessionPreferredRate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerGetHintSessionPreferredRate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPower+"."+MethodIPowerGetHintSessionPreferredRate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -358,15 +430,21 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 	threadIds []int32,
 	durationNanos int64,
 	tag SessionTag,
-	config SessionConfig,
-) (IPowerHintSession, error) {
-	var _result IPowerHintSession
+	config *SessionConfig,
+) (_result IPowerHintSession, _err error) {
+	if config == nil {
+		return _result, fmt.Errorf("%s: nil config destination", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig)
+	}
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPower)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerCreateHintSessionWithConfig)
 	_compiledDescs := []string{
@@ -379,9 +457,7 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(tgid)
 		_data.WriteInt32(uid)
-		if threadIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(threadIds)))
 			for _, _item := range threadIds {
 				_data.WriteInt32(_item)
@@ -398,9 +474,7 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 			case 1:
 				_data.WriteInt32(uid)
 			case 2:
-				if threadIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(threadIds)))
 					for _, _item := range threadIds {
 						_data.WriteInt32(_item)
@@ -414,16 +488,26 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPower, MethodIPowerCreateHintSessionWithConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerCreateHintSessionWithConfig, TransactionIPowerCreateHintSessionWithConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerCreateHintSessionWithConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -447,7 +531,7 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = config.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*config).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -460,10 +544,13 @@ func (p *PowerProxy) GetSessionChannel(
 	ctx context.Context,
 	tgid int32,
 	uid int32,
-) (ChannelConfig, error) {
-	var _result ChannelConfig
+) (_result ChannelConfig, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerGetSessionChannel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPower)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerGetSessionChannel)
 	_compiledDescs := []string{
@@ -485,16 +572,26 @@ func (p *PowerProxy) GetSessionChannel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPower, MethodIPowerGetSessionChannel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerGetSessionChannel, TransactionIPowerGetSessionChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerGetSessionChannel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerGetSessionChannel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPower+"."+MethodIPowerGetSessionChannel)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -517,9 +614,13 @@ func (p *PowerProxy) CloseSessionChannel(
 	ctx context.Context,
 	tgid int32,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerCloseSessionChannel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPower)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerCloseSessionChannel)
 	_compiledDescs := []string{
@@ -541,12 +642,20 @@ func (p *PowerProxy) CloseSessionChannel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPower, MethodIPowerCloseSessionChannel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerCloseSessionChannel, TransactionIPowerCloseSessionChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerCloseSessionChannel, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerCloseSessionChannel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -729,7 +838,7 @@ func (s *PowerStub) OnTransaction(
 		}
 		_arg_tag := SessionTag(_raw_tag)
 		var _arg_config SessionConfig
-		_result, _err := s.Impl.CreateHintSessionWithConfig(ctx, _arg_tgid, _arg_uid, _arg_threadIds, _arg_durationNanos, _arg_tag, _arg_config)
+		_result, _err := s.Impl.CreateHintSessionWithConfig(ctx, _arg_tgid, _arg_uid, _arg_threadIds, _arg_durationNanos, _arg_tag, &_arg_config)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -802,7 +911,7 @@ type IPowerServer interface {
 	IsBoostSupported(ctx context.Context, type_ Boost) (bool, error)
 	CreateHintSession(ctx context.Context, tgid int32, uid int32, threadIds []int32, durationNanos int64) (IPowerHintSession, error)
 	GetHintSessionPreferredRate(ctx context.Context) (int64, error)
-	CreateHintSessionWithConfig(ctx context.Context, tgid int32, uid int32, threadIds []int32, durationNanos int64, tag SessionTag, config SessionConfig) (IPowerHintSession, error)
+	CreateHintSessionWithConfig(ctx context.Context, tgid int32, uid int32, threadIds []int32, durationNanos int64, tag SessionTag, config *SessionConfig) (IPowerHintSession, error)
 	GetSessionChannel(ctx context.Context, tgid int32, uid int32) (ChannelConfig, error)
 	CloseSessionChannel(ctx context.Context, tgid int32, uid int32) error
 }
@@ -869,7 +978,7 @@ func (w *powerStubWrapper) CreateHintSessionWithConfig(
 	threadIds []int32,
 	durationNanos int64,
 	tag SessionTag,
-	config SessionConfig,
+	config *SessionConfig,
 ) (IPowerHintSession, error) {
 	return w.impl.CreateHintSessionWithConfig(ctx, tgid, uid, threadIds, durationNanos, tag, config)
 }

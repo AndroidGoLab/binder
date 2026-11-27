@@ -54,14 +54,17 @@ func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 	ctx context.Context,
 	organizer IDisplayAreaOrganizer,
 	displayAreaFeature int32,
-) (types.ParceledListSlice, error) {
-	var _result types.ParceledListSlice
+) (_result types.ParceledListSlice, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerRegisterOrganizer, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayAreaOrganizerController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerRegisterOrganizer)
 	_compiledDescs := []string{
@@ -87,16 +90,26 @@ func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerRegisterOrganizer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerRegisterOrganizer, TransactionIDisplayAreaOrganizerControllerRegisterOrganizer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerRegisterOrganizer, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerRegisterOrganizer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerRegisterOrganizer)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -123,13 +136,17 @@ func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 func (p *DisplayAreaOrganizerControllerProxy) UnregisterOrganizer(
 	ctx context.Context,
 	organizer IDisplayAreaOrganizer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerUnregisterOrganizer, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayAreaOrganizerController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerUnregisterOrganizer)
 	_compiledDescs := []string{
@@ -151,16 +168,26 @@ func (p *DisplayAreaOrganizerControllerProxy) UnregisterOrganizer(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerUnregisterOrganizer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerUnregisterOrganizer, TransactionIDisplayAreaOrganizerControllerUnregisterOrganizer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerUnregisterOrganizer, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerUnregisterOrganizer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerUnregisterOrganizer)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -180,14 +207,17 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 	displayId int32,
 	parentFeatureId int32,
 	name string,
-) (DisplayAreaAppearedInfo, error) {
-	var _result DisplayAreaAppearedInfo
+) (_result DisplayAreaAppearedInfo, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayAreaOrganizerController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea)
 	_compiledDescs := []string{
@@ -221,16 +251,26 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea, TransactionIDisplayAreaOrganizerControllerCreateTaskDisplayArea)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -257,13 +297,17 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 func (p *DisplayAreaOrganizerControllerProxy) DeleteTaskDisplayArea(
 	ctx context.Context,
 	taskDisplayArea WindowContainerToken,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerDeleteTaskDisplayArea, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayAreaOrganizerController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerDeleteTaskDisplayArea)
 	_compiledDescs := []string{
@@ -287,16 +331,26 @@ func (p *DisplayAreaOrganizerControllerProxy) DeleteTaskDisplayArea(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerDeleteTaskDisplayArea)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerDeleteTaskDisplayArea, TransactionIDisplayAreaOrganizerControllerDeleteTaskDisplayArea)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerDeleteTaskDisplayArea, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerDeleteTaskDisplayArea, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerDeleteTaskDisplayArea)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

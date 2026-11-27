@@ -47,9 +47,13 @@ func (p *LogAccessDialogCallbackProxy) ApproveAccessForClient(
 	ctx context.Context,
 	uid int32,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILogAccessDialogCallback+"."+MethodILogAccessDialogCallbackApproveAccessForClient, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILogAccessDialogCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILogAccessDialogCallback, MethodILogAccessDialogCallbackApproveAccessForClient)
 	_compiledDescs := []string{
@@ -71,12 +75,20 @@ func (p *LogAccessDialogCallbackProxy) ApproveAccessForClient(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILogAccessDialogCallback, MethodILogAccessDialogCallbackApproveAccessForClient)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILogAccessDialogCallback, MethodILogAccessDialogCallbackApproveAccessForClient, TransactionILogAccessDialogCallbackApproveAccessForClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILogAccessDialogCallback, MethodILogAccessDialogCallbackApproveAccessForClient, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILogAccessDialogCallback+"."+MethodILogAccessDialogCallbackApproveAccessForClient, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -84,9 +96,13 @@ func (p *LogAccessDialogCallbackProxy) DeclineAccessForClient(
 	ctx context.Context,
 	uid int32,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILogAccessDialogCallback+"."+MethodILogAccessDialogCallbackDeclineAccessForClient, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILogAccessDialogCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILogAccessDialogCallback, MethodILogAccessDialogCallbackDeclineAccessForClient)
 	_compiledDescs := []string{
@@ -108,12 +124,20 @@ func (p *LogAccessDialogCallbackProxy) DeclineAccessForClient(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILogAccessDialogCallback, MethodILogAccessDialogCallbackDeclineAccessForClient)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILogAccessDialogCallback, MethodILogAccessDialogCallbackDeclineAccessForClient, TransactionILogAccessDialogCallbackDeclineAccessForClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILogAccessDialogCallback, MethodILogAccessDialogCallbackDeclineAccessForClient, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILogAccessDialogCallback+"."+MethodILogAccessDialogCallbackDeclineAccessForClient, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

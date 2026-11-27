@@ -45,26 +45,42 @@ var _ ISystemDataTransferCallback = (*SystemDataTransferCallbackProxy)(nil)
 
 func (p *SystemDataTransferCallbackProxy) OnResult(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemDataTransferCallback+"."+MethodISystemDataTransferCallbackOnResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemDataTransferCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemDataTransferCallback, MethodISystemDataTransferCallbackOnResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemDataTransferCallback, MethodISystemDataTransferCallbackOnResult, TransactionISystemDataTransferCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemDataTransferCallback, MethodISystemDataTransferCallbackOnResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemDataTransferCallback+"."+MethodISystemDataTransferCallbackOnResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemDataTransferCallbackProxy) OnError(
 	ctx context.Context,
 	error_ string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemDataTransferCallback+"."+MethodISystemDataTransferCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemDataTransferCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemDataTransferCallback, MethodISystemDataTransferCallbackOnError)
 	_compiledDescs := []string{
@@ -82,12 +98,20 @@ func (p *SystemDataTransferCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemDataTransferCallback, MethodISystemDataTransferCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemDataTransferCallback, MethodISystemDataTransferCallbackOnError, TransactionISystemDataTransferCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemDataTransferCallback, MethodISystemDataTransferCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemDataTransferCallback+"."+MethodISystemDataTransferCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

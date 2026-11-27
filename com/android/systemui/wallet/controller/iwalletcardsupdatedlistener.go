@@ -44,22 +44,24 @@ var _ IWalletCardsUpdatedListener = (*WalletCardsUpdatedListenerProxy)(nil)
 func (p *WalletCardsUpdatedListenerProxy) RegisterNewWalletCards(
 	ctx context.Context,
 	cards []quickaccesswallet.WalletCard,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWalletCardsUpdatedListener+"."+MethodIWalletCardsUpdatedListenerRegisterNewWalletCards, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWalletCardsUpdatedListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWalletCardsUpdatedListener, MethodIWalletCardsUpdatedListenerRegisterNewWalletCards)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if cards == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(cards)))
 			for _, _item := range cards {
 				_data.WriteInt32(1)
@@ -73,9 +75,7 @@ func (p *WalletCardsUpdatedListenerProxy) RegisterNewWalletCards(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if cards == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(cards)))
 					for _, _item := range cards {
 						_data.WriteInt32(1)
@@ -88,16 +88,26 @@ func (p *WalletCardsUpdatedListenerProxy) RegisterNewWalletCards(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWalletCardsUpdatedListener, MethodIWalletCardsUpdatedListenerRegisterNewWalletCards)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWalletCardsUpdatedListener, MethodIWalletCardsUpdatedListenerRegisterNewWalletCards, TransactionIWalletCardsUpdatedListenerRegisterNewWalletCards)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWalletCardsUpdatedListener, MethodIWalletCardsUpdatedListenerRegisterNewWalletCards, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWalletCardsUpdatedListener+"."+MethodIWalletCardsUpdatedListenerRegisterNewWalletCards, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWalletCardsUpdatedListener+"."+MethodIWalletCardsUpdatedListenerRegisterNewWalletCards)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

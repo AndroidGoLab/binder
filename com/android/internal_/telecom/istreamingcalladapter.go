@@ -43,9 +43,13 @@ var _ IStreamingCallAdapter = (*StreamingCallAdapterProxy)(nil)
 func (p *StreamingCallAdapterProxy) SetStreamingState(
 	ctx context.Context,
 	state int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingCallAdapter+"."+MethodIStreamingCallAdapterSetStreamingState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamingCallAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamingCallAdapter, MethodIStreamingCallAdapterSetStreamingState)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *StreamingCallAdapterProxy) SetStreamingState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingCallAdapter, MethodIStreamingCallAdapterSetStreamingState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingCallAdapter, MethodIStreamingCallAdapterSetStreamingState, TransactionIStreamingCallAdapterSetStreamingState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingCallAdapter, MethodIStreamingCallAdapterSetStreamingState, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingCallAdapter+"."+MethodIStreamingCallAdapterSetStreamingState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

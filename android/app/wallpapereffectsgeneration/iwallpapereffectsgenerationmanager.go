@@ -47,13 +47,17 @@ func (p *WallpaperEffectsGenerationManagerProxy) GenerateCinematicEffect(
 	ctx context.Context,
 	request CinematicEffectRequest,
 	listener ICinematicEffectListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEffectsGenerationManager+"."+MethodIWallpaperEffectsGenerationManagerGenerateCinematicEffect, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEffectsGenerationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperEffectsGenerationManager, MethodIWallpaperEffectsGenerationManagerGenerateCinematicEffect)
 	_compiledDescs := []string{
@@ -85,21 +89,33 @@ func (p *WallpaperEffectsGenerationManagerProxy) GenerateCinematicEffect(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEffectsGenerationManager, MethodIWallpaperEffectsGenerationManagerGenerateCinematicEffect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperEffectsGenerationManager, MethodIWallpaperEffectsGenerationManagerGenerateCinematicEffect, TransactionIWallpaperEffectsGenerationManagerGenerateCinematicEffect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEffectsGenerationManager, MethodIWallpaperEffectsGenerationManagerGenerateCinematicEffect, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEffectsGenerationManager+"."+MethodIWallpaperEffectsGenerationManagerGenerateCinematicEffect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WallpaperEffectsGenerationManagerProxy) ReturnCinematicEffectResponse(
 	ctx context.Context,
 	response CinematicEffectResponse,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEffectsGenerationManager+"."+MethodIWallpaperEffectsGenerationManagerReturnCinematicEffectResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEffectsGenerationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperEffectsGenerationManager, MethodIWallpaperEffectsGenerationManagerReturnCinematicEffectResponse)
 	_compiledDescs := []string{
@@ -123,12 +139,20 @@ func (p *WallpaperEffectsGenerationManagerProxy) ReturnCinematicEffectResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEffectsGenerationManager, MethodIWallpaperEffectsGenerationManagerReturnCinematicEffectResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperEffectsGenerationManager, MethodIWallpaperEffectsGenerationManagerReturnCinematicEffectResponse, TransactionIWallpaperEffectsGenerationManagerReturnCinematicEffectResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEffectsGenerationManager, MethodIWallpaperEffectsGenerationManagerReturnCinematicEffectResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEffectsGenerationManager+"."+MethodIWallpaperEffectsGenerationManagerReturnCinematicEffectResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

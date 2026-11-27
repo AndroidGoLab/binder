@@ -48,13 +48,17 @@ func (p *TimeZoneProviderProxy) StartUpdates(
 	manager ITimeZoneProviderManager,
 	initializationTimeoutMillis int64,
 	eventFilteringAgeThresholdMillis int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneProvider+"."+MethodITimeZoneProviderStartUpdates, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITimeZoneProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneProvider, MethodITimeZoneProviderStartUpdates)
 	_compiledDescs := []string{
@@ -84,28 +88,48 @@ func (p *TimeZoneProviderProxy) StartUpdates(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneProvider, MethodITimeZoneProviderStartUpdates)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneProvider, MethodITimeZoneProviderStartUpdates, TransactionITimeZoneProviderStartUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneProvider, MethodITimeZoneProviderStartUpdates, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneProvider+"."+MethodITimeZoneProviderStartUpdates, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TimeZoneProviderProxy) StopUpdates(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneProvider+"."+MethodITimeZoneProviderStopUpdates, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneProvider)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneProvider, MethodITimeZoneProviderStopUpdates)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneProvider, MethodITimeZoneProviderStopUpdates, TransactionITimeZoneProviderStopUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneProvider, MethodITimeZoneProviderStopUpdates, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneProvider+"."+MethodITimeZoneProviderStopUpdates, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

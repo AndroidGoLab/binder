@@ -44,18 +44,20 @@ var _ ISipDialogStateCallback = (*SipDialogStateCallbackProxy)(nil)
 func (p *SipDialogStateCallbackProxy) OnActiveSipDialogsChanged(
 	ctx context.Context,
 	dialogs []ims.SipDialogState,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDialogStateCallback+"."+MethodISipDialogStateCallbackOnActiveSipDialogsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISipDialogStateCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDialogStateCallback, MethodISipDialogStateCallbackOnActiveSipDialogsChanged)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if dialogs == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(dialogs)))
 			for _, _item := range dialogs {
 				_data.WriteInt32(1)
@@ -69,9 +71,7 @@ func (p *SipDialogStateCallbackProxy) OnActiveSipDialogsChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if dialogs == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(dialogs)))
 					for _, _item := range dialogs {
 						_data.WriteInt32(1)
@@ -84,12 +84,20 @@ func (p *SipDialogStateCallbackProxy) OnActiveSipDialogsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDialogStateCallback, MethodISipDialogStateCallbackOnActiveSipDialogsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDialogStateCallback, MethodISipDialogStateCallbackOnActiveSipDialogsChanged, TransactionISipDialogStateCallbackOnActiveSipDialogsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDialogStateCallback, MethodISipDialogStateCallbackOnActiveSipDialogsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDialogStateCallback+"."+MethodISipDialogStateCallbackOnActiveSipDialogsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -53,9 +53,13 @@ var _ IDistanceMeasurementCallback = (*DistanceMeasurementCallbackProxy)(nil)
 func (p *DistanceMeasurementCallbackProxy) OnStarted(
 	ctx context.Context,
 	device types.BluetoothDevice,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurementCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStarted)
 	_compiledDescs := []string{
@@ -79,12 +83,20 @@ func (p *DistanceMeasurementCallbackProxy) OnStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStarted, TransactionIDistanceMeasurementCallbackOnStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -92,9 +104,13 @@ func (p *DistanceMeasurementCallbackProxy) OnStartFail(
 	ctx context.Context,
 	device types.BluetoothDevice,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStartFail, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurementCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStartFail)
 	_compiledDescs := []string{
@@ -122,12 +138,20 @@ func (p *DistanceMeasurementCallbackProxy) OnStartFail(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStartFail)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStartFail, TransactionIDistanceMeasurementCallbackOnStartFail)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStartFail, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStartFail, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -135,9 +159,13 @@ func (p *DistanceMeasurementCallbackProxy) OnStopped(
 	ctx context.Context,
 	device types.BluetoothDevice,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStopped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurementCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStopped)
 	_compiledDescs := []string{
@@ -165,12 +193,20 @@ func (p *DistanceMeasurementCallbackProxy) OnStopped(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStopped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStopped, TransactionIDistanceMeasurementCallbackOnStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStopped, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStopped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -178,9 +214,13 @@ func (p *DistanceMeasurementCallbackProxy) OnResult(
 	ctx context.Context,
 	device types.BluetoothDevice,
 	result DistanceMeasurementResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurementCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnResult)
 	_compiledDescs := []string{
@@ -214,12 +254,20 @@ func (p *DistanceMeasurementCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnResult, TransactionIDistanceMeasurementCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

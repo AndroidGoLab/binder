@@ -100,13 +100,17 @@ func (p *ImageCaptureExtenderImplProxy) OnInit(
 	token binder.IBinder,
 	cameraId string,
 	cameraCharacteristics impl.CameraMetadataNative,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnInit, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnInit)
 	_compiledDescs := []string{
@@ -142,16 +146,26 @@ func (p *ImageCaptureExtenderImplProxy) OnInit(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnInit)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnInit, TransactionIImageCaptureExtenderImplOnInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnInit, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnInit, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnInit)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -168,13 +182,17 @@ func (p *ImageCaptureExtenderImplProxy) OnInit(
 func (p *ImageCaptureExtenderImplProxy) OnDeInit(
 	ctx context.Context,
 	token binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDeInit, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDeInit)
 	_compiledDescs := []string{
@@ -196,16 +214,26 @@ func (p *ImageCaptureExtenderImplProxy) OnDeInit(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDeInit)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDeInit, TransactionIImageCaptureExtenderImplOnDeInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDeInit, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDeInit, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDeInit)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -221,22 +249,35 @@ func (p *ImageCaptureExtenderImplProxy) OnDeInit(
 
 func (p *ImageCaptureExtenderImplProxy) OnPresetSession(
 	ctx context.Context,
-) (CaptureStageImpl, error) {
-	var _result CaptureStageImpl
+) (_result CaptureStageImpl, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnPresetSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnPresetSession, TransactionIImageCaptureExtenderImplOnPresetSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnPresetSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -257,22 +298,35 @@ func (p *ImageCaptureExtenderImplProxy) OnPresetSession(
 
 func (p *ImageCaptureExtenderImplProxy) OnEnableSession(
 	ctx context.Context,
-) (CaptureStageImpl, error) {
-	var _result CaptureStageImpl
+) (_result CaptureStageImpl, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnEnableSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnEnableSession, TransactionIImageCaptureExtenderImplOnEnableSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnEnableSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -293,22 +347,35 @@ func (p *ImageCaptureExtenderImplProxy) OnEnableSession(
 
 func (p *ImageCaptureExtenderImplProxy) OnDisableSession(
 	ctx context.Context,
-) (CaptureStageImpl, error) {
-	var _result CaptureStageImpl
+) (_result CaptureStageImpl, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDisableSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDisableSession, TransactionIImageCaptureExtenderImplOnDisableSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDisableSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -329,22 +396,35 @@ func (p *ImageCaptureExtenderImplProxy) OnDisableSession(
 
 func (p *ImageCaptureExtenderImplProxy) GetSessionType(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSessionType, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSessionType)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSessionType, TransactionIImageCaptureExtenderImplGetSessionType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSessionType, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSessionType, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSessionType)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -362,10 +442,13 @@ func (p *ImageCaptureExtenderImplProxy) IsExtensionAvailable(
 	ctx context.Context,
 	cameraId string,
 	chars impl.CameraMetadataNative,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsExtensionAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsExtensionAvailable)
 	_compiledDescs := []string{
@@ -393,16 +476,26 @@ func (p *ImageCaptureExtenderImplProxy) IsExtensionAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsExtensionAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsExtensionAvailable, TransactionIImageCaptureExtenderImplIsExtensionAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsExtensionAvailable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsExtensionAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsExtensionAvailable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -420,9 +513,13 @@ func (p *ImageCaptureExtenderImplProxy) Init(
 	ctx context.Context,
 	cameraId string,
 	chars impl.CameraMetadataNative,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplInit, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplInit)
 	_compiledDescs := []string{
@@ -450,16 +547,26 @@ func (p *ImageCaptureExtenderImplProxy) Init(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplInit)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplInit, TransactionIImageCaptureExtenderImplInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplInit, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplInit, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplInit)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -470,26 +577,39 @@ func (p *ImageCaptureExtenderImplProxy) Init(
 
 func (p *ImageCaptureExtenderImplProxy) GetCaptureProcessor(
 	ctx context.Context,
-) (ICaptureProcessorImpl, error) {
-	var _result ICaptureProcessorImpl
+) (_result ICaptureProcessorImpl, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureProcessor)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureProcessor, TransactionIImageCaptureExtenderImplGetCaptureProcessor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureProcessor, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -513,22 +633,35 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureProcessor(
 
 func (p *ImageCaptureExtenderImplProxy) GetCaptureStages(
 	ctx context.Context,
-) ([]CaptureStageImpl, error) {
-	var _result []CaptureStageImpl
+) (_result []CaptureStageImpl, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureStages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureStages, TransactionIImageCaptureExtenderImplGetCaptureStages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureStages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -562,22 +695,35 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureStages(
 
 func (p *ImageCaptureExtenderImplProxy) GetMaxCaptureStage(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetMaxCaptureStage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetMaxCaptureStage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetMaxCaptureStage, TransactionIImageCaptureExtenderImplGetMaxCaptureStage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetMaxCaptureStage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetMaxCaptureStage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetMaxCaptureStage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -593,22 +739,35 @@ func (p *ImageCaptureExtenderImplProxy) GetMaxCaptureStage(
 
 func (p *ImageCaptureExtenderImplProxy) GetSupportedResolutions(
 	ctx context.Context,
-) ([]SizeList, error) {
-	var _result []SizeList
+) (_result []SizeList, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedResolutions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedResolutions, TransactionIImageCaptureExtenderImplGetSupportedResolutions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedResolutions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -643,10 +802,13 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedResolutions(
 func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 	ctx context.Context,
 	captureSize Size,
-) ([]SizeList, error) {
-	var _result []SizeList
+) (_result []SizeList, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions)
 	_compiledDescs := []string{
@@ -670,16 +832,26 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, TransactionIImageCaptureExtenderImplGetSupportedPostviewResolutions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -714,10 +886,13 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	ctx context.Context,
 	outputSize Size,
-) (LatencyRange, error) {
-	var _result LatencyRange
+) (_result LatencyRange, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange)
 	_compiledDescs := []string{
@@ -741,16 +916,26 @@ func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, TransactionIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -771,22 +956,35 @@ func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 
 func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureRequestKeys(
 	ctx context.Context,
-) (impl.CameraMetadataNative, error) {
-	var _result impl.CameraMetadataNative
+) (_result impl.CameraMetadataNative, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, TransactionIImageCaptureExtenderImplGetAvailableCaptureRequestKeys)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -807,22 +1005,35 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureRequestKeys(
 
 func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureResultKeys(
 	ctx context.Context,
-) (impl.CameraMetadataNative, error) {
-	var _result impl.CameraMetadataNative
+) (_result impl.CameraMetadataNative, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, TransactionIImageCaptureExtenderImplGetAvailableCaptureResultKeys)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -843,22 +1054,35 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureResultKeys(
 
 func (p *ImageCaptureExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable, TransactionIImageCaptureExtenderImplIsCaptureProcessProgressAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -874,22 +1098,35 @@ func (p *ImageCaptureExtenderImplProxy) IsCaptureProcessProgressAvailable(
 
 func (p *ImageCaptureExtenderImplProxy) GetRealtimeCaptureLatency(
 	ctx context.Context,
-) (LatencyPair, error) {
-	var _result LatencyPair
+) (_result LatencyPair, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, TransactionIImageCaptureExtenderImplGetRealtimeCaptureLatency)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -910,22 +1147,35 @@ func (p *ImageCaptureExtenderImplProxy) GetRealtimeCaptureLatency(
 
 func (p *ImageCaptureExtenderImplProxy) IsPostviewAvailable(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsPostviewAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsPostviewAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsPostviewAvailable, TransactionIImageCaptureExtenderImplIsPostviewAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsPostviewAvailable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsPostviewAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsPostviewAvailable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

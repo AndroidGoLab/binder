@@ -43,9 +43,13 @@ var _ IRecoverySystemProgressListener = (*RecoverySystemProgressListenerProxy)(n
 func (p *RecoverySystemProgressListenerProxy) OnProgress(
 	ctx context.Context,
 	progress int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystemProgressListener+"."+MethodIRecoverySystemProgressListenerOnProgress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystemProgressListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystemProgressListener, MethodIRecoverySystemProgressListenerOnProgress)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *RecoverySystemProgressListenerProxy) OnProgress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystemProgressListener, MethodIRecoverySystemProgressListenerOnProgress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystemProgressListener, MethodIRecoverySystemProgressListenerOnProgress, TransactionIRecoverySystemProgressListenerOnProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystemProgressListener, MethodIRecoverySystemProgressListenerOnProgress, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystemProgressListener+"."+MethodIRecoverySystemProgressListenerOnProgress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

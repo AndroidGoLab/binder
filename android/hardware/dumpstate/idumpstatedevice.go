@@ -56,9 +56,13 @@ func (p *DumpstateDeviceProxy) DumpstateBoard(
 	fd []int32,
 	mode IDumpstateDeviceDumpstateMode,
 	timeoutMillis int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceDumpstateBoard, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDumpstateDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDumpstateDevice, MethodIDumpstateDeviceDumpstateBoard)
 	_compiledDescs := []string{
@@ -67,9 +71,7 @@ func (p *DumpstateDeviceProxy) DumpstateBoard(
 		"J",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if fd == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(fd)))
 			for _, _item := range fd {
 				_data.WriteParcelFileDescriptor(_item)
@@ -82,9 +84,7 @@ func (p *DumpstateDeviceProxy) DumpstateBoard(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if fd == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(fd)))
 					for _, _item := range fd {
 						_data.WriteParcelFileDescriptor(_item)
@@ -98,16 +98,26 @@ func (p *DumpstateDeviceProxy) DumpstateBoard(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDumpstateDevice, MethodIDumpstateDeviceDumpstateBoard)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDumpstateDevice, MethodIDumpstateDeviceDumpstateBoard, TransactionIDumpstateDeviceDumpstateBoard)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateDevice, MethodIDumpstateDeviceDumpstateBoard, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceDumpstateBoard, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceDumpstateBoard)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -118,22 +128,35 @@ func (p *DumpstateDeviceProxy) DumpstateBoard(
 
 func (p *DumpstateDeviceProxy) GetVerboseLoggingEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceGetVerboseLoggingEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDumpstateDevice)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDumpstateDevice, MethodIDumpstateDeviceGetVerboseLoggingEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDumpstateDevice, MethodIDumpstateDeviceGetVerboseLoggingEnabled, TransactionIDumpstateDeviceGetVerboseLoggingEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateDevice, MethodIDumpstateDeviceGetVerboseLoggingEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceGetVerboseLoggingEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceGetVerboseLoggingEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -150,9 +173,13 @@ func (p *DumpstateDeviceProxy) GetVerboseLoggingEnabled(
 func (p *DumpstateDeviceProxy) SetVerboseLoggingEnabled(
 	ctx context.Context,
 	enable bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceSetVerboseLoggingEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDumpstateDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDumpstateDevice, MethodIDumpstateDeviceSetVerboseLoggingEnabled)
 	_compiledDescs := []string{
@@ -170,16 +197,26 @@ func (p *DumpstateDeviceProxy) SetVerboseLoggingEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDumpstateDevice, MethodIDumpstateDeviceSetVerboseLoggingEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDumpstateDevice, MethodIDumpstateDeviceSetVerboseLoggingEnabled, TransactionIDumpstateDeviceSetVerboseLoggingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateDevice, MethodIDumpstateDeviceSetVerboseLoggingEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceSetVerboseLoggingEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceSetVerboseLoggingEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

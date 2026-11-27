@@ -45,21 +45,35 @@ var _ IInitializeSessionCallback = (*InitializeSessionCallbackProxy)(nil)
 
 func (p *InitializeSessionCallbackProxy) OnSuccess(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInitializeSessionCallback+"."+MethodIInitializeSessionCallbackOnSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInitializeSessionCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnSuccess, TransactionIInitializeSessionCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnSuccess, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInitializeSessionCallback+"."+MethodIInitializeSessionCallbackOnSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInitializeSessionCallback+"."+MethodIInitializeSessionCallbackOnSuccess)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -70,21 +84,35 @@ func (p *InitializeSessionCallbackProxy) OnSuccess(
 
 func (p *InitializeSessionCallbackProxy) OnFailure(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInitializeSessionCallback+"."+MethodIInitializeSessionCallbackOnFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInitializeSessionCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnFailure, TransactionIInitializeSessionCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnFailure, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInitializeSessionCallback+"."+MethodIInitializeSessionCallbackOnFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInitializeSessionCallback+"."+MethodIInitializeSessionCallbackOnFailure)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

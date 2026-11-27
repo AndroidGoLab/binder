@@ -160,13 +160,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionProgressing(
 	ctx context.Context,
 	session IImsCallSession,
 	profile ims.ImsStreamMediaProfile,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionProgressing, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionProgressing)
 	_compiledDescs := []string{
@@ -198,12 +202,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionProgressing(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionProgressing)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionProgressing, TransactionIImsCallSessionListenerCallSessionProgressing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionProgressing, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionProgressing, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -211,13 +223,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionStarted(
 	ctx context.Context,
 	session IImsCallSession,
 	profile ims.ImsCallProfile,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionStarted, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionStarted)
 	_compiledDescs := []string{
@@ -249,12 +265,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionStarted, TransactionIImsCallSessionListenerCallSessionStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -262,13 +286,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionStartFailed(
 	ctx context.Context,
 	session IImsCallSession,
 	reasonInfo ims.ImsReasonInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionStartFailed, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionStartFailed)
 	_compiledDescs := []string{
@@ -300,12 +328,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionStartFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionStartFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionStartFailed, TransactionIImsCallSessionListenerCallSessionStartFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionStartFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionStartFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -313,13 +349,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionTerminated(
 	ctx context.Context,
 	session IImsCallSession,
 	reasonInfo ims.ImsReasonInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionTerminated, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionTerminated)
 	_compiledDescs := []string{
@@ -351,12 +391,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionTerminated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionTerminated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionTerminated, TransactionIImsCallSessionListenerCallSessionTerminated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionTerminated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionTerminated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -364,13 +412,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionHeld(
 	ctx context.Context,
 	session IImsCallSession,
 	profile ims.ImsCallProfile,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionHeld, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHeld)
 	_compiledDescs := []string{
@@ -402,12 +454,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionHeld(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHeld)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHeld, TransactionIImsCallSessionListenerCallSessionHeld)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHeld, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionHeld, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -415,13 +475,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionHoldFailed(
 	ctx context.Context,
 	session IImsCallSession,
 	reasonInfo ims.ImsReasonInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionHoldFailed, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHoldFailed)
 	_compiledDescs := []string{
@@ -453,12 +517,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionHoldFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHoldFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHoldFailed, TransactionIImsCallSessionListenerCallSessionHoldFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHoldFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionHoldFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -466,13 +538,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionHoldReceived(
 	ctx context.Context,
 	session IImsCallSession,
 	profile ims.ImsCallProfile,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionHoldReceived, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHoldReceived)
 	_compiledDescs := []string{
@@ -504,12 +580,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionHoldReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHoldReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHoldReceived, TransactionIImsCallSessionListenerCallSessionHoldReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHoldReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionHoldReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -517,13 +601,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionResumed(
 	ctx context.Context,
 	session IImsCallSession,
 	profile ims.ImsCallProfile,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionResumed, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionResumed)
 	_compiledDescs := []string{
@@ -555,12 +643,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionResumed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionResumed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionResumed, TransactionIImsCallSessionListenerCallSessionResumed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionResumed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionResumed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -568,13 +664,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionResumeFailed(
 	ctx context.Context,
 	session IImsCallSession,
 	reasonInfo ims.ImsReasonInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionResumeFailed, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionResumeFailed)
 	_compiledDescs := []string{
@@ -606,12 +706,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionResumeFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionResumeFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionResumeFailed, TransactionIImsCallSessionListenerCallSessionResumeFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionResumeFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionResumeFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -619,13 +727,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionResumeReceived(
 	ctx context.Context,
 	session IImsCallSession,
 	profile ims.ImsCallProfile,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionResumeReceived, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionResumeReceived)
 	_compiledDescs := []string{
@@ -657,12 +769,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionResumeReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionResumeReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionResumeReceived, TransactionIImsCallSessionListenerCallSessionResumeReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionResumeReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionResumeReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -671,13 +791,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionMergeStarted(
 	session IImsCallSession,
 	newSession IImsCallSession,
 	profile ims.ImsCallProfile,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionMergeStarted, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMergeStarted)
 	_compiledDescs := []string{
@@ -717,25 +841,37 @@ func (p *ImsCallSessionListenerProxy) CallSessionMergeStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMergeStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMergeStarted, TransactionIImsCallSessionListenerCallSessionMergeStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMergeStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionMergeStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsCallSessionListenerProxy) CallSessionMergeComplete(
 	ctx context.Context,
 	session IImsCallSession,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionMergeComplete, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMergeComplete)
 	_compiledDescs := []string{
@@ -757,12 +893,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionMergeComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMergeComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMergeComplete, TransactionIImsCallSessionListenerCallSessionMergeComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMergeComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionMergeComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -770,13 +914,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionMergeFailed(
 	ctx context.Context,
 	session IImsCallSession,
 	reasonInfo ims.ImsReasonInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionMergeFailed, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMergeFailed)
 	_compiledDescs := []string{
@@ -808,12 +956,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionMergeFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMergeFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMergeFailed, TransactionIImsCallSessionListenerCallSessionMergeFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMergeFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionMergeFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -821,13 +977,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionUpdated(
 	ctx context.Context,
 	session IImsCallSession,
 	profile ims.ImsCallProfile,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionUpdated, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionUpdated)
 	_compiledDescs := []string{
@@ -859,12 +1019,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionUpdated, TransactionIImsCallSessionListenerCallSessionUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -872,13 +1040,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionUpdateFailed(
 	ctx context.Context,
 	session IImsCallSession,
 	reasonInfo ims.ImsReasonInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionUpdateFailed, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionUpdateFailed)
 	_compiledDescs := []string{
@@ -910,12 +1082,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionUpdateFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionUpdateFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionUpdateFailed, TransactionIImsCallSessionListenerCallSessionUpdateFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionUpdateFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionUpdateFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -923,13 +1103,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionUpdateReceived(
 	ctx context.Context,
 	session IImsCallSession,
 	profile ims.ImsCallProfile,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionUpdateReceived, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionUpdateReceived)
 	_compiledDescs := []string{
@@ -961,12 +1145,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionUpdateReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionUpdateReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionUpdateReceived, TransactionIImsCallSessionListenerCallSessionUpdateReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionUpdateReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionUpdateReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -975,13 +1167,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtended(
 	session IImsCallSession,
 	newSession IImsCallSession,
 	profile ims.ImsCallProfile,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionConferenceExtended, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceExtended)
 	_compiledDescs := []string{
@@ -1021,12 +1217,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtended(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceExtended)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceExtended, TransactionIImsCallSessionListenerCallSessionConferenceExtended)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceExtended, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionConferenceExtended, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1034,13 +1238,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtendFailed(
 	ctx context.Context,
 	session IImsCallSession,
 	reasonInfo ims.ImsReasonInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionConferenceExtendFailed, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceExtendFailed)
 	_compiledDescs := []string{
@@ -1072,12 +1280,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtendFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceExtendFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceExtendFailed, TransactionIImsCallSessionListenerCallSessionConferenceExtendFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceExtendFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionConferenceExtendFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1086,13 +1302,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtendReceived(
 	session IImsCallSession,
 	newSession IImsCallSession,
 	profile ims.ImsCallProfile,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionConferenceExtendReceived, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceExtendReceived)
 	_compiledDescs := []string{
@@ -1132,25 +1352,37 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtendReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceExtendReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceExtendReceived, TransactionIImsCallSessionListenerCallSessionConferenceExtendReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceExtendReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionConferenceExtendReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsCallSessionListenerProxy) CallSessionInviteParticipantsRequestDelivered(
 	ctx context.Context,
 	session IImsCallSession,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionInviteParticipantsRequestDelivered, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionInviteParticipantsRequestDelivered)
 	_compiledDescs := []string{
@@ -1172,12 +1404,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionInviteParticipantsRequestDelive
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionInviteParticipantsRequestDelivered)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionInviteParticipantsRequestDelivered, TransactionIImsCallSessionListenerCallSessionInviteParticipantsRequestDelivered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionInviteParticipantsRequestDelivered, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionInviteParticipantsRequestDelivered, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1185,13 +1425,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionInviteParticipantsRequestFailed
 	ctx context.Context,
 	session IImsCallSession,
 	reasonInfo ims.ImsReasonInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionInviteParticipantsRequestFailed, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionInviteParticipantsRequestFailed)
 	_compiledDescs := []string{
@@ -1223,25 +1467,37 @@ func (p *ImsCallSessionListenerProxy) CallSessionInviteParticipantsRequestFailed
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionInviteParticipantsRequestFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionInviteParticipantsRequestFailed, TransactionIImsCallSessionListenerCallSessionInviteParticipantsRequestFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionInviteParticipantsRequestFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionInviteParticipantsRequestFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsCallSessionListenerProxy) CallSessionRemoveParticipantsRequestDelivered(
 	ctx context.Context,
 	session IImsCallSession,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionRemoveParticipantsRequestDelivered, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRemoveParticipantsRequestDelivered)
 	_compiledDescs := []string{
@@ -1263,12 +1519,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionRemoveParticipantsRequestDelive
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRemoveParticipantsRequestDelivered)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRemoveParticipantsRequestDelivered, TransactionIImsCallSessionListenerCallSessionRemoveParticipantsRequestDelivered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRemoveParticipantsRequestDelivered, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionRemoveParticipantsRequestDelivered, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1276,13 +1540,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionRemoveParticipantsRequestFailed
 	ctx context.Context,
 	session IImsCallSession,
 	reasonInfo ims.ImsReasonInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionRemoveParticipantsRequestFailed, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRemoveParticipantsRequestFailed)
 	_compiledDescs := []string{
@@ -1314,12 +1582,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionRemoveParticipantsRequestFailed
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRemoveParticipantsRequestFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRemoveParticipantsRequestFailed, TransactionIImsCallSessionListenerCallSessionRemoveParticipantsRequestFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRemoveParticipantsRequestFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionRemoveParticipantsRequestFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1327,13 +1603,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceStateUpdated(
 	ctx context.Context,
 	session IImsCallSession,
 	state ims.ImsConferenceState,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionConferenceStateUpdated, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceStateUpdated)
 	_compiledDescs := []string{
@@ -1365,12 +1645,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceStateUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceStateUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceStateUpdated, TransactionIImsCallSessionListenerCallSessionConferenceStateUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceStateUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionConferenceStateUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1379,13 +1667,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionUssdMessageReceived(
 	session IImsCallSession,
 	mode int32,
 	ussdMessage string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionUssdMessageReceived, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionUssdMessageReceived)
 	_compiledDescs := []string{
@@ -1415,12 +1707,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionUssdMessageReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionUssdMessageReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionUssdMessageReceived, TransactionIImsCallSessionListenerCallSessionUssdMessageReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionUssdMessageReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionUssdMessageReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1430,13 +1730,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionHandover(
 	srcAccessTech int32,
 	targetAccessTech int32,
 	reasonInfo ims.ImsReasonInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionHandover, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHandover)
 	_compiledDescs := []string{
@@ -1476,12 +1780,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionHandover(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHandover)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHandover, TransactionIImsCallSessionListenerCallSessionHandover)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHandover, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionHandover, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1491,13 +1803,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionHandoverFailed(
 	srcAccessTech int32,
 	targetAccessTech int32,
 	reasonInfo ims.ImsReasonInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionHandoverFailed, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHandoverFailed)
 	_compiledDescs := []string{
@@ -1537,12 +1853,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionHandoverFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHandoverFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHandoverFailed, TransactionIImsCallSessionListenerCallSessionHandoverFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionHandoverFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionHandoverFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1551,13 +1875,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionMayHandover(
 	session IImsCallSession,
 	srcAccessTech int32,
 	targetAccessTech int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionMayHandover, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMayHandover)
 	_compiledDescs := []string{
@@ -1587,12 +1915,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionMayHandover(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMayHandover)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMayHandover, TransactionIImsCallSessionListenerCallSessionMayHandover)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMayHandover, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionMayHandover, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1600,13 +1936,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionTtyModeReceived(
 	ctx context.Context,
 	session IImsCallSession,
 	mode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionTtyModeReceived, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionTtyModeReceived)
 	_compiledDescs := []string{
@@ -1632,12 +1972,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionTtyModeReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionTtyModeReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionTtyModeReceived, TransactionIImsCallSessionListenerCallSessionTtyModeReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionTtyModeReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionTtyModeReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1645,13 +1993,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionMultipartyStateChanged(
 	ctx context.Context,
 	session IImsCallSession,
 	isMultiParty bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionMultipartyStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMultipartyStateChanged)
 	_compiledDescs := []string{
@@ -1677,12 +2029,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionMultipartyStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMultipartyStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMultipartyStateChanged, TransactionIImsCallSessionListenerCallSessionMultipartyStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMultipartyStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionMultipartyStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1690,13 +2050,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionSuppServiceReceived(
 	ctx context.Context,
 	session IImsCallSession,
 	suppSrvNotification ims.ImsSuppServiceNotification,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionSuppServiceReceived, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionSuppServiceReceived)
 	_compiledDescs := []string{
@@ -1728,12 +2092,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionSuppServiceReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionSuppServiceReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionSuppServiceReceived, TransactionIImsCallSessionListenerCallSessionSuppServiceReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionSuppServiceReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionSuppServiceReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1741,13 +2113,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionRttModifyRequestReceived(
 	ctx context.Context,
 	session IImsCallSession,
 	callProfile ims.ImsCallProfile,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionRttModifyRequestReceived, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRttModifyRequestReceived)
 	_compiledDescs := []string{
@@ -1779,21 +2155,33 @@ func (p *ImsCallSessionListenerProxy) CallSessionRttModifyRequestReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRttModifyRequestReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRttModifyRequestReceived, TransactionIImsCallSessionListenerCallSessionRttModifyRequestReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRttModifyRequestReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionRttModifyRequestReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsCallSessionListenerProxy) CallSessionRttModifyResponseReceived(
 	ctx context.Context,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionRttModifyResponseReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRttModifyResponseReceived)
 	_compiledDescs := []string{
@@ -1811,21 +2199,33 @@ func (p *ImsCallSessionListenerProxy) CallSessionRttModifyResponseReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRttModifyResponseReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRttModifyResponseReceived, TransactionIImsCallSessionListenerCallSessionRttModifyResponseReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRttModifyResponseReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionRttModifyResponseReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsCallSessionListenerProxy) CallSessionRttMessageReceived(
 	ctx context.Context,
 	rttMessage string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionRttMessageReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRttMessageReceived)
 	_compiledDescs := []string{
@@ -1843,21 +2243,33 @@ func (p *ImsCallSessionListenerProxy) CallSessionRttMessageReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRttMessageReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRttMessageReceived, TransactionIImsCallSessionListenerCallSessionRttMessageReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRttMessageReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionRttMessageReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsCallSessionListenerProxy) CallSessionRttAudioIndicatorChanged(
 	ctx context.Context,
 	profile ims.ImsStreamMediaProfile,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionRttAudioIndicatorChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRttAudioIndicatorChanged)
 	_compiledDescs := []string{
@@ -1881,37 +2293,61 @@ func (p *ImsCallSessionListenerProxy) CallSessionRttAudioIndicatorChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRttAudioIndicatorChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRttAudioIndicatorChanged, TransactionIImsCallSessionListenerCallSessionRttAudioIndicatorChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionRttAudioIndicatorChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionRttAudioIndicatorChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsCallSessionListenerProxy) CallSessionTransferred(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionTransferred, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionTransferred)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionTransferred, TransactionIImsCallSessionListenerCallSessionTransferred)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionTransferred, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionTransferred, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsCallSessionListenerProxy) CallSessionTransferFailed(
 	ctx context.Context,
 	reasonInfo ims.ImsReasonInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionTransferFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionTransferFailed)
 	_compiledDescs := []string{
@@ -1935,21 +2371,33 @@ func (p *ImsCallSessionListenerProxy) CallSessionTransferFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionTransferFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionTransferFailed, TransactionIImsCallSessionListenerCallSessionTransferFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionTransferFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionTransferFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsCallSessionListenerProxy) CallQualityChanged(
 	ctx context.Context,
 	callQuality telephony.CallQuality,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallQualityChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallQualityChanged)
 	_compiledDescs := []string{
@@ -1973,12 +2421,20 @@ func (p *ImsCallSessionListenerProxy) CallQualityChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallQualityChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallQualityChanged, TransactionIImsCallSessionListenerCallQualityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallQualityChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallQualityChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1987,9 +2443,13 @@ func (p *ImsCallSessionListenerProxy) CallSessionSendAnbrQuery(
 	mediaType int32,
 	direction int32,
 	bitsPerSecond int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionSendAnbrQuery, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionSendAnbrQuery)
 	_compiledDescs := []string{
@@ -2015,12 +2475,20 @@ func (p *ImsCallSessionListenerProxy) CallSessionSendAnbrQuery(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionSendAnbrQuery)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionSendAnbrQuery, TransactionIImsCallSessionListenerCallSessionSendAnbrQuery)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionSendAnbrQuery, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCallSessionListener+"."+MethodIImsCallSessionListenerCallSessionSendAnbrQuery, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

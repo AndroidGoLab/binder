@@ -40,7 +40,7 @@ type IWritableIdentityCredential interface {
 	AddAccessControlProfile(ctx context.Context, id int32, readerCertificate Certificate, userAuthenticationRequired bool, timeoutMillis int64, secureUserId int64) (SecureAccessControlProfile, error)
 	BeginAddEntry(ctx context.Context, accessControlProfileIds []int32, nameSpace string, name string, entrySize int32) error
 	AddEntryValue(ctx context.Context, content []byte) ([]byte, error)
-	FinishAddingEntries(ctx context.Context, credentialData []byte, proofOfProvisioningSignature []byte) error
+	FinishAddingEntries(ctx context.Context, credentialData *[]byte, proofOfProvisioningSignature *[]byte) error
 	SetExpectedProofOfProvisioningSize(ctx context.Context, expectedProofOfProvisioningSize int32) error
 	SetRemotelyProvisionedAttestationKey(ctx context.Context, attestationKeyBlob []byte, attestationCertificate []byte) error
 }
@@ -65,10 +65,13 @@ func (p *WritableIdentityCredentialProxy) GetAttestationCertificate(
 	ctx context.Context,
 	attestationApplicationId []byte,
 	attestationChallenge []byte,
-) ([]Certificate, error) {
-	var _result []Certificate
+) (_result []Certificate, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialGetAttestationCertificate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWritableIdentityCredential)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialGetAttestationCertificate)
 	_compiledDescs := []string{
@@ -76,30 +79,56 @@ func (p *WritableIdentityCredentialProxy) GetAttestationCertificate(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(attestationApplicationId)
-		_data.WriteByteArray(attestationChallenge)
+		if attestationApplicationId == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(attestationApplicationId)
+		}
+		if attestationChallenge == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(attestationChallenge)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(attestationApplicationId)
+				if attestationApplicationId == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(attestationApplicationId)
+				}
 			case 1:
-				_data.WriteByteArray(attestationChallenge)
+				if attestationChallenge == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(attestationChallenge)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialGetAttestationCertificate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialGetAttestationCertificate, TransactionIWritableIdentityCredentialGetAttestationCertificate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialGetAttestationCertificate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialGetAttestationCertificate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialGetAttestationCertificate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -135,9 +164,13 @@ func (p *WritableIdentityCredentialProxy) StartPersonalization(
 	ctx context.Context,
 	accessControlProfileCount int32,
 	entryCounts []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialStartPersonalization, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWritableIdentityCredential)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialStartPersonalization)
 	_compiledDescs := []string{
@@ -146,9 +179,7 @@ func (p *WritableIdentityCredentialProxy) StartPersonalization(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(accessControlProfileCount)
-		if entryCounts == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(entryCounts)))
 			for _, _item := range entryCounts {
 				_data.WriteInt32(_item)
@@ -161,9 +192,7 @@ func (p *WritableIdentityCredentialProxy) StartPersonalization(
 			case 0:
 				_data.WriteInt32(accessControlProfileCount)
 			case 1:
-				if entryCounts == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(entryCounts)))
 					for _, _item := range entryCounts {
 						_data.WriteInt32(_item)
@@ -173,16 +202,26 @@ func (p *WritableIdentityCredentialProxy) StartPersonalization(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialStartPersonalization)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialStartPersonalization, TransactionIWritableIdentityCredentialStartPersonalization)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialStartPersonalization, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialStartPersonalization, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialStartPersonalization)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -198,10 +237,13 @@ func (p *WritableIdentityCredentialProxy) AddAccessControlProfile(
 	userAuthenticationRequired bool,
 	timeoutMillis int64,
 	secureUserId int64,
-) (SecureAccessControlProfile, error) {
-	var _result SecureAccessControlProfile
+) (_result SecureAccessControlProfile, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddAccessControlProfile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWritableIdentityCredential)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialAddAccessControlProfile)
 	_compiledDescs := []string{
@@ -241,16 +283,26 @@ func (p *WritableIdentityCredentialProxy) AddAccessControlProfile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialAddAccessControlProfile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialAddAccessControlProfile, TransactionIWritableIdentityCredentialAddAccessControlProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialAddAccessControlProfile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddAccessControlProfile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddAccessControlProfile)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -275,9 +327,13 @@ func (p *WritableIdentityCredentialProxy) BeginAddEntry(
 	nameSpace string,
 	name string,
 	entrySize int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialBeginAddEntry, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWritableIdentityCredential)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialBeginAddEntry)
 	_compiledDescs := []string{
@@ -287,9 +343,7 @@ func (p *WritableIdentityCredentialProxy) BeginAddEntry(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if accessControlProfileIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(accessControlProfileIds)))
 			for _, _item := range accessControlProfileIds {
 				_data.WriteInt32(_item)
@@ -303,9 +357,7 @@ func (p *WritableIdentityCredentialProxy) BeginAddEntry(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if accessControlProfileIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(accessControlProfileIds)))
 					for _, _item := range accessControlProfileIds {
 						_data.WriteInt32(_item)
@@ -321,16 +373,26 @@ func (p *WritableIdentityCredentialProxy) BeginAddEntry(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialBeginAddEntry)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialBeginAddEntry, TransactionIWritableIdentityCredentialBeginAddEntry)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialBeginAddEntry, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialBeginAddEntry, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialBeginAddEntry)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -342,37 +404,58 @@ func (p *WritableIdentityCredentialProxy) BeginAddEntry(
 func (p *WritableIdentityCredentialProxy) AddEntryValue(
 	ctx context.Context,
 	content []byte,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddEntryValue, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWritableIdentityCredential)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialAddEntryValue)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(content)
+		if content == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(content)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(content)
+				if content == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(content)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialAddEntryValue)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialAddEntryValue, TransactionIWritableIdentityCredentialAddEntryValue)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialAddEntryValue, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddEntryValue, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddEntryValue)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -388,32 +471,54 @@ func (p *WritableIdentityCredentialProxy) AddEntryValue(
 
 func (p *WritableIdentityCredentialProxy) FinishAddingEntries(
 	ctx context.Context,
-	credentialData []byte,
-	proofOfProvisioningSignature []byte,
-) error {
+	credentialData *[]byte,
+	proofOfProvisioningSignature *[]byte,
+) (_err error) {
+	if credentialData == nil {
+		return fmt.Errorf("%s: nil credentialData destination", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries)
+	}
+	if proofOfProvisioningSignature == nil {
+		return fmt.Errorf("%s: nil proofOfProvisioningSignature destination", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWritableIdentityCredential)
+	_data.WriteInt32(int32(len((*credentialData))))
+	_data.WriteInt32(int32(len((*proofOfProvisioningSignature))))
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialFinishAddingEntries)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialFinishAddingEntries, TransactionIWritableIdentityCredentialFinishAddingEntries)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialFinishAddingEntries, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	credentialData, _err = _reply.ReadByteArray()
+	(*credentialData), _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _err
 	}
-	proofOfProvisioningSignature, _err = _reply.ReadByteArray()
+	(*proofOfProvisioningSignature), _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _err
 	}
@@ -424,9 +529,13 @@ func (p *WritableIdentityCredentialProxy) FinishAddingEntries(
 func (p *WritableIdentityCredentialProxy) SetExpectedProofOfProvisioningSize(
 	ctx context.Context,
 	expectedProofOfProvisioningSize int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialSetExpectedProofOfProvisioningSize, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWritableIdentityCredential)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialSetExpectedProofOfProvisioningSize)
 	_compiledDescs := []string{
@@ -444,16 +553,26 @@ func (p *WritableIdentityCredentialProxy) SetExpectedProofOfProvisioningSize(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialSetExpectedProofOfProvisioningSize)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialSetExpectedProofOfProvisioningSize, TransactionIWritableIdentityCredentialSetExpectedProofOfProvisioningSize)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialSetExpectedProofOfProvisioningSize, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialSetExpectedProofOfProvisioningSize, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialSetExpectedProofOfProvisioningSize)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -466,9 +585,13 @@ func (p *WritableIdentityCredentialProxy) SetRemotelyProvisionedAttestationKey(
 	ctx context.Context,
 	attestationKeyBlob []byte,
 	attestationCertificate []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWritableIdentityCredential)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey)
 	_compiledDescs := []string{
@@ -476,30 +599,56 @@ func (p *WritableIdentityCredentialProxy) SetRemotelyProvisionedAttestationKey(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(attestationKeyBlob)
-		_data.WriteByteArray(attestationCertificate)
+		if attestationKeyBlob == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(attestationKeyBlob)
+		}
+		if attestationCertificate == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(attestationCertificate)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(attestationKeyBlob)
+				if attestationKeyBlob == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(attestationKeyBlob)
+				}
 			case 1:
-				_data.WriteByteArray(attestationCertificate)
+				if attestationCertificate == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(attestationCertificate)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey, TransactionIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -700,8 +849,32 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		return _reply, nil
 	case TransactionIWritableIdentityCredentialFinishAddingEntries:
 		var _arg_credentialData []byte
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_credentialData = make([]byte, _outLen)
+			}
+		}
 		var _arg_proofOfProvisioningSignature []byte
-		_err := s.Impl.FinishAddingEntries(ctx, _arg_credentialData, _arg_proofOfProvisioningSignature)
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_proofOfProvisioningSignature = make([]byte, _outLen)
+			}
+		}
+		_err := s.Impl.FinishAddingEntries(ctx, &_arg_credentialData, &_arg_proofOfProvisioningSignature)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -763,7 +936,7 @@ type IWritableIdentityCredentialServer interface {
 	AddAccessControlProfile(ctx context.Context, id int32, readerCertificate Certificate, userAuthenticationRequired bool, timeoutMillis int64, secureUserId int64) (SecureAccessControlProfile, error)
 	BeginAddEntry(ctx context.Context, accessControlProfileIds []int32, nameSpace string, name string, entrySize int32) error
 	AddEntryValue(ctx context.Context, content []byte) ([]byte, error)
-	FinishAddingEntries(ctx context.Context, credentialData []byte, proofOfProvisioningSignature []byte) error
+	FinishAddingEntries(ctx context.Context, credentialData *[]byte, proofOfProvisioningSignature *[]byte) error
 	SetExpectedProofOfProvisioningSize(ctx context.Context, expectedProofOfProvisioningSize int32) error
 	SetRemotelyProvisionedAttestationKey(ctx context.Context, attestationKeyBlob []byte, attestationCertificate []byte) error
 }
@@ -823,8 +996,8 @@ func (w *writableIdentityCredentialStubWrapper) AddEntryValue(
 
 func (w *writableIdentityCredentialStubWrapper) FinishAddingEntries(
 	ctx context.Context,
-	credentialData []byte,
-	proofOfProvisioningSignature []byte,
+	credentialData *[]byte,
+	proofOfProvisioningSignature *[]byte,
 ) error {
 	return w.impl.FinishAddingEntries(ctx, credentialData, proofOfProvisioningSignature)
 }

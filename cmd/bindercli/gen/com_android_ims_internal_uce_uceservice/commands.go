@@ -289,14 +289,17 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_CreateOptionsService() 
 
 			var flagOptionsServiceListenerHdl common.UceLong
 
-			result, err := svcProxy.CreateOptionsService(ctx, flagOptionsListener, flagOptionsServiceListenerHdl)
+			result, err := svcProxy.CreateOptionsService(ctx, flagOptionsListener, &flagOptionsServiceListenerHdl)
 			if err != nil {
 				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.CreateOptionsService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":                    result,
+				"optionsServiceListenerHdl": flagOptionsServiceListenerHdl,
+			})
 			return nil
 		},
 	}
@@ -351,14 +354,17 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_CreateOptionsServiceFor
 				return fmt.Errorf("reading flag iccId: %w", err)
 			}
 
-			result, err := svcProxy.CreateOptionsServiceForSubscription(ctx, flagOptionsListener, flagOptionsServiceListenerHdl, flagIccId)
+			result, err := svcProxy.CreateOptionsServiceForSubscription(ctx, flagOptionsListener, &flagOptionsServiceListenerHdl, flagIccId)
 			if err != nil {
 				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.CreateOptionsServiceForSubscription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":                    result,
+				"optionsServiceListenerHdl": flagOptionsServiceListenerHdl,
+			})
 			return nil
 		},
 	}
@@ -460,14 +466,17 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_CreatePresenceService()
 
 			var flagPresenceServiceListenerHdl common.UceLong
 
-			result, err := svcProxy.CreatePresenceService(ctx, flagPresenceServiceListener, flagPresenceServiceListenerHdl)
+			result, err := svcProxy.CreatePresenceService(ctx, flagPresenceServiceListener, &flagPresenceServiceListenerHdl)
 			if err != nil {
 				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.CreatePresenceService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":                     result,
+				"presenceServiceListenerHdl": flagPresenceServiceListenerHdl,
+			})
 			return nil
 		},
 	}
@@ -522,14 +531,17 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_CreatePresenceServiceFo
 				return fmt.Errorf("reading flag iccId: %w", err)
 			}
 
-			result, err := svcProxy.CreatePresenceServiceForSubscription(ctx, flagPresenceServiceListener, flagPresenceServiceListenerHdl, flagIccId)
+			result, err := svcProxy.CreatePresenceServiceForSubscription(ctx, flagPresenceServiceListener, &flagPresenceServiceListenerHdl, flagIccId)
 			if err != nil {
 				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.CreatePresenceServiceForSubscription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":                     result,
+				"presenceServiceListenerHdl": flagPresenceServiceListenerHdl,
+			})
 			return nil
 		},
 	}

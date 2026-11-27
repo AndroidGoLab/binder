@@ -51,10 +51,14 @@ func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGe
 	ctx context.Context,
 	appPackageName string,
 	gender int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGrammaticalInflectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender)
 	_compiledDescs := []string{
@@ -80,16 +84,26 @@ func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGe
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender, TransactionIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -101,10 +115,14 @@ func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGe
 func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 	ctx context.Context,
 	gender int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGrammaticalInflectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender)
 	_compiledDescs := []string{
@@ -126,16 +144,26 @@ func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender, TransactionIGrammaticalInflectionManagerSetSystemWideGrammaticalGender)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -147,15 +175,18 @@ func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 func (p *GrammaticalInflectionManagerProxy) GetSystemGrammaticalGender(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGrammaticalInflectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender)
 	_compiledDescs := []string{
@@ -183,16 +214,26 @@ func (p *GrammaticalInflectionManagerProxy) GetSystemGrammaticalGender(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender, TransactionIGrammaticalInflectionManagerGetSystemGrammaticalGender)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

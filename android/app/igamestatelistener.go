@@ -44,10 +44,14 @@ func (p *GameStateListenerProxy) OnGameStateChanged(
 	ctx context.Context,
 	packageName string,
 	state GameState,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameStateListener+"."+MethodIGameStateListenerOnGameStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGameStateListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameStateListener, MethodIGameStateListenerOnGameStateChanged)
 	_compiledDescs := []string{
@@ -79,12 +83,20 @@ func (p *GameStateListenerProxy) OnGameStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameStateListener, MethodIGameStateListenerOnGameStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameStateListener, MethodIGameStateListenerOnGameStateChanged, TransactionIGameStateListenerOnGameStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameStateListener, MethodIGameStateListenerOnGameStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameStateListener+"."+MethodIGameStateListenerOnGameStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

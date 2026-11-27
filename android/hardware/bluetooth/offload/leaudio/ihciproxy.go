@@ -46,13 +46,17 @@ var _ IHciProxy = (*HciProxyProxy)(nil)
 func (p *HciProxyProxy) RegisterCallbacks(
 	ctx context.Context,
 	callbacks IHciProxyCallbacks,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxy+"."+MethodIHciProxyRegisterCallbacks, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIHciProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHciProxy, MethodIHciProxyRegisterCallbacks)
 	_compiledDescs := []string{
@@ -74,16 +78,26 @@ func (p *HciProxyProxy) RegisterCallbacks(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHciProxy, MethodIHciProxyRegisterCallbacks)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHciProxy, MethodIHciProxyRegisterCallbacks, TransactionIHciProxyRegisterCallbacks)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHciProxy, MethodIHciProxyRegisterCallbacks, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxy+"."+MethodIHciProxyRegisterCallbacks, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHciProxy+"."+MethodIHciProxyRegisterCallbacks)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -102,9 +116,13 @@ func (p *HciProxyProxy) SendPacket(
 	handle int32,
 	sequence_number int32,
 	data []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxy+"."+MethodIHciProxySendPacket, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHciProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHciProxy, MethodIHciProxySendPacket)
 	_compiledDescs := []string{
@@ -115,7 +133,11 @@ func (p *HciProxyProxy) SendPacket(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(handle)
 		_data.WriteInt32(sequence_number)
-		_data.WriteByteArray(data)
+		if data == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(data)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -125,17 +147,29 @@ func (p *HciProxyProxy) SendPacket(
 			case 1:
 				_data.WriteInt32(sequence_number)
 			case 2:
-				_data.WriteByteArray(data)
+				if data == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(data)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHciProxy, MethodIHciProxySendPacket)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHciProxy, MethodIHciProxySendPacket, TransactionIHciProxySendPacket)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHciProxy, MethodIHciProxySendPacket, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxy+"."+MethodIHciProxySendPacket, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

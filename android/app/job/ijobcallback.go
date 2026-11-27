@@ -73,9 +73,13 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredDownloadBytesMessage(
 	jobId int32,
 	workId int32,
 	transferredBytes int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage)
 	_compiledDescs := []string{
@@ -101,16 +105,26 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredDownloadBytesMessage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage, TransactionIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -124,9 +138,13 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredUploadBytesMessage(
 	jobId int32,
 	workId int32,
 	transferredBytes int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage)
 	_compiledDescs := []string{
@@ -152,16 +170,26 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredUploadBytesMessage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage, TransactionIJobCallbackAcknowledgeGetTransferredUploadBytesMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -174,9 +202,13 @@ func (p *JobCallbackProxy) AcknowledgeStartMessage(
 	ctx context.Context,
 	jobId int32,
 	ongoing bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStartMessage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStartMessage)
 	_compiledDescs := []string{
@@ -198,16 +230,26 @@ func (p *JobCallbackProxy) AcknowledgeStartMessage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStartMessage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStartMessage, TransactionIJobCallbackAcknowledgeStartMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStartMessage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStartMessage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStartMessage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -220,9 +262,13 @@ func (p *JobCallbackProxy) AcknowledgeStopMessage(
 	ctx context.Context,
 	jobId int32,
 	reschedule bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStopMessage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStopMessage)
 	_compiledDescs := []string{
@@ -244,16 +290,26 @@ func (p *JobCallbackProxy) AcknowledgeStopMessage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStopMessage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStopMessage, TransactionIJobCallbackAcknowledgeStopMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStopMessage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStopMessage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStopMessage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -265,14 +321,17 @@ func (p *JobCallbackProxy) AcknowledgeStopMessage(
 func (p *JobCallbackProxy) DequeueWork(
 	ctx context.Context,
 	jobId int32,
-) (JobWorkItem, error) {
-	var _result JobWorkItem
+) (_result JobWorkItem, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackDequeueWork, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackDequeueWork)
 	_compiledDescs := []string{
@@ -290,16 +349,26 @@ func (p *JobCallbackProxy) DequeueWork(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackDequeueWork)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackDequeueWork, TransactionIJobCallbackDequeueWork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackDequeueWork, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackDequeueWork, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIJobCallback+"."+MethodIJobCallbackDequeueWork)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -327,10 +396,13 @@ func (p *JobCallbackProxy) CompleteWork(
 	ctx context.Context,
 	jobId int32,
 	workId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackCompleteWork, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackCompleteWork)
 	_compiledDescs := []string{
@@ -352,16 +424,26 @@ func (p *JobCallbackProxy) CompleteWork(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackCompleteWork)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackCompleteWork, TransactionIJobCallbackCompleteWork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackCompleteWork, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackCompleteWork, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIJobCallback+"."+MethodIJobCallbackCompleteWork)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -379,9 +461,13 @@ func (p *JobCallbackProxy) JobFinished(
 	ctx context.Context,
 	jobId int32,
 	reschedule bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackJobFinished, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackJobFinished)
 	_compiledDescs := []string{
@@ -403,16 +489,26 @@ func (p *JobCallbackProxy) JobFinished(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackJobFinished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackJobFinished, TransactionIJobCallbackJobFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackJobFinished, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackJobFinished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIJobCallback+"."+MethodIJobCallbackJobFinished)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -427,13 +523,17 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 	item JobWorkItem,
 	downloadBytes int64,
 	uploadBytes int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackUpdateEstimatedNetworkBytes, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackUpdateEstimatedNetworkBytes)
 	_compiledDescs := []string{
@@ -469,16 +569,26 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackUpdateEstimatedNetworkBytes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackUpdateEstimatedNetworkBytes, TransactionIJobCallbackUpdateEstimatedNetworkBytes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackUpdateEstimatedNetworkBytes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackUpdateEstimatedNetworkBytes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIJobCallback+"."+MethodIJobCallbackUpdateEstimatedNetworkBytes)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -498,13 +608,17 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 	item JobWorkItem,
 	transferredDownloadBytes int64,
 	transferredUploadBytes int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackUpdateTransferredNetworkBytes, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackUpdateTransferredNetworkBytes)
 	_compiledDescs := []string{
@@ -540,16 +654,26 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackUpdateTransferredNetworkBytes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackUpdateTransferredNetworkBytes, TransactionIJobCallbackUpdateTransferredNetworkBytes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackUpdateTransferredNetworkBytes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackUpdateTransferredNetworkBytes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIJobCallback+"."+MethodIJobCallbackUpdateTransferredNetworkBytes)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -569,13 +693,17 @@ func (p *JobCallbackProxy) SetNotification(
 	notificationId int32,
 	notification app.Notification,
 	jobEndNotificationPolicy int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackSetNotification, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackSetNotification)
 	_compiledDescs := []string{
@@ -611,16 +739,26 @@ func (p *JobCallbackProxy) SetNotification(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackSetNotification)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackSetNotification, TransactionIJobCallbackSetNotification)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackSetNotification, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackSetNotification, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIJobCallback+"."+MethodIJobCallbackSetNotification)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

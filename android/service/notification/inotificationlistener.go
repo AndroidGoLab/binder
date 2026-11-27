@@ -108,9 +108,13 @@ var _ INotificationListener = (*NotificationListenerProxy)(nil)
 func (p *NotificationListenerProxy) OnListenerConnected(
 	ctx context.Context,
 	update NotificationRankingUpdate,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnListenerConnected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnListenerConnected)
 	_compiledDescs := []string{
@@ -134,12 +138,20 @@ func (p *NotificationListenerProxy) OnListenerConnected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnListenerConnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnListenerConnected, TransactionINotificationListenerOnListenerConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnListenerConnected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnListenerConnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -147,13 +159,17 @@ func (p *NotificationListenerProxy) OnNotificationPosted(
 	ctx context.Context,
 	notificationHolder IStatusBarNotificationHolder,
 	update NotificationRankingUpdate,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationPosted, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationPosted)
 	_compiledDescs := []string{
@@ -185,21 +201,33 @@ func (p *NotificationListenerProxy) OnNotificationPosted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationPosted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnNotificationPosted, TransactionINotificationListenerOnNotificationPosted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationPosted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationPosted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NotificationListenerProxy) OnStatusBarIconsBehaviorChanged(
 	ctx context.Context,
 	hideSilentStatusIcons bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnStatusBarIconsBehaviorChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnStatusBarIconsBehaviorChanged)
 	_compiledDescs := []string{
@@ -217,12 +245,20 @@ func (p *NotificationListenerProxy) OnStatusBarIconsBehaviorChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnStatusBarIconsBehaviorChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnStatusBarIconsBehaviorChanged, TransactionINotificationListenerOnStatusBarIconsBehaviorChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnStatusBarIconsBehaviorChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnStatusBarIconsBehaviorChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -232,13 +268,17 @@ func (p *NotificationListenerProxy) OnNotificationRemoved(
 	update NotificationRankingUpdate,
 	stats NotificationStats,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationRemoved, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationRemoved)
 	_compiledDescs := []string{
@@ -284,21 +324,33 @@ func (p *NotificationListenerProxy) OnNotificationRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnNotificationRemoved, TransactionINotificationListenerOnNotificationRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NotificationListenerProxy) OnNotificationRankingUpdate(
 	ctx context.Context,
 	update NotificationRankingUpdate,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationRankingUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationRankingUpdate)
 	_compiledDescs := []string{
@@ -322,21 +374,33 @@ func (p *NotificationListenerProxy) OnNotificationRankingUpdate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationRankingUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnNotificationRankingUpdate, TransactionINotificationListenerOnNotificationRankingUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationRankingUpdate, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationRankingUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NotificationListenerProxy) OnListenerHintsChanged(
 	ctx context.Context,
 	hints int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnListenerHintsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnListenerHintsChanged)
 	_compiledDescs := []string{
@@ -354,21 +418,33 @@ func (p *NotificationListenerProxy) OnListenerHintsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnListenerHintsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnListenerHintsChanged, TransactionINotificationListenerOnListenerHintsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnListenerHintsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnListenerHintsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NotificationListenerProxy) OnInterruptionFilterChanged(
 	ctx context.Context,
 	interruptionFilter int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnInterruptionFilterChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnInterruptionFilterChanged)
 	_compiledDescs := []string{
@@ -386,12 +462,20 @@ func (p *NotificationListenerProxy) OnInterruptionFilterChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnInterruptionFilterChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnInterruptionFilterChanged, TransactionINotificationListenerOnInterruptionFilterChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnInterruptionFilterChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnInterruptionFilterChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -401,9 +485,13 @@ func (p *NotificationListenerProxy) OnNotificationChannelModification(
 	user os.UserHandle,
 	channel types.NotificationChannel,
 	modificationType int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationChannelModification, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationChannelModification)
 	_compiledDescs := []string{
@@ -445,12 +533,20 @@ func (p *NotificationListenerProxy) OnNotificationChannelModification(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationChannelModification)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnNotificationChannelModification, TransactionINotificationListenerOnNotificationChannelModification)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationChannelModification, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationChannelModification, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -460,9 +556,13 @@ func (p *NotificationListenerProxy) OnNotificationChannelGroupModification(
 	user os.UserHandle,
 	group types.NotificationChannelGroup,
 	modificationType int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationChannelGroupModification, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationChannelGroupModification)
 	_compiledDescs := []string{
@@ -504,12 +604,20 @@ func (p *NotificationListenerProxy) OnNotificationChannelGroupModification(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationChannelGroupModification)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnNotificationChannelGroupModification, TransactionINotificationListenerOnNotificationChannelGroupModification)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationChannelGroupModification, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationChannelGroupModification, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -518,13 +626,17 @@ func (p *NotificationListenerProxy) OnNotificationEnqueuedWithChannel(
 	notificationHolder IStatusBarNotificationHolder,
 	channel types.NotificationChannel,
 	update NotificationRankingUpdate,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationEnqueuedWithChannel, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationEnqueuedWithChannel)
 	_compiledDescs := []string{
@@ -566,12 +678,20 @@ func (p *NotificationListenerProxy) OnNotificationEnqueuedWithChannel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationEnqueuedWithChannel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnNotificationEnqueuedWithChannel, TransactionINotificationListenerOnNotificationEnqueuedWithChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationEnqueuedWithChannel, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationEnqueuedWithChannel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -579,13 +699,17 @@ func (p *NotificationListenerProxy) OnNotificationSnoozedUntilContext(
 	ctx context.Context,
 	notificationHolder IStatusBarNotificationHolder,
 	snoozeCriterionId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationSnoozedUntilContext, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationSnoozedUntilContext)
 	_compiledDescs := []string{
@@ -611,30 +735,40 @@ func (p *NotificationListenerProxy) OnNotificationSnoozedUntilContext(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationSnoozedUntilContext)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnNotificationSnoozedUntilContext, TransactionINotificationListenerOnNotificationSnoozedUntilContext)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationSnoozedUntilContext, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationSnoozedUntilContext, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NotificationListenerProxy) OnNotificationsSeen(
 	ctx context.Context,
 	keys []string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationsSeen, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationsSeen)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if keys == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(keys)))
 			for _, _item := range keys {
 				_data.WriteString16(_item)
@@ -645,9 +779,7 @@ func (p *NotificationListenerProxy) OnNotificationsSeen(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if keys == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(keys)))
 					for _, _item := range keys {
 						_data.WriteString16(_item)
@@ -657,21 +789,33 @@ func (p *NotificationListenerProxy) OnNotificationsSeen(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationsSeen)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnNotificationsSeen, TransactionINotificationListenerOnNotificationsSeen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationsSeen, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationsSeen, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NotificationListenerProxy) OnPanelRevealed(
 	ctx context.Context,
 	items int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnPanelRevealed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnPanelRevealed)
 	_compiledDescs := []string{
@@ -689,28 +833,48 @@ func (p *NotificationListenerProxy) OnPanelRevealed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnPanelRevealed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnPanelRevealed, TransactionINotificationListenerOnPanelRevealed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnPanelRevealed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnPanelRevealed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NotificationListenerProxy) OnPanelHidden(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnPanelHidden, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnPanelHidden)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnPanelHidden, TransactionINotificationListenerOnPanelHidden)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnPanelHidden, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnPanelHidden, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -718,9 +882,13 @@ func (p *NotificationListenerProxy) OnNotificationVisibilityChanged(
 	ctx context.Context,
 	key string,
 	isVisible bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationVisibilityChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationVisibilityChanged)
 	_compiledDescs := []string{
@@ -742,12 +910,20 @@ func (p *NotificationListenerProxy) OnNotificationVisibilityChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationVisibilityChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnNotificationVisibilityChanged, TransactionINotificationListenerOnNotificationVisibilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationVisibilityChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationVisibilityChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -756,9 +932,13 @@ func (p *NotificationListenerProxy) OnNotificationExpansionChanged(
 	key string,
 	userAction bool,
 	expanded bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationExpansionChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationExpansionChanged)
 	_compiledDescs := []string{
@@ -784,21 +964,33 @@ func (p *NotificationListenerProxy) OnNotificationExpansionChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationExpansionChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnNotificationExpansionChanged, TransactionINotificationListenerOnNotificationExpansionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationExpansionChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationExpansionChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NotificationListenerProxy) OnNotificationDirectReply(
 	ctx context.Context,
 	key string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationDirectReply, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationDirectReply)
 	_compiledDescs := []string{
@@ -816,12 +1008,20 @@ func (p *NotificationListenerProxy) OnNotificationDirectReply(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationDirectReply)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnNotificationDirectReply, TransactionINotificationListenerOnNotificationDirectReply)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationDirectReply, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationDirectReply, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -830,13 +1030,17 @@ func (p *NotificationListenerProxy) OnSuggestedReplySent(
 	key string,
 	reply string,
 	source int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnSuggestedReplySent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnSuggestedReplySent)
 	_compiledDescs := []string{
@@ -862,12 +1066,20 @@ func (p *NotificationListenerProxy) OnSuggestedReplySent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnSuggestedReplySent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnSuggestedReplySent, TransactionINotificationListenerOnSuggestedReplySent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnSuggestedReplySent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnSuggestedReplySent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -876,9 +1088,13 @@ func (p *NotificationListenerProxy) OnActionClicked(
 	key string,
 	action types.NotificationAction,
 	source int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnActionClicked, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnActionClicked)
 	_compiledDescs := []string{
@@ -910,21 +1126,33 @@ func (p *NotificationListenerProxy) OnActionClicked(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnActionClicked)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnActionClicked, TransactionINotificationListenerOnActionClicked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnActionClicked, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnActionClicked, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NotificationListenerProxy) OnNotificationClicked(
 	ctx context.Context,
 	key string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationClicked, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationClicked)
 	_compiledDescs := []string{
@@ -942,28 +1170,48 @@ func (p *NotificationListenerProxy) OnNotificationClicked(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationClicked)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnNotificationClicked, TransactionINotificationListenerOnNotificationClicked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationClicked, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationClicked, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NotificationListenerProxy) OnAllowedAdjustmentsChanged(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnAllowedAdjustmentsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnAllowedAdjustmentsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnAllowedAdjustmentsChanged, TransactionINotificationListenerOnAllowedAdjustmentsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnAllowedAdjustmentsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnAllowedAdjustmentsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -972,9 +1220,17 @@ func (p *NotificationListenerProxy) OnNotificationFeedbackReceived(
 	key string,
 	update NotificationRankingUpdate,
 	feedback os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationFeedbackReceived, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationFeedbackReceived)
 	_compiledDescs := []string{
@@ -1012,12 +1268,20 @@ func (p *NotificationListenerProxy) OnNotificationFeedbackReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationFeedbackReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationListener, MethodINotificationListenerOnNotificationFeedbackReceived, TransactionINotificationListenerOnNotificationFeedbackReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationFeedbackReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationFeedbackReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

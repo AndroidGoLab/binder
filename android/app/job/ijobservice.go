@@ -55,13 +55,17 @@ var _ IJobService = (*JobServiceProxy)(nil)
 func (p *JobServiceProxy) StartJob(
 	ctx context.Context,
 	jobParams JobParameters,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceStartJob, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobService, MethodIJobServiceStartJob)
 	_compiledDescs := []string{
@@ -85,25 +89,37 @@ func (p *JobServiceProxy) StartJob(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobService, MethodIJobServiceStartJob)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobService, MethodIJobServiceStartJob, TransactionIJobServiceStartJob)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobService, MethodIJobServiceStartJob, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceStartJob, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *JobServiceProxy) StopJob(
 	ctx context.Context,
 	jobParams JobParameters,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceStopJob, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobService, MethodIJobServiceStopJob)
 	_compiledDescs := []string{
@@ -127,25 +143,37 @@ func (p *JobServiceProxy) StopJob(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobService, MethodIJobServiceStopJob)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobService, MethodIJobServiceStopJob, TransactionIJobServiceStopJob)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobService, MethodIJobServiceStopJob, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceStopJob, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *JobServiceProxy) OnNetworkChanged(
 	ctx context.Context,
 	jobParams JobParameters,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceOnNetworkChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobService, MethodIJobServiceOnNetworkChanged)
 	_compiledDescs := []string{
@@ -169,12 +197,20 @@ func (p *JobServiceProxy) OnNetworkChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobService, MethodIJobServiceOnNetworkChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobService, MethodIJobServiceOnNetworkChanged, TransactionIJobServiceOnNetworkChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobService, MethodIJobServiceOnNetworkChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceOnNetworkChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -182,13 +218,17 @@ func (p *JobServiceProxy) GetTransferredDownloadBytes(
 	ctx context.Context,
 	jobParams JobParameters,
 	jobWorkItem JobWorkItem,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceGetTransferredDownloadBytes, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobService, MethodIJobServiceGetTransferredDownloadBytes)
 	_compiledDescs := []string{
@@ -222,12 +262,20 @@ func (p *JobServiceProxy) GetTransferredDownloadBytes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobService, MethodIJobServiceGetTransferredDownloadBytes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobService, MethodIJobServiceGetTransferredDownloadBytes, TransactionIJobServiceGetTransferredDownloadBytes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobService, MethodIJobServiceGetTransferredDownloadBytes, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceGetTransferredDownloadBytes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -235,13 +283,17 @@ func (p *JobServiceProxy) GetTransferredUploadBytes(
 	ctx context.Context,
 	jobParams JobParameters,
 	jobWorkItem JobWorkItem,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceGetTransferredUploadBytes, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobService, MethodIJobServiceGetTransferredUploadBytes)
 	_compiledDescs := []string{
@@ -275,12 +327,20 @@ func (p *JobServiceProxy) GetTransferredUploadBytes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobService, MethodIJobServiceGetTransferredUploadBytes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobService, MethodIJobServiceGetTransferredUploadBytes, TransactionIJobServiceGetTransferredUploadBytes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobService, MethodIJobServiceGetTransferredUploadBytes, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceGetTransferredUploadBytes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

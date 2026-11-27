@@ -43,18 +43,20 @@ var _ IContentProtectionAllowlistCallback = (*ContentProtectionAllowlistCallback
 func (p *ContentProtectionAllowlistCallbackProxy) SetAllowlist(
 	ctx context.Context,
 	packages []string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentProtectionAllowlistCallback+"."+MethodIContentProtectionAllowlistCallbackSetAllowlist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentProtectionAllowlistCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentProtectionAllowlistCallback, MethodIContentProtectionAllowlistCallbackSetAllowlist)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if packages == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
@@ -65,9 +67,7 @@ func (p *ContentProtectionAllowlistCallbackProxy) SetAllowlist(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if packages == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
@@ -77,12 +77,20 @@ func (p *ContentProtectionAllowlistCallbackProxy) SetAllowlist(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentProtectionAllowlistCallback, MethodIContentProtectionAllowlistCallbackSetAllowlist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentProtectionAllowlistCallback, MethodIContentProtectionAllowlistCallbackSetAllowlist, TransactionIContentProtectionAllowlistCallbackSetAllowlist)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentProtectionAllowlistCallback, MethodIContentProtectionAllowlistCallbackSetAllowlist, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentProtectionAllowlistCallback+"."+MethodIContentProtectionAllowlistCallbackSetAllowlist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -46,9 +46,13 @@ var _ IDvrCallback = (*DvrCallbackProxy)(nil)
 func (p *DvrCallbackProxy) OnPlaybackStatus(
 	ctx context.Context,
 	status PlaybackStatus,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvrCallback+"."+MethodIDvrCallbackOnPlaybackStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDvrCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDvrCallback, MethodIDvrCallbackOnPlaybackStatus)
 	_compiledDescs := []string{
@@ -66,21 +70,33 @@ func (p *DvrCallbackProxy) OnPlaybackStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDvrCallback, MethodIDvrCallbackOnPlaybackStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvrCallback, MethodIDvrCallbackOnPlaybackStatus, TransactionIDvrCallbackOnPlaybackStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvrCallback, MethodIDvrCallbackOnPlaybackStatus, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvrCallback+"."+MethodIDvrCallbackOnPlaybackStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DvrCallbackProxy) OnRecordStatus(
 	ctx context.Context,
 	status RecordStatus,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvrCallback+"."+MethodIDvrCallbackOnRecordStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDvrCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDvrCallback, MethodIDvrCallbackOnRecordStatus)
 	_compiledDescs := []string{
@@ -98,12 +114,20 @@ func (p *DvrCallbackProxy) OnRecordStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDvrCallback, MethodIDvrCallbackOnRecordStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvrCallback, MethodIDvrCallbackOnRecordStatus, TransactionIDvrCallbackOnRecordStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvrCallback, MethodIDvrCallbackOnRecordStatus, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvrCallback+"."+MethodIDvrCallbackOnRecordStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

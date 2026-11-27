@@ -75,14 +75,17 @@ var _ IQSService = (*QSServiceProxy)(nil)
 func (p *QSServiceProxy) GetTile(
 	ctx context.Context,
 	tile binder.IBinder,
-) (Tile, error) {
-	var _result Tile
+) (_result Tile, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceGetTile, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceGetTile)
 	_compiledDescs := []string{
@@ -104,16 +107,26 @@ func (p *QSServiceProxy) GetTile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceGetTile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceGetTile, TransactionIQSServiceGetTile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceGetTile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceGetTile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIQSService+"."+MethodIQSServiceGetTile)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -141,13 +154,17 @@ func (p *QSServiceProxy) UpdateQsTile(
 	ctx context.Context,
 	tile Tile,
 	service binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceUpdateQsTile, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceUpdateQsTile)
 	_compiledDescs := []string{
@@ -179,16 +196,26 @@ func (p *QSServiceProxy) UpdateQsTile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceUpdateQsTile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceUpdateQsTile, TransactionIQSServiceUpdateQsTile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceUpdateQsTile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceUpdateQsTile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIQSService+"."+MethodIQSServiceUpdateQsTile)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -207,13 +234,17 @@ func (p *QSServiceProxy) UpdateStatusIcon(
 	tile binder.IBinder,
 	icon drawable.Icon,
 	contentDescription string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceUpdateStatusIcon, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceUpdateStatusIcon)
 	_compiledDescs := []string{
@@ -249,16 +280,26 @@ func (p *QSServiceProxy) UpdateStatusIcon(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceUpdateStatusIcon)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceUpdateStatusIcon, TransactionIQSServiceUpdateStatusIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceUpdateStatusIcon, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceUpdateStatusIcon, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIQSService+"."+MethodIQSServiceUpdateStatusIcon)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -275,13 +316,17 @@ func (p *QSServiceProxy) UpdateStatusIcon(
 func (p *QSServiceProxy) OnShowDialog(
 	ctx context.Context,
 	tile binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnShowDialog, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceOnShowDialog)
 	_compiledDescs := []string{
@@ -303,16 +348,26 @@ func (p *QSServiceProxy) OnShowDialog(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceOnShowDialog)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceOnShowDialog, TransactionIQSServiceOnShowDialog)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceOnShowDialog, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnShowDialog, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIQSService+"."+MethodIQSServiceOnShowDialog)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -329,13 +384,17 @@ func (p *QSServiceProxy) OnShowDialog(
 func (p *QSServiceProxy) OnStartActivity(
 	ctx context.Context,
 	tile binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnStartActivity, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceOnStartActivity)
 	_compiledDescs := []string{
@@ -357,16 +416,26 @@ func (p *QSServiceProxy) OnStartActivity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceOnStartActivity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceOnStartActivity, TransactionIQSServiceOnStartActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceOnStartActivity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnStartActivity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIQSService+"."+MethodIQSServiceOnStartActivity)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -384,13 +453,17 @@ func (p *QSServiceProxy) StartActivity(
 	ctx context.Context,
 	tile binder.IBinder,
 	pendingIntent app.PendingIntent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceStartActivity, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceStartActivity)
 	_compiledDescs := []string{
@@ -422,16 +495,26 @@ func (p *QSServiceProxy) StartActivity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceStartActivity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceStartActivity, TransactionIQSServiceStartActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceStartActivity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceStartActivity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIQSService+"."+MethodIQSServiceStartActivity)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -447,22 +530,35 @@ func (p *QSServiceProxy) StartActivity(
 
 func (p *QSServiceProxy) IsLocked(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceIsLocked, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceIsLocked)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceIsLocked, TransactionIQSServiceIsLocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceIsLocked, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceIsLocked, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIQSService+"."+MethodIQSServiceIsLocked)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -478,22 +574,35 @@ func (p *QSServiceProxy) IsLocked(
 
 func (p *QSServiceProxy) IsSecure(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceIsSecure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceIsSecure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceIsSecure, TransactionIQSServiceIsSecure)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceIsSecure, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceIsSecure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIQSService+"."+MethodIQSServiceIsSecure)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -510,13 +619,17 @@ func (p *QSServiceProxy) IsSecure(
 func (p *QSServiceProxy) StartUnlockAndRun(
 	ctx context.Context,
 	tile binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceStartUnlockAndRun, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceStartUnlockAndRun)
 	_compiledDescs := []string{
@@ -538,16 +651,26 @@ func (p *QSServiceProxy) StartUnlockAndRun(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceStartUnlockAndRun)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceStartUnlockAndRun, TransactionIQSServiceStartUnlockAndRun)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceStartUnlockAndRun, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceStartUnlockAndRun, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIQSService+"."+MethodIQSServiceStartUnlockAndRun)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -564,13 +687,17 @@ func (p *QSServiceProxy) StartUnlockAndRun(
 func (p *QSServiceProxy) OnDialogHidden(
 	ctx context.Context,
 	tile binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnDialogHidden, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceOnDialogHidden)
 	_compiledDescs := []string{
@@ -592,16 +719,26 @@ func (p *QSServiceProxy) OnDialogHidden(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceOnDialogHidden)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceOnDialogHidden, TransactionIQSServiceOnDialogHidden)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceOnDialogHidden, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnDialogHidden, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIQSService+"."+MethodIQSServiceOnDialogHidden)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -618,13 +755,17 @@ func (p *QSServiceProxy) OnDialogHidden(
 func (p *QSServiceProxy) OnStartSuccessful(
 	ctx context.Context,
 	tile binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnStartSuccessful, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceOnStartSuccessful)
 	_compiledDescs := []string{
@@ -646,16 +787,26 @@ func (p *QSServiceProxy) OnStartSuccessful(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceOnStartSuccessful)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceOnStartSuccessful, TransactionIQSServiceOnStartSuccessful)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceOnStartSuccessful, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnStartSuccessful, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIQSService+"."+MethodIQSServiceOnStartSuccessful)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

@@ -57,14 +57,14 @@ type IIdentityCredential interface {
 	StartRetrieval(ctx context.Context, accessControlProfiles []SecureAccessControlProfile, authToken keymaster.HardwareAuthToken, itemsRequest []byte, signingKeyBlob []byte, sessionTranscript []byte, readerSignature []byte, requestCounts []int32) error
 	StartRetrieveEntryValue(ctx context.Context, nameSpace string, name string, entrySize int32, accessControlProfileIds []int32) error
 	RetrieveEntryValue(ctx context.Context, encryptedContent []byte) ([]byte, error)
-	FinishRetrieval(ctx context.Context, mac []byte, deviceNameSpaces []byte) error
-	GenerateSigningKeyPair(ctx context.Context, signingKeyBlob []byte) (Certificate, error)
+	FinishRetrieval(ctx context.Context, mac *[]byte, deviceNameSpaces *[]byte) error
+	GenerateSigningKeyPair(ctx context.Context, signingKeyBlob *[]byte) (Certificate, error)
 	SetRequestedNamespaces(ctx context.Context, requestNamespaces []RequestNamespace) error
 	SetVerificationToken(ctx context.Context, verificationToken keymaster.VerificationToken) error
 	DeleteCredentialWithChallenge(ctx context.Context, challenge []byte) ([]byte, error)
 	ProveOwnership(ctx context.Context, challenge []byte) ([]byte, error)
 	UpdateCredential(ctx context.Context) (IWritableIdentityCredential, error)
-	FinishRetrievalWithSignature(ctx context.Context, mac []byte, deviceNameSpaces []byte, ecdsaSignature []byte) error
+	FinishRetrievalWithSignature(ctx context.Context, mac *[]byte, deviceNameSpaces *[]byte, ecdsaSignature *[]byte) error
 }
 
 type IdentityCredentialProxy struct {
@@ -85,22 +85,35 @@ var _ IIdentityCredential = (*IdentityCredentialProxy)(nil)
 
 func (p *IdentityCredentialProxy) DeleteCredential(
 	ctx context.Context,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialDeleteCredential, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialDeleteCredential)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialDeleteCredential, TransactionIIdentityCredentialDeleteCredential)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialDeleteCredential, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialDeleteCredential, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialDeleteCredential)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -116,22 +129,35 @@ func (p *IdentityCredentialProxy) DeleteCredential(
 
 func (p *IdentityCredentialProxy) CreateEphemeralKeyPair(
 	ctx context.Context,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialCreateEphemeralKeyPair, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialCreateEphemeralKeyPair)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialCreateEphemeralKeyPair, TransactionIIdentityCredentialCreateEphemeralKeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialCreateEphemeralKeyPair, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialCreateEphemeralKeyPair, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialCreateEphemeralKeyPair)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -148,36 +174,58 @@ func (p *IdentityCredentialProxy) CreateEphemeralKeyPair(
 func (p *IdentityCredentialProxy) SetReaderEphemeralPublicKey(
 	ctx context.Context,
 	publicKey []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetReaderEphemeralPublicKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialSetReaderEphemeralPublicKey)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(publicKey)
+		if publicKey == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(publicKey)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(publicKey)
+				if publicKey == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(publicKey)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialSetReaderEphemeralPublicKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialSetReaderEphemeralPublicKey, TransactionIIdentityCredentialSetReaderEphemeralPublicKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialSetReaderEphemeralPublicKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetReaderEphemeralPublicKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetReaderEphemeralPublicKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -188,22 +236,35 @@ func (p *IdentityCredentialProxy) SetReaderEphemeralPublicKey(
 
 func (p *IdentityCredentialProxy) CreateAuthChallenge(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialCreateAuthChallenge, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialCreateAuthChallenge)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialCreateAuthChallenge, TransactionIIdentityCredentialCreateAuthChallenge)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialCreateAuthChallenge, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialCreateAuthChallenge, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialCreateAuthChallenge)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -226,9 +287,13 @@ func (p *IdentityCredentialProxy) StartRetrieval(
 	sessionTranscript []byte,
 	readerSignature []byte,
 	requestCounts []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialStartRetrieval, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialStartRetrieval)
 	_compiledDescs := []string{
@@ -241,9 +306,7 @@ func (p *IdentityCredentialProxy) StartRetrieval(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if accessControlProfiles == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(accessControlProfiles)))
 			for _, _item := range accessControlProfiles {
 				_data.WriteInt32(1)
@@ -256,13 +319,27 @@ func (p *IdentityCredentialProxy) StartRetrieval(
 		if _err := authToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		_data.WriteByteArray(itemsRequest)
-		_data.WriteByteArray(signingKeyBlob)
-		_data.WriteByteArray(sessionTranscript)
-		_data.WriteByteArray(readerSignature)
-		if requestCounts == nil {
-			_data.WriteInt32(-1)
+		if itemsRequest == nil {
+			_data.WriteInt32(0)
 		} else {
+			_data.WriteByteArray(itemsRequest)
+		}
+		if signingKeyBlob == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(signingKeyBlob)
+		}
+		if sessionTranscript == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(sessionTranscript)
+		}
+		if readerSignature == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(readerSignature)
+		}
+		{
 			_data.WriteInt32(int32(len(requestCounts)))
 			for _, _item := range requestCounts {
 				_data.WriteInt32(_item)
@@ -273,9 +350,7 @@ func (p *IdentityCredentialProxy) StartRetrieval(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if accessControlProfiles == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(accessControlProfiles)))
 					for _, _item := range accessControlProfiles {
 						_data.WriteInt32(1)
@@ -290,17 +365,31 @@ func (p *IdentityCredentialProxy) StartRetrieval(
 					return _err
 				}
 			case 2:
-				_data.WriteByteArray(itemsRequest)
-			case 3:
-				_data.WriteByteArray(signingKeyBlob)
-			case 4:
-				_data.WriteByteArray(sessionTranscript)
-			case 5:
-				_data.WriteByteArray(readerSignature)
-			case 6:
-				if requestCounts == nil {
-					_data.WriteInt32(-1)
+				if itemsRequest == nil {
+					_data.WriteInt32(0)
 				} else {
+					_data.WriteByteArray(itemsRequest)
+				}
+			case 3:
+				if signingKeyBlob == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(signingKeyBlob)
+				}
+			case 4:
+				if sessionTranscript == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(sessionTranscript)
+				}
+			case 5:
+				if readerSignature == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(readerSignature)
+				}
+			case 6:
+				{
 					_data.WriteInt32(int32(len(requestCounts)))
 					for _, _item := range requestCounts {
 						_data.WriteInt32(_item)
@@ -310,16 +399,26 @@ func (p *IdentityCredentialProxy) StartRetrieval(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialStartRetrieval)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialStartRetrieval, TransactionIIdentityCredentialStartRetrieval)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialStartRetrieval, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialStartRetrieval, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialStartRetrieval)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -334,9 +433,13 @@ func (p *IdentityCredentialProxy) StartRetrieveEntryValue(
 	name string,
 	entrySize int32,
 	accessControlProfileIds []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialStartRetrieveEntryValue, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialStartRetrieveEntryValue)
 	_compiledDescs := []string{
@@ -349,9 +452,7 @@ func (p *IdentityCredentialProxy) StartRetrieveEntryValue(
 		_data.WriteString16(nameSpace)
 		_data.WriteString16(name)
 		_data.WriteInt32(entrySize)
-		if accessControlProfileIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(accessControlProfileIds)))
 			for _, _item := range accessControlProfileIds {
 				_data.WriteInt32(_item)
@@ -368,9 +469,7 @@ func (p *IdentityCredentialProxy) StartRetrieveEntryValue(
 			case 2:
 				_data.WriteInt32(entrySize)
 			case 3:
-				if accessControlProfileIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(accessControlProfileIds)))
 					for _, _item := range accessControlProfileIds {
 						_data.WriteInt32(_item)
@@ -380,16 +479,26 @@ func (p *IdentityCredentialProxy) StartRetrieveEntryValue(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialStartRetrieveEntryValue)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialStartRetrieveEntryValue, TransactionIIdentityCredentialStartRetrieveEntryValue)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialStartRetrieveEntryValue, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialStartRetrieveEntryValue, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialStartRetrieveEntryValue)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -401,37 +510,58 @@ func (p *IdentityCredentialProxy) StartRetrieveEntryValue(
 func (p *IdentityCredentialProxy) RetrieveEntryValue(
 	ctx context.Context,
 	encryptedContent []byte,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialRetrieveEntryValue, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialRetrieveEntryValue)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(encryptedContent)
+		if encryptedContent == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(encryptedContent)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(encryptedContent)
+				if encryptedContent == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(encryptedContent)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialRetrieveEntryValue)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialRetrieveEntryValue, TransactionIIdentityCredentialRetrieveEntryValue)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialRetrieveEntryValue, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialRetrieveEntryValue, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialRetrieveEntryValue)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -447,32 +577,54 @@ func (p *IdentityCredentialProxy) RetrieveEntryValue(
 
 func (p *IdentityCredentialProxy) FinishRetrieval(
 	ctx context.Context,
-	mac []byte,
-	deviceNameSpaces []byte,
-) error {
+	mac *[]byte,
+	deviceNameSpaces *[]byte,
+) (_err error) {
+	if mac == nil {
+		return fmt.Errorf("%s: nil mac destination", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrieval)
+	}
+	if deviceNameSpaces == nil {
+		return fmt.Errorf("%s: nil deviceNameSpaces destination", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrieval)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrieval, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
+	_data.WriteInt32(int32(len((*mac))))
+	_data.WriteInt32(int32(len((*deviceNameSpaces))))
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrieval)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrieval, TransactionIIdentityCredentialFinishRetrieval)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrieval, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrieval, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrieval)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	mac, _err = _reply.ReadByteArray()
+	(*mac), _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _err
 	}
-	deviceNameSpaces, _err = _reply.ReadByteArray()
+	(*deviceNameSpaces), _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _err
 	}
@@ -482,23 +634,40 @@ func (p *IdentityCredentialProxy) FinishRetrieval(
 
 func (p *IdentityCredentialProxy) GenerateSigningKeyPair(
 	ctx context.Context,
-	signingKeyBlob []byte,
-) (Certificate, error) {
-	var _result Certificate
+	signingKeyBlob *[]byte,
+) (_result Certificate, _err error) {
+	if signingKeyBlob == nil {
+		return _result, fmt.Errorf("%s: nil signingKeyBlob destination", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialGenerateSigningKeyPair)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialGenerateSigningKeyPair, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
+	_data.WriteInt32(int32(len((*signingKeyBlob))))
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialGenerateSigningKeyPair)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialGenerateSigningKeyPair, TransactionIIdentityCredentialGenerateSigningKeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialGenerateSigningKeyPair, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialGenerateSigningKeyPair, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialGenerateSigningKeyPair)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -513,7 +682,7 @@ func (p *IdentityCredentialProxy) GenerateSigningKeyPair(
 			return _result, _err
 		}
 	}
-	signingKeyBlob, _err = _reply.ReadByteArray()
+	(*signingKeyBlob), _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
@@ -524,18 +693,20 @@ func (p *IdentityCredentialProxy) GenerateSigningKeyPair(
 func (p *IdentityCredentialProxy) SetRequestedNamespaces(
 	ctx context.Context,
 	requestNamespaces []RequestNamespace,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetRequestedNamespaces, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialSetRequestedNamespaces)
 	_compiledDescs := []string{
 		"[Landroid/hardware/identity/RequestNamespace;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if requestNamespaces == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(requestNamespaces)))
 			for _, _item := range requestNamespaces {
 				_data.WriteInt32(1)
@@ -549,9 +720,7 @@ func (p *IdentityCredentialProxy) SetRequestedNamespaces(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if requestNamespaces == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(requestNamespaces)))
 					for _, _item := range requestNamespaces {
 						_data.WriteInt32(1)
@@ -564,16 +733,26 @@ func (p *IdentityCredentialProxy) SetRequestedNamespaces(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialSetRequestedNamespaces)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialSetRequestedNamespaces, TransactionIIdentityCredentialSetRequestedNamespaces)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialSetRequestedNamespaces, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetRequestedNamespaces, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetRequestedNamespaces)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -585,9 +764,13 @@ func (p *IdentityCredentialProxy) SetRequestedNamespaces(
 func (p *IdentityCredentialProxy) SetVerificationToken(
 	ctx context.Context,
 	verificationToken keymaster.VerificationToken,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetVerificationToken, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialSetVerificationToken)
 	_compiledDescs := []string{
@@ -611,16 +794,26 @@ func (p *IdentityCredentialProxy) SetVerificationToken(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialSetVerificationToken)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialSetVerificationToken, TransactionIIdentityCredentialSetVerificationToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialSetVerificationToken, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetVerificationToken, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetVerificationToken)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -632,37 +825,58 @@ func (p *IdentityCredentialProxy) SetVerificationToken(
 func (p *IdentityCredentialProxy) DeleteCredentialWithChallenge(
 	ctx context.Context,
 	challenge []byte,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialDeleteCredentialWithChallenge, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialDeleteCredentialWithChallenge)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(challenge)
+		if challenge == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(challenge)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(challenge)
+				if challenge == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(challenge)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialDeleteCredentialWithChallenge)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialDeleteCredentialWithChallenge, TransactionIIdentityCredentialDeleteCredentialWithChallenge)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialDeleteCredentialWithChallenge, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialDeleteCredentialWithChallenge, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialDeleteCredentialWithChallenge)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -679,37 +893,58 @@ func (p *IdentityCredentialProxy) DeleteCredentialWithChallenge(
 func (p *IdentityCredentialProxy) ProveOwnership(
 	ctx context.Context,
 	challenge []byte,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialProveOwnership, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialProveOwnership)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(challenge)
+		if challenge == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(challenge)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(challenge)
+				if challenge == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(challenge)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialProveOwnership)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialProveOwnership, TransactionIIdentityCredentialProveOwnership)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialProveOwnership, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialProveOwnership, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialProveOwnership)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -725,26 +960,39 @@ func (p *IdentityCredentialProxy) ProveOwnership(
 
 func (p *IdentityCredentialProxy) UpdateCredential(
 	ctx context.Context,
-) (IWritableIdentityCredential, error) {
-	var _result IWritableIdentityCredential
+) (_result IWritableIdentityCredential, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialUpdateCredential, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialUpdateCredential)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialUpdateCredential, TransactionIIdentityCredentialUpdateCredential)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialUpdateCredential, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialUpdateCredential, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialUpdateCredential)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -768,37 +1016,63 @@ func (p *IdentityCredentialProxy) UpdateCredential(
 
 func (p *IdentityCredentialProxy) FinishRetrievalWithSignature(
 	ctx context.Context,
-	mac []byte,
-	deviceNameSpaces []byte,
-	ecdsaSignature []byte,
-) error {
+	mac *[]byte,
+	deviceNameSpaces *[]byte,
+	ecdsaSignature *[]byte,
+) (_err error) {
+	if mac == nil {
+		return fmt.Errorf("%s: nil mac destination", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrievalWithSignature)
+	}
+	if deviceNameSpaces == nil {
+		return fmt.Errorf("%s: nil deviceNameSpaces destination", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrievalWithSignature)
+	}
+	if ecdsaSignature == nil {
+		return fmt.Errorf("%s: nil ecdsaSignature destination", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrievalWithSignature)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrievalWithSignature, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
+	_data.WriteInt32(int32(len((*mac))))
+	_data.WriteInt32(int32(len((*deviceNameSpaces))))
+	_data.WriteInt32(int32(len((*ecdsaSignature))))
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrievalWithSignature)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrievalWithSignature, TransactionIIdentityCredentialFinishRetrievalWithSignature)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrievalWithSignature, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrievalWithSignature, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrievalWithSignature)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	mac, _err = _reply.ReadByteArray()
+	(*mac), _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _err
 	}
-	deviceNameSpaces, _err = _reply.ReadByteArray()
+	(*deviceNameSpaces), _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _err
 	}
-	ecdsaSignature, _err = _reply.ReadByteArray()
+	(*ecdsaSignature), _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _err
 	}
@@ -1032,8 +1306,32 @@ func (s *IdentityCredentialStub) OnTransaction(
 		return _reply, nil
 	case TransactionIIdentityCredentialFinishRetrieval:
 		var _arg_mac []byte
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_mac = make([]byte, _outLen)
+			}
+		}
 		var _arg_deviceNameSpaces []byte
-		_err := s.Impl.FinishRetrieval(ctx, _arg_mac, _arg_deviceNameSpaces)
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_deviceNameSpaces = make([]byte, _outLen)
+			}
+		}
+		_err := s.Impl.FinishRetrieval(ctx, &_arg_mac, &_arg_deviceNameSpaces)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1045,7 +1343,19 @@ func (s *IdentityCredentialStub) OnTransaction(
 		return _reply, nil
 	case TransactionIIdentityCredentialGenerateSigningKeyPair:
 		var _arg_signingKeyBlob []byte
-		_result, _err := s.Impl.GenerateSigningKeyPair(ctx, _arg_signingKeyBlob)
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_signingKeyBlob = make([]byte, _outLen)
+			}
+		}
+		_result, _err := s.Impl.GenerateSigningKeyPair(ctx, &_arg_signingKeyBlob)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1173,9 +1483,45 @@ func (s *IdentityCredentialStub) OnTransaction(
 		return _reply, nil
 	case TransactionIIdentityCredentialFinishRetrievalWithSignature:
 		var _arg_mac []byte
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_mac = make([]byte, _outLen)
+			}
+		}
 		var _arg_deviceNameSpaces []byte
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_deviceNameSpaces = make([]byte, _outLen)
+			}
+		}
 		var _arg_ecdsaSignature []byte
-		_err := s.Impl.FinishRetrievalWithSignature(ctx, _arg_mac, _arg_deviceNameSpaces, _arg_ecdsaSignature)
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_ecdsaSignature = make([]byte, _outLen)
+			}
+		}
+		_err := s.Impl.FinishRetrievalWithSignature(ctx, &_arg_mac, &_arg_deviceNameSpaces, &_arg_ecdsaSignature)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1202,14 +1548,14 @@ type IIdentityCredentialServer interface {
 	StartRetrieval(ctx context.Context, accessControlProfiles []SecureAccessControlProfile, authToken keymaster.HardwareAuthToken, itemsRequest []byte, signingKeyBlob []byte, sessionTranscript []byte, readerSignature []byte, requestCounts []int32) error
 	StartRetrieveEntryValue(ctx context.Context, nameSpace string, name string, entrySize int32, accessControlProfileIds []int32) error
 	RetrieveEntryValue(ctx context.Context, encryptedContent []byte) ([]byte, error)
-	FinishRetrieval(ctx context.Context, mac []byte, deviceNameSpaces []byte) error
-	GenerateSigningKeyPair(ctx context.Context, signingKeyBlob []byte) (Certificate, error)
+	FinishRetrieval(ctx context.Context, mac *[]byte, deviceNameSpaces *[]byte) error
+	GenerateSigningKeyPair(ctx context.Context, signingKeyBlob *[]byte) (Certificate, error)
 	SetRequestedNamespaces(ctx context.Context, requestNamespaces []RequestNamespace) error
 	SetVerificationToken(ctx context.Context, verificationToken keymaster.VerificationToken) error
 	DeleteCredentialWithChallenge(ctx context.Context, challenge []byte) ([]byte, error)
 	ProveOwnership(ctx context.Context, challenge []byte) ([]byte, error)
 	UpdateCredential(ctx context.Context) (IWritableIdentityCredential, error)
-	FinishRetrievalWithSignature(ctx context.Context, mac []byte, deviceNameSpaces []byte, ecdsaSignature []byte) error
+	FinishRetrievalWithSignature(ctx context.Context, mac *[]byte, deviceNameSpaces *[]byte, ecdsaSignature *[]byte) error
 }
 
 type identityCredentialStubWrapper struct {
@@ -1278,15 +1624,15 @@ func (w *identityCredentialStubWrapper) RetrieveEntryValue(
 
 func (w *identityCredentialStubWrapper) FinishRetrieval(
 	ctx context.Context,
-	mac []byte,
-	deviceNameSpaces []byte,
+	mac *[]byte,
+	deviceNameSpaces *[]byte,
 ) error {
 	return w.impl.FinishRetrieval(ctx, mac, deviceNameSpaces)
 }
 
 func (w *identityCredentialStubWrapper) GenerateSigningKeyPair(
 	ctx context.Context,
-	signingKeyBlob []byte,
+	signingKeyBlob *[]byte,
 ) (Certificate, error) {
 	return w.impl.GenerateSigningKeyPair(ctx, signingKeyBlob)
 }
@@ -1327,9 +1673,9 @@ func (w *identityCredentialStubWrapper) UpdateCredential(
 
 func (w *identityCredentialStubWrapper) FinishRetrievalWithSignature(
 	ctx context.Context,
-	mac []byte,
-	deviceNameSpaces []byte,
-	ecdsaSignature []byte,
+	mac *[]byte,
+	deviceNameSpaces *[]byte,
+	ecdsaSignature *[]byte,
 ) error {
 	return w.impl.FinishRetrievalWithSignature(ctx, mac, deviceNameSpaces, ecdsaSignature)
 }

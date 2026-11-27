@@ -49,9 +49,13 @@ var _ IGetKeyCallback = (*GetKeyCallbackProxy)(nil)
 func (p *GetKeyCallbackProxy) OnSuccess(
 	ctx context.Context,
 	key RemotelyProvisionedKey,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGetKeyCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnSuccess)
 	_compiledDescs := []string{
@@ -75,28 +79,48 @@ func (p *GetKeyCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnSuccess, TransactionIGetKeyCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnSuccess, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *GetKeyCallbackProxy) OnCancel(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnCancel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGetKeyCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnCancel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnCancel, TransactionIGetKeyCallbackOnCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnCancel, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnCancel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -104,9 +128,13 @@ func (p *GetKeyCallbackProxy) OnError(
 	ctx context.Context,
 	error_ IGetKeyCallbackErrorCode,
 	description string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGetKeyCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnError)
 	_compiledDescs := []string{
@@ -128,12 +156,20 @@ func (p *GetKeyCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnError, TransactionIGetKeyCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

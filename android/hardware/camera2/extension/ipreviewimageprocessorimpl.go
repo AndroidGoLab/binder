@@ -55,9 +55,13 @@ func (p *PreviewImageProcessorImplProxy) OnOutputSurface(
 	ctx context.Context,
 	surface view.Surface,
 	imageFormat int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnOutputSurface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewImageProcessorImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnOutputSurface)
 	_compiledDescs := []string{
@@ -85,16 +89,26 @@ func (p *PreviewImageProcessorImplProxy) OnOutputSurface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnOutputSurface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnOutputSurface, TransactionIPreviewImageProcessorImplOnOutputSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnOutputSurface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnOutputSurface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnOutputSurface)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -106,9 +120,13 @@ func (p *PreviewImageProcessorImplProxy) OnOutputSurface(
 func (p *PreviewImageProcessorImplProxy) OnResolutionUpdate(
 	ctx context.Context,
 	size Size,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnResolutionUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewImageProcessorImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnResolutionUpdate)
 	_compiledDescs := []string{
@@ -132,16 +150,26 @@ func (p *PreviewImageProcessorImplProxy) OnResolutionUpdate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnResolutionUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnResolutionUpdate, TransactionIPreviewImageProcessorImplOnResolutionUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnResolutionUpdate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnResolutionUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnResolutionUpdate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -153,9 +181,13 @@ func (p *PreviewImageProcessorImplProxy) OnResolutionUpdate(
 func (p *PreviewImageProcessorImplProxy) OnImageFormatUpdate(
 	ctx context.Context,
 	imageFormat int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnImageFormatUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewImageProcessorImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnImageFormatUpdate)
 	_compiledDescs := []string{
@@ -173,16 +205,26 @@ func (p *PreviewImageProcessorImplProxy) OnImageFormatUpdate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnImageFormatUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnImageFormatUpdate, TransactionIPreviewImageProcessorImplOnImageFormatUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnImageFormatUpdate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnImageFormatUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnImageFormatUpdate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -197,13 +239,17 @@ func (p *PreviewImageProcessorImplProxy) Process(
 	result impl.CameraMetadataNative,
 	sequenceId int32,
 	resultCallback IProcessResultImpl,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplProcess, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPreviewImageProcessorImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplProcess)
 	_compiledDescs := []string{
@@ -249,16 +295,26 @@ func (p *PreviewImageProcessorImplProxy) Process(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplProcess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplProcess, TransactionIPreviewImageProcessorImplProcess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplProcess, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplProcess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplProcess)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

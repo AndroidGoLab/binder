@@ -44,12 +44,16 @@ var _ ISession2TokensListener = (*Session2TokensListenerProxy)(nil)
 func (p *Session2TokensListenerProxy) OnSession2TokensChanged(
 	ctx context.Context,
 	tokens []types.Session2Token,
-) error {
+) (_err error) {
 	if len(tokens) != 0 {
 		return fmt.Errorf("android.media.Session2Token tokens: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession2TokensListener+"."+MethodISession2TokensListenerOnSession2TokensChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISession2TokensListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISession2TokensListener, MethodISession2TokensListenerOnSession2TokensChanged)
 	_compiledDescs := []string{
@@ -75,12 +79,20 @@ func (p *Session2TokensListenerProxy) OnSession2TokensChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession2TokensListener, MethodISession2TokensListenerOnSession2TokensChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession2TokensListener, MethodISession2TokensListenerOnSession2TokensChanged, TransactionISession2TokensListenerOnSession2TokensChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession2TokensListener, MethodISession2TokensListenerOnSession2TokensChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISession2TokensListener+"."+MethodISession2TokensListenerOnSession2TokensChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

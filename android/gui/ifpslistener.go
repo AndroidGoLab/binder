@@ -43,9 +43,13 @@ var _ IFpsListener = (*FpsListenerProxy)(nil)
 func (p *FpsListenerProxy) OnFpsReported(
 	ctx context.Context,
 	fps float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFpsListener+"."+MethodIFpsListenerOnFpsReported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFpsListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFpsListener, MethodIFpsListenerOnFpsReported)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *FpsListenerProxy) OnFpsReported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFpsListener, MethodIFpsListenerOnFpsReported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFpsListener, MethodIFpsListenerOnFpsReported, TransactionIFpsListenerOnFpsReported)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFpsListener, MethodIFpsListenerOnFpsReported, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFpsListener+"."+MethodIFpsListenerOnFpsReported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

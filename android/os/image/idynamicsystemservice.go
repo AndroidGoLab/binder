@@ -65,7 +65,7 @@ type IDynamicSystemService interface {
 	SetEnable(ctx context.Context, enable bool, oneShot bool) (bool, error)
 	SetAshmem(ctx context.Context, fd int32, size int64) (bool, error)
 	SubmitFromAshmem(ctx context.Context, bytes int64) (bool, error)
-	GetAvbPublicKey(ctx context.Context, dst gsi.AvbPublicKey) (bool, error)
+	GetAvbPublicKey(ctx context.Context, dst *gsi.AvbPublicKey) (bool, error)
 	SuggestScratchSize(ctx context.Context) (int64, error)
 	GetActiveDsuSlot(ctx context.Context) (string, error)
 }
@@ -89,10 +89,13 @@ var _ IDynamicSystemService = (*DynamicSystemServiceProxy)(nil)
 func (p *DynamicSystemServiceProxy) StartInstallation(
 	ctx context.Context,
 	dsuSlot string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceStartInstallation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceStartInstallation)
 	_compiledDescs := []string{
@@ -110,16 +113,26 @@ func (p *DynamicSystemServiceProxy) StartInstallation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceStartInstallation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceStartInstallation, TransactionIDynamicSystemServiceStartInstallation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceStartInstallation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceStartInstallation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceStartInstallation)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -138,10 +151,13 @@ func (p *DynamicSystemServiceProxy) CreatePartition(
 	name string,
 	size int64,
 	readOnly bool,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceCreatePartition, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceCreatePartition)
 	_compiledDescs := []string{
@@ -167,16 +183,26 @@ func (p *DynamicSystemServiceProxy) CreatePartition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceCreatePartition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceCreatePartition, TransactionIDynamicSystemServiceCreatePartition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceCreatePartition, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceCreatePartition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceCreatePartition)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -192,22 +218,35 @@ func (p *DynamicSystemServiceProxy) CreatePartition(
 
 func (p *DynamicSystemServiceProxy) ClosePartition(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceClosePartition, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceClosePartition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceClosePartition, TransactionIDynamicSystemServiceClosePartition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceClosePartition, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceClosePartition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceClosePartition)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -223,22 +262,35 @@ func (p *DynamicSystemServiceProxy) ClosePartition(
 
 func (p *DynamicSystemServiceProxy) FinishInstallation(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceFinishInstallation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceFinishInstallation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceFinishInstallation, TransactionIDynamicSystemServiceFinishInstallation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceFinishInstallation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceFinishInstallation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceFinishInstallation)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -254,22 +306,35 @@ func (p *DynamicSystemServiceProxy) FinishInstallation(
 
 func (p *DynamicSystemServiceProxy) GetInstallationProgress(
 	ctx context.Context,
-) (gsi.GsiProgress, error) {
-	var _result gsi.GsiProgress
+) (_result gsi.GsiProgress, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetInstallationProgress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetInstallationProgress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetInstallationProgress, TransactionIDynamicSystemServiceGetInstallationProgress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetInstallationProgress, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetInstallationProgress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetInstallationProgress)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -290,22 +355,35 @@ func (p *DynamicSystemServiceProxy) GetInstallationProgress(
 
 func (p *DynamicSystemServiceProxy) Abort(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceAbort, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceAbort)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceAbort, TransactionIDynamicSystemServiceAbort)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceAbort, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceAbort, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceAbort)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -321,22 +399,35 @@ func (p *DynamicSystemServiceProxy) Abort(
 
 func (p *DynamicSystemServiceProxy) IsInUse(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInUse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInUse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInUse, TransactionIDynamicSystemServiceIsInUse)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInUse, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInUse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInUse)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -352,22 +443,35 @@ func (p *DynamicSystemServiceProxy) IsInUse(
 
 func (p *DynamicSystemServiceProxy) IsInstalled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInstalled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInstalled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInstalled, TransactionIDynamicSystemServiceIsInstalled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInstalled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInstalled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInstalled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -383,22 +487,35 @@ func (p *DynamicSystemServiceProxy) IsInstalled(
 
 func (p *DynamicSystemServiceProxy) IsEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsEnabled, TransactionIDynamicSystemServiceIsEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -414,22 +531,35 @@ func (p *DynamicSystemServiceProxy) IsEnabled(
 
 func (p *DynamicSystemServiceProxy) Remove(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceRemove, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceRemove)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceRemove, TransactionIDynamicSystemServiceRemove)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceRemove, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceRemove, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceRemove)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -447,10 +577,13 @@ func (p *DynamicSystemServiceProxy) SetEnable(
 	ctx context.Context,
 	enable bool,
 	oneShot bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetEnable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetEnable)
 	_compiledDescs := []string{
@@ -472,16 +605,26 @@ func (p *DynamicSystemServiceProxy) SetEnable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetEnable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetEnable, TransactionIDynamicSystemServiceSetEnable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetEnable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetEnable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetEnable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -499,10 +642,13 @@ func (p *DynamicSystemServiceProxy) SetAshmem(
 	ctx context.Context,
 	fd int32,
 	size int64,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetAshmem, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetAshmem)
 	_compiledDescs := []string{
@@ -524,16 +670,26 @@ func (p *DynamicSystemServiceProxy) SetAshmem(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetAshmem)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetAshmem, TransactionIDynamicSystemServiceSetAshmem)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetAshmem, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetAshmem, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetAshmem)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -550,10 +706,13 @@ func (p *DynamicSystemServiceProxy) SetAshmem(
 func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 	ctx context.Context,
 	bytes int64,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSubmitFromAshmem, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSubmitFromAshmem)
 	_compiledDescs := []string{
@@ -571,16 +730,26 @@ func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSubmitFromAshmem)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSubmitFromAshmem, TransactionIDynamicSystemServiceSubmitFromAshmem)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSubmitFromAshmem, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSubmitFromAshmem, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSubmitFromAshmem)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -596,23 +765,39 @@ func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 
 func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
-	dst gsi.AvbPublicKey,
-) (bool, error) {
-	var _result bool
+	dst *gsi.AvbPublicKey,
+) (_result bool, _err error) {
+	if dst == nil {
+		return _result, fmt.Errorf("%s: nil dst destination", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetAvbPublicKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetAvbPublicKey, TransactionIDynamicSystemServiceGetAvbPublicKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetAvbPublicKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -628,7 +813,7 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = dst.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -639,22 +824,35 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 
 func (p *DynamicSystemServiceProxy) SuggestScratchSize(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSuggestScratchSize, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSuggestScratchSize)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSuggestScratchSize, TransactionIDynamicSystemServiceSuggestScratchSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSuggestScratchSize, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSuggestScratchSize, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSuggestScratchSize)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -670,22 +868,35 @@ func (p *DynamicSystemServiceProxy) SuggestScratchSize(
 
 func (p *DynamicSystemServiceProxy) GetActiveDsuSlot(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetActiveDsuSlot, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetActiveDsuSlot)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetActiveDsuSlot, TransactionIDynamicSystemServiceGetActiveDsuSlot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetActiveDsuSlot, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetActiveDsuSlot, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetActiveDsuSlot)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -893,7 +1104,7 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		return _reply, nil
 	case TransactionIDynamicSystemServiceGetAvbPublicKey:
 		var _arg_dst gsi.AvbPublicKey
-		_result, _err := s.Impl.GetAvbPublicKey(ctx, _arg_dst)
+		_result, _err := s.Impl.GetAvbPublicKey(ctx, &_arg_dst)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -948,7 +1159,7 @@ type IDynamicSystemServiceServer interface {
 	SetEnable(ctx context.Context, enable bool, oneShot bool) (bool, error)
 	SetAshmem(ctx context.Context, fd int32, size int64) (bool, error)
 	SubmitFromAshmem(ctx context.Context, bytes int64) (bool, error)
-	GetAvbPublicKey(ctx context.Context, dst gsi.AvbPublicKey) (bool, error)
+	GetAvbPublicKey(ctx context.Context, dst *gsi.AvbPublicKey) (bool, error)
 	SuggestScratchSize(ctx context.Context) (int64, error)
 	GetActiveDsuSlot(ctx context.Context) (string, error)
 }
@@ -1051,7 +1262,7 @@ func (w *dynamicSystemServiceStubWrapper) SubmitFromAshmem(
 
 func (w *dynamicSystemServiceStubWrapper) GetAvbPublicKey(
 	ctx context.Context,
-	dst gsi.AvbPublicKey,
+	dst *gsi.AvbPublicKey,
 ) (bool, error) {
 	return w.impl.GetAvbPublicKey(ctx, dst)
 }

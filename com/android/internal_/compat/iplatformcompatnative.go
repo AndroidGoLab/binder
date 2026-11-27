@@ -53,10 +53,14 @@ func (p *PlatformCompatNativeProxy) ReportChangeByPackageName(
 	ctx context.Context,
 	changeId int64,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByPackageName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompatNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByPackageName)
 	_compiledDescs := []string{
@@ -82,16 +86,26 @@ func (p *PlatformCompatNativeProxy) ReportChangeByPackageName(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByPackageName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByPackageName, TransactionIPlatformCompatNativeReportChangeByPackageName)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByPackageName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByPackageName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByPackageName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -104,9 +118,13 @@ func (p *PlatformCompatNativeProxy) ReportChangeByUid(
 	ctx context.Context,
 	changeId int64,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByUid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompatNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByUid)
 	_compiledDescs := []string{
@@ -128,16 +146,26 @@ func (p *PlatformCompatNativeProxy) ReportChangeByUid(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByUid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByUid, TransactionIPlatformCompatNativeReportChangeByUid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByUid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByUid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByUid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -150,11 +178,14 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 	ctx context.Context,
 	changeId int64,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByPackageName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompatNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByPackageName)
 	_compiledDescs := []string{
@@ -180,16 +211,26 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByPackageName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByPackageName, TransactionIPlatformCompatNativeIsChangeEnabledByPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByPackageName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByPackageName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByPackageName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -207,10 +248,13 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByUid(
 	ctx context.Context,
 	changeId int64,
 	uid int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByUid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompatNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByUid)
 	_compiledDescs := []string{
@@ -232,16 +276,26 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByUid(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByUid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByUid, TransactionIPlatformCompatNativeIsChangeEnabledByUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByUid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByUid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByUid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

@@ -232,14 +232,17 @@ func newCmdAndroidOsIAidlTest_ParcelableOut() *cobra.Command {
 			svcProxy := os2.NewAidlTestProxy(svc)
 
 			var flagP_ os2.AidlTestTestParcelable
-			result, err := svcProxy.ParcelableOut(ctx, flagP_)
+			result, err := svcProxy.ParcelableOut(ctx, &flagP_)
 			if err != nil {
 				return fmt.Errorf("android.os.IAidlTest.ParcelableOut: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"p_":     flagP_,
+			})
 			return nil
 		},
 	}
@@ -277,14 +280,17 @@ func newCmdAndroidOsIAidlTest_ParcelableInOut() *cobra.Command {
 
 			var flagP_ os2.AidlTestTestParcelable
 
-			result, err := svcProxy.ParcelableInOut(ctx, flagP_)
+			result, err := svcProxy.ParcelableInOut(ctx, &flagP_)
 			if err != nil {
 				return fmt.Errorf("android.os.IAidlTest.ParcelableInOut: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"p_":     flagP_,
+			})
 			return nil
 		},
 	}
@@ -336,14 +342,17 @@ func newCmdAndroidOsIAidlTest_ListParcelableLonger() *cobra.Command {
 				return fmt.Errorf("reading flag index: %w", err)
 			}
 
-			result, err := svcProxy.ListParcelableLonger(ctx, flagList, flagIndex)
+			result, err := svcProxy.ListParcelableLonger(ctx, &flagList, flagIndex)
 			if err != nil {
 				return fmt.Errorf("android.os.IAidlTest.ListParcelableLonger: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"list":   flagList,
+			})
 			return nil
 		},
 	}
@@ -399,14 +408,17 @@ func newCmdAndroidOsIAidlTest_ListParcelableShorter() *cobra.Command {
 				return fmt.Errorf("reading flag index: %w", err)
 			}
 
-			result, err := svcProxy.ListParcelableShorter(ctx, flagList, flagIndex)
+			result, err := svcProxy.ListParcelableShorter(ctx, &flagList, flagIndex)
 			if err != nil {
 				return fmt.Errorf("android.os.IAidlTest.ListParcelableShorter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"list":   flagList,
+			})
 			return nil
 		},
 	}
@@ -477,14 +489,18 @@ func newCmdAndroidOsIAidlTest_BooleanArray() *cobra.Command {
 				}
 			}
 
-			result, err := svcProxy.BooleanArray(ctx, flagA0, flagA1, flagA2)
+			result, err := svcProxy.BooleanArray(ctx, flagA0, &flagA1, &flagA2)
 			if err != nil {
 				return fmt.Errorf("android.os.IAidlTest.BooleanArray: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"a1":     flagA1,
+				"a2":     flagA2,
+			})
 			return nil
 		},
 	}
@@ -547,14 +563,18 @@ func newCmdAndroidOsIAidlTest_CharArray() *cobra.Command {
 				}
 			}
 
-			result, err := svcProxy.CharArray(ctx, flagA0, flagA1, flagA2)
+			result, err := svcProxy.CharArray(ctx, flagA0, &flagA1, &flagA2)
 			if err != nil {
 				return fmt.Errorf("android.os.IAidlTest.CharArray: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"a1":     flagA1,
+				"a2":     flagA2,
+			})
 			return nil
 		},
 	}
@@ -625,14 +645,18 @@ func newCmdAndroidOsIAidlTest_IntArray() *cobra.Command {
 				}
 			}
 
-			result, err := svcProxy.IntArray(ctx, flagA0, flagA1, flagA2)
+			result, err := svcProxy.IntArray(ctx, flagA0, &flagA1, &flagA2)
 			if err != nil {
 				return fmt.Errorf("android.os.IAidlTest.IntArray: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"a1":     flagA1,
+				"a2":     flagA2,
+			})
 			return nil
 		},
 	}
@@ -703,14 +727,18 @@ func newCmdAndroidOsIAidlTest_LongArray() *cobra.Command {
 				}
 			}
 
-			result, err := svcProxy.LongArray(ctx, flagA0, flagA1, flagA2)
+			result, err := svcProxy.LongArray(ctx, flagA0, &flagA1, &flagA2)
 			if err != nil {
 				return fmt.Errorf("android.os.IAidlTest.LongArray: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"a1":     flagA1,
+				"a2":     flagA2,
+			})
 			return nil
 		},
 	}
@@ -781,14 +809,18 @@ func newCmdAndroidOsIAidlTest_FloatArray() *cobra.Command {
 				}
 			}
 
-			result, err := svcProxy.FloatArray(ctx, flagA0, flagA1, flagA2)
+			result, err := svcProxy.FloatArray(ctx, flagA0, &flagA1, &flagA2)
 			if err != nil {
 				return fmt.Errorf("android.os.IAidlTest.FloatArray: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"a1":     flagA1,
+				"a2":     flagA2,
+			})
 			return nil
 		},
 	}
@@ -859,14 +891,18 @@ func newCmdAndroidOsIAidlTest_DoubleArray() *cobra.Command {
 				}
 			}
 
-			result, err := svcProxy.DoubleArray(ctx, flagA0, flagA1, flagA2)
+			result, err := svcProxy.DoubleArray(ctx, flagA0, &flagA1, &flagA2)
 			if err != nil {
 				return fmt.Errorf("android.os.IAidlTest.DoubleArray: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"a1":     flagA1,
+				"a2":     flagA2,
+			})
 			return nil
 		},
 	}
@@ -925,14 +961,18 @@ func newCmdAndroidOsIAidlTest_StringArray() *cobra.Command {
 				flagA2 = strings.Split(flagA2Str, ",")
 			}
 
-			result, err := svcProxy.StringArray(ctx, flagA0, flagA1, flagA2)
+			result, err := svcProxy.StringArray(ctx, flagA0, &flagA1, &flagA2)
 			if err != nil {
 				return fmt.Errorf("android.os.IAidlTest.StringArray: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"a1":     flagA1,
+				"a2":     flagA2,
+			})
 			return nil
 		},
 	}
@@ -995,14 +1035,18 @@ func newCmdAndroidOsIAidlTest_ParcelableArray() *cobra.Command {
 				}
 			}
 
-			result, err := svcProxy.ParcelableArray(ctx, flagA0, flagA1, flagA2)
+			result, err := svcProxy.ParcelableArray(ctx, flagA0, &flagA1, &flagA2)
 			if err != nil {
 				return fmt.Errorf("android.os.IAidlTest.ParcelableArray: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"a1":     flagA1,
+				"a2":     flagA2,
+			})
 			return nil
 		},
 	}
@@ -1146,14 +1190,17 @@ func newCmdAndroidOsIBatteryPropertiesRegistrar_GetProperty() *cobra.Command {
 			}
 
 			var flagProp os2.BatteryProperty
-			result, err := svcProxy.GetProperty(ctx, flagId, flagProp)
+			result, err := svcProxy.GetProperty(ctx, flagId, &flagProp)
 			if err != nil {
 				return fmt.Errorf("android.os.IBatteryPropertiesRegistrar.GetProperty: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"prop":   flagProp,
+			})
 			return nil
 		},
 	}
@@ -16769,14 +16816,17 @@ func newCmdAndroidOsIProcessInfoService_GetProcessStatesFromPids() *cobra.Comman
 			}
 
 			var flagStates []int32
-			err = svcProxy.GetProcessStatesFromPids(ctx, flagPids, flagStates)
+			err = svcProxy.GetProcessStatesFromPids(ctx, flagPids, &flagStates)
 			if err != nil {
 				return fmt.Errorf("android.os.IProcessInfoService.GetProcessStatesFromPids: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status": "ok",
+				"states": flagStates,
+			})
 			return nil
 		},
 	}
@@ -16831,14 +16881,18 @@ func newCmdAndroidOsIProcessInfoService_GetProcessStatesAndOomScoresFromPids() *
 
 			var flagStates []int32
 			var flagScores []int32
-			err = svcProxy.GetProcessStatesAndOomScoresFromPids(ctx, flagPids, flagStates, flagScores)
+			err = svcProxy.GetProcessStatesAndOomScoresFromPids(ctx, flagPids, &flagStates, &flagScores)
 			if err != nil {
 				return fmt.Errorf("android.os.IProcessInfoService.GetProcessStatesAndOomScoresFromPids: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status": "ok",
+				"states": flagStates,
+				"scores": flagScores,
+			})
 			return nil
 		},
 	}

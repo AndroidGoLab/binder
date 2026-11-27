@@ -45,22 +45,35 @@ var _ IOemNetd = (*OemNetdProxy)(nil)
 
 func (p *OemNetdProxy) IsAlive(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemNetd+"."+MethodIOemNetdIsAlive, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOemNetd)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemNetd, MethodIOemNetdIsAlive)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOemNetd, MethodIOemNetdIsAlive, TransactionIOemNetdIsAlive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOemNetd, MethodIOemNetdIsAlive, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemNetd+"."+MethodIOemNetdIsAlive, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOemNetd+"."+MethodIOemNetdIsAlive)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -77,13 +90,17 @@ func (p *OemNetdProxy) IsAlive(
 func (p *OemNetdProxy) RegisterOemUnsolicitedEventListener(
 	ctx context.Context,
 	listener IOemNetdUnsolicitedEventListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemNetd+"."+MethodIOemNetdRegisterOemUnsolicitedEventListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOemNetd)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOemNetd, MethodIOemNetdRegisterOemUnsolicitedEventListener)
 	_compiledDescs := []string{
@@ -105,16 +122,26 @@ func (p *OemNetdProxy) RegisterOemUnsolicitedEventListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemNetd, MethodIOemNetdRegisterOemUnsolicitedEventListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOemNetd, MethodIOemNetdRegisterOemUnsolicitedEventListener, TransactionIOemNetdRegisterOemUnsolicitedEventListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOemNetd, MethodIOemNetdRegisterOemUnsolicitedEventListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemNetd+"."+MethodIOemNetdRegisterOemUnsolicitedEventListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOemNetd+"."+MethodIOemNetdRegisterOemUnsolicitedEventListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

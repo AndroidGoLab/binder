@@ -43,9 +43,13 @@ var _ ICoolingDeviceChangedCallback = (*CoolingDeviceChangedCallbackProxy)(nil)
 func (p *CoolingDeviceChangedCallbackProxy) NotifyCoolingDeviceChanged(
 	ctx context.Context,
 	coolingDevice CoolingDevice,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICoolingDeviceChangedCallback+"."+MethodICoolingDeviceChangedCallbackNotifyCoolingDeviceChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICoolingDeviceChangedCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICoolingDeviceChangedCallback, MethodICoolingDeviceChangedCallbackNotifyCoolingDeviceChanged)
 	_compiledDescs := []string{
@@ -69,12 +73,20 @@ func (p *CoolingDeviceChangedCallbackProxy) NotifyCoolingDeviceChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICoolingDeviceChangedCallback, MethodICoolingDeviceChangedCallbackNotifyCoolingDeviceChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICoolingDeviceChangedCallback, MethodICoolingDeviceChangedCallbackNotifyCoolingDeviceChanged, TransactionICoolingDeviceChangedCallbackNotifyCoolingDeviceChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICoolingDeviceChangedCallback, MethodICoolingDeviceChangedCallbackNotifyCoolingDeviceChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICoolingDeviceChangedCallback+"."+MethodICoolingDeviceChangedCallbackNotifyCoolingDeviceChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

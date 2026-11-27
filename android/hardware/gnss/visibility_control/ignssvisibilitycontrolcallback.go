@@ -46,9 +46,13 @@ var _ IGnssVisibilityControlCallback = (*GnssVisibilityControlCallbackProxy)(nil
 func (p *GnssVisibilityControlCallbackProxy) NfwNotifyCb(
 	ctx context.Context,
 	notification IGnssVisibilityControlCallbackNfwNotification,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackNfwNotifyCb, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssVisibilityControlCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackNfwNotifyCb)
 	_compiledDescs := []string{
@@ -72,16 +76,26 @@ func (p *GnssVisibilityControlCallbackProxy) NfwNotifyCb(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackNfwNotifyCb)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackNfwNotifyCb, TransactionIGnssVisibilityControlCallbackNfwNotifyCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackNfwNotifyCb, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackNfwNotifyCb, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackNfwNotifyCb)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -92,22 +106,35 @@ func (p *GnssVisibilityControlCallbackProxy) NfwNotifyCb(
 
 func (p *GnssVisibilityControlCallbackProxy) IsInEmergencySession(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackIsInEmergencySession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssVisibilityControlCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackIsInEmergencySession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackIsInEmergencySession, TransactionIGnssVisibilityControlCallbackIsInEmergencySession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackIsInEmergencySession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackIsInEmergencySession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackIsInEmergencySession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

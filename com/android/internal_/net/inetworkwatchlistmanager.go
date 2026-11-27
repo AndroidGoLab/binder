@@ -54,22 +54,35 @@ var _ INetworkWatchlistManager = (*NetworkWatchlistManagerProxy)(nil)
 
 func (p *NetworkWatchlistManagerProxy) StartWatchlistLogging(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStartWatchlistLogging, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStartWatchlistLogging)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStartWatchlistLogging, TransactionINetworkWatchlistManagerStartWatchlistLogging)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStartWatchlistLogging, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStartWatchlistLogging, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStartWatchlistLogging)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -85,22 +98,35 @@ func (p *NetworkWatchlistManagerProxy) StartWatchlistLogging(
 
 func (p *NetworkWatchlistManagerProxy) StopWatchlistLogging(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStopWatchlistLogging, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStopWatchlistLogging)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStopWatchlistLogging, TransactionINetworkWatchlistManagerStopWatchlistLogging)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStopWatchlistLogging, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStopWatchlistLogging, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStopWatchlistLogging)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -116,21 +142,35 @@ func (p *NetworkWatchlistManagerProxy) StopWatchlistLogging(
 
 func (p *NetworkWatchlistManagerProxy) ReloadWatchlist(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReloadWatchlist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReloadWatchlist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReloadWatchlist, TransactionINetworkWatchlistManagerReloadWatchlist)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReloadWatchlist, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReloadWatchlist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReloadWatchlist)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -141,21 +181,35 @@ func (p *NetworkWatchlistManagerProxy) ReloadWatchlist(
 
 func (p *NetworkWatchlistManagerProxy) ReportWatchlistIfNecessary(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReportWatchlistIfNecessary, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReportWatchlistIfNecessary)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReportWatchlistIfNecessary, TransactionINetworkWatchlistManagerReportWatchlistIfNecessary)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReportWatchlistIfNecessary, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReportWatchlistIfNecessary, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReportWatchlistIfNecessary)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -166,22 +220,35 @@ func (p *NetworkWatchlistManagerProxy) ReportWatchlistIfNecessary(
 
 func (p *NetworkWatchlistManagerProxy) GetWatchlistConfigHash(
 	ctx context.Context,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerGetWatchlistConfigHash)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerGetWatchlistConfigHash, TransactionINetworkWatchlistManagerGetWatchlistConfigHash)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerGetWatchlistConfigHash, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

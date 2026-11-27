@@ -43,32 +43,52 @@ var _ IThreadChipCallback = (*ThreadChipCallbackProxy)(nil)
 func (p *ThreadChipCallbackProxy) OnReceiveSpinelFrame(
 	ctx context.Context,
 	frame []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThreadChipCallback+"."+MethodIThreadChipCallbackOnReceiveSpinelFrame, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIThreadChipCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThreadChipCallback, MethodIThreadChipCallbackOnReceiveSpinelFrame)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(frame)
+		if frame == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(frame)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(frame)
+				if frame == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(frame)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThreadChipCallback, MethodIThreadChipCallbackOnReceiveSpinelFrame)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThreadChipCallback, MethodIThreadChipCallbackOnReceiveSpinelFrame, TransactionIThreadChipCallbackOnReceiveSpinelFrame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThreadChipCallback, MethodIThreadChipCallbackOnReceiveSpinelFrame, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThreadChipCallback+"."+MethodIThreadChipCallbackOnReceiveSpinelFrame, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

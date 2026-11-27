@@ -117,11 +117,14 @@ func (p *VpnManagerProxy) PrepareVpn(
 	ctx context.Context,
 	oldPackage string,
 	newPackage string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerPrepareVpn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerPrepareVpn)
 	_compiledDescs := []string{
@@ -147,16 +150,26 @@ func (p *VpnManagerProxy) PrepareVpn(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerPrepareVpn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerPrepareVpn, TransactionIVpnManagerPrepareVpn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerPrepareVpn, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerPrepareVpn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerPrepareVpn)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -174,10 +187,14 @@ func (p *VpnManagerProxy) SetVpnPackageAuthorization(
 	ctx context.Context,
 	packageName string,
 	vpnType int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetVpnPackageAuthorization, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerSetVpnPackageAuthorization)
 	_compiledDescs := []string{
@@ -203,16 +220,26 @@ func (p *VpnManagerProxy) SetVpnPackageAuthorization(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerSetVpnPackageAuthorization)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerSetVpnPackageAuthorization, TransactionIVpnManagerSetVpnPackageAuthorization)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerSetVpnPackageAuthorization, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetVpnPackageAuthorization, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerSetVpnPackageAuthorization)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -224,10 +251,13 @@ func (p *VpnManagerProxy) SetVpnPackageAuthorization(
 func (p *VpnManagerProxy) EstablishVpn(
 	ctx context.Context,
 	config internalNet.VpnConfig,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerEstablishVpn)
 	_compiledDescs := []string{
@@ -251,16 +281,26 @@ func (p *VpnManagerProxy) EstablishVpn(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerEstablishVpn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerEstablishVpn, TransactionIVpnManagerEstablishVpn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerEstablishVpn, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -278,10 +318,13 @@ func (p *VpnManagerProxy) AddVpnAddress(
 	ctx context.Context,
 	address string,
 	prefixLength int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerAddVpnAddress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerAddVpnAddress)
 	_compiledDescs := []string{
@@ -303,16 +346,26 @@ func (p *VpnManagerProxy) AddVpnAddress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerAddVpnAddress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerAddVpnAddress, TransactionIVpnManagerAddVpnAddress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerAddVpnAddress, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerAddVpnAddress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerAddVpnAddress)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -330,10 +383,13 @@ func (p *VpnManagerProxy) RemoveVpnAddress(
 	ctx context.Context,
 	address string,
 	prefixLength int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerRemoveVpnAddress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerRemoveVpnAddress)
 	_compiledDescs := []string{
@@ -355,16 +411,26 @@ func (p *VpnManagerProxy) RemoveVpnAddress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerRemoveVpnAddress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerRemoveVpnAddress, TransactionIVpnManagerRemoveVpnAddress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerRemoveVpnAddress, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerRemoveVpnAddress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerRemoveVpnAddress)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -381,19 +447,20 @@ func (p *VpnManagerProxy) RemoveVpnAddress(
 func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 	ctx context.Context,
 	networks []Network,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetUnderlyingNetworksForVpn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerSetUnderlyingNetworksForVpn)
 	_compiledDescs := []string{
 		"[Landroid/net/Network;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if networks == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(networks)))
 			for _, _item := range networks {
 				_data.WriteInt32(1)
@@ -407,9 +474,7 @@ func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if networks == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(networks)))
 					for _, _item := range networks {
 						_data.WriteInt32(1)
@@ -422,16 +487,26 @@ func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerSetUnderlyingNetworksForVpn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerSetUnderlyingNetworksForVpn, TransactionIVpnManagerSetUnderlyingNetworksForVpn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerSetUnderlyingNetworksForVpn, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetUnderlyingNetworksForVpn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerSetUnderlyingNetworksForVpn)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -449,10 +524,13 @@ func (p *VpnManagerProxy) ProvisionVpnProfile(
 	ctx context.Context,
 	profile internalNet.VpnProfile,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerProvisionVpnProfile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerProvisionVpnProfile)
 	_compiledDescs := []string{
@@ -480,16 +558,26 @@ func (p *VpnManagerProxy) ProvisionVpnProfile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerProvisionVpnProfile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerProvisionVpnProfile, TransactionIVpnManagerProvisionVpnProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerProvisionVpnProfile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerProvisionVpnProfile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerProvisionVpnProfile)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -506,9 +594,13 @@ func (p *VpnManagerProxy) ProvisionVpnProfile(
 func (p *VpnManagerProxy) DeleteVpnProfile(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerDeleteVpnProfile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerDeleteVpnProfile)
 	_compiledDescs := []string{
@@ -526,16 +618,26 @@ func (p *VpnManagerProxy) DeleteVpnProfile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerDeleteVpnProfile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerDeleteVpnProfile, TransactionIVpnManagerDeleteVpnProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerDeleteVpnProfile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerDeleteVpnProfile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerDeleteVpnProfile)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -547,10 +649,13 @@ func (p *VpnManagerProxy) DeleteVpnProfile(
 func (p *VpnManagerProxy) StartVpnProfile(
 	ctx context.Context,
 	packageName string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerStartVpnProfile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerStartVpnProfile)
 	_compiledDescs := []string{
@@ -568,16 +673,26 @@ func (p *VpnManagerProxy) StartVpnProfile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerStartVpnProfile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerStartVpnProfile, TransactionIVpnManagerStartVpnProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerStartVpnProfile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerStartVpnProfile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerStartVpnProfile)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -594,9 +709,13 @@ func (p *VpnManagerProxy) StartVpnProfile(
 func (p *VpnManagerProxy) StopVpnProfile(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerStopVpnProfile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerStopVpnProfile)
 	_compiledDescs := []string{
@@ -614,16 +733,26 @@ func (p *VpnManagerProxy) StopVpnProfile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerStopVpnProfile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerStopVpnProfile, TransactionIVpnManagerStopVpnProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerStopVpnProfile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerStopVpnProfile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerStopVpnProfile)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -635,10 +764,13 @@ func (p *VpnManagerProxy) StopVpnProfile(
 func (p *VpnManagerProxy) GetProvisionedVpnProfileState(
 	ctx context.Context,
 	packageName string,
-) (VpnProfileState, error) {
-	var _result VpnProfileState
+) (_result VpnProfileState, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerGetProvisionedVpnProfileState)
 	_compiledDescs := []string{
@@ -656,16 +788,26 @@ func (p *VpnManagerProxy) GetProvisionedVpnProfileState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetProvisionedVpnProfileState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerGetProvisionedVpnProfileState, TransactionIVpnManagerGetProvisionedVpnProfileState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetProvisionedVpnProfileState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -688,11 +830,14 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 	ctx context.Context,
 	vpnPackage string,
 	excludedApps []string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetAppExclusionList, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerSetAppExclusionList)
 	_compiledDescs := []string{
@@ -703,9 +848,7 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(vpnPackage)
-		if excludedApps == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(excludedApps)))
 			for _, _item := range excludedApps {
 				_data.WriteString16(_item)
@@ -720,9 +863,7 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 			case 1:
 				_data.WriteString16(vpnPackage)
 			case 2:
-				if excludedApps == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(excludedApps)))
 					for _, _item := range excludedApps {
 						_data.WriteString16(_item)
@@ -732,16 +873,26 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerSetAppExclusionList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerSetAppExclusionList, TransactionIVpnManagerSetAppExclusionList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerSetAppExclusionList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetAppExclusionList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerSetAppExclusionList)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -758,11 +909,14 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 func (p *VpnManagerProxy) GetAppExclusionList(
 	ctx context.Context,
 	vpnPackage string,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerGetAppExclusionList)
 	_compiledDescs := []string{
@@ -784,16 +938,26 @@ func (p *VpnManagerProxy) GetAppExclusionList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetAppExclusionList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerGetAppExclusionList, TransactionIVpnManagerGetAppExclusionList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetAppExclusionList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -823,11 +987,14 @@ func (p *VpnManagerProxy) GetAppExclusionList(
 func (p *VpnManagerProxy) IsAlwaysOnVpnPackageSupported(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsAlwaysOnVpnPackageSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerIsAlwaysOnVpnPackageSupported)
 	_compiledDescs := []string{
@@ -849,16 +1016,26 @@ func (p *VpnManagerProxy) IsAlwaysOnVpnPackageSupported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerIsAlwaysOnVpnPackageSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerIsAlwaysOnVpnPackageSupported, TransactionIVpnManagerIsAlwaysOnVpnPackageSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerIsAlwaysOnVpnPackageSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsAlwaysOnVpnPackageSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerIsAlwaysOnVpnPackageSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -877,11 +1054,14 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 	packageName string,
 	lockdown bool,
 	lockdownAllowlist []string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetAlwaysOnVpnPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerSetAlwaysOnVpnPackage)
 	_compiledDescs := []string{
@@ -894,9 +1074,7 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(packageName)
 		_data.WriteBool(lockdown)
-		if lockdownAllowlist == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(lockdownAllowlist)))
 			for _, _item := range lockdownAllowlist {
 				_data.WriteString16(_item)
@@ -913,9 +1091,7 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 			case 2:
 				_data.WriteBool(lockdown)
 			case 3:
-				if lockdownAllowlist == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(lockdownAllowlist)))
 					for _, _item := range lockdownAllowlist {
 						_data.WriteString16(_item)
@@ -925,16 +1101,26 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerSetAlwaysOnVpnPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerSetAlwaysOnVpnPackage, TransactionIVpnManagerSetAlwaysOnVpnPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerSetAlwaysOnVpnPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetAlwaysOnVpnPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerSetAlwaysOnVpnPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -950,11 +1136,14 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 
 func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetAlwaysOnVpnPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerGetAlwaysOnVpnPackage)
 	_compiledDescs := []string{
@@ -972,16 +1161,26 @@ func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetAlwaysOnVpnPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerGetAlwaysOnVpnPackage, TransactionIVpnManagerGetAlwaysOnVpnPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetAlwaysOnVpnPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetAlwaysOnVpnPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerGetAlwaysOnVpnPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -997,11 +1196,14 @@ func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 
 func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsVpnLockdownEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerIsVpnLockdownEnabled)
 	_compiledDescs := []string{
@@ -1019,16 +1221,26 @@ func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerIsVpnLockdownEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerIsVpnLockdownEnabled, TransactionIVpnManagerIsVpnLockdownEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerIsVpnLockdownEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsVpnLockdownEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerIsVpnLockdownEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1044,11 +1256,14 @@ func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 
 func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerGetVpnLockdownAllowlist)
 	_compiledDescs := []string{
@@ -1066,16 +1281,26 @@ func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetVpnLockdownAllowlist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerGetVpnLockdownAllowlist, TransactionIVpnManagerGetVpnLockdownAllowlist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetVpnLockdownAllowlist, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1104,22 +1329,35 @@ func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 
 func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnApp(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp, TransactionIVpnManagerIsCallerCurrentAlwaysOnVpnApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1135,22 +1373,35 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnApp(
 
 func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnLockdownApp(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp, TransactionIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1167,9 +1418,13 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnLockdownApp(
 func (p *VpnManagerProxy) StartLegacyVpn(
 	ctx context.Context,
 	profile internalNet.VpnProfile,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerStartLegacyVpn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerStartLegacyVpn)
 	_compiledDescs := []string{
@@ -1193,16 +1448,26 @@ func (p *VpnManagerProxy) StartLegacyVpn(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerStartLegacyVpn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerStartLegacyVpn, TransactionIVpnManagerStartLegacyVpn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerStartLegacyVpn, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerStartLegacyVpn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerStartLegacyVpn)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1213,15 +1478,18 @@ func (p *VpnManagerProxy) StartLegacyVpn(
 
 func (p *VpnManagerProxy) GetLegacyVpnInfo(
 	ctx context.Context,
-) (internalNet.LegacyVpnInfo, error) {
-	var _result internalNet.LegacyVpnInfo
+) (_result internalNet.LegacyVpnInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerGetLegacyVpnInfo)
 	_compiledDescs := []string{
@@ -1239,16 +1507,26 @@ func (p *VpnManagerProxy) GetLegacyVpnInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetLegacyVpnInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerGetLegacyVpnInfo, TransactionIVpnManagerGetLegacyVpnInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetLegacyVpnInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1274,22 +1552,35 @@ func (p *VpnManagerProxy) GetLegacyVpnInfo(
 
 func (p *VpnManagerProxy) UpdateLockdownVpn(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerUpdateLockdownVpn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerUpdateLockdownVpn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerUpdateLockdownVpn, TransactionIVpnManagerUpdateLockdownVpn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerUpdateLockdownVpn, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerUpdateLockdownVpn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerUpdateLockdownVpn)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1305,11 +1596,14 @@ func (p *VpnManagerProxy) UpdateLockdownVpn(
 
 func (p *VpnManagerProxy) GetVpnConfig(
 	ctx context.Context,
-) (internalNet.VpnConfig, error) {
-	var _result internalNet.VpnConfig
+) (_result internalNet.VpnConfig, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerGetVpnConfig)
 	_compiledDescs := []string{
@@ -1327,16 +1621,26 @@ func (p *VpnManagerProxy) GetVpnConfig(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetVpnConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerGetVpnConfig, TransactionIVpnManagerGetVpnConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetVpnConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1357,21 +1661,35 @@ func (p *VpnManagerProxy) GetVpnConfig(
 
 func (p *VpnManagerProxy) FactoryReset(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerFactoryReset, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerFactoryReset)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerFactoryReset, TransactionIVpnManagerFactoryReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerFactoryReset, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerFactoryReset, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVpnManager+"."+MethodIVpnManagerFactoryReset)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

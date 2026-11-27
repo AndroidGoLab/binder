@@ -43,9 +43,13 @@ var _ IThermalStatusListener = (*ThermalStatusListenerProxy)(nil)
 func (p *ThermalStatusListenerProxy) OnStatusChange(
 	ctx context.Context,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalStatusListener+"."+MethodIThermalStatusListenerOnStatusChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIThermalStatusListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalStatusListener, MethodIThermalStatusListenerOnStatusChange)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *ThermalStatusListenerProxy) OnStatusChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalStatusListener, MethodIThermalStatusListenerOnStatusChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermalStatusListener, MethodIThermalStatusListenerOnStatusChange, TransactionIThermalStatusListenerOnStatusChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalStatusListener, MethodIThermalStatusListenerOnStatusChange, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalStatusListener+"."+MethodIThermalStatusListenerOnStatusChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

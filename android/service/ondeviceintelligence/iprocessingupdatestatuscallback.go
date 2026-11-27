@@ -47,9 +47,13 @@ var _ IProcessingUpdateStatusCallback = (*ProcessingUpdateStatusCallbackProxy)(n
 func (p *ProcessingUpdateStatusCallbackProxy) OnSuccess(
 	ctx context.Context,
 	statusParams os.PersistableBundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessingUpdateStatusCallback+"."+MethodIProcessingUpdateStatusCallbackOnSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProcessingUpdateStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnSuccess)
 	_compiledDescs := []string{
@@ -73,16 +77,26 @@ func (p *ProcessingUpdateStatusCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnSuccess, TransactionIProcessingUpdateStatusCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnSuccess, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessingUpdateStatusCallback+"."+MethodIProcessingUpdateStatusCallbackOnSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessingUpdateStatusCallback+"."+MethodIProcessingUpdateStatusCallbackOnSuccess)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -95,9 +109,13 @@ func (p *ProcessingUpdateStatusCallbackProxy) OnFailure(
 	ctx context.Context,
 	errorCode int32,
 	errorMessage string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessingUpdateStatusCallback+"."+MethodIProcessingUpdateStatusCallbackOnFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProcessingUpdateStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnFailure)
 	_compiledDescs := []string{
@@ -119,16 +137,26 @@ func (p *ProcessingUpdateStatusCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnFailure, TransactionIProcessingUpdateStatusCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnFailure, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessingUpdateStatusCallback+"."+MethodIProcessingUpdateStatusCallbackOnFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessingUpdateStatusCallback+"."+MethodIProcessingUpdateStatusCallbackOnFailure)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

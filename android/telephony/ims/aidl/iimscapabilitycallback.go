@@ -51,9 +51,13 @@ func (p *ImsCapabilityCallbackProxy) OnQueryCapabilityConfiguration(
 	capability int32,
 	radioTech int32,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsCapabilityCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration)
 	_compiledDescs := []string{
@@ -79,12 +83,20 @@ func (p *ImsCapabilityCallbackProxy) OnQueryCapabilityConfiguration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration, TransactionIImsCapabilityCallbackOnQueryCapabilityConfiguration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -93,9 +105,13 @@ func (p *ImsCapabilityCallbackProxy) OnChangeCapabilityConfigurationError(
 	capability int32,
 	radioTech int32,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsCapabilityCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError)
 	_compiledDescs := []string{
@@ -121,21 +137,33 @@ func (p *ImsCapabilityCallbackProxy) OnChangeCapabilityConfigurationError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError, TransactionIImsCapabilityCallbackOnChangeCapabilityConfigurationError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsCapabilityCallbackProxy) OnCapabilitiesStatusChanged(
 	ctx context.Context,
 	config int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsCapabilityCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged)
 	_compiledDescs := []string{
@@ -153,12 +181,20 @@ func (p *ImsCapabilityCallbackProxy) OnCapabilitiesStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged, TransactionIImsCapabilityCallbackOnCapabilitiesStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

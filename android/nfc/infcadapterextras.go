@@ -63,14 +63,17 @@ func (p *NfcAdapterExtrasProxy) Open(
 	ctx context.Context,
 	pkg string,
 	b binder.IBinder,
-) (os.Bundle, error) {
-	var _result os.Bundle
+) (_result os.Bundle, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasOpen, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINfcAdapterExtras)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasOpen)
 	_compiledDescs := []string{
@@ -96,16 +99,26 @@ func (p *NfcAdapterExtrasProxy) Open(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasOpen)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasOpen, TransactionINfcAdapterExtrasOpen)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasOpen, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasOpen, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasOpen)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -133,14 +146,17 @@ func (p *NfcAdapterExtrasProxy) Close(
 	ctx context.Context,
 	pkg string,
 	b binder.IBinder,
-) (os.Bundle, error) {
-	var _result os.Bundle
+) (_result os.Bundle, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasClose, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINfcAdapterExtras)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasClose)
 	_compiledDescs := []string{
@@ -166,16 +182,26 @@ func (p *NfcAdapterExtrasProxy) Close(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasClose, TransactionINfcAdapterExtrasClose)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasClose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasClose)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -203,10 +229,17 @@ func (p *NfcAdapterExtrasProxy) Transceive(
 	ctx context.Context,
 	pkg string,
 	data_in []byte,
-) (os.Bundle, error) {
-	var _result os.Bundle
+) (_result os.Bundle, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasTransceive, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorINfcAdapterExtras)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasTransceive)
 	_compiledDescs := []string{
@@ -215,7 +248,11 @@ func (p *NfcAdapterExtrasProxy) Transceive(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
-		_data.WriteByteArray(data_in)
+		if data_in == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(data_in)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -223,21 +260,40 @@ func (p *NfcAdapterExtrasProxy) Transceive(
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
-				_data.WriteByteArray(data_in)
+				if data_in == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(data_in)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasTransceive)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasTransceive, TransactionINfcAdapterExtrasTransceive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasTransceive, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasTransceive, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasTransceive)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -259,10 +315,13 @@ func (p *NfcAdapterExtrasProxy) Transceive(
 func (p *NfcAdapterExtrasProxy) GetCardEmulationRoute(
 	ctx context.Context,
 	pkg string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasGetCardEmulationRoute, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapterExtras)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasGetCardEmulationRoute)
 	_compiledDescs := []string{
@@ -280,16 +339,26 @@ func (p *NfcAdapterExtrasProxy) GetCardEmulationRoute(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasGetCardEmulationRoute)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasGetCardEmulationRoute, TransactionINfcAdapterExtrasGetCardEmulationRoute)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasGetCardEmulationRoute, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasGetCardEmulationRoute, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasGetCardEmulationRoute)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -307,9 +376,13 @@ func (p *NfcAdapterExtrasProxy) SetCardEmulationRoute(
 	ctx context.Context,
 	pkg string,
 	route int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasSetCardEmulationRoute, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapterExtras)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasSetCardEmulationRoute)
 	_compiledDescs := []string{
@@ -331,16 +404,26 @@ func (p *NfcAdapterExtrasProxy) SetCardEmulationRoute(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasSetCardEmulationRoute)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasSetCardEmulationRoute, TransactionINfcAdapterExtrasSetCardEmulationRoute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasSetCardEmulationRoute, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasSetCardEmulationRoute, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasSetCardEmulationRoute)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -353,9 +436,13 @@ func (p *NfcAdapterExtrasProxy) Authenticate(
 	ctx context.Context,
 	pkg string,
 	token []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasAuthenticate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapterExtras)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasAuthenticate)
 	_compiledDescs := []string{
@@ -364,7 +451,11 @@ func (p *NfcAdapterExtrasProxy) Authenticate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
-		_data.WriteByteArray(token)
+		if token == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(token)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -372,21 +463,35 @@ func (p *NfcAdapterExtrasProxy) Authenticate(
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
-				_data.WriteByteArray(token)
+				if token == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(token)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasAuthenticate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasAuthenticate, TransactionINfcAdapterExtrasAuthenticate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasAuthenticate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasAuthenticate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasAuthenticate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -398,10 +503,13 @@ func (p *NfcAdapterExtrasProxy) Authenticate(
 func (p *NfcAdapterExtrasProxy) GetDriverName(
 	ctx context.Context,
 	pkg string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasGetDriverName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapterExtras)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasGetDriverName)
 	_compiledDescs := []string{
@@ -419,16 +527,26 @@ func (p *NfcAdapterExtrasProxy) GetDriverName(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasGetDriverName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasGetDriverName, TransactionINfcAdapterExtrasGetDriverName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasGetDriverName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasGetDriverName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasGetDriverName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -552,8 +670,18 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 		}
 		_result, _err := s.Impl.Transceive(ctx, _arg_pkg, _arg_data_in)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -561,6 +689,7 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterExtrasGetCardEmulationRoute:
 		_arg_pkg, _err := _data.ReadString16()

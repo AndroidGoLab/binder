@@ -49,26 +49,42 @@ var _ IRecentTasksListener = (*RecentTasksListenerProxy)(nil)
 
 func (p *RecentTasksListenerProxy) OnRecentTasksChanged(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRecentTasksChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecentTasksListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRecentTasksChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRecentTasksChanged, TransactionIRecentTasksListenerOnRecentTasksChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRecentTasksChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRecentTasksChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RecentTasksListenerProxy) OnRunningTaskAppeared(
 	ctx context.Context,
 	taskInfo app.ActivityManagerRunningTaskInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRunningTaskAppeared, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecentTasksListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRunningTaskAppeared)
 	_compiledDescs := []string{
@@ -92,21 +108,33 @@ func (p *RecentTasksListenerProxy) OnRunningTaskAppeared(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRunningTaskAppeared)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRunningTaskAppeared, TransactionIRecentTasksListenerOnRunningTaskAppeared)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRunningTaskAppeared, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRunningTaskAppeared, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RecentTasksListenerProxy) OnRunningTaskVanished(
 	ctx context.Context,
 	taskInfo app.ActivityManagerRunningTaskInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRunningTaskVanished, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecentTasksListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRunningTaskVanished)
 	_compiledDescs := []string{
@@ -130,12 +158,20 @@ func (p *RecentTasksListenerProxy) OnRunningTaskVanished(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRunningTaskVanished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRunningTaskVanished, TransactionIRecentTasksListenerOnRunningTaskVanished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRunningTaskVanished, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRunningTaskVanished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

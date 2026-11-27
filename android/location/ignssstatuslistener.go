@@ -51,42 +51,70 @@ var _ IGnssStatusListener = (*GnssStatusListenerProxy)(nil)
 
 func (p *GnssStatusListenerProxy) OnGnssStarted(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnGnssStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssStatusListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStarted, TransactionIGnssStatusListenerOnGnssStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnGnssStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *GnssStatusListenerProxy) OnGnssStopped(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnGnssStopped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssStatusListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStopped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStopped, TransactionIGnssStatusListenerOnGnssStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStopped, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnGnssStopped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *GnssStatusListenerProxy) OnFirstFix(
 	ctx context.Context,
 	ttff int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnFirstFix, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssStatusListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnFirstFix)
 	_compiledDescs := []string{
@@ -104,21 +132,33 @@ func (p *GnssStatusListenerProxy) OnFirstFix(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnFirstFix)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnFirstFix, TransactionIGnssStatusListenerOnFirstFix)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnFirstFix, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnFirstFix, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *GnssStatusListenerProxy) OnSvStatusChanged(
 	ctx context.Context,
 	gnssStatus GnssStatus,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnSvStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssStatusListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnSvStatusChanged)
 	_compiledDescs := []string{
@@ -142,12 +182,20 @@ func (p *GnssStatusListenerProxy) OnSvStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnSvStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnSvStatusChanged, TransactionIGnssStatusListenerOnSvStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnSvStatusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnSvStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -56,14 +56,17 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 	ctx context.Context,
 	packagePath string,
 	target os.IParcelFileDescriptorFactory,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCopyPackage, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaContainerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceCopyPackage)
 	_compiledDescs := []string{
@@ -89,16 +92,26 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceCopyPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaContainerService, MethodIMediaContainerServiceCopyPackage, TransactionIMediaContainerServiceCopyPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaContainerService, MethodIMediaContainerServiceCopyPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCopyPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCopyPackage)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -122,10 +135,13 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 	packagePath string,
 	flags int32,
 	abiOverride string,
-) (types.PackageInfoLite, error) {
-	var _result types.PackageInfoLite
+) (_result types.PackageInfoLite, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaContainerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetMinimalPackageInfo)
 	_compiledDescs := []string{
@@ -151,16 +167,26 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetMinimalPackageInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetMinimalPackageInfo, TransactionIMediaContainerServiceGetMinimalPackageInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaContainerService, MethodIMediaContainerServiceGetMinimalPackageInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -182,10 +208,13 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 func (p *MediaContainerServiceProxy) GetObbInfo(
 	ctx context.Context,
 	filename string,
-) (res.ObbInfo, error) {
-	var _result res.ObbInfo
+) (_result res.ObbInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaContainerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetObbInfo)
 	_compiledDescs := []string{
@@ -203,16 +232,26 @@ func (p *MediaContainerServiceProxy) GetObbInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetObbInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetObbInfo, TransactionIMediaContainerServiceGetObbInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaContainerService, MethodIMediaContainerServiceGetObbInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -235,10 +274,13 @@ func (p *MediaContainerServiceProxy) CalculateInstalledSize(
 	ctx context.Context,
 	packagePath string,
 	abiOverride string,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCalculateInstalledSize, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaContainerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceCalculateInstalledSize)
 	_compiledDescs := []string{
@@ -260,16 +302,26 @@ func (p *MediaContainerServiceProxy) CalculateInstalledSize(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceCalculateInstalledSize)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaContainerService, MethodIMediaContainerServiceCalculateInstalledSize, TransactionIMediaContainerServiceCalculateInstalledSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaContainerService, MethodIMediaContainerServiceCalculateInstalledSize, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCalculateInstalledSize, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCalculateInstalledSize)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

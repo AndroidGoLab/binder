@@ -48,9 +48,13 @@ func (p *InjectRecognitionEventProxy) TriggerRecognitionEvent(
 	ctx context.Context,
 	data []byte,
 	phraseExtras []soundtrigger.PhraseRecognitionExtra,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectRecognitionEvent+"."+MethodIInjectRecognitionEventTriggerRecognitionEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInjectRecognitionEvent)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInjectRecognitionEvent, MethodIInjectRecognitionEventTriggerRecognitionEvent)
 	_compiledDescs := []string{
@@ -58,7 +62,11 @@ func (p *InjectRecognitionEventProxy) TriggerRecognitionEvent(
 		"[Landroid/media/soundtrigger/PhraseRecognitionExtra;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(data)
+		if data == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(data)
+		}
 		if phraseExtras == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -75,7 +83,11 @@ func (p *InjectRecognitionEventProxy) TriggerRecognitionEvent(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(data)
+				if data == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(data)
+				}
 			case 1:
 				if phraseExtras == nil {
 					_data.WriteInt32(-1)
@@ -92,28 +104,48 @@ func (p *InjectRecognitionEventProxy) TriggerRecognitionEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInjectRecognitionEvent, MethodIInjectRecognitionEventTriggerRecognitionEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInjectRecognitionEvent, MethodIInjectRecognitionEventTriggerRecognitionEvent, TransactionIInjectRecognitionEventTriggerRecognitionEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInjectRecognitionEvent, MethodIInjectRecognitionEventTriggerRecognitionEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectRecognitionEvent+"."+MethodIInjectRecognitionEventTriggerRecognitionEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InjectRecognitionEventProxy) TriggerAbortRecognition(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectRecognitionEvent+"."+MethodIInjectRecognitionEventTriggerAbortRecognition, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInjectRecognitionEvent)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInjectRecognitionEvent, MethodIInjectRecognitionEventTriggerAbortRecognition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInjectRecognitionEvent, MethodIInjectRecognitionEventTriggerAbortRecognition, TransactionIInjectRecognitionEventTriggerAbortRecognition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInjectRecognitionEvent, MethodIInjectRecognitionEventTriggerAbortRecognition, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectRecognitionEvent+"."+MethodIInjectRecognitionEventTriggerAbortRecognition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

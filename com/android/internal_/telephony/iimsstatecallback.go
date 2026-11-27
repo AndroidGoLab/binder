@@ -46,9 +46,13 @@ var _ IImsStateCallback = (*ImsStateCallbackProxy)(nil)
 func (p *ImsStateCallbackProxy) OnUnavailable(
 	ctx context.Context,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsStateCallback+"."+MethodIImsStateCallbackOnUnavailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsStateCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsStateCallback, MethodIImsStateCallbackOnUnavailable)
 	_compiledDescs := []string{
@@ -66,28 +70,48 @@ func (p *ImsStateCallbackProxy) OnUnavailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsStateCallback, MethodIImsStateCallbackOnUnavailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsStateCallback, MethodIImsStateCallbackOnUnavailable, TransactionIImsStateCallbackOnUnavailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsStateCallback, MethodIImsStateCallbackOnUnavailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsStateCallback+"."+MethodIImsStateCallbackOnUnavailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsStateCallbackProxy) OnAvailable(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsStateCallback+"."+MethodIImsStateCallbackOnAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsStateCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsStateCallback, MethodIImsStateCallbackOnAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsStateCallback, MethodIImsStateCallbackOnAvailable, TransactionIImsStateCallbackOnAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsStateCallback, MethodIImsStateCallbackOnAvailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsStateCallback+"."+MethodIImsStateCallbackOnAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -44,9 +44,13 @@ func (p *PackageDeleteObserverProxy) PackageDeleted(
 	ctx context.Context,
 	packageName string,
 	returnCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageDeleteObserver+"."+MethodIPackageDeleteObserverPackageDeleted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageDeleteObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageDeleteObserver, MethodIPackageDeleteObserverPackageDeleted)
 	_compiledDescs := []string{
@@ -68,12 +72,20 @@ func (p *PackageDeleteObserverProxy) PackageDeleted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageDeleteObserver, MethodIPackageDeleteObserverPackageDeleted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageDeleteObserver, MethodIPackageDeleteObserverPackageDeleted, TransactionIPackageDeleteObserverPackageDeleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageDeleteObserver, MethodIPackageDeleteObserverPackageDeleted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageDeleteObserver+"."+MethodIPackageDeleteObserverPackageDeleted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

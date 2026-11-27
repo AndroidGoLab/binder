@@ -49,17 +49,29 @@ var _ IScrollCaptureCallbacks = (*ScrollCaptureCallbacksProxy)(nil)
 
 func (p *ScrollCaptureCallbacksProxy) OnCaptureStarted(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureCallbacks+"."+MethodIScrollCaptureCallbacksOnCaptureStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIScrollCaptureCallbacks)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnCaptureStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnCaptureStarted, TransactionIScrollCaptureCallbacksOnCaptureStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnCaptureStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureCallbacks+"."+MethodIScrollCaptureCallbacksOnCaptureStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -67,9 +79,13 @@ func (p *ScrollCaptureCallbacksProxy) OnImageRequestCompleted(
 	ctx context.Context,
 	flags int32,
 	capturedArea graphics.Rect,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureCallbacks+"."+MethodIScrollCaptureCallbacksOnImageRequestCompleted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIScrollCaptureCallbacks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnImageRequestCompleted)
 	_compiledDescs := []string{
@@ -97,28 +113,48 @@ func (p *ScrollCaptureCallbacksProxy) OnImageRequestCompleted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnImageRequestCompleted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnImageRequestCompleted, TransactionIScrollCaptureCallbacksOnImageRequestCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnImageRequestCompleted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureCallbacks+"."+MethodIScrollCaptureCallbacksOnImageRequestCompleted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ScrollCaptureCallbacksProxy) OnCaptureEnded(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureCallbacks+"."+MethodIScrollCaptureCallbacksOnCaptureEnded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIScrollCaptureCallbacks)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnCaptureEnded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnCaptureEnded, TransactionIScrollCaptureCallbacksOnCaptureEnded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnCaptureEnded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureCallbacks+"."+MethodIScrollCaptureCallbacksOnCaptureEnded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -49,9 +49,13 @@ func (p *HdmiVendorCommandListenerProxy) OnReceived(
 	destAddress int32,
 	operands []byte,
 	hasVendorId bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiVendorCommandListener+"."+MethodIHdmiVendorCommandListenerOnReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiVendorCommandListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiVendorCommandListener, MethodIHdmiVendorCommandListenerOnReceived)
 	_compiledDescs := []string{
@@ -63,7 +67,11 @@ func (p *HdmiVendorCommandListenerProxy) OnReceived(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(logicalAddress)
 		_data.WriteInt32(destAddress)
-		_data.WriteByteArray(operands)
+		if operands == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(operands)
+		}
 		_data.WriteBool(hasVendorId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -74,19 +82,31 @@ func (p *HdmiVendorCommandListenerProxy) OnReceived(
 			case 1:
 				_data.WriteInt32(destAddress)
 			case 2:
-				_data.WriteByteArray(operands)
+				if operands == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(operands)
+				}
 			case 3:
 				_data.WriteBool(hasVendorId)
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiVendorCommandListener, MethodIHdmiVendorCommandListenerOnReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiVendorCommandListener, MethodIHdmiVendorCommandListenerOnReceived, TransactionIHdmiVendorCommandListenerOnReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiVendorCommandListener, MethodIHdmiVendorCommandListenerOnReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiVendorCommandListener+"."+MethodIHdmiVendorCommandListenerOnReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -94,9 +114,13 @@ func (p *HdmiVendorCommandListenerProxy) OnControlStateChanged(
 	ctx context.Context,
 	enabled bool,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiVendorCommandListener+"."+MethodIHdmiVendorCommandListenerOnControlStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiVendorCommandListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiVendorCommandListener, MethodIHdmiVendorCommandListenerOnControlStateChanged)
 	_compiledDescs := []string{
@@ -118,12 +142,20 @@ func (p *HdmiVendorCommandListenerProxy) OnControlStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiVendorCommandListener, MethodIHdmiVendorCommandListenerOnControlStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiVendorCommandListener, MethodIHdmiVendorCommandListenerOnControlStateChanged, TransactionIHdmiVendorCommandListenerOnControlStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiVendorCommandListener, MethodIHdmiVendorCommandListenerOnControlStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiVendorCommandListener+"."+MethodIHdmiVendorCommandListenerOnControlStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

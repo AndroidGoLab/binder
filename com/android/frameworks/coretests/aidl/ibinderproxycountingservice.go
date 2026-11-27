@@ -46,13 +46,17 @@ var _ IBinderProxyCountingService = (*BinderProxyCountingServiceProxy)(nil)
 func (p *BinderProxyCountingServiceProxy) RegisterCallback(
 	ctx context.Context,
 	callback ITestRemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderProxyCountingService+"."+MethodIBinderProxyCountingServiceRegisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBinderProxyCountingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBinderProxyCountingService, MethodIBinderProxyCountingServiceRegisterCallback)
 	_compiledDescs := []string{
@@ -74,16 +78,26 @@ func (p *BinderProxyCountingServiceProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderProxyCountingService, MethodIBinderProxyCountingServiceRegisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderProxyCountingService, MethodIBinderProxyCountingServiceRegisterCallback, TransactionIBinderProxyCountingServiceRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderProxyCountingService, MethodIBinderProxyCountingServiceRegisterCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderProxyCountingService+"."+MethodIBinderProxyCountingServiceRegisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinderProxyCountingService+"."+MethodIBinderProxyCountingServiceRegisterCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -100,13 +114,17 @@ func (p *BinderProxyCountingServiceProxy) RegisterCallback(
 func (p *BinderProxyCountingServiceProxy) UnregisterCallback(
 	ctx context.Context,
 	callback ITestRemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderProxyCountingService+"."+MethodIBinderProxyCountingServiceUnregisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBinderProxyCountingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBinderProxyCountingService, MethodIBinderProxyCountingServiceUnregisterCallback)
 	_compiledDescs := []string{
@@ -128,16 +146,26 @@ func (p *BinderProxyCountingServiceProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderProxyCountingService, MethodIBinderProxyCountingServiceUnregisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderProxyCountingService, MethodIBinderProxyCountingServiceUnregisterCallback, TransactionIBinderProxyCountingServiceUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderProxyCountingService, MethodIBinderProxyCountingServiceUnregisterCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderProxyCountingService+"."+MethodIBinderProxyCountingServiceUnregisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinderProxyCountingService+"."+MethodIBinderProxyCountingServiceUnregisterCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

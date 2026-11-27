@@ -45,35 +45,49 @@ var _ ITvInputHardwareCallback = (*TvInputHardwareCallbackProxy)(nil)
 
 func (p *TvInputHardwareCallbackProxy) OnReleased(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputHardwareCallback+"."+MethodITvInputHardwareCallbackOnReleased, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputHardwareCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputHardwareCallback, MethodITvInputHardwareCallbackOnReleased)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputHardwareCallback, MethodITvInputHardwareCallbackOnReleased, TransactionITvInputHardwareCallbackOnReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputHardwareCallback, MethodITvInputHardwareCallbackOnReleased, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputHardwareCallback+"."+MethodITvInputHardwareCallbackOnReleased, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvInputHardwareCallbackProxy) OnStreamConfigChanged(
 	ctx context.Context,
 	configs []TvStreamConfig,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputHardwareCallback+"."+MethodITvInputHardwareCallbackOnStreamConfigChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputHardwareCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputHardwareCallback, MethodITvInputHardwareCallbackOnStreamConfigChanged)
 	_compiledDescs := []string{
 		"[Landroid/media/tv/TvStreamConfig;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if configs == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(configs)))
 			for _, _item := range configs {
 				_data.WriteInt32(1)
@@ -87,9 +101,7 @@ func (p *TvInputHardwareCallbackProxy) OnStreamConfigChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if configs == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(configs)))
 					for _, _item := range configs {
 						_data.WriteInt32(1)
@@ -102,12 +114,20 @@ func (p *TvInputHardwareCallbackProxy) OnStreamConfigChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputHardwareCallback, MethodITvInputHardwareCallbackOnStreamConfigChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputHardwareCallback, MethodITvInputHardwareCallbackOnStreamConfigChanged, TransactionITvInputHardwareCallbackOnStreamConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputHardwareCallback, MethodITvInputHardwareCallbackOnStreamConfigChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputHardwareCallback+"."+MethodITvInputHardwareCallbackOnStreamConfigChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

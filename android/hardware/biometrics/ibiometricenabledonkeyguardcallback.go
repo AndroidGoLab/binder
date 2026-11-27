@@ -43,10 +43,14 @@ var _ IBiometricEnabledOnKeyguardCallback = (*BiometricEnabledOnKeyguardCallback
 func (p *BiometricEnabledOnKeyguardCallbackProxy) OnChanged(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricEnabledOnKeyguardCallback+"."+MethodIBiometricEnabledOnKeyguardCallbackOnChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricEnabledOnKeyguardCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricEnabledOnKeyguardCallback, MethodIBiometricEnabledOnKeyguardCallbackOnChanged)
 	_compiledDescs := []string{
@@ -68,12 +72,20 @@ func (p *BiometricEnabledOnKeyguardCallbackProxy) OnChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricEnabledOnKeyguardCallback, MethodIBiometricEnabledOnKeyguardCallbackOnChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricEnabledOnKeyguardCallback, MethodIBiometricEnabledOnKeyguardCallbackOnChanged, TransactionIBiometricEnabledOnKeyguardCallbackOnChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricEnabledOnKeyguardCallback, MethodIBiometricEnabledOnKeyguardCallbackOnChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricEnabledOnKeyguardCallback+"."+MethodIBiometricEnabledOnKeyguardCallbackOnChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

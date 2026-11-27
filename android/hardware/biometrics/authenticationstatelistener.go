@@ -55,9 +55,13 @@ var _ AuthenticationStateListener = (*AuthenticationStateListenerProxy)(nil)
 func (p *AuthenticationStateListenerProxy) OnAuthenticationStarted(
 	ctx context.Context,
 	requestReason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorAuthenticationStateListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStarted)
 	_compiledDescs := []string{
@@ -75,38 +79,62 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStarted, TransactionAuthenticationStateListenerOnAuthenticationStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AuthenticationStateListenerProxy) OnAuthenticationStopped(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStopped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorAuthenticationStateListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStopped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStopped, TransactionAuthenticationStateListenerOnAuthenticationStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStopped, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStopped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AuthenticationStateListenerProxy) OnAuthenticationSucceeded(
 	ctx context.Context,
 	requestReason int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationSucceeded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorAuthenticationStateListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationSucceeded)
 	_compiledDescs := []string{
@@ -128,22 +156,34 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationSucceeded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationSucceeded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationSucceeded, TransactionAuthenticationStateListenerOnAuthenticationSucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationSucceeded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationSucceeded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AuthenticationStateListenerProxy) OnAuthenticationFailed(
 	ctx context.Context,
 	requestReason int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorAuthenticationStateListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationFailed)
 	_compiledDescs := []string{
@@ -165,12 +205,20 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationFailed, TransactionAuthenticationStateListenerOnAuthenticationFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -179,9 +227,13 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationAcquired(
 	biometricSourceType BiometricSourceType,
 	requestReason int32,
 	acquiredInfo int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationAcquired, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorAuthenticationStateListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationAcquired)
 	_compiledDescs := []string{
@@ -213,12 +265,20 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationAcquired(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationAcquired)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationAcquired, TransactionAuthenticationStateListenerOnAuthenticationAcquired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationAcquired, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationAcquired, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

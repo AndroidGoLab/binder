@@ -43,9 +43,13 @@ var _ IDeleteProfileCallback = (*DeleteProfileCallbackProxy)(nil)
 func (p *DeleteProfileCallbackProxy) OnComplete(
 	ctx context.Context,
 	resultCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeleteProfileCallback+"."+MethodIDeleteProfileCallbackOnComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeleteProfileCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeleteProfileCallback, MethodIDeleteProfileCallbackOnComplete)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *DeleteProfileCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeleteProfileCallback, MethodIDeleteProfileCallbackOnComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeleteProfileCallback, MethodIDeleteProfileCallbackOnComplete, TransactionIDeleteProfileCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeleteProfileCallback, MethodIDeleteProfileCallbackOnComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeleteProfileCallback+"."+MethodIDeleteProfileCallbackOnComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

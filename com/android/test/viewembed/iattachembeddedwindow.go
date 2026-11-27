@@ -57,13 +57,17 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 	width int32,
 	height int32,
 	callback IAttachEmbeddedWindowCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowAttachEmbedded, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAttachEmbeddedWindow)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowAttachEmbedded)
 	_compiledDescs := []string{
@@ -101,16 +105,26 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowAttachEmbedded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowAttachEmbedded, TransactionIAttachEmbeddedWindowAttachEmbedded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowAttachEmbedded, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowAttachEmbedded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowAttachEmbedded)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -127,9 +141,13 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 func (p *AttachEmbeddedWindowProxy) Relayout(
 	ctx context.Context,
 	lp view.WindowManagerLayoutParams,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowRelayout, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAttachEmbeddedWindow)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowRelayout)
 	_compiledDescs := []string{
@@ -153,16 +171,26 @@ func (p *AttachEmbeddedWindowProxy) Relayout(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowRelayout)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowRelayout, TransactionIAttachEmbeddedWindowRelayout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowRelayout, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowRelayout, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowRelayout)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -176,13 +204,17 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbeddedSurfaceControl(
 	parentSurfaceControl view.SurfaceControl,
 	displayId int32,
 	inputTransferToken window.InputTransferToken,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowAttachEmbeddedSurfaceControl, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAttachEmbeddedWindow)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowAttachEmbeddedSurfaceControl)
 	_compiledDescs := []string{
@@ -220,28 +252,48 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbeddedSurfaceControl(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowAttachEmbeddedSurfaceControl)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowAttachEmbeddedSurfaceControl, TransactionIAttachEmbeddedWindowAttachEmbeddedSurfaceControl)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowAttachEmbeddedSurfaceControl, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowAttachEmbeddedSurfaceControl, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AttachEmbeddedWindowProxy) TearDownEmbeddedSurfaceControl(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAttachEmbeddedWindow)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl, TransactionIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

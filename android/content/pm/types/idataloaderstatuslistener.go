@@ -57,9 +57,13 @@ func (p *DataLoaderStatusListenerProxy) OnStatusChanged(
 	ctx context.Context,
 	dataLoaderId int32,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoaderStatusListener+"."+MethodIDataLoaderStatusListenerOnStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataLoaderStatusListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataLoaderStatusListener, MethodIDataLoaderStatusListenerOnStatusChanged)
 	_compiledDescs := []string{
@@ -81,12 +85,20 @@ func (p *DataLoaderStatusListenerProxy) OnStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoaderStatusListener, MethodIDataLoaderStatusListenerOnStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataLoaderStatusListener, MethodIDataLoaderStatusListenerOnStatusChanged, TransactionIDataLoaderStatusListenerOnStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoaderStatusListener, MethodIDataLoaderStatusListenerOnStatusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoaderStatusListener+"."+MethodIDataLoaderStatusListenerOnStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -163,14 +163,17 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RegisterClien
 			var flagListener tunerresourcemanager.IResourcesReclaimListener = tunerresourcemanager.NewResourcesReclaimListenerProxy(flagListenerBinder)
 
 			var flagClientId []int32
-			err = svcProxy.RegisterClientProfile(ctx, flagProfile, flagListener, flagClientId)
+			err = svcProxy.RegisterClientProfile(ctx, flagProfile, flagListener, &flagClientId)
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RegisterClientProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":   "ok",
+				"clientId": flagClientId,
+			})
 			return nil
 		},
 	}
@@ -666,14 +669,17 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestFronte
 			flagRequest.DesiredId, _ = cmd.Flags().GetInt32("request-desired-id")
 
 			var flagFrontendHandle []int32
-			result, err := svcProxy.RequestFrontend(ctx, flagRequest, flagFrontendHandle)
+			result, err := svcProxy.RequestFrontend(ctx, flagRequest, &flagFrontendHandle)
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestFrontend: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":         result,
+				"frontendHandle": flagFrontendHandle,
+			})
 			return nil
 		},
 	}
@@ -945,14 +951,17 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestDemux(
 			flagRequest.DesiredFilterTypes, _ = cmd.Flags().GetInt32("request-desired-filter-types")
 
 			var flagDemuxHandle []int32
-			result, err := svcProxy.RequestDemux(ctx, flagRequest, flagDemuxHandle)
+			result, err := svcProxy.RequestDemux(ctx, flagRequest, &flagDemuxHandle)
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestDemux: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":      result,
+				"demuxHandle": flagDemuxHandle,
+			})
 			return nil
 		},
 	}
@@ -994,14 +1003,17 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestDescra
 			flagRequest.ClientId, _ = cmd.Flags().GetInt32("request-client-id")
 
 			var flagDescramblerHandle []int32
-			result, err := svcProxy.RequestDescrambler(ctx, flagRequest, flagDescramblerHandle)
+			result, err := svcProxy.RequestDescrambler(ctx, flagRequest, &flagDescramblerHandle)
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestDescrambler: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":            result,
+				"descramblerHandle": flagDescramblerHandle,
+			})
 			return nil
 		},
 	}
@@ -1043,14 +1055,17 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestCasSes
 			flagRequest.CasSystemId, _ = cmd.Flags().GetInt32("request-cas-system-id")
 
 			var flagCasSessionHandle []int32
-			result, err := svcProxy.RequestCasSession(ctx, flagRequest, flagCasSessionHandle)
+			result, err := svcProxy.RequestCasSession(ctx, flagRequest, &flagCasSessionHandle)
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestCasSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":           result,
+				"casSessionHandle": flagCasSessionHandle,
+			})
 			return nil
 		},
 	}
@@ -1093,14 +1108,17 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestCiCam(
 			flagRequest.CiCamId, _ = cmd.Flags().GetInt32("request-ci-cam-id")
 
 			var flagCiCamHandle []int32
-			result, err := svcProxy.RequestCiCam(ctx, flagRequest, flagCiCamHandle)
+			result, err := svcProxy.RequestCiCam(ctx, flagRequest, &flagCiCamHandle)
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestCiCam: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":      result,
+				"ciCamHandle": flagCiCamHandle,
+			})
 			return nil
 		},
 	}
@@ -1142,14 +1160,17 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestLnb() 
 			flagRequest.ClientId, _ = cmd.Flags().GetInt32("request-client-id")
 
 			var flagLnbHandle []int32
-			result, err := svcProxy.RequestLnb(ctx, flagRequest, flagLnbHandle)
+			result, err := svcProxy.RequestLnb(ctx, flagRequest, &flagLnbHandle)
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestLnb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":    result,
+				"lnbHandle": flagLnbHandle,
+			})
 			return nil
 		},
 	}

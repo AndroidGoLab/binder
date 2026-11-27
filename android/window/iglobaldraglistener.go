@@ -48,9 +48,13 @@ var _ IGlobalDragListener = (*GlobalDragListenerProxy)(nil)
 func (p *GlobalDragListenerProxy) OnCrossWindowDrop(
 	ctx context.Context,
 	taskInfo types.ActivityManagerRunningTaskInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGlobalDragListener+"."+MethodIGlobalDragListenerOnCrossWindowDrop, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGlobalDragListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnCrossWindowDrop)
 	_compiledDescs := []string{
@@ -74,12 +78,20 @@ func (p *GlobalDragListenerProxy) OnCrossWindowDrop(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnCrossWindowDrop)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnCrossWindowDrop, TransactionIGlobalDragListenerOnCrossWindowDrop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnCrossWindowDrop, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGlobalDragListener+"."+MethodIGlobalDragListenerOnCrossWindowDrop, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -87,13 +99,17 @@ func (p *GlobalDragListenerProxy) OnUnhandledDrop(
 	ctx context.Context,
 	event viewTypes.DragEvent,
 	callback IUnhandledDragCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGlobalDragListener+"."+MethodIGlobalDragListenerOnUnhandledDrop, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGlobalDragListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnUnhandledDrop)
 	_compiledDescs := []string{
@@ -125,12 +141,20 @@ func (p *GlobalDragListenerProxy) OnUnhandledDrop(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnUnhandledDrop)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnUnhandledDrop, TransactionIGlobalDragListenerOnUnhandledDrop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnUnhandledDrop, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGlobalDragListener+"."+MethodIGlobalDragListenerOnUnhandledDrop, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

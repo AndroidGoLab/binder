@@ -43,9 +43,13 @@ var _ IConversationListener = (*ConversationListenerProxy)(nil)
 func (p *ConversationListenerProxy) OnConversationUpdate(
 	ctx context.Context,
 	conversation ConversationChannel,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConversationListener+"."+MethodIConversationListenerOnConversationUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConversationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConversationListener, MethodIConversationListenerOnConversationUpdate)
 	_compiledDescs := []string{
@@ -69,12 +73,20 @@ func (p *ConversationListenerProxy) OnConversationUpdate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConversationListener, MethodIConversationListenerOnConversationUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConversationListener, MethodIConversationListenerOnConversationUpdate, TransactionIConversationListenerOnConversationUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConversationListener, MethodIConversationListenerOnConversationUpdate, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConversationListener+"."+MethodIConversationListenerOnConversationUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

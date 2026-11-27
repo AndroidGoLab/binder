@@ -51,22 +51,35 @@ var _ IBluetoothA2dp = (*BluetoothA2dpProxy)(nil)
 
 func (p *BluetoothA2dpProxy) IsEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpIsEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothA2dp)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpIsEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpIsEnabled, TransactionIBluetoothA2dpIsEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dp, MethodIBluetoothA2dpIsEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpIsEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpIsEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -83,9 +96,13 @@ func (p *BluetoothA2dpProxy) IsEnabled(
 func (p *BluetoothA2dpProxy) SetEnabled(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothA2dp)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSetEnabled)
 	_compiledDescs := []string{
@@ -103,16 +120,26 @@ func (p *BluetoothA2dpProxy) SetEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSetEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSetEnabled, TransactionIBluetoothA2dpSetEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSetEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -123,22 +150,35 @@ func (p *BluetoothA2dpProxy) SetEnabled(
 
 func (p *BluetoothA2dpProxy) SupportsOffloadReconfiguration(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSupportsOffloadReconfiguration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothA2dp)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSupportsOffloadReconfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSupportsOffloadReconfiguration, TransactionIBluetoothA2dpSupportsOffloadReconfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSupportsOffloadReconfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSupportsOffloadReconfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSupportsOffloadReconfiguration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -155,18 +195,20 @@ func (p *BluetoothA2dpProxy) SupportsOffloadReconfiguration(
 func (p *BluetoothA2dpProxy) ReconfigureOffload(
 	ctx context.Context,
 	parameters []VendorParameter,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpReconfigureOffload, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothA2dp)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpReconfigureOffload)
 	_compiledDescs := []string{
 		"[Landroid/hardware/audio/core/VendorParameter;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if parameters == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(parameters)))
 			for _, _item := range parameters {
 				_data.WriteInt32(1)
@@ -180,9 +222,7 @@ func (p *BluetoothA2dpProxy) ReconfigureOffload(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if parameters == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(parameters)))
 					for _, _item := range parameters {
 						_data.WriteInt32(1)
@@ -195,16 +235,26 @@ func (p *BluetoothA2dpProxy) ReconfigureOffload(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpReconfigureOffload)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpReconfigureOffload, TransactionIBluetoothA2dpReconfigureOffload)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dp, MethodIBluetoothA2dpReconfigureOffload, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpReconfigureOffload, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpReconfigureOffload)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -51,9 +51,13 @@ func (p *CameraProviderCallbackProxy) CameraDeviceStatusChange(
 	ctx context.Context,
 	cameraDeviceName string,
 	newStatus common.CameraDeviceStatus,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraProviderCallback+"."+MethodICameraProviderCallbackCameraDeviceStatusChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraProviderCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraProviderCallback, MethodICameraProviderCallbackCameraDeviceStatusChange)
 	_compiledDescs := []string{
@@ -75,16 +79,26 @@ func (p *CameraProviderCallbackProxy) CameraDeviceStatusChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraProviderCallback, MethodICameraProviderCallbackCameraDeviceStatusChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraProviderCallback, MethodICameraProviderCallbackCameraDeviceStatusChange, TransactionICameraProviderCallbackCameraDeviceStatusChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProviderCallback, MethodICameraProviderCallbackCameraDeviceStatusChange, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraProviderCallback+"."+MethodICameraProviderCallbackCameraDeviceStatusChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraProviderCallback+"."+MethodICameraProviderCallbackCameraDeviceStatusChange)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -97,9 +111,13 @@ func (p *CameraProviderCallbackProxy) TorchModeStatusChange(
 	ctx context.Context,
 	cameraDeviceName string,
 	newStatus common.TorchModeStatus,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraProviderCallback+"."+MethodICameraProviderCallbackTorchModeStatusChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraProviderCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraProviderCallback, MethodICameraProviderCallbackTorchModeStatusChange)
 	_compiledDescs := []string{
@@ -121,16 +139,26 @@ func (p *CameraProviderCallbackProxy) TorchModeStatusChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraProviderCallback, MethodICameraProviderCallbackTorchModeStatusChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraProviderCallback, MethodICameraProviderCallbackTorchModeStatusChange, TransactionICameraProviderCallbackTorchModeStatusChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProviderCallback, MethodICameraProviderCallbackTorchModeStatusChange, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraProviderCallback+"."+MethodICameraProviderCallbackTorchModeStatusChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraProviderCallback+"."+MethodICameraProviderCallbackTorchModeStatusChange)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -144,9 +172,13 @@ func (p *CameraProviderCallbackProxy) PhysicalCameraDeviceStatusChange(
 	cameraDeviceName string,
 	physicalCameraDeviceName string,
 	newStatus common.CameraDeviceStatus,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraProviderCallback+"."+MethodICameraProviderCallbackPhysicalCameraDeviceStatusChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraProviderCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraProviderCallback, MethodICameraProviderCallbackPhysicalCameraDeviceStatusChange)
 	_compiledDescs := []string{
@@ -172,16 +204,26 @@ func (p *CameraProviderCallbackProxy) PhysicalCameraDeviceStatusChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraProviderCallback, MethodICameraProviderCallbackPhysicalCameraDeviceStatusChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraProviderCallback, MethodICameraProviderCallbackPhysicalCameraDeviceStatusChange, TransactionICameraProviderCallbackPhysicalCameraDeviceStatusChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProviderCallback, MethodICameraProviderCallbackPhysicalCameraDeviceStatusChange, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraProviderCallback+"."+MethodICameraProviderCallbackPhysicalCameraDeviceStatusChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraProviderCallback+"."+MethodICameraProviderCallbackPhysicalCameraDeviceStatusChange)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

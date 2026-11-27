@@ -95,74 +95,126 @@ var _ ITvAdSession = (*TvAdSessionProxy)(nil)
 
 func (p *TvAdSessionProxy) Release(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionRelease, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSession, MethodITvAdSessionRelease)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSession, MethodITvAdSessionRelease, TransactionITvAdSessionRelease)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSession, MethodITvAdSessionRelease, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionRelease, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvAdSessionProxy) StartAdService(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionStartAdService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSession, MethodITvAdSessionStartAdService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSession, MethodITvAdSessionStartAdService, TransactionITvAdSessionStartAdService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSession, MethodITvAdSessionStartAdService, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionStartAdService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvAdSessionProxy) StopAdService(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionStopAdService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSession, MethodITvAdSessionStopAdService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSession, MethodITvAdSessionStopAdService, TransactionITvAdSessionStopAdService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSession, MethodITvAdSessionStopAdService, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionStopAdService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvAdSessionProxy) ResetAdService(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionResetAdService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSession, MethodITvAdSessionResetAdService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSession, MethodITvAdSessionResetAdService, TransactionITvAdSessionResetAdService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSession, MethodITvAdSessionResetAdService, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionResetAdService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvAdSessionProxy) SetSurface(
 	ctx context.Context,
 	surface view.Surface,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionSetSurface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvAdSession, MethodITvAdSessionSetSurface)
 	_compiledDescs := []string{
@@ -186,12 +238,20 @@ func (p *TvAdSessionProxy) SetSurface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSession, MethodITvAdSessionSetSurface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSession, MethodITvAdSessionSetSurface, TransactionITvAdSessionSetSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSession, MethodITvAdSessionSetSurface, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionSetSurface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -200,9 +260,13 @@ func (p *TvAdSessionProxy) DispatchSurfaceChanged(
 	format int32,
 	width int32,
 	height int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionDispatchSurfaceChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvAdSession, MethodITvAdSessionDispatchSurfaceChanged)
 	_compiledDescs := []string{
@@ -228,21 +292,33 @@ func (p *TvAdSessionProxy) DispatchSurfaceChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSession, MethodITvAdSessionDispatchSurfaceChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSession, MethodITvAdSessionDispatchSurfaceChanged, TransactionITvAdSessionDispatchSurfaceChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSession, MethodITvAdSessionDispatchSurfaceChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionDispatchSurfaceChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvAdSessionProxy) SendCurrentVideoBounds(
 	ctx context.Context,
 	bounds graphics.Rect,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionSendCurrentVideoBounds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvAdSession, MethodITvAdSessionSendCurrentVideoBounds)
 	_compiledDescs := []string{
@@ -266,21 +342,33 @@ func (p *TvAdSessionProxy) SendCurrentVideoBounds(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSession, MethodITvAdSessionSendCurrentVideoBounds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSession, MethodITvAdSessionSendCurrentVideoBounds, TransactionITvAdSessionSendCurrentVideoBounds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSession, MethodITvAdSessionSendCurrentVideoBounds, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionSendCurrentVideoBounds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvAdSessionProxy) SendCurrentChannelUri(
 	ctx context.Context,
 	channelUri net.Uri,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionSendCurrentChannelUri, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvAdSession, MethodITvAdSessionSendCurrentChannelUri)
 	_compiledDescs := []string{
@@ -304,30 +392,40 @@ func (p *TvAdSessionProxy) SendCurrentChannelUri(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSession, MethodITvAdSessionSendCurrentChannelUri)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSession, MethodITvAdSessionSendCurrentChannelUri, TransactionITvAdSessionSendCurrentChannelUri)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSession, MethodITvAdSessionSendCurrentChannelUri, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionSendCurrentChannelUri, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvAdSessionProxy) SendTrackInfoList(
 	ctx context.Context,
 	tracks []tv.TvTrackInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionSendTrackInfoList, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvAdSession, MethodITvAdSessionSendTrackInfoList)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if tracks == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(tracks)))
 			for _, _item := range tracks {
 				_data.WriteInt32(1)
@@ -341,9 +439,7 @@ func (p *TvAdSessionProxy) SendTrackInfoList(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if tracks == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(tracks)))
 					for _, _item := range tracks {
 						_data.WriteInt32(1)
@@ -356,21 +452,33 @@ func (p *TvAdSessionProxy) SendTrackInfoList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSession, MethodITvAdSessionSendTrackInfoList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSession, MethodITvAdSessionSendTrackInfoList, TransactionITvAdSessionSendTrackInfoList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSession, MethodITvAdSessionSendTrackInfoList, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionSendTrackInfoList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvAdSessionProxy) SendCurrentTvInputId(
 	ctx context.Context,
 	inputId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionSendCurrentTvInputId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvAdSession, MethodITvAdSessionSendCurrentTvInputId)
 	_compiledDescs := []string{
@@ -388,12 +496,20 @@ func (p *TvAdSessionProxy) SendCurrentTvInputId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSession, MethodITvAdSessionSendCurrentTvInputId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSession, MethodITvAdSessionSendCurrentTvInputId, TransactionITvAdSessionSendCurrentTvInputId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSession, MethodITvAdSessionSendCurrentTvInputId, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionSendCurrentTvInputId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -401,9 +517,13 @@ func (p *TvAdSessionProxy) SendSigningResult(
 	ctx context.Context,
 	signingId string,
 	result []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionSendSigningResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvAdSession, MethodITvAdSessionSendSigningResult)
 	_compiledDescs := []string{
@@ -412,7 +532,11 @@ func (p *TvAdSessionProxy) SendSigningResult(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(signingId)
-		_data.WriteByteArray(result)
+		if result == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(result)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -420,17 +544,29 @@ func (p *TvAdSessionProxy) SendSigningResult(
 			case 0:
 				_data.WriteString16(signingId)
 			case 1:
-				_data.WriteByteArray(result)
+				if result == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(result)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSession, MethodITvAdSessionSendSigningResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSession, MethodITvAdSessionSendSigningResult, TransactionITvAdSessionSendSigningResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSession, MethodITvAdSessionSendSigningResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionSendSigningResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -438,9 +574,17 @@ func (p *TvAdSessionProxy) NotifyError(
 	ctx context.Context,
 	errMsg string,
 	params os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionNotifyError, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvAdSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvAdSession, MethodITvAdSessionNotifyError)
 	_compiledDescs := []string{
@@ -468,12 +612,20 @@ func (p *TvAdSessionProxy) NotifyError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSession, MethodITvAdSessionNotifyError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSession, MethodITvAdSessionNotifyError, TransactionITvAdSessionNotifyError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSession, MethodITvAdSessionNotifyError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionNotifyError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -481,9 +633,17 @@ func (p *TvAdSessionProxy) NotifyTvMessage(
 	ctx context.Context,
 	type_ int32,
 	data os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionNotifyTvMessage, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvAdSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvAdSession, MethodITvAdSessionNotifyTvMessage)
 	_compiledDescs := []string{
@@ -511,12 +671,20 @@ func (p *TvAdSessionProxy) NotifyTvMessage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSession, MethodITvAdSessionNotifyTvMessage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSession, MethodITvAdSessionNotifyTvMessage, TransactionITvAdSessionNotifyTvMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSession, MethodITvAdSessionNotifyTvMessage, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionNotifyTvMessage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -524,13 +692,17 @@ func (p *TvAdSessionProxy) CreateMediaView(
 	ctx context.Context,
 	windowToken binder.IBinder,
 	frame graphics.Rect,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionCreateMediaView, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvAdSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvAdSession, MethodITvAdSessionCreateMediaView)
 	_compiledDescs := []string{
@@ -562,21 +734,33 @@ func (p *TvAdSessionProxy) CreateMediaView(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSession, MethodITvAdSessionCreateMediaView)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSession, MethodITvAdSessionCreateMediaView, TransactionITvAdSessionCreateMediaView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSession, MethodITvAdSessionCreateMediaView, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionCreateMediaView, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvAdSessionProxy) RelayoutMediaView(
 	ctx context.Context,
 	frame graphics.Rect,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionRelayoutMediaView, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvAdSession, MethodITvAdSessionRelayoutMediaView)
 	_compiledDescs := []string{
@@ -600,28 +784,48 @@ func (p *TvAdSessionProxy) RelayoutMediaView(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSession, MethodITvAdSessionRelayoutMediaView)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSession, MethodITvAdSessionRelayoutMediaView, TransactionITvAdSessionRelayoutMediaView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSession, MethodITvAdSessionRelayoutMediaView, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionRelayoutMediaView, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvAdSessionProxy) RemoveMediaView(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionRemoveMediaView, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSession, MethodITvAdSessionRemoveMediaView)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSession, MethodITvAdSessionRemoveMediaView, TransactionITvAdSessionRemoveMediaView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSession, MethodITvAdSessionRemoveMediaView, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionRemoveMediaView, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -629,9 +833,17 @@ func (p *TvAdSessionProxy) NotifyTvInputSessionData(
 	ctx context.Context,
 	type_ string,
 	data os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionNotifyTvInputSessionData, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvAdSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvAdSession, MethodITvAdSessionNotifyTvInputSessionData)
 	_compiledDescs := []string{
@@ -659,12 +871,20 @@ func (p *TvAdSessionProxy) NotifyTvInputSessionData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSession, MethodITvAdSessionNotifyTvInputSessionData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSession, MethodITvAdSessionNotifyTvInputSessionData, TransactionITvAdSessionNotifyTvInputSessionData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSession, MethodITvAdSessionNotifyTvInputSessionData, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSession+"."+MethodITvAdSessionNotifyTvInputSessionData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

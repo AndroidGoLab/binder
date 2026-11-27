@@ -50,13 +50,17 @@ var _ IGetCredentialCallback = (*GetCredentialCallbackProxy)(nil)
 func (p *GetCredentialCallbackProxy) OnPendingIntent(
 	ctx context.Context,
 	pendingIntent types.PendingIntent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetCredentialCallback+"."+MethodIGetCredentialCallbackOnPendingIntent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGetCredentialCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnPendingIntent)
 	_compiledDescs := []string{
@@ -80,21 +84,33 @@ func (p *GetCredentialCallbackProxy) OnPendingIntent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnPendingIntent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnPendingIntent, TransactionIGetCredentialCallbackOnPendingIntent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnPendingIntent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetCredentialCallback+"."+MethodIGetCredentialCallbackOnPendingIntent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *GetCredentialCallbackProxy) OnResponse(
 	ctx context.Context,
 	response GetCredentialResponse,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetCredentialCallback+"."+MethodIGetCredentialCallbackOnResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGetCredentialCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnResponse)
 	_compiledDescs := []string{
@@ -118,12 +134,20 @@ func (p *GetCredentialCallbackProxy) OnResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnResponse, TransactionIGetCredentialCallbackOnResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetCredentialCallback+"."+MethodIGetCredentialCallbackOnResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -131,9 +155,13 @@ func (p *GetCredentialCallbackProxy) OnError(
 	ctx context.Context,
 	errorType string,
 	message string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetCredentialCallback+"."+MethodIGetCredentialCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGetCredentialCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnError)
 	_compiledDescs := []string{
@@ -155,12 +183,20 @@ func (p *GetCredentialCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnError, TransactionIGetCredentialCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetCredentialCallback+"."+MethodIGetCredentialCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

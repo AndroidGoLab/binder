@@ -50,9 +50,17 @@ var _ IAccountAuthenticatorResponse = (*AccountAuthenticatorResponseProxy)(nil)
 func (p *AccountAuthenticatorResponseProxy) OnResult(
 	ctx context.Context,
 	value os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticatorResponse+"."+MethodIAccountAuthenticatorResponseOnResult, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticatorResponse)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnResult)
 	_compiledDescs := []string{
@@ -76,28 +84,48 @@ func (p *AccountAuthenticatorResponseProxy) OnResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnResult, TransactionIAccountAuthenticatorResponseOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticatorResponse+"."+MethodIAccountAuthenticatorResponseOnResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AccountAuthenticatorResponseProxy) OnRequestContinued(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticatorResponse+"."+MethodIAccountAuthenticatorResponseOnRequestContinued, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticatorResponse)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnRequestContinued)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnRequestContinued, TransactionIAccountAuthenticatorResponseOnRequestContinued)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnRequestContinued, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticatorResponse+"."+MethodIAccountAuthenticatorResponseOnRequestContinued, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -105,9 +133,13 @@ func (p *AccountAuthenticatorResponseProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
 	errorMessage string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticatorResponse+"."+MethodIAccountAuthenticatorResponseOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticatorResponse)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnError)
 	_compiledDescs := []string{
@@ -129,12 +161,20 @@ func (p *AccountAuthenticatorResponseProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnError, TransactionIAccountAuthenticatorResponseOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticatorResponse+"."+MethodIAccountAuthenticatorResponseOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

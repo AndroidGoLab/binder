@@ -44,9 +44,13 @@ func (p *StrategyNonDefaultDevicesDispatcherProxy) DispatchNonDefDevicesChanged(
 	ctx context.Context,
 	strategyId int32,
 	devices []AudioDeviceAttributes,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStrategyNonDefaultDevicesDispatcher+"."+MethodIStrategyNonDefaultDevicesDispatcherDispatchNonDefDevicesChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStrategyNonDefaultDevicesDispatcher)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStrategyNonDefaultDevicesDispatcher, MethodIStrategyNonDefaultDevicesDispatcherDispatchNonDefDevicesChanged)
 	_compiledDescs := []string{
@@ -55,9 +59,7 @@ func (p *StrategyNonDefaultDevicesDispatcherProxy) DispatchNonDefDevicesChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(strategyId)
-		if devices == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -73,9 +75,7 @@ func (p *StrategyNonDefaultDevicesDispatcherProxy) DispatchNonDefDevicesChanged(
 			case 0:
 				_data.WriteInt32(strategyId)
 			case 1:
-				if devices == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -88,12 +88,20 @@ func (p *StrategyNonDefaultDevicesDispatcherProxy) DispatchNonDefDevicesChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStrategyNonDefaultDevicesDispatcher, MethodIStrategyNonDefaultDevicesDispatcherDispatchNonDefDevicesChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStrategyNonDefaultDevicesDispatcher, MethodIStrategyNonDefaultDevicesDispatcherDispatchNonDefDevicesChanged, TransactionIStrategyNonDefaultDevicesDispatcherDispatchNonDefDevicesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStrategyNonDefaultDevicesDispatcher, MethodIStrategyNonDefaultDevicesDispatcherDispatchNonDefDevicesChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStrategyNonDefaultDevicesDispatcher+"."+MethodIStrategyNonDefaultDevicesDispatcherDispatchNonDefDevicesChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

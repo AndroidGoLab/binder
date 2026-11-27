@@ -58,12 +58,16 @@ func (p *ApInterfaceEventCallbackProxy) OnConnectedClientsChanged(
 	ctx context.Context,
 	client *NativeWifiClient,
 	isConnected bool,
-) error {
+) (_err error) {
 	if client != nil {
 		return fmt.Errorf("android.net.wifi.nl80211.NativeWifiClient client: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnConnectedClientsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIApInterfaceEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnConnectedClientsChanged)
 	_compiledDescs := []string{
@@ -85,12 +89,20 @@ func (p *ApInterfaceEventCallbackProxy) OnConnectedClientsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnConnectedClientsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnConnectedClientsChanged, TransactionIApInterfaceEventCallbackOnConnectedClientsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnConnectedClientsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnConnectedClientsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -98,9 +110,13 @@ func (p *ApInterfaceEventCallbackProxy) OnSoftApChannelSwitched(
 	ctx context.Context,
 	frequency int32,
 	bandwidth int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnSoftApChannelSwitched, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIApInterfaceEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnSoftApChannelSwitched)
 	_compiledDescs := []string{
@@ -122,12 +138,20 @@ func (p *ApInterfaceEventCallbackProxy) OnSoftApChannelSwitched(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnSoftApChannelSwitched)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnSoftApChannelSwitched, TransactionIApInterfaceEventCallbackOnSoftApChannelSwitched)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnSoftApChannelSwitched, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnSoftApChannelSwitched, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -45,9 +45,13 @@ func (p *ConfirmationResultCallbackProxy) Result(
 	error_ int32,
 	formattedMessage []byte,
 	confirmationToken []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfirmationResultCallback+"."+MethodIConfirmationResultCallbackResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConfirmationResultCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConfirmationResultCallback, MethodIConfirmationResultCallbackResult)
 	_compiledDescs := []string{
@@ -57,8 +61,16 @@ func (p *ConfirmationResultCallbackProxy) Result(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(error_)
-		_data.WriteByteArray(formattedMessage)
-		_data.WriteByteArray(confirmationToken)
+		if formattedMessage == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(formattedMessage)
+		}
+		if confirmationToken == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(confirmationToken)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -66,23 +78,41 @@ func (p *ConfirmationResultCallbackProxy) Result(
 			case 0:
 				_data.WriteInt32(error_)
 			case 1:
-				_data.WriteByteArray(formattedMessage)
+				if formattedMessage == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(formattedMessage)
+				}
 			case 2:
-				_data.WriteByteArray(confirmationToken)
+				if confirmationToken == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(confirmationToken)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConfirmationResultCallback, MethodIConfirmationResultCallbackResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfirmationResultCallback, MethodIConfirmationResultCallbackResult, TransactionIConfirmationResultCallbackResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConfirmationResultCallback, MethodIConfirmationResultCallbackResult, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfirmationResultCallback+"."+MethodIConfirmationResultCallbackResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfirmationResultCallback+"."+MethodIConfirmationResultCallbackResult)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

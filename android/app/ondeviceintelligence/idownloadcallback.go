@@ -53,9 +53,13 @@ var _ IDownloadCallback = (*DownloadCallbackProxy)(nil)
 func (p *DownloadCallbackProxy) OnDownloadStarted(
 	ctx context.Context,
 	bytesToDownload int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDownloadCallback+"."+MethodIDownloadCallbackOnDownloadStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDownloadCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadStarted)
 	_compiledDescs := []string{
@@ -73,21 +77,33 @@ func (p *DownloadCallbackProxy) OnDownloadStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadStarted, TransactionIDownloadCallbackOnDownloadStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDownloadCallback+"."+MethodIDownloadCallbackOnDownloadStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DownloadCallbackProxy) OnDownloadProgress(
 	ctx context.Context,
 	bytesDownloaded int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDownloadCallback+"."+MethodIDownloadCallbackOnDownloadProgress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDownloadCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadProgress)
 	_compiledDescs := []string{
@@ -105,12 +121,20 @@ func (p *DownloadCallbackProxy) OnDownloadProgress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadProgress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadProgress, TransactionIDownloadCallbackOnDownloadProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadProgress, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDownloadCallback+"."+MethodIDownloadCallbackOnDownloadProgress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -119,9 +143,13 @@ func (p *DownloadCallbackProxy) OnDownloadFailed(
 	failureStatus int32,
 	errorMessage string,
 	errorParams os.PersistableBundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDownloadCallback+"."+MethodIDownloadCallbackOnDownloadFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDownloadCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadFailed)
 	_compiledDescs := []string{
@@ -153,21 +181,33 @@ func (p *DownloadCallbackProxy) OnDownloadFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadFailed, TransactionIDownloadCallbackOnDownloadFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDownloadCallback+"."+MethodIDownloadCallbackOnDownloadFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DownloadCallbackProxy) OnDownloadCompleted(
 	ctx context.Context,
 	downloadParams os.PersistableBundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDownloadCallback+"."+MethodIDownloadCallbackOnDownloadCompleted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDownloadCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadCompleted)
 	_compiledDescs := []string{
@@ -191,12 +231,20 @@ func (p *DownloadCallbackProxy) OnDownloadCompleted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadCompleted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadCompleted, TransactionIDownloadCallbackOnDownloadCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadCompleted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDownloadCallback+"."+MethodIDownloadCallbackOnDownloadCompleted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -60,15 +60,18 @@ var _ ITextServicesManager = (*TextServicesManagerProxy)(nil)
 func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 	ctx context.Context,
 	locale string,
-) (viewTextservice.SpellCheckerInfo, error) {
-	var _result viewTextservice.SpellCheckerInfo
+) (_result viewTextservice.SpellCheckerInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellChecker)
 	_compiledDescs := []string{
@@ -90,16 +93,26 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellChecker)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellChecker, TransactionITextServicesManagerGetCurrentSpellChecker)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellChecker, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -126,11 +139,14 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 	ctx context.Context,
 	allowImplicitlySelectedSubtype bool,
-) (viewTextservice.SpellCheckerSubtype, error) {
-	var _result viewTextservice.SpellCheckerSubtype
+) (_result viewTextservice.SpellCheckerSubtype, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellCheckerSubtype)
 	_compiledDescs := []string{
@@ -152,16 +168,26 @@ func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellCheckerSubtype)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellCheckerSubtype, TransactionITextServicesManagerGetCurrentSpellCheckerSubtype)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellCheckerSubtype, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -188,14 +214,18 @@ func (p *TextServicesManagerProxy) GetSpellCheckerService(
 	scListener ISpellCheckerSessionListener,
 	bundle os.Bundle,
 	supportedAttributes int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetSpellCheckerService, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetSpellCheckerService)
 	_compiledDescs := []string{
@@ -251,26 +281,38 @@ func (p *TextServicesManagerProxy) GetSpellCheckerService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetSpellCheckerService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextServicesManager, MethodITextServicesManagerGetSpellCheckerService, TransactionITextServicesManagerGetSpellCheckerService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerGetSpellCheckerService, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetSpellCheckerService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 	ctx context.Context,
 	listener ISpellCheckerSessionListener,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerFinishSpellCheckerService, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerFinishSpellCheckerService)
 	_compiledDescs := []string{
@@ -296,22 +338,33 @@ func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerFinishSpellCheckerService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextServicesManager, MethodITextServicesManagerFinishSpellCheckerService, TransactionITextServicesManagerFinishSpellCheckerService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerFinishSpellCheckerService, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerFinishSpellCheckerService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerIsSpellCheckerEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerIsSpellCheckerEnabled)
 	_compiledDescs := []string{
@@ -329,16 +382,26 @@ func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerIsSpellCheckerEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextServicesManager, MethodITextServicesManagerIsSpellCheckerEnabled, TransactionITextServicesManagerIsSpellCheckerEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerIsSpellCheckerEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerIsSpellCheckerEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextServicesManager+"."+MethodITextServicesManagerIsSpellCheckerEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -354,15 +417,18 @@ func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 
 func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 	ctx context.Context,
-) ([]viewTextservice.SpellCheckerInfo, error) {
-	var _result []viewTextservice.SpellCheckerInfo
+) (_result []viewTextservice.SpellCheckerInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetEnabledSpellCheckers)
 	_compiledDescs := []string{
@@ -380,16 +446,26 @@ func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetEnabledSpellCheckers)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextServicesManager, MethodITextServicesManagerGetEnabledSpellCheckers, TransactionITextServicesManagerGetEnabledSpellCheckers)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerGetEnabledSpellCheckers, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

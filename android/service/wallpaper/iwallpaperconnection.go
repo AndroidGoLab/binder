@@ -58,13 +58,17 @@ func (p *WallpaperConnectionProxy) AttachEngine(
 	ctx context.Context,
 	engine IWallpaperEngine,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionAttachEngine, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWallpaperConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionAttachEngine)
 	_compiledDescs := []string{
@@ -90,16 +94,26 @@ func (p *WallpaperConnectionProxy) AttachEngine(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionAttachEngine)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperConnection, MethodIWallpaperConnectionAttachEngine, TransactionIWallpaperConnectionAttachEngine)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperConnection, MethodIWallpaperConnectionAttachEngine, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionAttachEngine, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionAttachEngine)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -116,13 +130,17 @@ func (p *WallpaperConnectionProxy) AttachEngine(
 func (p *WallpaperConnectionProxy) EngineShown(
 	ctx context.Context,
 	engine IWallpaperEngine,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionEngineShown, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWallpaperConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionEngineShown)
 	_compiledDescs := []string{
@@ -144,16 +162,26 @@ func (p *WallpaperConnectionProxy) EngineShown(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionEngineShown)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperConnection, MethodIWallpaperConnectionEngineShown, TransactionIWallpaperConnectionEngineShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperConnection, MethodIWallpaperConnectionEngineShown, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionEngineShown, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionEngineShown)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -170,10 +198,13 @@ func (p *WallpaperConnectionProxy) EngineShown(
 func (p *WallpaperConnectionProxy) SetWallpaper(
 	ctx context.Context,
 	name string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionSetWallpaper, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionSetWallpaper)
 	_compiledDescs := []string{
@@ -191,16 +222,26 @@ func (p *WallpaperConnectionProxy) SetWallpaper(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionSetWallpaper)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperConnection, MethodIWallpaperConnectionSetWallpaper, TransactionIWallpaperConnectionSetWallpaper)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperConnection, MethodIWallpaperConnectionSetWallpaper, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionSetWallpaper, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionSetWallpaper)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -218,9 +259,13 @@ func (p *WallpaperConnectionProxy) OnWallpaperColorsChanged(
 	ctx context.Context,
 	colors app.WallpaperColors,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionOnWallpaperColorsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionOnWallpaperColorsChanged)
 	_compiledDescs := []string{
@@ -248,16 +293,26 @@ func (p *WallpaperConnectionProxy) OnWallpaperColorsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionOnWallpaperColorsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperConnection, MethodIWallpaperConnectionOnWallpaperColorsChanged, TransactionIWallpaperConnectionOnWallpaperColorsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperConnection, MethodIWallpaperConnectionOnWallpaperColorsChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionOnWallpaperColorsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionOnWallpaperColorsChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -271,9 +326,13 @@ func (p *WallpaperConnectionProxy) OnLocalWallpaperColorsChanged(
 	area graphics.RectF,
 	colors app.WallpaperColors,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionOnLocalWallpaperColorsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionOnLocalWallpaperColorsChanged)
 	_compiledDescs := []string{
@@ -311,16 +370,26 @@ func (p *WallpaperConnectionProxy) OnLocalWallpaperColorsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionOnLocalWallpaperColorsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperConnection, MethodIWallpaperConnectionOnLocalWallpaperColorsChanged, TransactionIWallpaperConnectionOnLocalWallpaperColorsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperConnection, MethodIWallpaperConnectionOnLocalWallpaperColorsChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionOnLocalWallpaperColorsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionOnLocalWallpaperColorsChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -48,49 +48,85 @@ var _ IKeyguardDismissCallback = (*KeyguardDismissCallbackProxy)(nil)
 
 func (p *KeyguardDismissCallbackProxy) OnDismissError(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardDismissCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissError, TransactionIKeyguardDismissCallbackOnDismissError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardDismissCallbackProxy) OnDismissSucceeded(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissSucceeded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardDismissCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissSucceeded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissSucceeded, TransactionIKeyguardDismissCallbackOnDismissSucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissSucceeded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissSucceeded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *KeyguardDismissCallbackProxy) OnDismissCancelled(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissCancelled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardDismissCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissCancelled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissCancelled, TransactionIKeyguardDismissCallbackOnDismissCancelled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissCancelled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissCancelled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

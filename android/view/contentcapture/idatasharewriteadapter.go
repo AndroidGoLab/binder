@@ -52,9 +52,13 @@ var _ IDataShareWriteAdapter = (*DataShareWriteAdapterProxy)(nil)
 func (p *DataShareWriteAdapterProxy) Write(
 	ctx context.Context,
 	destination int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareWriteAdapter+"."+MethodIDataShareWriteAdapterWrite, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataShareWriteAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterWrite)
 	_compiledDescs := []string{
@@ -72,21 +76,33 @@ func (p *DataShareWriteAdapterProxy) Write(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterWrite)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterWrite, TransactionIDataShareWriteAdapterWrite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterWrite, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareWriteAdapter+"."+MethodIDataShareWriteAdapterWrite, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DataShareWriteAdapterProxy) Error(
 	ctx context.Context,
 	errorCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareWriteAdapter+"."+MethodIDataShareWriteAdapterError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataShareWriteAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterError)
 	_compiledDescs := []string{
@@ -104,44 +120,76 @@ func (p *DataShareWriteAdapterProxy) Error(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterError, TransactionIDataShareWriteAdapterError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareWriteAdapter+"."+MethodIDataShareWriteAdapterError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DataShareWriteAdapterProxy) Rejected(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareWriteAdapter+"."+MethodIDataShareWriteAdapterRejected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataShareWriteAdapter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterRejected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterRejected, TransactionIDataShareWriteAdapterRejected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterRejected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareWriteAdapter+"."+MethodIDataShareWriteAdapterRejected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DataShareWriteAdapterProxy) Finish(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareWriteAdapter+"."+MethodIDataShareWriteAdapterFinish, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataShareWriteAdapter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterFinish)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterFinish, TransactionIDataShareWriteAdapterFinish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterFinish, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareWriteAdapter+"."+MethodIDataShareWriteAdapterFinish, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

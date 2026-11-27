@@ -86,9 +86,13 @@ func (p *AdbManagerProxy) AllowDebugging(
 	ctx context.Context,
 	alwaysAllow bool,
 	publicKey string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerAllowDebugging, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdbManager, MethodIAdbManagerAllowDebugging)
 	_compiledDescs := []string{
@@ -110,16 +114,26 @@ func (p *AdbManagerProxy) AllowDebugging(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerAllowDebugging)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerAllowDebugging, TransactionIAdbManagerAllowDebugging)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerAllowDebugging, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerAllowDebugging, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdbManager+"."+MethodIAdbManagerAllowDebugging)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -130,21 +144,35 @@ func (p *AdbManagerProxy) AllowDebugging(
 
 func (p *AdbManagerProxy) DenyDebugging(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerDenyDebugging, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerDenyDebugging)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerDenyDebugging, TransactionIAdbManagerDenyDebugging)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerDenyDebugging, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerDenyDebugging, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdbManager+"."+MethodIAdbManagerDenyDebugging)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -155,21 +183,35 @@ func (p *AdbManagerProxy) DenyDebugging(
 
 func (p *AdbManagerProxy) ClearDebuggingKeys(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerClearDebuggingKeys, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerClearDebuggingKeys)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerClearDebuggingKeys, TransactionIAdbManagerClearDebuggingKeys)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerClearDebuggingKeys, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerClearDebuggingKeys, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdbManager+"."+MethodIAdbManagerClearDebuggingKeys)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -182,9 +224,13 @@ func (p *AdbManagerProxy) AllowWirelessDebugging(
 	ctx context.Context,
 	alwaysAllow bool,
 	bssid string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerAllowWirelessDebugging, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdbManager, MethodIAdbManagerAllowWirelessDebugging)
 	_compiledDescs := []string{
@@ -206,16 +252,26 @@ func (p *AdbManagerProxy) AllowWirelessDebugging(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerAllowWirelessDebugging)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerAllowWirelessDebugging, TransactionIAdbManagerAllowWirelessDebugging)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerAllowWirelessDebugging, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerAllowWirelessDebugging, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdbManager+"."+MethodIAdbManagerAllowWirelessDebugging)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -226,21 +282,35 @@ func (p *AdbManagerProxy) AllowWirelessDebugging(
 
 func (p *AdbManagerProxy) DenyWirelessDebugging(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerDenyWirelessDebugging, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerDenyWirelessDebugging)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerDenyWirelessDebugging, TransactionIAdbManagerDenyWirelessDebugging)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerDenyWirelessDebugging, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerDenyWirelessDebugging, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdbManager+"."+MethodIAdbManagerDenyWirelessDebugging)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -251,22 +321,35 @@ func (p *AdbManagerProxy) DenyWirelessDebugging(
 
 func (p *AdbManagerProxy) GetPairedDevices(
 	ctx context.Context,
-) ([]FingerprintAndPairDevice, error) {
-	var _result []FingerprintAndPairDevice
+) (_result []FingerprintAndPairDevice, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerGetPairedDevices)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerGetPairedDevices, TransactionIAdbManagerGetPairedDevices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerGetPairedDevices, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -301,9 +384,13 @@ func (p *AdbManagerProxy) GetPairedDevices(
 func (p *AdbManagerProxy) UnpairDevice(
 	ctx context.Context,
 	fingerprint string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerUnpairDevice, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdbManager, MethodIAdbManagerUnpairDevice)
 	_compiledDescs := []string{
@@ -321,16 +408,26 @@ func (p *AdbManagerProxy) UnpairDevice(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerUnpairDevice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerUnpairDevice, TransactionIAdbManagerUnpairDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerUnpairDevice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerUnpairDevice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdbManager+"."+MethodIAdbManagerUnpairDevice)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -341,21 +438,35 @@ func (p *AdbManagerProxy) UnpairDevice(
 
 func (p *AdbManagerProxy) EnablePairingByPairingCode(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByPairingCode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerEnablePairingByPairingCode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerEnablePairingByPairingCode, TransactionIAdbManagerEnablePairingByPairingCode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerEnablePairingByPairingCode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByPairingCode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByPairingCode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -368,9 +479,13 @@ func (p *AdbManagerProxy) EnablePairingByQrCode(
 	ctx context.Context,
 	serviceName string,
 	password string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByQrCode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdbManager, MethodIAdbManagerEnablePairingByQrCode)
 	_compiledDescs := []string{
@@ -392,16 +507,26 @@ func (p *AdbManagerProxy) EnablePairingByQrCode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerEnablePairingByQrCode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerEnablePairingByQrCode, TransactionIAdbManagerEnablePairingByQrCode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerEnablePairingByQrCode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByQrCode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByQrCode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -412,22 +537,35 @@ func (p *AdbManagerProxy) EnablePairingByQrCode(
 
 func (p *AdbManagerProxy) GetAdbWirelessPort(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerGetAdbWirelessPort, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerGetAdbWirelessPort)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerGetAdbWirelessPort, TransactionIAdbManagerGetAdbWirelessPort)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerGetAdbWirelessPort, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerGetAdbWirelessPort, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdbManager+"."+MethodIAdbManagerGetAdbWirelessPort)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -443,21 +581,35 @@ func (p *AdbManagerProxy) GetAdbWirelessPort(
 
 func (p *AdbManagerProxy) DisablePairing(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerDisablePairing, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerDisablePairing)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerDisablePairing, TransactionIAdbManagerDisablePairing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerDisablePairing, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerDisablePairing, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdbManager+"."+MethodIAdbManagerDisablePairing)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -468,22 +620,35 @@ func (p *AdbManagerProxy) DisablePairing(
 
 func (p *AdbManagerProxy) IsAdbWifiSupported(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiSupported, TransactionIAdbManagerIsAdbWifiSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -499,22 +664,35 @@ func (p *AdbManagerProxy) IsAdbWifiSupported(
 
 func (p *AdbManagerProxy) IsAdbWifiQrSupported(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiQrSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiQrSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiQrSupported, TransactionIAdbManagerIsAdbWifiQrSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiQrSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiQrSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiQrSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -531,13 +709,17 @@ func (p *AdbManagerProxy) IsAdbWifiQrSupported(
 func (p *AdbManagerProxy) RegisterCallback(
 	ctx context.Context,
 	callback IAdbCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerRegisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdbManager, MethodIAdbManagerRegisterCallback)
 	_compiledDescs := []string{
@@ -559,16 +741,26 @@ func (p *AdbManagerProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerRegisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerRegisterCallback, TransactionIAdbManagerRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerRegisterCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerRegisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdbManager+"."+MethodIAdbManagerRegisterCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -585,13 +777,17 @@ func (p *AdbManagerProxy) RegisterCallback(
 func (p *AdbManagerProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IAdbCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerUnregisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdbManager, MethodIAdbManagerUnregisterCallback)
 	_compiledDescs := []string{
@@ -613,16 +809,26 @@ func (p *AdbManagerProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerUnregisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerUnregisterCallback, TransactionIAdbManagerUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerUnregisterCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerUnregisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAdbManager+"."+MethodIAdbManagerUnregisterCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

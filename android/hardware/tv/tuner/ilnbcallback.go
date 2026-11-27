@@ -46,41 +46,65 @@ var _ ILnbCallback = (*LnbCallbackProxy)(nil)
 func (p *LnbCallbackProxy) OnDiseqcMessage(
 	ctx context.Context,
 	diseqcMessage []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnbCallback+"."+MethodILnbCallbackOnDiseqcMessage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILnbCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILnbCallback, MethodILnbCallbackOnDiseqcMessage)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(diseqcMessage)
+		if diseqcMessage == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(diseqcMessage)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(diseqcMessage)
+				if diseqcMessage == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(diseqcMessage)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILnbCallback, MethodILnbCallbackOnDiseqcMessage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILnbCallback, MethodILnbCallbackOnDiseqcMessage, TransactionILnbCallbackOnDiseqcMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILnbCallback, MethodILnbCallbackOnDiseqcMessage, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnbCallback+"."+MethodILnbCallbackOnDiseqcMessage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *LnbCallbackProxy) OnEvent(
 	ctx context.Context,
 	lnbEventType LnbEventType,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnbCallback+"."+MethodILnbCallbackOnEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILnbCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILnbCallback, MethodILnbCallbackOnEvent)
 	_compiledDescs := []string{
@@ -98,12 +122,20 @@ func (p *LnbCallbackProxy) OnEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILnbCallback, MethodILnbCallbackOnEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILnbCallback, MethodILnbCallbackOnEvent, TransactionILnbCallbackOnEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILnbCallback, MethodILnbCallbackOnEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnbCallback+"."+MethodILnbCallbackOnEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

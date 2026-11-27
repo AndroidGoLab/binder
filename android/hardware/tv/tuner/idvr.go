@@ -38,7 +38,7 @@ const (
 
 type IDvr interface {
 	AsBinder() binder.IBinder
-	GetQueueDesc(ctx context.Context, queue fmq.MQDescriptor) error
+	GetQueueDesc(ctx context.Context, queue *fmq.MQDescriptor) error
 	Configure(ctx context.Context, settings DvrSettings) error
 	AttachFilter(ctx context.Context, filter IFilter) error
 	DetachFilter(ctx context.Context, filter IFilter) error
@@ -67,22 +67,39 @@ var _ IDvr = (*DvrProxy)(nil)
 
 func (p *DvrProxy) GetQueueDesc(
 	ctx context.Context,
-	queue fmq.MQDescriptor,
-) error {
+	queue *fmq.MQDescriptor,
+) (_err error) {
+	if queue == nil {
+		return fmt.Errorf("%s: nil queue destination", DescriptorIDvr+"."+MethodIDvrGetQueueDesc)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrGetQueueDesc, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDvr)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDvr, MethodIDvrGetQueueDesc)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrGetQueueDesc, TransactionIDvrGetQueueDesc)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrGetQueueDesc, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrGetQueueDesc, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDvr+"."+MethodIDvrGetQueueDesc)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -93,7 +110,7 @@ func (p *DvrProxy) GetQueueDesc(
 			return _err
 		}
 		if _nullInd != 0 {
-			if _err = queue.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*queue).UnmarshalParcel(_reply); _err != nil {
 				return _err
 			}
 		}
@@ -105,9 +122,13 @@ func (p *DvrProxy) GetQueueDesc(
 func (p *DvrProxy) Configure(
 	ctx context.Context,
 	settings DvrSettings,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrConfigure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDvr)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDvr, MethodIDvrConfigure)
 	_compiledDescs := []string{
@@ -131,16 +152,26 @@ func (p *DvrProxy) Configure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDvr, MethodIDvrConfigure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrConfigure, TransactionIDvrConfigure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrConfigure, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrConfigure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDvr+"."+MethodIDvrConfigure)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -152,13 +183,17 @@ func (p *DvrProxy) Configure(
 func (p *DvrProxy) AttachFilter(
 	ctx context.Context,
 	filter IFilter,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrAttachFilter, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDvr)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDvr, MethodIDvrAttachFilter)
 	_compiledDescs := []string{
@@ -180,16 +215,26 @@ func (p *DvrProxy) AttachFilter(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDvr, MethodIDvrAttachFilter)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrAttachFilter, TransactionIDvrAttachFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrAttachFilter, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrAttachFilter, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDvr+"."+MethodIDvrAttachFilter)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -206,13 +251,17 @@ func (p *DvrProxy) AttachFilter(
 func (p *DvrProxy) DetachFilter(
 	ctx context.Context,
 	filter IFilter,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrDetachFilter, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDvr)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDvr, MethodIDvrDetachFilter)
 	_compiledDescs := []string{
@@ -234,16 +283,26 @@ func (p *DvrProxy) DetachFilter(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDvr, MethodIDvrDetachFilter)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrDetachFilter, TransactionIDvrDetachFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrDetachFilter, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrDetachFilter, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDvr+"."+MethodIDvrDetachFilter)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -259,21 +318,35 @@ func (p *DvrProxy) DetachFilter(
 
 func (p *DvrProxy) Start(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrStart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDvr)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDvr, MethodIDvrStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrStart, TransactionIDvrStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrStart, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDvr+"."+MethodIDvrStart)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -284,21 +357,35 @@ func (p *DvrProxy) Start(
 
 func (p *DvrProxy) Stop(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrStop, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDvr)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDvr, MethodIDvrStop)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrStop, TransactionIDvrStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrStop, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrStop, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDvr+"."+MethodIDvrStop)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -309,21 +396,35 @@ func (p *DvrProxy) Stop(
 
 func (p *DvrProxy) Flush(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrFlush, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDvr)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDvr, MethodIDvrFlush)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrFlush, TransactionIDvrFlush)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrFlush, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrFlush, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDvr+"."+MethodIDvrFlush)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -334,21 +435,35 @@ func (p *DvrProxy) Flush(
 
 func (p *DvrProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDvr)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDvr, MethodIDvrClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrClose, TransactionIDvrClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrClose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDvr+"."+MethodIDvrClose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -360,9 +475,13 @@ func (p *DvrProxy) Close(
 func (p *DvrProxy) SetStatusCheckIntervalHint(
 	ctx context.Context,
 	milliseconds int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrSetStatusCheckIntervalHint, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDvr)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDvr, MethodIDvrSetStatusCheckIntervalHint)
 	_compiledDescs := []string{
@@ -380,16 +499,26 @@ func (p *DvrProxy) SetStatusCheckIntervalHint(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDvr, MethodIDvrSetStatusCheckIntervalHint)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrSetStatusCheckIntervalHint, TransactionIDvrSetStatusCheckIntervalHint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrSetStatusCheckIntervalHint, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDvr+"."+MethodIDvrSetStatusCheckIntervalHint, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDvr+"."+MethodIDvrSetStatusCheckIntervalHint)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -423,7 +552,7 @@ func (s *DvrStub) OnTransaction(
 	switch code {
 	case TransactionIDvrGetQueueDesc:
 		var _arg_queue fmq.MQDescriptor
-		_err := s.Impl.GetQueueDesc(ctx, _arg_queue)
+		_err := s.Impl.GetQueueDesc(ctx, &_arg_queue)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -574,7 +703,7 @@ func (s *DvrStub) OnTransaction(
 // provide to NewDvrStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IDvrServer interface {
-	GetQueueDesc(ctx context.Context, queue fmq.MQDescriptor) error
+	GetQueueDesc(ctx context.Context, queue *fmq.MQDescriptor) error
 	Configure(ctx context.Context, settings DvrSettings) error
 	AttachFilter(ctx context.Context, filter IFilter) error
 	DetachFilter(ctx context.Context, filter IFilter) error
@@ -596,7 +725,7 @@ func (w *dvrStubWrapper) AsBinder() binder.IBinder {
 
 func (w *dvrStubWrapper) GetQueueDesc(
 	ctx context.Context,
-	queue fmq.MQDescriptor,
+	queue *fmq.MQDescriptor,
 ) error {
 	return w.impl.GetQueueDesc(ctx, queue)
 }

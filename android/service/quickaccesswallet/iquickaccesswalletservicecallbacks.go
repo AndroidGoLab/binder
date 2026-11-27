@@ -53,9 +53,13 @@ var _ IQuickAccessWalletServiceCallbacks = (*QuickAccessWalletServiceCallbacksPr
 func (p *QuickAccessWalletServiceCallbacksProxy) OnGetWalletCardsSuccess(
 	ctx context.Context,
 	response GetWalletCardsResponse,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIQuickAccessWalletServiceCallbacks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQuickAccessWalletServiceCallbacks, MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsSuccess)
 	_compiledDescs := []string{
@@ -79,25 +83,37 @@ func (p *QuickAccessWalletServiceCallbacksProxy) OnGetWalletCardsSuccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQuickAccessWalletServiceCallbacks, MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQuickAccessWalletServiceCallbacks, MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsSuccess, TransactionIQuickAccessWalletServiceCallbacksOnGetWalletCardsSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQuickAccessWalletServiceCallbacks, MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsSuccess, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *QuickAccessWalletServiceCallbacksProxy) OnGetWalletCardsFailure(
 	ctx context.Context,
 	error_ GetWalletCardsError,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsFailure, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQuickAccessWalletServiceCallbacks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQuickAccessWalletServiceCallbacks, MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsFailure)
 	_compiledDescs := []string{
@@ -121,21 +137,33 @@ func (p *QuickAccessWalletServiceCallbacksProxy) OnGetWalletCardsFailure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQuickAccessWalletServiceCallbacks, MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQuickAccessWalletServiceCallbacks, MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsFailure, TransactionIQuickAccessWalletServiceCallbacksOnGetWalletCardsFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQuickAccessWalletServiceCallbacks, MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsFailure, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *QuickAccessWalletServiceCallbacksProxy) OnWalletServiceEvent(
 	ctx context.Context,
 	event WalletServiceEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnWalletServiceEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIQuickAccessWalletServiceCallbacks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQuickAccessWalletServiceCallbacks, MethodIQuickAccessWalletServiceCallbacksOnWalletServiceEvent)
 	_compiledDescs := []string{
@@ -159,25 +187,37 @@ func (p *QuickAccessWalletServiceCallbacksProxy) OnWalletServiceEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQuickAccessWalletServiceCallbacks, MethodIQuickAccessWalletServiceCallbacksOnWalletServiceEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQuickAccessWalletServiceCallbacks, MethodIQuickAccessWalletServiceCallbacksOnWalletServiceEvent, TransactionIQuickAccessWalletServiceCallbacksOnWalletServiceEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQuickAccessWalletServiceCallbacks, MethodIQuickAccessWalletServiceCallbacksOnWalletServiceEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnWalletServiceEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *QuickAccessWalletServiceCallbacksProxy) OnTargetActivityPendingIntentReceived(
 	ctx context.Context,
 	pendingIntent app.PendingIntent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnTargetActivityPendingIntentReceived, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQuickAccessWalletServiceCallbacks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQuickAccessWalletServiceCallbacks, MethodIQuickAccessWalletServiceCallbacksOnTargetActivityPendingIntentReceived)
 	_compiledDescs := []string{
@@ -201,12 +241,20 @@ func (p *QuickAccessWalletServiceCallbacksProxy) OnTargetActivityPendingIntentRe
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQuickAccessWalletServiceCallbacks, MethodIQuickAccessWalletServiceCallbacksOnTargetActivityPendingIntentReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQuickAccessWalletServiceCallbacks, MethodIQuickAccessWalletServiceCallbacksOnTargetActivityPendingIntentReceived, TransactionIQuickAccessWalletServiceCallbacksOnTargetActivityPendingIntentReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQuickAccessWalletServiceCallbacks, MethodIQuickAccessWalletServiceCallbacksOnTargetActivityPendingIntentReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnTargetActivityPendingIntentReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

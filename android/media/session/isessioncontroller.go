@@ -160,13 +160,17 @@ func (p *SessionControllerProxy) SendCommand(
 	command string,
 	args os.Bundle,
 	cb os.ResultReceiver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerSendCommand, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerSendCommand)
 	_compiledDescs := []string{
@@ -208,16 +212,26 @@ func (p *SessionControllerProxy) SendCommand(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerSendCommand)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerSendCommand, TransactionISessionControllerSendCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerSendCommand, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerSendCommand, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerSendCommand)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -235,10 +249,13 @@ func (p *SessionControllerProxy) SendMediaButton(
 	ctx context.Context,
 	packageName string,
 	mediaButton view.KeyEvent,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerSendMediaButton, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerSendMediaButton)
 	_compiledDescs := []string{
@@ -266,16 +283,26 @@ func (p *SessionControllerProxy) SendMediaButton(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerSendMediaButton)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerSendMediaButton, TransactionISessionControllerSendMediaButton)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerSendMediaButton, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerSendMediaButton, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerSendMediaButton)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -293,13 +320,17 @@ func (p *SessionControllerProxy) RegisterCallback(
 	ctx context.Context,
 	packageName string,
 	cb ISessionControllerCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerRegisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerRegisterCallback)
 	_compiledDescs := []string{
@@ -325,16 +356,26 @@ func (p *SessionControllerProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerRegisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerRegisterCallback, TransactionISessionControllerRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerRegisterCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerRegisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerRegisterCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -351,13 +392,17 @@ func (p *SessionControllerProxy) RegisterCallback(
 func (p *SessionControllerProxy) UnregisterCallback(
 	ctx context.Context,
 	cb ISessionControllerCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerUnregisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerUnregisterCallback)
 	_compiledDescs := []string{
@@ -379,16 +424,26 @@ func (p *SessionControllerProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerUnregisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerUnregisterCallback, TransactionISessionControllerUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerUnregisterCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerUnregisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerUnregisterCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -404,22 +459,35 @@ func (p *SessionControllerProxy) UnregisterCallback(
 
 func (p *SessionControllerProxy) GetPackageName(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetPackageName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerGetPackageName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerGetPackageName, TransactionISessionControllerGetPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerGetPackageName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetPackageName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerGetPackageName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -435,22 +503,35 @@ func (p *SessionControllerProxy) GetPackageName(
 
 func (p *SessionControllerProxy) GetTag(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetTag, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerGetTag)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerGetTag, TransactionISessionControllerGetTag)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerGetTag, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetTag, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerGetTag)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -466,22 +547,44 @@ func (p *SessionControllerProxy) GetTag(
 
 func (p *SessionControllerProxy) GetSessionInfo(
 	ctx context.Context,
-) (os.Bundle, error) {
-	var _result os.Bundle
+) (_result os.Bundle, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetSessionInfo, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerGetSessionInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerGetSessionInfo, TransactionISessionControllerGetSessionInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerGetSessionInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetSessionInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerGetSessionInfo)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -502,26 +605,39 @@ func (p *SessionControllerProxy) GetSessionInfo(
 
 func (p *SessionControllerProxy) GetLaunchPendingIntent(
 	ctx context.Context,
-) (types.PendingIntent, error) {
-	var _result types.PendingIntent
+) (_result types.PendingIntent, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetLaunchPendingIntent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerGetLaunchPendingIntent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerGetLaunchPendingIntent, TransactionISessionControllerGetLaunchPendingIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerGetLaunchPendingIntent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetLaunchPendingIntent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerGetLaunchPendingIntent)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -547,22 +663,35 @@ func (p *SessionControllerProxy) GetLaunchPendingIntent(
 
 func (p *SessionControllerProxy) GetFlags(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetFlags, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerGetFlags)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerGetFlags, TransactionISessionControllerGetFlags)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerGetFlags, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetFlags, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerGetFlags)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -578,22 +707,35 @@ func (p *SessionControllerProxy) GetFlags(
 
 func (p *SessionControllerProxy) GetVolumeAttributes(
 	ctx context.Context,
-) (MediaControllerPlaybackInfo, error) {
-	var _result MediaControllerPlaybackInfo
+) (_result MediaControllerPlaybackInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetVolumeAttributes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerGetVolumeAttributes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerGetVolumeAttributes, TransactionISessionControllerGetVolumeAttributes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerGetVolumeAttributes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetVolumeAttributes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerGetVolumeAttributes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -617,10 +759,14 @@ func (p *SessionControllerProxy) AdjustVolume(
 	packageName string,
 	direction int32,
 	flags int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerAdjustVolume, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerAdjustVolume)
 	_compiledDescs := []string{
@@ -650,16 +796,26 @@ func (p *SessionControllerProxy) AdjustVolume(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerAdjustVolume)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerAdjustVolume, TransactionISessionControllerAdjustVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerAdjustVolume, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerAdjustVolume, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerAdjustVolume)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -673,10 +829,14 @@ func (p *SessionControllerProxy) SetVolumeTo(
 	packageName string,
 	value int32,
 	flags int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerSetVolumeTo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerSetVolumeTo)
 	_compiledDescs := []string{
@@ -706,16 +866,26 @@ func (p *SessionControllerProxy) SetVolumeTo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerSetVolumeTo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerSetVolumeTo, TransactionISessionControllerSetVolumeTo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerSetVolumeTo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerSetVolumeTo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerSetVolumeTo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -727,9 +897,13 @@ func (p *SessionControllerProxy) SetVolumeTo(
 func (p *SessionControllerProxy) Prepare(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPrepare, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerPrepare)
 	_compiledDescs := []string{
@@ -747,16 +921,26 @@ func (p *SessionControllerProxy) Prepare(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerPrepare)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerPrepare, TransactionISessionControllerPrepare)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerPrepare, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPrepare, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerPrepare)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -770,9 +954,17 @@ func (p *SessionControllerProxy) PrepareFromMediaId(
 	packageName string,
 	mediaId string,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPrepareFromMediaId, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerPrepareFromMediaId)
 	_compiledDescs := []string{
@@ -804,16 +996,31 @@ func (p *SessionControllerProxy) PrepareFromMediaId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerPrepareFromMediaId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerPrepareFromMediaId, TransactionISessionControllerPrepareFromMediaId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerPrepareFromMediaId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPrepareFromMediaId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerPrepareFromMediaId)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -827,9 +1034,17 @@ func (p *SessionControllerProxy) PrepareFromSearch(
 	packageName string,
 	string_ string,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPrepareFromSearch, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerPrepareFromSearch)
 	_compiledDescs := []string{
@@ -861,16 +1076,31 @@ func (p *SessionControllerProxy) PrepareFromSearch(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerPrepareFromSearch)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerPrepareFromSearch, TransactionISessionControllerPrepareFromSearch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerPrepareFromSearch, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPrepareFromSearch, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerPrepareFromSearch)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -884,9 +1114,17 @@ func (p *SessionControllerProxy) PrepareFromUri(
 	packageName string,
 	uri net.Uri,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPrepareFromUri, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerPrepareFromUri)
 	_compiledDescs := []string{
@@ -924,16 +1162,31 @@ func (p *SessionControllerProxy) PrepareFromUri(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerPrepareFromUri)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerPrepareFromUri, TransactionISessionControllerPrepareFromUri)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerPrepareFromUri, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPrepareFromUri, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerPrepareFromUri)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -945,9 +1198,13 @@ func (p *SessionControllerProxy) PrepareFromUri(
 func (p *SessionControllerProxy) Play(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPlay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerPlay)
 	_compiledDescs := []string{
@@ -965,16 +1222,26 @@ func (p *SessionControllerProxy) Play(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerPlay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerPlay, TransactionISessionControllerPlay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerPlay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPlay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerPlay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -988,9 +1255,17 @@ func (p *SessionControllerProxy) PlayFromMediaId(
 	packageName string,
 	mediaId string,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPlayFromMediaId, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerPlayFromMediaId)
 	_compiledDescs := []string{
@@ -1022,16 +1297,31 @@ func (p *SessionControllerProxy) PlayFromMediaId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerPlayFromMediaId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerPlayFromMediaId, TransactionISessionControllerPlayFromMediaId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerPlayFromMediaId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPlayFromMediaId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerPlayFromMediaId)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1045,9 +1335,17 @@ func (p *SessionControllerProxy) PlayFromSearch(
 	packageName string,
 	string_ string,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPlayFromSearch, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerPlayFromSearch)
 	_compiledDescs := []string{
@@ -1079,16 +1377,31 @@ func (p *SessionControllerProxy) PlayFromSearch(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerPlayFromSearch)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerPlayFromSearch, TransactionISessionControllerPlayFromSearch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerPlayFromSearch, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPlayFromSearch, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerPlayFromSearch)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1102,9 +1415,17 @@ func (p *SessionControllerProxy) PlayFromUri(
 	packageName string,
 	uri net.Uri,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPlayFromUri, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerPlayFromUri)
 	_compiledDescs := []string{
@@ -1142,16 +1463,31 @@ func (p *SessionControllerProxy) PlayFromUri(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerPlayFromUri)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerPlayFromUri, TransactionISessionControllerPlayFromUri)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerPlayFromUri, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPlayFromUri, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerPlayFromUri)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1164,9 +1500,13 @@ func (p *SessionControllerProxy) SkipToQueueItem(
 	ctx context.Context,
 	packageName string,
 	id int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerSkipToQueueItem, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerSkipToQueueItem)
 	_compiledDescs := []string{
@@ -1188,16 +1528,26 @@ func (p *SessionControllerProxy) SkipToQueueItem(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerSkipToQueueItem)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerSkipToQueueItem, TransactionISessionControllerSkipToQueueItem)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerSkipToQueueItem, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerSkipToQueueItem, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerSkipToQueueItem)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1209,9 +1559,13 @@ func (p *SessionControllerProxy) SkipToQueueItem(
 func (p *SessionControllerProxy) Pause(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPause, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerPause)
 	_compiledDescs := []string{
@@ -1229,16 +1583,26 @@ func (p *SessionControllerProxy) Pause(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerPause)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerPause, TransactionISessionControllerPause)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerPause, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPause, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerPause)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1250,9 +1614,13 @@ func (p *SessionControllerProxy) Pause(
 func (p *SessionControllerProxy) Stop(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerStop, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerStop)
 	_compiledDescs := []string{
@@ -1270,16 +1638,26 @@ func (p *SessionControllerProxy) Stop(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerStop)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerStop, TransactionISessionControllerStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerStop, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerStop, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerStop)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1291,9 +1669,13 @@ func (p *SessionControllerProxy) Stop(
 func (p *SessionControllerProxy) Next(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerNext, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerNext)
 	_compiledDescs := []string{
@@ -1311,16 +1693,26 @@ func (p *SessionControllerProxy) Next(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerNext)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerNext, TransactionISessionControllerNext)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerNext, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerNext, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerNext)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1332,9 +1724,13 @@ func (p *SessionControllerProxy) Next(
 func (p *SessionControllerProxy) Previous(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPrevious, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerPrevious)
 	_compiledDescs := []string{
@@ -1352,16 +1748,26 @@ func (p *SessionControllerProxy) Previous(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerPrevious)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerPrevious, TransactionISessionControllerPrevious)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerPrevious, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerPrevious, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerPrevious)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1373,9 +1779,13 @@ func (p *SessionControllerProxy) Previous(
 func (p *SessionControllerProxy) FastForward(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerFastForward, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerFastForward)
 	_compiledDescs := []string{
@@ -1393,16 +1803,26 @@ func (p *SessionControllerProxy) FastForward(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerFastForward)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerFastForward, TransactionISessionControllerFastForward)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerFastForward, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerFastForward, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerFastForward)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1414,9 +1834,13 @@ func (p *SessionControllerProxy) FastForward(
 func (p *SessionControllerProxy) Rewind(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerRewind, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerRewind)
 	_compiledDescs := []string{
@@ -1434,16 +1858,26 @@ func (p *SessionControllerProxy) Rewind(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerRewind)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerRewind, TransactionISessionControllerRewind)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerRewind, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerRewind, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerRewind)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1456,9 +1890,13 @@ func (p *SessionControllerProxy) SeekTo(
 	ctx context.Context,
 	packageName string,
 	pos int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerSeekTo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerSeekTo)
 	_compiledDescs := []string{
@@ -1480,16 +1918,26 @@ func (p *SessionControllerProxy) SeekTo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerSeekTo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerSeekTo, TransactionISessionControllerSeekTo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerSeekTo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerSeekTo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerSeekTo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1502,9 +1950,13 @@ func (p *SessionControllerProxy) Rate(
 	ctx context.Context,
 	packageName string,
 	rating mediaTypes.Rating,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerRate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerRate)
 	_compiledDescs := []string{
@@ -1532,16 +1984,26 @@ func (p *SessionControllerProxy) Rate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerRate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerRate, TransactionISessionControllerRate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerRate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerRate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerRate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1554,9 +2016,13 @@ func (p *SessionControllerProxy) SetPlaybackSpeed(
 	ctx context.Context,
 	packageName string,
 	speed float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerSetPlaybackSpeed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerSetPlaybackSpeed)
 	_compiledDescs := []string{
@@ -1578,16 +2044,26 @@ func (p *SessionControllerProxy) SetPlaybackSpeed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerSetPlaybackSpeed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerSetPlaybackSpeed, TransactionISessionControllerSetPlaybackSpeed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerSetPlaybackSpeed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerSetPlaybackSpeed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerSetPlaybackSpeed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1601,9 +2077,17 @@ func (p *SessionControllerProxy) SendCustomAction(
 	packageName string,
 	action string,
 	args os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerSendCustomAction, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerSendCustomAction)
 	_compiledDescs := []string{
@@ -1635,16 +2119,31 @@ func (p *SessionControllerProxy) SendCustomAction(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerSendCustomAction)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerSendCustomAction, TransactionISessionControllerSendCustomAction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerSendCustomAction, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerSendCustomAction, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerSendCustomAction)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1655,22 +2154,35 @@ func (p *SessionControllerProxy) SendCustomAction(
 
 func (p *SessionControllerProxy) GetMetadata(
 	ctx context.Context,
-) (mediaTypes.MediaMetadata, error) {
-	var _result mediaTypes.MediaMetadata
+) (_result mediaTypes.MediaMetadata, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetMetadata, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerGetMetadata)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerGetMetadata, TransactionISessionControllerGetMetadata)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerGetMetadata, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetMetadata, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerGetMetadata)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1691,26 +2203,39 @@ func (p *SessionControllerProxy) GetMetadata(
 
 func (p *SessionControllerProxy) GetPlaybackState(
 	ctx context.Context,
-) (PlaybackState, error) {
-	var _result PlaybackState
+) (_result PlaybackState, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetPlaybackState, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerGetPlaybackState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerGetPlaybackState, TransactionISessionControllerGetPlaybackState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerGetPlaybackState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetPlaybackState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerGetPlaybackState)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1736,22 +2261,35 @@ func (p *SessionControllerProxy) GetPlaybackState(
 
 func (p *SessionControllerProxy) GetQueue(
 	ctx context.Context,
-) (pmTypes.ParceledListSlice, error) {
-	var _result pmTypes.ParceledListSlice
+) (_result pmTypes.ParceledListSlice, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetQueue, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerGetQueue)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerGetQueue, TransactionISessionControllerGetQueue)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerGetQueue, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetQueue, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerGetQueue)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1772,26 +2310,39 @@ func (p *SessionControllerProxy) GetQueue(
 
 func (p *SessionControllerProxy) GetQueueTitle(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetQueueTitle, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerGetQueueTitle)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerGetQueueTitle, TransactionISessionControllerGetQueueTitle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerGetQueueTitle, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetQueueTitle, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerGetQueueTitle)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1812,22 +2363,44 @@ func (p *SessionControllerProxy) GetQueueTitle(
 
 func (p *SessionControllerProxy) GetExtras(
 	ctx context.Context,
-) (os.Bundle, error) {
-	var _result os.Bundle
+) (_result os.Bundle, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetExtras, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerGetExtras)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerGetExtras, TransactionISessionControllerGetExtras)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerGetExtras, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetExtras, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerGetExtras)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1848,22 +2421,35 @@ func (p *SessionControllerProxy) GetExtras(
 
 func (p *SessionControllerProxy) GetRatingType(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetRatingType, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionController, MethodISessionControllerGetRatingType)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionController, MethodISessionControllerGetRatingType, TransactionISessionControllerGetRatingType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionController, MethodISessionControllerGetRatingType, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionController+"."+MethodISessionControllerGetRatingType, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISessionController+"."+MethodISessionControllerGetRatingType)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2065,8 +2651,18 @@ func (s *SessionControllerStub) OnTransaction(
 	case TransactionISessionControllerGetSessionInfo:
 		_result, _err := s.Impl.GetSessionInfo(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -2074,6 +2670,7 @@ func (s *SessionControllerStub) OnTransaction(
 		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetLaunchPendingIntent:
 		_result, _err := s.Impl.GetLaunchPendingIntent(ctx)
@@ -2206,11 +2803,22 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		_err = s.Impl.PrepareFromMediaId(ctx, _arg_packageName, _arg_mediaId, _arg_extras)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerPrepareFromSearch:
 		_arg_packageName, _err := _data.ReadString16()
@@ -2235,11 +2843,22 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		_err = s.Impl.PrepareFromSearch(ctx, _arg_packageName, _arg_string_, _arg_extras)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerPrepareFromUri:
 		_arg_packageName, _err := _data.ReadString16()
@@ -2272,11 +2891,22 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		_err = s.Impl.PrepareFromUri(ctx, _arg_packageName, _arg_uri, _arg_extras)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerPlay:
 		_arg_packageName, _err := _data.ReadString16()
@@ -2314,11 +2944,22 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		_err = s.Impl.PlayFromMediaId(ctx, _arg_packageName, _arg_mediaId, _arg_extras)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerPlayFromSearch:
 		_arg_packageName, _err := _data.ReadString16()
@@ -2343,11 +2984,22 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		_err = s.Impl.PlayFromSearch(ctx, _arg_packageName, _arg_string_, _arg_extras)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerPlayFromUri:
 		_arg_packageName, _err := _data.ReadString16()
@@ -2380,11 +3032,22 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		_err = s.Impl.PlayFromUri(ctx, _arg_packageName, _arg_uri, _arg_extras)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerSkipToQueueItem:
 		_arg_packageName, _err := _data.ReadString16()
@@ -2563,11 +3226,22 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		_err = s.Impl.SendCustomAction(ctx, _arg_packageName, _arg_action, _arg_args)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetMetadata:
 		_result, _err := s.Impl.GetMetadata(ctx)
@@ -2643,8 +3317,18 @@ func (s *SessionControllerStub) OnTransaction(
 	case TransactionISessionControllerGetExtras:
 		_result, _err := s.Impl.GetExtras(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -2652,6 +3336,7 @@ func (s *SessionControllerStub) OnTransaction(
 		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetRatingType:
 		_result, _err := s.Impl.GetRatingType(ctx)

@@ -73,13 +73,17 @@ func (p *RingtonePlayerProxy) Play(
 	aa AudioAttributes,
 	volume float32,
 	looping bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlay, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlay)
 	_compiledDescs := []string{
@@ -129,12 +133,20 @@ func (p *RingtonePlayerProxy) Play(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlay, TransactionIRingtonePlayerPlay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerPlay, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -146,13 +158,17 @@ func (p *RingtonePlayerProxy) PlayWithVolumeShaping(
 	volume float32,
 	looping bool,
 	volumeShaperConfig *VolumeShaperConfiguration,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayWithVolumeShaping, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayWithVolumeShaping)
 	_compiledDescs := []string{
@@ -220,25 +236,37 @@ func (p *RingtonePlayerProxy) PlayWithVolumeShaping(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayWithVolumeShaping)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayWithVolumeShaping, TransactionIRingtonePlayerPlayWithVolumeShaping)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayWithVolumeShaping, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayWithVolumeShaping, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RingtonePlayerProxy) Stop(
 	ctx context.Context,
 	token binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStop, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerStop)
 	_compiledDescs := []string{
@@ -260,26 +288,37 @@ func (p *RingtonePlayerProxy) Stop(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerStop)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerStop, TransactionIRingtonePlayerStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerStop, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStop, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RingtonePlayerProxy) IsPlaying(
 	ctx context.Context,
 	token binder.IBinder,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerIsPlaying, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerIsPlaying)
 	_compiledDescs := []string{
@@ -301,16 +340,26 @@ func (p *RingtonePlayerProxy) IsPlaying(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerIsPlaying)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerIsPlaying, TransactionIRingtonePlayerIsPlaying)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerIsPlaying, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerIsPlaying, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerIsPlaying)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -335,13 +384,17 @@ func (p *RingtonePlayerProxy) SetPlaybackProperties(
 	volume float32,
 	looping bool,
 	hapticGeneratorEnabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerSetPlaybackProperties, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerSetPlaybackProperties)
 	_compiledDescs := []string{
@@ -375,12 +428,20 @@ func (p *RingtonePlayerProxy) SetPlaybackProperties(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerSetPlaybackProperties)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerSetPlaybackProperties, TransactionIRingtonePlayerSetPlaybackProperties)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerSetPlaybackProperties, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerSetPlaybackProperties, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -391,9 +452,13 @@ func (p *RingtonePlayerProxy) PlayAsync(
 	looping bool,
 	aa AudioAttributes,
 	volume float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayAsync, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayAsync)
 	_compiledDescs := []string{
@@ -445,38 +510,61 @@ func (p *RingtonePlayerProxy) PlayAsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayAsync, TransactionIRingtonePlayerPlayAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RingtonePlayerProxy) StopAsync(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStopAsync, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerStopAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerStopAsync, TransactionIRingtonePlayerStopAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerStopAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStopAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RingtonePlayerProxy) GetTitle(
 	ctx context.Context,
 	uri net.Uri,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerGetTitle, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerGetTitle)
 	_compiledDescs := []string{
@@ -500,16 +588,26 @@ func (p *RingtonePlayerProxy) GetTitle(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerGetTitle)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerGetTitle, TransactionIRingtonePlayerGetTitle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerGetTitle, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerGetTitle, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerGetTitle)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -526,10 +624,13 @@ func (p *RingtonePlayerProxy) GetTitle(
 func (p *RingtonePlayerProxy) OpenRingtone(
 	ctx context.Context,
 	uri net.Uri,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerOpenRingtone)
 	_compiledDescs := []string{
@@ -553,16 +654,26 @@ func (p *RingtonePlayerProxy) OpenRingtone(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerOpenRingtone)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerOpenRingtone, TransactionIRingtonePlayerOpenRingtone)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerOpenRingtone, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

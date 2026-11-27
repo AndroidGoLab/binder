@@ -53,13 +53,17 @@ var _ ICallStreamingService = (*CallStreamingServiceProxy)(nil)
 func (p *CallStreamingServiceProxy) SetStreamingCallAdapter(
 	ctx context.Context,
 	streamingCallAdapter IStreamingCallAdapter,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallStreamingService+"."+MethodICallStreamingServiceSetStreamingCallAdapter, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallStreamingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallStreamingService, MethodICallStreamingServiceSetStreamingCallAdapter)
 	_compiledDescs := []string{
@@ -81,21 +85,33 @@ func (p *CallStreamingServiceProxy) SetStreamingCallAdapter(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallStreamingService, MethodICallStreamingServiceSetStreamingCallAdapter)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallStreamingService, MethodICallStreamingServiceSetStreamingCallAdapter, TransactionICallStreamingServiceSetStreamingCallAdapter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallStreamingService, MethodICallStreamingServiceSetStreamingCallAdapter, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallStreamingService+"."+MethodICallStreamingServiceSetStreamingCallAdapter, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *CallStreamingServiceProxy) OnCallStreamingStarted(
 	ctx context.Context,
 	call androidTelecom.StreamingCall,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICallStreamingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStarted)
 	_compiledDescs := []string{
@@ -119,37 +135,61 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStarted, TransactionICallStreamingServiceOnCallStreamingStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *CallStreamingServiceProxy) OnCallStreamingStopped(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStopped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICallStreamingService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStopped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStopped, TransactionICallStreamingServiceOnCallStreamingStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStopped, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStopped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *CallStreamingServiceProxy) OnCallStreamingStateChanged(
 	ctx context.Context,
 	state int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICallStreamingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStateChanged)
 	_compiledDescs := []string{
@@ -167,12 +207,20 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStateChanged, TransactionICallStreamingServiceOnCallStreamingStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

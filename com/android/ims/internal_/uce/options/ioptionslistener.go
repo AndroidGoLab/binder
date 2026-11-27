@@ -59,9 +59,13 @@ var _ IOptionsListener = (*OptionsListenerProxy)(nil)
 func (p *OptionsListenerProxy) GetVersionCb(
 	ctx context.Context,
 	version string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerGetVersionCb, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsListener, MethodIOptionsListenerGetVersionCb)
 	_compiledDescs := []string{
@@ -79,16 +83,26 @@ func (p *OptionsListenerProxy) GetVersionCb(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsListener, MethodIOptionsListenerGetVersionCb)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsListener, MethodIOptionsListenerGetVersionCb, TransactionIOptionsListenerGetVersionCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsListener, MethodIOptionsListenerGetVersionCb, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerGetVersionCb, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsListener+"."+MethodIOptionsListenerGetVersionCb)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -100,9 +114,13 @@ func (p *OptionsListenerProxy) GetVersionCb(
 func (p *OptionsListenerProxy) ServiceAvailable(
 	ctx context.Context,
 	statusCode common.StatusCode,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerServiceAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsListener, MethodIOptionsListenerServiceAvailable)
 	_compiledDescs := []string{
@@ -126,16 +144,26 @@ func (p *OptionsListenerProxy) ServiceAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsListener, MethodIOptionsListenerServiceAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsListener, MethodIOptionsListenerServiceAvailable, TransactionIOptionsListenerServiceAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsListener, MethodIOptionsListenerServiceAvailable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerServiceAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsListener+"."+MethodIOptionsListenerServiceAvailable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -147,9 +175,13 @@ func (p *OptionsListenerProxy) ServiceAvailable(
 func (p *OptionsListenerProxy) ServiceUnavailable(
 	ctx context.Context,
 	statusCode common.StatusCode,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerServiceUnavailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsListener, MethodIOptionsListenerServiceUnavailable)
 	_compiledDescs := []string{
@@ -173,16 +205,26 @@ func (p *OptionsListenerProxy) ServiceUnavailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsListener, MethodIOptionsListenerServiceUnavailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsListener, MethodIOptionsListenerServiceUnavailable, TransactionIOptionsListenerServiceUnavailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsListener, MethodIOptionsListenerServiceUnavailable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerServiceUnavailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsListener+"."+MethodIOptionsListenerServiceUnavailable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -196,9 +238,13 @@ func (p *OptionsListenerProxy) SipResponseReceived(
 	uri string,
 	sipResponse OptionsSipResponse,
 	capInfo OptionsCapInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerSipResponseReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsListener, MethodIOptionsListenerSipResponseReceived)
 	_compiledDescs := []string{
@@ -236,16 +282,26 @@ func (p *OptionsListenerProxy) SipResponseReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsListener, MethodIOptionsListenerSipResponseReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsListener, MethodIOptionsListenerSipResponseReceived, TransactionIOptionsListenerSipResponseReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsListener, MethodIOptionsListenerSipResponseReceived, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerSipResponseReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsListener+"."+MethodIOptionsListenerSipResponseReceived)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -257,9 +313,13 @@ func (p *OptionsListenerProxy) SipResponseReceived(
 func (p *OptionsListenerProxy) CmdStatus(
 	ctx context.Context,
 	cmdStatus OptionsCmdStatus,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerCmdStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsListener, MethodIOptionsListenerCmdStatus)
 	_compiledDescs := []string{
@@ -283,16 +343,26 @@ func (p *OptionsListenerProxy) CmdStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsListener, MethodIOptionsListenerCmdStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsListener, MethodIOptionsListenerCmdStatus, TransactionIOptionsListenerCmdStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsListener, MethodIOptionsListenerCmdStatus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerCmdStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsListener+"."+MethodIOptionsListenerCmdStatus)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -306,9 +376,13 @@ func (p *OptionsListenerProxy) IncomingOptions(
 	uri string,
 	capInfo OptionsCapInfo,
 	tID int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerIncomingOptions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsListener, MethodIOptionsListenerIncomingOptions)
 	_compiledDescs := []string{
@@ -340,16 +414,26 @@ func (p *OptionsListenerProxy) IncomingOptions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsListener, MethodIOptionsListenerIncomingOptions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsListener, MethodIOptionsListenerIncomingOptions, TransactionIOptionsListenerIncomingOptions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsListener, MethodIOptionsListenerIncomingOptions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsListener+"."+MethodIOptionsListenerIncomingOptions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsListener+"."+MethodIOptionsListenerIncomingOptions)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

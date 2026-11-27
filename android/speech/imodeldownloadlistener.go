@@ -52,9 +52,13 @@ var _ IModelDownloadListener = (*ModelDownloadListenerProxy)(nil)
 func (p *ModelDownloadListenerProxy) OnProgress(
 	ctx context.Context,
 	completedPercent int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnProgress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIModelDownloadListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnProgress)
 	_compiledDescs := []string{
@@ -72,53 +76,89 @@ func (p *ModelDownloadListenerProxy) OnProgress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnProgress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnProgress, TransactionIModelDownloadListenerOnProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnProgress, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnProgress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ModelDownloadListenerProxy) OnSuccess(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIModelDownloadListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnSuccess, TransactionIModelDownloadListenerOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnSuccess, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ModelDownloadListenerProxy) OnScheduled(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnScheduled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIModelDownloadListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnScheduled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnScheduled, TransactionIModelDownloadListenerOnScheduled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnScheduled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnScheduled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ModelDownloadListenerProxy) OnError(
 	ctx context.Context,
 	error_ int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIModelDownloadListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnError)
 	_compiledDescs := []string{
@@ -136,12 +176,20 @@ func (p *ModelDownloadListenerProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnError, TransactionIModelDownloadListenerOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

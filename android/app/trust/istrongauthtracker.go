@@ -46,10 +46,14 @@ var _ IStrongAuthTracker = (*StrongAuthTrackerProxy)(nil)
 func (p *StrongAuthTrackerProxy) OnStrongAuthRequiredChanged(
 	ctx context.Context,
 	strongAuthRequired int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStrongAuthTracker+"."+MethodIStrongAuthTrackerOnStrongAuthRequiredChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStrongAuthTracker)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStrongAuthTracker, MethodIStrongAuthTrackerOnStrongAuthRequiredChanged)
 	_compiledDescs := []string{
@@ -71,22 +75,34 @@ func (p *StrongAuthTrackerProxy) OnStrongAuthRequiredChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStrongAuthTracker, MethodIStrongAuthTrackerOnStrongAuthRequiredChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStrongAuthTracker, MethodIStrongAuthTrackerOnStrongAuthRequiredChanged, TransactionIStrongAuthTrackerOnStrongAuthRequiredChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStrongAuthTracker, MethodIStrongAuthTrackerOnStrongAuthRequiredChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStrongAuthTracker+"."+MethodIStrongAuthTrackerOnStrongAuthRequiredChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StrongAuthTrackerProxy) OnIsNonStrongBiometricAllowedChanged(
 	ctx context.Context,
 	allowed bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStrongAuthTracker+"."+MethodIStrongAuthTrackerOnIsNonStrongBiometricAllowedChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStrongAuthTracker)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStrongAuthTracker, MethodIStrongAuthTrackerOnIsNonStrongBiometricAllowedChanged)
 	_compiledDescs := []string{
@@ -108,12 +124,20 @@ func (p *StrongAuthTrackerProxy) OnIsNonStrongBiometricAllowedChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStrongAuthTracker, MethodIStrongAuthTrackerOnIsNonStrongBiometricAllowedChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStrongAuthTracker, MethodIStrongAuthTrackerOnIsNonStrongBiometricAllowedChanged, TransactionIStrongAuthTrackerOnIsNonStrongBiometricAllowedChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStrongAuthTracker, MethodIStrongAuthTrackerOnIsNonStrongBiometricAllowedChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStrongAuthTracker+"."+MethodIStrongAuthTrackerOnIsNonStrongBiometricAllowedChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

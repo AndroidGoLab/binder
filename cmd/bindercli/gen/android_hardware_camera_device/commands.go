@@ -859,14 +859,17 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceCallback_RequestStreamBuffers
 			}
 
 			var flagBuffers []device.StreamBufferRet
-			result, err := svcProxy.RequestStreamBuffers(ctx, flagBufReqs, flagBuffers)
+			result, err := svcProxy.RequestStreamBuffers(ctx, flagBufReqs, &flagBuffers)
 			if err != nil {
 				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceCallback.RequestStreamBuffers: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":  result,
+				"buffers": flagBuffers,
+			})
 			return nil
 		},
 	}
@@ -1488,14 +1491,17 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_SwitchToOffline() *co
 			}
 
 			var flagOfflineSessionInfo device.CameraOfflineSessionInfo
-			result, err := svcProxy.SwitchToOffline(ctx, flagStreamsToKeep, flagOfflineSessionInfo)
+			result, err := svcProxy.SwitchToOffline(ctx, flagStreamsToKeep, &flagOfflineSessionInfo)
 			if err != nil {
 				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceSession.SwitchToOffline: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":             result,
+				"offlineSessionInfo": flagOfflineSessionInfo,
+			})
 			return nil
 		},
 	}

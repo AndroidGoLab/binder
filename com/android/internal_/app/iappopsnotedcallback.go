@@ -48,10 +48,14 @@ func (p *AppOpsNotedCallbackProxy) OpNoted(
 	virtualDeviceId int32,
 	flags int32,
 	mode int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsNotedCallback+"."+MethodIAppOpsNotedCallbackOpNoted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppOpsNotedCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppOpsNotedCallback, MethodIAppOpsNotedCallbackOpNoted)
 	_compiledDescs := []string{
@@ -93,12 +97,20 @@ func (p *AppOpsNotedCallbackProxy) OpNoted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsNotedCallback, MethodIAppOpsNotedCallbackOpNoted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsNotedCallback, MethodIAppOpsNotedCallbackOpNoted, TransactionIAppOpsNotedCallbackOpNoted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsNotedCallback, MethodIAppOpsNotedCallbackOpNoted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsNotedCallback+"."+MethodIAppOpsNotedCallbackOpNoted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

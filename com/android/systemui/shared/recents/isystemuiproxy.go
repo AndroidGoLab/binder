@@ -106,9 +106,13 @@ var _ ISystemUiProxy = (*SystemUiProxyProxy)(nil)
 func (p *SystemUiProxyProxy) StartScreenPinning(
 	ctx context.Context,
 	taskId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyStartScreenPinning, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUiProxy, MethodISystemUiProxyStartScreenPinning)
 	_compiledDescs := []string{
@@ -126,21 +130,33 @@ func (p *SystemUiProxyProxy) StartScreenPinning(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyStartScreenPinning)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyStartScreenPinning, TransactionISystemUiProxyStartScreenPinning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyStartScreenPinning, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyStartScreenPinning, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) OnOverviewShown(
 	ctx context.Context,
 	fromHome bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyOnOverviewShown, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnOverviewShown)
 	_compiledDescs := []string{
@@ -158,21 +174,33 @@ func (p *SystemUiProxyProxy) OnOverviewShown(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnOverviewShown)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyOnOverviewShown, TransactionISystemUiProxyOnOverviewShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyOnOverviewShown, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyOnOverviewShown, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) OnStatusBarTouchEvent(
 	ctx context.Context,
 	event view.MotionEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyOnStatusBarTouchEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnStatusBarTouchEvent)
 	_compiledDescs := []string{
@@ -196,21 +224,33 @@ func (p *SystemUiProxyProxy) OnStatusBarTouchEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnStatusBarTouchEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyOnStatusBarTouchEvent, TransactionISystemUiProxyOnStatusBarTouchEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyOnStatusBarTouchEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyOnStatusBarTouchEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) OnAssistantProgress(
 	ctx context.Context,
 	progress float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyOnAssistantProgress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnAssistantProgress)
 	_compiledDescs := []string{
@@ -228,21 +268,33 @@ func (p *SystemUiProxyProxy) OnAssistantProgress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnAssistantProgress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyOnAssistantProgress, TransactionISystemUiProxyOnAssistantProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyOnAssistantProgress, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyOnAssistantProgress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) OnAssistantGestureCompletion(
 	ctx context.Context,
 	velocity float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyOnAssistantGestureCompletion, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnAssistantGestureCompletion)
 	_compiledDescs := []string{
@@ -260,21 +312,37 @@ func (p *SystemUiProxyProxy) OnAssistantGestureCompletion(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnAssistantGestureCompletion)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyOnAssistantGestureCompletion, TransactionISystemUiProxyOnAssistantGestureCompletion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyOnAssistantGestureCompletion, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyOnAssistantGestureCompletion, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) StartAssistant(
 	ctx context.Context,
 	bundle os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyStartAssistant, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUiProxy, MethodISystemUiProxyStartAssistant)
 	_compiledDescs := []string{
@@ -298,30 +366,40 @@ func (p *SystemUiProxyProxy) StartAssistant(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyStartAssistant)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyStartAssistant, TransactionISystemUiProxyStartAssistant)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyStartAssistant, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyStartAssistant, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) SetAssistantOverridesRequested(
 	ctx context.Context,
 	invocationTypes []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxySetAssistantOverridesRequested, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUiProxy, MethodISystemUiProxySetAssistantOverridesRequested)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if invocationTypes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(invocationTypes)))
 			for _, _item := range invocationTypes {
 				_data.WriteInt32(_item)
@@ -332,9 +410,7 @@ func (p *SystemUiProxyProxy) SetAssistantOverridesRequested(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if invocationTypes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(invocationTypes)))
 					for _, _item := range invocationTypes {
 						_data.WriteInt32(_item)
@@ -344,21 +420,33 @@ func (p *SystemUiProxyProxy) SetAssistantOverridesRequested(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxySetAssistantOverridesRequested)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxySetAssistantOverridesRequested, TransactionISystemUiProxySetAssistantOverridesRequested)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxySetAssistantOverridesRequested, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxySetAssistantOverridesRequested, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) NotifyAccessibilityButtonClicked(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyNotifyAccessibilityButtonClicked, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyAccessibilityButtonClicked)
 	_compiledDescs := []string{
@@ -376,53 +464,89 @@ func (p *SystemUiProxyProxy) NotifyAccessibilityButtonClicked(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyAccessibilityButtonClicked)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyAccessibilityButtonClicked, TransactionISystemUiProxyNotifyAccessibilityButtonClicked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyNotifyAccessibilityButtonClicked, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyNotifyAccessibilityButtonClicked, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) NotifyAccessibilityButtonLongClicked(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyNotifyAccessibilityButtonLongClicked, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyAccessibilityButtonLongClicked)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyAccessibilityButtonLongClicked, TransactionISystemUiProxyNotifyAccessibilityButtonLongClicked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyNotifyAccessibilityButtonLongClicked, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyNotifyAccessibilityButtonLongClicked, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) StopScreenPinning(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyStopScreenPinning, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyStopScreenPinning)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyStopScreenPinning, TransactionISystemUiProxyStopScreenPinning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyStopScreenPinning, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyStopScreenPinning, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) NotifyPrioritizedRotation(
 	ctx context.Context,
 	rotation int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyNotifyPrioritizedRotation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyPrioritizedRotation)
 	_compiledDescs := []string{
@@ -440,53 +564,89 @@ func (p *SystemUiProxyProxy) NotifyPrioritizedRotation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyPrioritizedRotation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyPrioritizedRotation, TransactionISystemUiProxyNotifyPrioritizedRotation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyNotifyPrioritizedRotation, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyNotifyPrioritizedRotation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) ExpandNotificationPanel(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyExpandNotificationPanel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyExpandNotificationPanel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyExpandNotificationPanel, TransactionISystemUiProxyExpandNotificationPanel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyExpandNotificationPanel, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyExpandNotificationPanel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) OnBackPressed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyOnBackPressed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnBackPressed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyOnBackPressed, TransactionISystemUiProxyOnBackPressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyOnBackPressed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyOnBackPressed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) SetHomeRotationEnabled(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxySetHomeRotationEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUiProxy, MethodISystemUiProxySetHomeRotationEnabled)
 	_compiledDescs := []string{
@@ -504,12 +664,20 @@ func (p *SystemUiProxyProxy) SetHomeRotationEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxySetHomeRotationEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxySetHomeRotationEnabled, TransactionISystemUiProxySetHomeRotationEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxySetHomeRotationEnabled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxySetHomeRotationEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -517,9 +685,13 @@ func (p *SystemUiProxyProxy) NotifyTaskbarStatus(
 	ctx context.Context,
 	visible bool,
 	stashed bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyNotifyTaskbarStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyTaskbarStatus)
 	_compiledDescs := []string{
@@ -541,21 +713,33 @@ func (p *SystemUiProxyProxy) NotifyTaskbarStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyTaskbarStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyTaskbarStatus, TransactionISystemUiProxyNotifyTaskbarStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyNotifyTaskbarStatus, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyNotifyTaskbarStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) NotifyTaskbarAutohideSuspend(
 	ctx context.Context,
 	suspend bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyNotifyTaskbarAutohideSuspend, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyTaskbarAutohideSuspend)
 	_compiledDescs := []string{
@@ -573,53 +757,89 @@ func (p *SystemUiProxyProxy) NotifyTaskbarAutohideSuspend(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyTaskbarAutohideSuspend)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyTaskbarAutohideSuspend, TransactionISystemUiProxyNotifyTaskbarAutohideSuspend)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyNotifyTaskbarAutohideSuspend, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyNotifyTaskbarAutohideSuspend, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) OnImeSwitcherPressed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyOnImeSwitcherPressed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnImeSwitcherPressed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyOnImeSwitcherPressed, TransactionISystemUiProxyOnImeSwitcherPressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyOnImeSwitcherPressed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyOnImeSwitcherPressed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) ToggleNotificationPanel(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyToggleNotificationPanel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyToggleNotificationPanel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyToggleNotificationPanel, TransactionISystemUiProxyToggleNotificationPanel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyToggleNotificationPanel, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyToggleNotificationPanel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) TakeScreenshot(
 	ctx context.Context,
 	request util.ScreenshotRequest,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyTakeScreenshot, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUiProxy, MethodISystemUiProxyTakeScreenshot)
 	_compiledDescs := []string{
@@ -643,21 +863,33 @@ func (p *SystemUiProxyProxy) TakeScreenshot(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyTakeScreenshot)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyTakeScreenshot, TransactionISystemUiProxyTakeScreenshot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyTakeScreenshot, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyTakeScreenshot, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SystemUiProxyProxy) OnStatusBarTrackpadEvent(
 	ctx context.Context,
 	event view.MotionEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyOnStatusBarTrackpadEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnStatusBarTrackpadEvent)
 	_compiledDescs := []string{
@@ -681,12 +913,20 @@ func (p *SystemUiProxyProxy) OnStatusBarTrackpadEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnStatusBarTrackpadEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyOnStatusBarTrackpadEvent, TransactionISystemUiProxyOnStatusBarTrackpadEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyOnStatusBarTrackpadEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyOnStatusBarTrackpadEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -695,9 +935,13 @@ func (p *SystemUiProxyProxy) AnimateNavBarLongPress(
 	isTouchDown bool,
 	shrink bool,
 	durationMs int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyAnimateNavBarLongPress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUiProxy, MethodISystemUiProxyAnimateNavBarLongPress)
 	_compiledDescs := []string{
@@ -723,12 +967,20 @@ func (p *SystemUiProxyProxy) AnimateNavBarLongPress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyAnimateNavBarLongPress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyAnimateNavBarLongPress, TransactionISystemUiProxyAnimateNavBarLongPress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyAnimateNavBarLongPress, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUiProxy+"."+MethodISystemUiProxyAnimateNavBarLongPress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

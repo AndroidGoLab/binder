@@ -75,14 +75,17 @@ func newCmdAndroidGuiIDisplayEventConnection_StealReceiveChannel() *cobra.Comman
 			svcProxy := gui.NewDisplayEventConnectionProxy(svc)
 
 			var flagOutChannel gui.BitTube
-			err = svcProxy.StealReceiveChannel(ctx, flagOutChannel)
+			err = svcProxy.StealReceiveChannel(ctx, &flagOutChannel)
 			if err != nil {
 				return fmt.Errorf("android.gui.IDisplayEventConnection.StealReceiveChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":     "ok",
+				"outChannel": flagOutChannel,
+			})
 			return nil
 		},
 	}

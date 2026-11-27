@@ -51,22 +51,35 @@ var _ ISecureElementReader = (*SecureElementReaderProxy)(nil)
 
 func (p *SecureElementReaderProxy) IsSecureElementPresent(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementReader+"."+MethodISecureElementReaderIsSecureElementPresent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementReader)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureElementReader, MethodISecureElementReaderIsSecureElementPresent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderIsSecureElementPresent, TransactionISecureElementReaderIsSecureElementPresent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementReader, MethodISecureElementReaderIsSecureElementPresent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementReader+"."+MethodISecureElementReaderIsSecureElementPresent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementReader+"."+MethodISecureElementReaderIsSecureElementPresent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -82,26 +95,39 @@ func (p *SecureElementReaderProxy) IsSecureElementPresent(
 
 func (p *SecureElementReaderProxy) OpenSession(
 	ctx context.Context,
-) (ISecureElementSession, error) {
-	var _result ISecureElementSession
+) (_result ISecureElementSession, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISecureElementReader)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureElementReader, MethodISecureElementReaderOpenSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderOpenSession, TransactionISecureElementReaderOpenSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementReader, MethodISecureElementReaderOpenSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -125,21 +151,35 @@ func (p *SecureElementReaderProxy) OpenSession(
 
 func (p *SecureElementReaderProxy) CloseSessions(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementReader+"."+MethodISecureElementReaderCloseSessions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementReader)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureElementReader, MethodISecureElementReaderCloseSessions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderCloseSessions, TransactionISecureElementReaderCloseSessions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementReader, MethodISecureElementReaderCloseSessions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementReader+"."+MethodISecureElementReaderCloseSessions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementReader+"."+MethodISecureElementReaderCloseSessions)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -150,22 +190,35 @@ func (p *SecureElementReaderProxy) CloseSessions(
 
 func (p *SecureElementReaderProxy) Reset(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementReader+"."+MethodISecureElementReaderReset, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementReader)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureElementReader, MethodISecureElementReaderReset)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderReset, TransactionISecureElementReaderReset)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementReader, MethodISecureElementReaderReset, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementReader+"."+MethodISecureElementReaderReset, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureElementReader+"."+MethodISecureElementReaderReset)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

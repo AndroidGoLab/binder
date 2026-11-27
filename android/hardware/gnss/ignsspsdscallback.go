@@ -43,9 +43,13 @@ var _ IGnssPsdsCallback = (*GnssPsdsCallbackProxy)(nil)
 func (p *GnssPsdsCallbackProxy) DownloadRequestCb(
 	ctx context.Context,
 	psdsType PsdsType,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPsdsCallback+"."+MethodIGnssPsdsCallbackDownloadRequestCb, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssPsdsCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssPsdsCallback, MethodIGnssPsdsCallbackDownloadRequestCb)
 	_compiledDescs := []string{
@@ -63,16 +67,26 @@ func (p *GnssPsdsCallbackProxy) DownloadRequestCb(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssPsdsCallback, MethodIGnssPsdsCallbackDownloadRequestCb)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssPsdsCallback, MethodIGnssPsdsCallbackDownloadRequestCb, TransactionIGnssPsdsCallbackDownloadRequestCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssPsdsCallback, MethodIGnssPsdsCallbackDownloadRequestCb, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPsdsCallback+"."+MethodIGnssPsdsCallbackDownloadRequestCb, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssPsdsCallback+"."+MethodIGnssPsdsCallbackDownloadRequestCb)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

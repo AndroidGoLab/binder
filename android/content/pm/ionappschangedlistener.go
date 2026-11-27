@@ -69,9 +69,13 @@ func (p *OnAppsChangedListenerProxy) OnPackageRemoved(
 	ctx context.Context,
 	user os.UserHandle,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageRemoved)
 	_compiledDescs := []string{
@@ -99,12 +103,20 @@ func (p *OnAppsChangedListenerProxy) OnPackageRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageRemoved, TransactionIOnAppsChangedListenerOnPackageRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -112,9 +124,13 @@ func (p *OnAppsChangedListenerProxy) OnPackageAdded(
 	ctx context.Context,
 	user os.UserHandle,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageAdded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageAdded)
 	_compiledDescs := []string{
@@ -142,12 +158,20 @@ func (p *OnAppsChangedListenerProxy) OnPackageAdded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageAdded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageAdded, TransactionIOnAppsChangedListenerOnPackageAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageAdded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageAdded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -155,9 +179,13 @@ func (p *OnAppsChangedListenerProxy) OnPackageChanged(
 	ctx context.Context,
 	user os.UserHandle,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageChanged)
 	_compiledDescs := []string{
@@ -185,12 +213,20 @@ func (p *OnAppsChangedListenerProxy) OnPackageChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageChanged, TransactionIOnAppsChangedListenerOnPackageChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -199,9 +235,13 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 	user os.UserHandle,
 	packageNames []string,
 	replacing bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesAvailable)
 	_compiledDescs := []string{
@@ -214,9 +254,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -233,9 +271,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 					return _err
 				}
 			case 1:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -247,12 +283,20 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesAvailable, TransactionIOnAppsChangedListenerOnPackagesAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesAvailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -261,9 +305,13 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 	user os.UserHandle,
 	packageNames []string,
 	replacing bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesUnavailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnavailable)
 	_compiledDescs := []string{
@@ -276,9 +324,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -295,9 +341,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 					return _err
 				}
 			case 1:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -309,12 +353,20 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnavailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnavailable, TransactionIOnAppsChangedListenerOnPackagesUnavailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnavailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesUnavailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -323,9 +375,17 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 	user os.UserHandle,
 	packageNames []string,
 	launcherExtras os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesSuspended, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesSuspended)
 	_compiledDescs := []string{
@@ -338,9 +398,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -360,9 +418,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 					return _err
 				}
 			case 1:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -377,12 +433,20 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesSuspended)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesSuspended, TransactionIOnAppsChangedListenerOnPackagesSuspended)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesSuspended, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesSuspended, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -390,9 +454,13 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 	ctx context.Context,
 	user os.UserHandle,
 	packageNames []string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesUnsuspended, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnsuspended)
 	_compiledDescs := []string{
@@ -404,9 +472,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -422,9 +488,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 					return _err
 				}
 			case 1:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -434,12 +498,20 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnsuspended)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnsuspended, TransactionIOnAppsChangedListenerOnPackagesUnsuspended)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnsuspended, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesUnsuspended, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -448,9 +520,13 @@ func (p *OnAppsChangedListenerProxy) OnShortcutChanged(
 	user os.UserHandle,
 	packageName string,
 	shortcuts ParceledListSlice,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnShortcutChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnShortcutChanged)
 	_compiledDescs := []string{
@@ -488,12 +564,20 @@ func (p *OnAppsChangedListenerProxy) OnShortcutChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnShortcutChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnShortcutChanged, TransactionIOnAppsChangedListenerOnShortcutChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnShortcutChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnShortcutChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -502,9 +586,13 @@ func (p *OnAppsChangedListenerProxy) OnPackageLoadingProgressChanged(
 	user os.UserHandle,
 	packageName string,
 	progress float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged)
 	_compiledDescs := []string{
@@ -536,12 +624,20 @@ func (p *OnAppsChangedListenerProxy) OnPackageLoadingProgressChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged, TransactionIOnAppsChangedListenerOnPackageLoadingProgressChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

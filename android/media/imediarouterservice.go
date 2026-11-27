@@ -156,14 +156,18 @@ func (p *MediaRouterServiceProxy) RegisterClientAsUser(
 	ctx context.Context,
 	client IMediaRouterClient,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterClientAsUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterClientAsUser)
 	_compiledDescs := []string{
@@ -193,16 +197,26 @@ func (p *MediaRouterServiceProxy) RegisterClientAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterClientAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterClientAsUser, TransactionIMediaRouterServiceRegisterClientAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterClientAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterClientAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterClientAsUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -219,13 +233,17 @@ func (p *MediaRouterServiceProxy) RegisterClientAsUser(
 func (p *MediaRouterServiceProxy) UnregisterClient(
 	ctx context.Context,
 	client IMediaRouterClient,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUnregisterClient, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterClient)
 	_compiledDescs := []string{
@@ -247,16 +265,26 @@ func (p *MediaRouterServiceProxy) UnregisterClient(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterClient)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterClient, TransactionIMediaRouterServiceUnregisterClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterClient, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUnregisterClient, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUnregisterClient)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -274,13 +302,17 @@ func (p *MediaRouterServiceProxy) RegisterClientGroupId(
 	ctx context.Context,
 	client IMediaRouterClient,
 	groupId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterClientGroupId, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterClientGroupId)
 	_compiledDescs := []string{
@@ -306,16 +338,26 @@ func (p *MediaRouterServiceProxy) RegisterClientGroupId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterClientGroupId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterClientGroupId, TransactionIMediaRouterServiceRegisterClientGroupId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterClientGroupId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterClientGroupId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterClientGroupId)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -332,14 +374,17 @@ func (p *MediaRouterServiceProxy) RegisterClientGroupId(
 func (p *MediaRouterServiceProxy) GetState(
 	ctx context.Context,
 	client IMediaRouterClient,
-) (MediaRouterClientState, error) {
-	var _result MediaRouterClientState
+) (_result MediaRouterClientState, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetState, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetState)
 	_compiledDescs := []string{
@@ -361,16 +406,26 @@ func (p *MediaRouterServiceProxy) GetState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetState, TransactionIMediaRouterServiceGetState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceGetState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetState)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -397,14 +452,17 @@ func (p *MediaRouterServiceProxy) GetState(
 func (p *MediaRouterServiceProxy) IsPlaybackActive(
 	ctx context.Context,
 	client IMediaRouterClient,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceIsPlaybackActive, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceIsPlaybackActive)
 	_compiledDescs := []string{
@@ -426,16 +484,26 @@ func (p *MediaRouterServiceProxy) IsPlaybackActive(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceIsPlaybackActive)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceIsPlaybackActive, TransactionIMediaRouterServiceIsPlaybackActive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceIsPlaybackActive, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceIsPlaybackActive, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceIsPlaybackActive)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -458,13 +526,17 @@ func (p *MediaRouterServiceProxy) SetBluetoothA2dpOn(
 	ctx context.Context,
 	client IMediaRouterClient,
 	on bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetBluetoothA2dpOn, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetBluetoothA2dpOn)
 	_compiledDescs := []string{
@@ -490,16 +562,26 @@ func (p *MediaRouterServiceProxy) SetBluetoothA2dpOn(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetBluetoothA2dpOn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetBluetoothA2dpOn, TransactionIMediaRouterServiceSetBluetoothA2dpOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetBluetoothA2dpOn, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetBluetoothA2dpOn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetBluetoothA2dpOn)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -518,13 +600,17 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequest(
 	client IMediaRouterClient,
 	routeTypes int32,
 	activeScan bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetDiscoveryRequest, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetDiscoveryRequest)
 	_compiledDescs := []string{
@@ -554,16 +640,26 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetDiscoveryRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetDiscoveryRequest, TransactionIMediaRouterServiceSetDiscoveryRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetDiscoveryRequest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetDiscoveryRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetDiscoveryRequest)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -582,13 +678,17 @@ func (p *MediaRouterServiceProxy) SetSelectedRoute(
 	client IMediaRouterClient,
 	routeId string,
 	explicit bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetSelectedRoute, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSelectedRoute)
 	_compiledDescs := []string{
@@ -618,16 +718,26 @@ func (p *MediaRouterServiceProxy) SetSelectedRoute(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSelectedRoute)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSelectedRoute, TransactionIMediaRouterServiceSetSelectedRoute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSelectedRoute, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetSelectedRoute, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetSelectedRoute)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -646,13 +756,17 @@ func (p *MediaRouterServiceProxy) RequestSetVolume(
 	client IMediaRouterClient,
 	routeId string,
 	volume int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestSetVolume, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestSetVolume)
 	_compiledDescs := []string{
@@ -682,16 +796,26 @@ func (p *MediaRouterServiceProxy) RequestSetVolume(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestSetVolume)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestSetVolume, TransactionIMediaRouterServiceRequestSetVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestSetVolume, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestSetVolume, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestSetVolume)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -710,13 +834,17 @@ func (p *MediaRouterServiceProxy) RequestUpdateVolume(
 	client IMediaRouterClient,
 	routeId string,
 	direction int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestUpdateVolume, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestUpdateVolume)
 	_compiledDescs := []string{
@@ -746,16 +874,26 @@ func (p *MediaRouterServiceProxy) RequestUpdateVolume(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestUpdateVolume)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestUpdateVolume, TransactionIMediaRouterServiceRequestUpdateVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestUpdateVolume, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestUpdateVolume, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestUpdateVolume)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -771,26 +909,39 @@ func (p *MediaRouterServiceProxy) RequestUpdateVolume(
 
 func (p *MediaRouterServiceProxy) GetSystemRoutes(
 	ctx context.Context,
-) ([]MediaRoute2Info, error) {
-	var _result []MediaRoute2Info
+) (_result []MediaRoute2Info, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemRoutes, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemRoutes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemRoutes, TransactionIMediaRouterServiceGetSystemRoutes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemRoutes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemRoutes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemRoutes)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -829,22 +980,35 @@ func (p *MediaRouterServiceProxy) GetSystemRoutes(
 
 func (p *MediaRouterServiceProxy) GetSystemSessionInfo(
 	ctx context.Context,
-) (RoutingSessionInfo, error) {
-	var _result RoutingSessionInfo
+) (_result RoutingSessionInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemSessionInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemSessionInfo, TransactionIMediaRouterServiceGetSystemSessionInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemSessionInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -867,13 +1031,17 @@ func (p *MediaRouterServiceProxy) RegisterRouter2(
 	ctx context.Context,
 	router IMediaRouter2,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterRouter2, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterRouter2)
 	_compiledDescs := []string{
@@ -899,16 +1067,26 @@ func (p *MediaRouterServiceProxy) RegisterRouter2(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterRouter2)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterRouter2, TransactionIMediaRouterServiceRegisterRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterRouter2, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterRouter2, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterRouter2)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -925,13 +1103,17 @@ func (p *MediaRouterServiceProxy) RegisterRouter2(
 func (p *MediaRouterServiceProxy) UnregisterRouter2(
 	ctx context.Context,
 	router IMediaRouter2,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUnregisterRouter2, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterRouter2)
 	_compiledDescs := []string{
@@ -953,16 +1135,26 @@ func (p *MediaRouterServiceProxy) UnregisterRouter2(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterRouter2)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterRouter2, TransactionIMediaRouterServiceUnregisterRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterRouter2, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUnregisterRouter2, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUnregisterRouter2)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -980,13 +1172,17 @@ func (p *MediaRouterServiceProxy) UpdateScanningStateWithRouter2(
 	ctx context.Context,
 	router IMediaRouter2,
 	scanningState int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUpdateScanningStateWithRouter2, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUpdateScanningStateWithRouter2)
 	_compiledDescs := []string{
@@ -1012,16 +1208,26 @@ func (p *MediaRouterServiceProxy) UpdateScanningStateWithRouter2(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUpdateScanningStateWithRouter2)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceUpdateScanningStateWithRouter2, TransactionIMediaRouterServiceUpdateScanningStateWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceUpdateScanningStateWithRouter2, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUpdateScanningStateWithRouter2, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUpdateScanningStateWithRouter2)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1039,13 +1245,17 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequestWithRouter2(
 	ctx context.Context,
 	router IMediaRouter2,
 	preference RouteDiscoveryPreference,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetDiscoveryRequestWithRouter2, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetDiscoveryRequestWithRouter2)
 	_compiledDescs := []string{
@@ -1077,16 +1287,26 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequestWithRouter2(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetDiscoveryRequestWithRouter2)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetDiscoveryRequestWithRouter2, TransactionIMediaRouterServiceSetDiscoveryRequestWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetDiscoveryRequestWithRouter2, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetDiscoveryRequestWithRouter2, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetDiscoveryRequestWithRouter2)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1104,13 +1324,17 @@ func (p *MediaRouterServiceProxy) SetRouteListingPreference(
 	ctx context.Context,
 	router IMediaRouter2,
 	routeListingPreference *RouteListingPreference,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetRouteListingPreference, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteListingPreference)
 	_compiledDescs := []string{
@@ -1150,16 +1374,26 @@ func (p *MediaRouterServiceProxy) SetRouteListingPreference(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteListingPreference)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteListingPreference, TransactionIMediaRouterServiceSetRouteListingPreference)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteListingPreference, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetRouteListingPreference, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetRouteListingPreference)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1178,13 +1412,17 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithRouter2(
 	router IMediaRouter2,
 	route MediaRoute2Info,
 	volume int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetRouteVolumeWithRouter2, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteVolumeWithRouter2)
 	_compiledDescs := []string{
@@ -1220,16 +1458,26 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithRouter2(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteVolumeWithRouter2)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteVolumeWithRouter2, TransactionIMediaRouterServiceSetRouteVolumeWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteVolumeWithRouter2, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetRouteVolumeWithRouter2, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetRouteVolumeWithRouter2)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1253,13 +1501,17 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithRouter2(
 	sessionHints *os.Bundle,
 	transferInitiatorUserHandle os.UserHandle,
 	transferInitiatorPackageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestCreateSessionWithRouter2, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestCreateSessionWithRouter2)
 	_compiledDescs := []string{
@@ -1341,16 +1593,26 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithRouter2(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestCreateSessionWithRouter2)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestCreateSessionWithRouter2, TransactionIMediaRouterServiceRequestCreateSessionWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestCreateSessionWithRouter2, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestCreateSessionWithRouter2, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestCreateSessionWithRouter2)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1369,13 +1631,17 @@ func (p *MediaRouterServiceProxy) SelectRouteWithRouter2(
 	router IMediaRouter2,
 	sessionId string,
 	route MediaRoute2Info,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSelectRouteWithRouter2, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSelectRouteWithRouter2)
 	_compiledDescs := []string{
@@ -1411,16 +1677,26 @@ func (p *MediaRouterServiceProxy) SelectRouteWithRouter2(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSelectRouteWithRouter2)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSelectRouteWithRouter2, TransactionIMediaRouterServiceSelectRouteWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSelectRouteWithRouter2, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSelectRouteWithRouter2, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSelectRouteWithRouter2)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1439,13 +1715,17 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithRouter2(
 	router IMediaRouter2,
 	sessionId string,
 	route MediaRoute2Info,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceDeselectRouteWithRouter2, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceDeselectRouteWithRouter2)
 	_compiledDescs := []string{
@@ -1481,16 +1761,26 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithRouter2(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceDeselectRouteWithRouter2)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceDeselectRouteWithRouter2, TransactionIMediaRouterServiceDeselectRouteWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceDeselectRouteWithRouter2, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceDeselectRouteWithRouter2, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceDeselectRouteWithRouter2)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1509,13 +1799,17 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithRouter2(
 	router IMediaRouter2,
 	sessionId string,
 	route MediaRoute2Info,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceTransferToRouteWithRouter2, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceTransferToRouteWithRouter2)
 	_compiledDescs := []string{
@@ -1551,16 +1845,26 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithRouter2(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceTransferToRouteWithRouter2)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceTransferToRouteWithRouter2, TransactionIMediaRouterServiceTransferToRouteWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceTransferToRouteWithRouter2, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceTransferToRouteWithRouter2, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceTransferToRouteWithRouter2)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1579,13 +1883,17 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithRouter2(
 	router IMediaRouter2,
 	sessionId string,
 	volume int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetSessionVolumeWithRouter2, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSessionVolumeWithRouter2)
 	_compiledDescs := []string{
@@ -1615,16 +1923,26 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithRouter2(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSessionVolumeWithRouter2)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSessionVolumeWithRouter2, TransactionIMediaRouterServiceSetSessionVolumeWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSessionVolumeWithRouter2, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetSessionVolumeWithRouter2, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetSessionVolumeWithRouter2)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1642,13 +1960,17 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithRouter2(
 	ctx context.Context,
 	router IMediaRouter2,
 	sessionId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceReleaseSessionWithRouter2, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceReleaseSessionWithRouter2)
 	_compiledDescs := []string{
@@ -1674,16 +1996,26 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithRouter2(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceReleaseSessionWithRouter2)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceReleaseSessionWithRouter2, TransactionIMediaRouterServiceReleaseSessionWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceReleaseSessionWithRouter2, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceReleaseSessionWithRouter2, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceReleaseSessionWithRouter2)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1700,14 +2032,17 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithRouter2(
 func (p *MediaRouterServiceProxy) GetRemoteSessions(
 	ctx context.Context,
 	manager IMediaRouter2Manager,
-) ([]RoutingSessionInfo, error) {
-	var _result []RoutingSessionInfo
+) (_result []RoutingSessionInfo, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetRemoteSessions, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetRemoteSessions)
 	_compiledDescs := []string{
@@ -1729,16 +2064,26 @@ func (p *MediaRouterServiceProxy) GetRemoteSessions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetRemoteSessions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetRemoteSessions, TransactionIMediaRouterServiceGetRemoteSessions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceGetRemoteSessions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetRemoteSessions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetRemoteSessions)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1778,10 +2123,13 @@ func (p *MediaRouterServiceProxy) GetRemoteSessions(
 func (p *MediaRouterServiceProxy) GetSystemSessionInfoForPackage(
 	ctx context.Context,
 	packageName string,
-) (RoutingSessionInfo, error) {
-	var _result RoutingSessionInfo
+) (_result RoutingSessionInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfoForPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemSessionInfoForPackage)
 	_compiledDescs := []string{
@@ -1799,16 +2147,26 @@ func (p *MediaRouterServiceProxy) GetSystemSessionInfoForPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemSessionInfoForPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemSessionInfoForPackage, TransactionIMediaRouterServiceGetSystemSessionInfoForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemSessionInfoForPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfoForPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfoForPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1831,13 +2189,17 @@ func (p *MediaRouterServiceProxy) RegisterManager(
 	ctx context.Context,
 	manager IMediaRouter2Manager,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterManager, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterManager)
 	_compiledDescs := []string{
@@ -1863,16 +2225,26 @@ func (p *MediaRouterServiceProxy) RegisterManager(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterManager)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterManager, TransactionIMediaRouterServiceRegisterManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterManager, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterManager, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterManager)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1892,13 +2264,17 @@ func (p *MediaRouterServiceProxy) RegisterProxyRouter(
 	callingPackageName string,
 	targetPackageName string,
 	targetUser os.UserHandle,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterProxyRouter, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterProxyRouter)
 	_compiledDescs := []string{
@@ -1938,16 +2314,26 @@ func (p *MediaRouterServiceProxy) RegisterProxyRouter(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterProxyRouter)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterProxyRouter, TransactionIMediaRouterServiceRegisterProxyRouter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterProxyRouter, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterProxyRouter, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterProxyRouter)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1964,13 +2350,17 @@ func (p *MediaRouterServiceProxy) RegisterProxyRouter(
 func (p *MediaRouterServiceProxy) UnregisterManager(
 	ctx context.Context,
 	manager IMediaRouter2Manager,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUnregisterManager, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterManager)
 	_compiledDescs := []string{
@@ -1992,16 +2382,26 @@ func (p *MediaRouterServiceProxy) UnregisterManager(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterManager)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterManager, TransactionIMediaRouterServiceUnregisterManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterManager, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUnregisterManager, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUnregisterManager)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2021,13 +2421,17 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithManager(
 	requestId int32,
 	route MediaRoute2Info,
 	volume int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetRouteVolumeWithManager, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteVolumeWithManager)
 	_compiledDescs := []string{
@@ -2067,16 +2471,26 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithManager(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteVolumeWithManager)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteVolumeWithManager, TransactionIMediaRouterServiceSetRouteVolumeWithManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteVolumeWithManager, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetRouteVolumeWithManager, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetRouteVolumeWithManager)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2094,13 +2508,17 @@ func (p *MediaRouterServiceProxy) UpdateScanningState(
 	ctx context.Context,
 	manager IMediaRouter2Manager,
 	scanningState int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUpdateScanningState, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUpdateScanningState)
 	_compiledDescs := []string{
@@ -2126,16 +2544,26 @@ func (p *MediaRouterServiceProxy) UpdateScanningState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUpdateScanningState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceUpdateScanningState, TransactionIMediaRouterServiceUpdateScanningState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceUpdateScanningState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUpdateScanningState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUpdateScanningState)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2157,13 +2585,17 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithManager(
 	route *MediaRoute2Info,
 	transferInitiatorUserHandle os.UserHandle,
 	transferInitiatorPackageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestCreateSessionWithManager, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestCreateSessionWithManager)
 	_compiledDescs := []string{
@@ -2231,16 +2663,26 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithManager(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestCreateSessionWithManager)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestCreateSessionWithManager, TransactionIMediaRouterServiceRequestCreateSessionWithManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestCreateSessionWithManager, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestCreateSessionWithManager, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestCreateSessionWithManager)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2260,13 +2702,17 @@ func (p *MediaRouterServiceProxy) SelectRouteWithManager(
 	requestId int32,
 	sessionId string,
 	route MediaRoute2Info,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSelectRouteWithManager, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSelectRouteWithManager)
 	_compiledDescs := []string{
@@ -2306,16 +2752,26 @@ func (p *MediaRouterServiceProxy) SelectRouteWithManager(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSelectRouteWithManager)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSelectRouteWithManager, TransactionIMediaRouterServiceSelectRouteWithManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSelectRouteWithManager, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSelectRouteWithManager, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSelectRouteWithManager)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2335,13 +2791,17 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithManager(
 	requestId int32,
 	sessionId string,
 	route MediaRoute2Info,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceDeselectRouteWithManager, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceDeselectRouteWithManager)
 	_compiledDescs := []string{
@@ -2381,16 +2841,26 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithManager(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceDeselectRouteWithManager)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceDeselectRouteWithManager, TransactionIMediaRouterServiceDeselectRouteWithManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceDeselectRouteWithManager, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceDeselectRouteWithManager, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceDeselectRouteWithManager)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2412,13 +2882,17 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithManager(
 	route MediaRoute2Info,
 	transferInitiatorUserHandle os.UserHandle,
 	transferInitiatorPackageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceTransferToRouteWithManager, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceTransferToRouteWithManager)
 	_compiledDescs := []string{
@@ -2472,16 +2946,26 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithManager(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceTransferToRouteWithManager)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceTransferToRouteWithManager, TransactionIMediaRouterServiceTransferToRouteWithManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceTransferToRouteWithManager, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceTransferToRouteWithManager, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceTransferToRouteWithManager)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2501,13 +2985,17 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithManager(
 	requestId int32,
 	sessionId string,
 	volume int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetSessionVolumeWithManager, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSessionVolumeWithManager)
 	_compiledDescs := []string{
@@ -2541,16 +3029,26 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithManager(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSessionVolumeWithManager)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSessionVolumeWithManager, TransactionIMediaRouterServiceSetSessionVolumeWithManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSessionVolumeWithManager, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetSessionVolumeWithManager, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetSessionVolumeWithManager)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2569,13 +3067,17 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithManager(
 	manager IMediaRouter2Manager,
 	requestId int32,
 	sessionId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceReleaseSessionWithManager, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceReleaseSessionWithManager)
 	_compiledDescs := []string{
@@ -2605,16 +3107,26 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithManager(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceReleaseSessionWithManager)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceReleaseSessionWithManager, TransactionIMediaRouterServiceReleaseSessionWithManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceReleaseSessionWithManager, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceReleaseSessionWithManager, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceReleaseSessionWithManager)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2631,10 +3143,13 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithManager(
 func (p *MediaRouterServiceProxy) ShowMediaOutputSwitcher(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceShowMediaOutputSwitcher, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceShowMediaOutputSwitcher)
 	_compiledDescs := []string{
@@ -2652,16 +3167,26 @@ func (p *MediaRouterServiceProxy) ShowMediaOutputSwitcher(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceShowMediaOutputSwitcher)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceShowMediaOutputSwitcher, TransactionIMediaRouterServiceShowMediaOutputSwitcher)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceShowMediaOutputSwitcher, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceShowMediaOutputSwitcher, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceShowMediaOutputSwitcher)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

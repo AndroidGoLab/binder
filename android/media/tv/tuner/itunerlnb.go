@@ -59,13 +59,17 @@ var _ ITunerLnb = (*TunerLnbProxy)(nil)
 func (p *TunerLnbProxy) SetCallback(
 	ctx context.Context,
 	tunerLnbCallback ITunerLnbCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerLnb+"."+MethodITunerLnbSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITunerLnb)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerLnb, MethodITunerLnbSetCallback)
 	_compiledDescs := []string{
@@ -87,16 +91,26 @@ func (p *TunerLnbProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerLnb, MethodITunerLnbSetCallback, TransactionITunerLnbSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbSetCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerLnb+"."+MethodITunerLnbSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerLnb+"."+MethodITunerLnbSetCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -113,9 +127,13 @@ func (p *TunerLnbProxy) SetCallback(
 func (p *TunerLnbProxy) SetVoltage(
 	ctx context.Context,
 	voltage tvTuner.LnbVoltage,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerLnb+"."+MethodITunerLnbSetVoltage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerLnb)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerLnb, MethodITunerLnbSetVoltage)
 	_compiledDescs := []string{
@@ -133,16 +151,26 @@ func (p *TunerLnbProxy) SetVoltage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbSetVoltage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerLnb, MethodITunerLnbSetVoltage, TransactionITunerLnbSetVoltage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbSetVoltage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerLnb+"."+MethodITunerLnbSetVoltage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerLnb+"."+MethodITunerLnbSetVoltage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -154,9 +182,13 @@ func (p *TunerLnbProxy) SetVoltage(
 func (p *TunerLnbProxy) SetTone(
 	ctx context.Context,
 	tone tvTuner.LnbTone,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerLnb+"."+MethodITunerLnbSetTone, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerLnb)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerLnb, MethodITunerLnbSetTone)
 	_compiledDescs := []string{
@@ -174,16 +206,26 @@ func (p *TunerLnbProxy) SetTone(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbSetTone)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerLnb, MethodITunerLnbSetTone, TransactionITunerLnbSetTone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbSetTone, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerLnb+"."+MethodITunerLnbSetTone, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerLnb+"."+MethodITunerLnbSetTone)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -195,9 +237,13 @@ func (p *TunerLnbProxy) SetTone(
 func (p *TunerLnbProxy) SetSatellitePosition(
 	ctx context.Context,
 	position tvTuner.LnbPosition,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerLnb+"."+MethodITunerLnbSetSatellitePosition, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerLnb)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerLnb, MethodITunerLnbSetSatellitePosition)
 	_compiledDescs := []string{
@@ -215,16 +261,26 @@ func (p *TunerLnbProxy) SetSatellitePosition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbSetSatellitePosition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerLnb, MethodITunerLnbSetSatellitePosition, TransactionITunerLnbSetSatellitePosition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbSetSatellitePosition, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerLnb+"."+MethodITunerLnbSetSatellitePosition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerLnb+"."+MethodITunerLnbSetSatellitePosition)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -236,36 +292,58 @@ func (p *TunerLnbProxy) SetSatellitePosition(
 func (p *TunerLnbProxy) SendDiseqcMessage(
 	ctx context.Context,
 	diseqcMessage []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerLnb+"."+MethodITunerLnbSendDiseqcMessage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerLnb)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerLnb, MethodITunerLnbSendDiseqcMessage)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(diseqcMessage)
+		if diseqcMessage == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(diseqcMessage)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(diseqcMessage)
+				if diseqcMessage == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(diseqcMessage)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbSendDiseqcMessage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerLnb, MethodITunerLnbSendDiseqcMessage, TransactionITunerLnbSendDiseqcMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbSendDiseqcMessage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerLnb+"."+MethodITunerLnbSendDiseqcMessage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerLnb+"."+MethodITunerLnbSendDiseqcMessage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -276,21 +354,35 @@ func (p *TunerLnbProxy) SendDiseqcMessage(
 
 func (p *TunerLnbProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerLnb+"."+MethodITunerLnbClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerLnb)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerLnb, MethodITunerLnbClose, TransactionITunerLnbClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbClose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerLnb+"."+MethodITunerLnbClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerLnb+"."+MethodITunerLnbClose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

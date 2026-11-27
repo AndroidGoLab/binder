@@ -49,10 +49,14 @@ func (p *AppOpsActiveCallbackProxy) OpActiveChanged(
 	active bool,
 	attributionFlags int32,
 	attributionChainId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsActiveCallback+"."+MethodIAppOpsActiveCallbackOpActiveChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppOpsActiveCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppOpsActiveCallback, MethodIAppOpsActiveCallbackOpActiveChanged)
 	_compiledDescs := []string{
@@ -98,12 +102,20 @@ func (p *AppOpsActiveCallbackProxy) OpActiveChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsActiveCallback, MethodIAppOpsActiveCallbackOpActiveChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsActiveCallback, MethodIAppOpsActiveCallbackOpActiveChanged, TransactionIAppOpsActiveCallbackOpActiveChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsActiveCallback, MethodIAppOpsActiveCallbackOpActiveChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsActiveCallback+"."+MethodIAppOpsActiveCallbackOpActiveChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

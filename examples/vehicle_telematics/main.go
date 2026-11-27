@@ -92,21 +92,35 @@ func main() {
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "  BatteryProperties: %v\n", err)
 	} else {
-		cap, err := battery.GetProperty(ctx, batteryPropertyCapacity, genOs.BatteryProperty{})
+		// getProperty returns the value written to the BatteryProperty out
+		// parameter; the method's result is only a status code.
+		getProperty := func(id int32) (int64, error) {
+			var prop genOs.BatteryProperty
+			status, err := battery.GetProperty(ctx, id, &prop)
+			if err != nil {
+				return 0, err
+			}
+			if status != 0 {
+				return 0, fmt.Errorf("status %d", status)
+			}
+			return prop.ValueLong, nil
+		}
+
+		capacity, err := getProperty(batteryPropertyCapacity)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "  Battery level: %v\n", err)
 		} else {
-			fmt.Printf("  Battery level:      %d%%\n", cap)
+			fmt.Printf("  Battery level:      %d%%\n", capacity)
 		}
 
-		current, err := battery.GetProperty(ctx, batteryPropertyCurrentNow, genOs.BatteryProperty{})
+		current, err := getProperty(batteryPropertyCurrentNow)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "  Current draw: %v\n", err)
 		} else {
 			fmt.Printf("  Current draw:       %d uA\n", current)
 		}
 
-		status, err := battery.GetProperty(ctx, batteryPropertyStatus, genOs.BatteryProperty{})
+		status, err := getProperty(batteryPropertyStatus)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "  Battery status: %v\n", err)
 		} else {
@@ -114,7 +128,7 @@ func main() {
 				1: "Unknown", 2: "Charging", 3: "Discharging",
 				4: "Not charging", 5: "Full",
 			}
-			name := names[int64(status)]
+			name := names[status]
 			if name == "" {
 				name = fmt.Sprintf("(%d)", status)
 			}

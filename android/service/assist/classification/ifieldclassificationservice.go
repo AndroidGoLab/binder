@@ -50,9 +50,13 @@ func (p *FieldClassificationServiceProxy) OnConnected(
 	ctx context.Context,
 	debug bool,
 	verbose bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnConnected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFieldClassificationService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnConnected)
 	_compiledDescs := []string{
@@ -74,28 +78,48 @@ func (p *FieldClassificationServiceProxy) OnConnected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnConnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnConnected, TransactionIFieldClassificationServiceOnConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnConnected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnConnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *FieldClassificationServiceProxy) OnDisconnected(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnDisconnected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFieldClassificationService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnDisconnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnDisconnected, TransactionIFieldClassificationServiceOnDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnDisconnected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnDisconnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -103,13 +127,17 @@ func (p *FieldClassificationServiceProxy) OnFieldClassificationRequest(
 	ctx context.Context,
 	request FieldClassificationRequest,
 	callback IFieldClassificationCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnFieldClassificationRequest, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIFieldClassificationService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnFieldClassificationRequest)
 	_compiledDescs := []string{
@@ -141,12 +169,20 @@ func (p *FieldClassificationServiceProxy) OnFieldClassificationRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnFieldClassificationRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnFieldClassificationRequest, TransactionIFieldClassificationServiceOnFieldClassificationRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnFieldClassificationRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnFieldClassificationRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -59,10 +59,13 @@ func (p *ConfigurableProxy) Config(
 	ctx context.Context,
 	inParams Params,
 	mayBlock bool,
-) (IConfigurableConfigResult, error) {
-	var _result IConfigurableConfigResult
+) (_result IConfigurableConfigResult, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConfigurable)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConfigurable, MethodIConfigurableConfig)
 	_compiledDescs := []string{
@@ -90,16 +93,26 @@ func (p *ConfigurableProxy) Config(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConfigurable, MethodIConfigurableConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableConfig, TransactionIConfigurableConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfigurable+"."+MethodIConfigurableConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -120,22 +133,35 @@ func (p *ConfigurableProxy) Config(
 
 func (p *ConfigurableProxy) GetId(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableGetId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConfigurable)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConfigurable, MethodIConfigurableGetId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableGetId, TransactionIConfigurableGetId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableGetId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableGetId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfigurable+"."+MethodIConfigurableGetId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -151,22 +177,35 @@ func (p *ConfigurableProxy) GetId(
 
 func (p *ConfigurableProxy) GetName(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableGetName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConfigurable)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConfigurable, MethodIConfigurableGetName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableGetName, TransactionIConfigurableGetName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableGetName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableGetName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfigurable+"."+MethodIConfigurableGetName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -184,10 +223,13 @@ func (p *ConfigurableProxy) Query(
 	ctx context.Context,
 	indices []int32,
 	mayBlock bool,
-) (IConfigurableQueryResult, error) {
-	var _result IConfigurableQueryResult
+) (_result IConfigurableQueryResult, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableQuery, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConfigurable)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConfigurable, MethodIConfigurableQuery)
 	_compiledDescs := []string{
@@ -195,9 +237,7 @@ func (p *ConfigurableProxy) Query(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if indices == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(indices)))
 			for _, _item := range indices {
 				_data.WriteInt32(_item)
@@ -209,9 +249,7 @@ func (p *ConfigurableProxy) Query(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if indices == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(indices)))
 					for _, _item := range indices {
 						_data.WriteInt32(_item)
@@ -223,16 +261,26 @@ func (p *ConfigurableProxy) Query(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConfigurable, MethodIConfigurableQuery)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuery, TransactionIConfigurableQuery)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableQuery, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableQuery, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfigurable+"."+MethodIConfigurableQuery)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -255,10 +303,13 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 	ctx context.Context,
 	start int32,
 	count int32,
-) ([]ParamDescriptor, error) {
-	var _result []ParamDescriptor
+) (_result []ParamDescriptor, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConfigurable)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConfigurable, MethodIConfigurableQuerySupportedParams)
 	_compiledDescs := []string{
@@ -280,16 +331,26 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConfigurable, MethodIConfigurableQuerySupportedParams)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuerySupportedParams, TransactionIConfigurableQuerySupportedParams)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableQuerySupportedParams, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -325,10 +386,13 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 	ctx context.Context,
 	inFields []FieldSupportedValuesQuery,
 	mayBlock bool,
-) (IConfigurableQuerySupportedValuesResult, error) {
-	var _result IConfigurableQuerySupportedValuesResult
+) (_result IConfigurableQuerySupportedValuesResult, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConfigurable)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConfigurable, MethodIConfigurableQuerySupportedValues)
 	_compiledDescs := []string{
@@ -336,9 +400,7 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if inFields == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(inFields)))
 			for _, _item := range inFields {
 				_data.WriteInt32(1)
@@ -353,9 +415,7 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if inFields == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(inFields)))
 					for _, _item := range inFields {
 						_data.WriteInt32(1)
@@ -370,16 +430,26 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConfigurable, MethodIConfigurableQuerySupportedValues)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuerySupportedValues, TransactionIConfigurableQuerySupportedValues)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableQuerySupportedValues, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

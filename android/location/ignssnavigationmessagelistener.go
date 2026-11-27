@@ -46,9 +46,13 @@ var _ IGnssNavigationMessageListener = (*GnssNavigationMessageListenerProxy)(nil
 func (p *GnssNavigationMessageListenerProxy) OnGnssNavigationMessageReceived(
 	ctx context.Context,
 	event GnssNavigationMessage,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssNavigationMessageListener+"."+MethodIGnssNavigationMessageListenerOnGnssNavigationMessageReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssNavigationMessageListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssNavigationMessageListener, MethodIGnssNavigationMessageListenerOnGnssNavigationMessageReceived)
 	_compiledDescs := []string{
@@ -72,21 +76,33 @@ func (p *GnssNavigationMessageListenerProxy) OnGnssNavigationMessageReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssNavigationMessageListener, MethodIGnssNavigationMessageListenerOnGnssNavigationMessageReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssNavigationMessageListener, MethodIGnssNavigationMessageListenerOnGnssNavigationMessageReceived, TransactionIGnssNavigationMessageListenerOnGnssNavigationMessageReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssNavigationMessageListener, MethodIGnssNavigationMessageListenerOnGnssNavigationMessageReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssNavigationMessageListener+"."+MethodIGnssNavigationMessageListenerOnGnssNavigationMessageReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *GnssNavigationMessageListenerProxy) OnStatusChanged(
 	ctx context.Context,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssNavigationMessageListener+"."+MethodIGnssNavigationMessageListenerOnStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssNavigationMessageListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssNavigationMessageListener, MethodIGnssNavigationMessageListenerOnStatusChanged)
 	_compiledDescs := []string{
@@ -104,12 +120,20 @@ func (p *GnssNavigationMessageListenerProxy) OnStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssNavigationMessageListener, MethodIGnssNavigationMessageListenerOnStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssNavigationMessageListener, MethodIGnssNavigationMessageListenerOnStatusChanged, TransactionIGnssNavigationMessageListenerOnStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssNavigationMessageListener, MethodIGnssNavigationMessageListenerOnStatusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssNavigationMessageListener+"."+MethodIGnssNavigationMessageListenerOnStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

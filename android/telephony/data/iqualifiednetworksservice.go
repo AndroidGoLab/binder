@@ -53,13 +53,17 @@ func (p *QualifiedNetworksServiceProxy) CreateNetworkAvailabilityProvider(
 	ctx context.Context,
 	slotId int32,
 	callback IQualifiedNetworksServiceCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQualifiedNetworksService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider)
 	_compiledDescs := []string{
@@ -85,21 +89,33 @@ func (p *QualifiedNetworksServiceProxy) CreateNetworkAvailabilityProvider(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider, TransactionIQualifiedNetworksServiceCreateNetworkAvailabilityProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *QualifiedNetworksServiceProxy) RemoveNetworkAvailabilityProvider(
 	ctx context.Context,
 	slotId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIQualifiedNetworksService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider)
 	_compiledDescs := []string{
@@ -117,12 +133,20 @@ func (p *QualifiedNetworksServiceProxy) RemoveNetworkAvailabilityProvider(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider, TransactionIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -130,9 +154,13 @@ func (p *QualifiedNetworksServiceProxy) ReportThrottleStatusChanged(
 	ctx context.Context,
 	slotId int32,
 	statuses []ThrottleStatus,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportThrottleStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIQualifiedNetworksService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportThrottleStatusChanged)
 	_compiledDescs := []string{
@@ -141,9 +169,7 @@ func (p *QualifiedNetworksServiceProxy) ReportThrottleStatusChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
-		if statuses == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(statuses)))
 			for _, _item := range statuses {
 				_data.WriteInt32(1)
@@ -159,9 +185,7 @@ func (p *QualifiedNetworksServiceProxy) ReportThrottleStatusChanged(
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
-				if statuses == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(statuses)))
 					for _, _item := range statuses {
 						_data.WriteInt32(1)
@@ -174,12 +198,20 @@ func (p *QualifiedNetworksServiceProxy) ReportThrottleStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportThrottleStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportThrottleStatusChanged, TransactionIQualifiedNetworksServiceReportThrottleStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportThrottleStatusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportThrottleStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -187,9 +219,13 @@ func (p *QualifiedNetworksServiceProxy) ReportEmergencyDataNetworkPreferredTrans
 	ctx context.Context,
 	slotId int32,
 	transportType int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIQualifiedNetworksService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged)
 	_compiledDescs := []string{
@@ -211,12 +247,20 @@ func (p *QualifiedNetworksServiceProxy) ReportEmergencyDataNetworkPreferredTrans
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged, TransactionIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

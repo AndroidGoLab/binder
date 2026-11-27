@@ -47,10 +47,13 @@ func (p *MemtrackProxy) GetMemory(
 	ctx context.Context,
 	pid int32,
 	type_ MemtrackType,
-) ([]MemtrackRecord, error) {
-	var _result []MemtrackRecord
+) (_result []MemtrackRecord, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMemtrack)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMemtrack, MethodIMemtrackGetMemory)
 	_compiledDescs := []string{
@@ -72,16 +75,26 @@ func (p *MemtrackProxy) GetMemory(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMemtrack, MethodIMemtrackGetMemory)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMemtrack, MethodIMemtrackGetMemory, TransactionIMemtrackGetMemory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMemtrack, MethodIMemtrackGetMemory, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMemtrack+"."+MethodIMemtrackGetMemory)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -115,22 +128,35 @@ func (p *MemtrackProxy) GetMemory(
 
 func (p *MemtrackProxy) GetGpuDeviceInfo(
 	ctx context.Context,
-) ([]DeviceInfo, error) {
-	var _result []DeviceInfo
+) (_result []DeviceInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMemtrack)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMemtrack, MethodIMemtrackGetGpuDeviceInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMemtrack, MethodIMemtrackGetGpuDeviceInfo, TransactionIMemtrackGetGpuDeviceInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMemtrack, MethodIMemtrackGetGpuDeviceInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

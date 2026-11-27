@@ -46,18 +46,20 @@ var _ ISensorsCallback = (*SensorsCallbackProxy)(nil)
 func (p *SensorsCallbackProxy) OnDynamicSensorsConnected(
 	ctx context.Context,
 	sensorInfos []SensorInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorsCallback+"."+MethodISensorsCallbackOnDynamicSensorsConnected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISensorsCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsConnected)
 	_compiledDescs := []string{
 		"[Landroid/hardware/sensors/SensorInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if sensorInfos == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(sensorInfos)))
 			for _, _item := range sensorInfos {
 				_data.WriteInt32(1)
@@ -71,9 +73,7 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsConnected(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if sensorInfos == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(sensorInfos)))
 					for _, _item := range sensorInfos {
 						_data.WriteInt32(1)
@@ -86,16 +86,26 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsConnected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsConnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsConnected, TransactionISensorsCallbackOnDynamicSensorsConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsConnected, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorsCallback+"."+MethodISensorsCallbackOnDynamicSensorsConnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorsCallback+"."+MethodISensorsCallbackOnDynamicSensorsConnected)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -107,18 +117,20 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsConnected(
 func (p *SensorsCallbackProxy) OnDynamicSensorsDisconnected(
 	ctx context.Context,
 	sensorHandles []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorsCallback+"."+MethodISensorsCallbackOnDynamicSensorsDisconnected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISensorsCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsDisconnected)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if sensorHandles == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(sensorHandles)))
 			for _, _item := range sensorHandles {
 				_data.WriteInt32(_item)
@@ -129,9 +141,7 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsDisconnected(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if sensorHandles == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(sensorHandles)))
 					for _, _item := range sensorHandles {
 						_data.WriteInt32(_item)
@@ -141,16 +151,26 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsDisconnected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsDisconnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsDisconnected, TransactionISensorsCallbackOnDynamicSensorsDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsDisconnected, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorsCallback+"."+MethodISensorsCallbackOnDynamicSensorsDisconnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISensorsCallback+"."+MethodISensorsCallbackOnDynamicSensorsDisconnected)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -47,9 +47,13 @@ var _ ITokenCountCallback = (*TokenCountCallbackProxy)(nil)
 func (p *TokenCountCallbackProxy) OnSuccess(
 	ctx context.Context,
 	tokenCount int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITokenCountCallback+"."+MethodITokenCountCallbackOnSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITokenCountCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITokenCountCallback, MethodITokenCountCallbackOnSuccess)
 	_compiledDescs := []string{
@@ -67,16 +71,26 @@ func (p *TokenCountCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITokenCountCallback, MethodITokenCountCallbackOnSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITokenCountCallback, MethodITokenCountCallbackOnSuccess, TransactionITokenCountCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITokenCountCallback, MethodITokenCountCallbackOnSuccess, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITokenCountCallback+"."+MethodITokenCountCallbackOnSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITokenCountCallback+"."+MethodITokenCountCallbackOnSuccess)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -90,9 +104,13 @@ func (p *TokenCountCallbackProxy) OnFailure(
 	errorCode int32,
 	errorMessage string,
 	errorParams os.PersistableBundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITokenCountCallback+"."+MethodITokenCountCallbackOnFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITokenCountCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITokenCountCallback, MethodITokenCountCallbackOnFailure)
 	_compiledDescs := []string{
@@ -124,16 +142,26 @@ func (p *TokenCountCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITokenCountCallback, MethodITokenCountCallbackOnFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITokenCountCallback, MethodITokenCountCallbackOnFailure, TransactionITokenCountCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITokenCountCallback, MethodITokenCountCallbackOnFailure, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITokenCountCallback+"."+MethodITokenCountCallbackOnFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITokenCountCallback+"."+MethodITokenCountCallbackOnFailure)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

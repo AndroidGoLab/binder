@@ -47,9 +47,13 @@ var _ IRemoteLockscreenValidationCallback = (*RemoteLockscreenValidationCallback
 func (p *RemoteLockscreenValidationCallbackProxy) OnSuccess(
 	ctx context.Context,
 	result app.RemoteLockscreenValidationResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteLockscreenValidationCallback+"."+MethodIRemoteLockscreenValidationCallbackOnSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteLockscreenValidationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnSuccess)
 	_compiledDescs := []string{
@@ -73,21 +77,33 @@ func (p *RemoteLockscreenValidationCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnSuccess, TransactionIRemoteLockscreenValidationCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnSuccess, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteLockscreenValidationCallback+"."+MethodIRemoteLockscreenValidationCallbackOnSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RemoteLockscreenValidationCallbackProxy) OnFailure(
 	ctx context.Context,
 	message string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteLockscreenValidationCallback+"."+MethodIRemoteLockscreenValidationCallbackOnFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteLockscreenValidationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnFailure)
 	_compiledDescs := []string{
@@ -105,12 +121,20 @@ func (p *RemoteLockscreenValidationCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnFailure, TransactionIRemoteLockscreenValidationCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnFailure, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteLockscreenValidationCallback+"."+MethodIRemoteLockscreenValidationCallbackOnFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

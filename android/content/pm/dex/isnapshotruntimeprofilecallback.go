@@ -46,9 +46,13 @@ var _ ISnapshotRuntimeProfileCallback = (*SnapshotRuntimeProfileCallbackProxy)(n
 func (p *SnapshotRuntimeProfileCallbackProxy) OnSuccess(
 	ctx context.Context,
 	profileReadFd int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISnapshotRuntimeProfileCallback+"."+MethodISnapshotRuntimeProfileCallbackOnSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISnapshotRuntimeProfileCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISnapshotRuntimeProfileCallback, MethodISnapshotRuntimeProfileCallbackOnSuccess)
 	_compiledDescs := []string{
@@ -66,21 +70,33 @@ func (p *SnapshotRuntimeProfileCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISnapshotRuntimeProfileCallback, MethodISnapshotRuntimeProfileCallbackOnSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISnapshotRuntimeProfileCallback, MethodISnapshotRuntimeProfileCallbackOnSuccess, TransactionISnapshotRuntimeProfileCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISnapshotRuntimeProfileCallback, MethodISnapshotRuntimeProfileCallbackOnSuccess, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISnapshotRuntimeProfileCallback+"."+MethodISnapshotRuntimeProfileCallbackOnSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SnapshotRuntimeProfileCallbackProxy) OnError(
 	ctx context.Context,
 	errCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISnapshotRuntimeProfileCallback+"."+MethodISnapshotRuntimeProfileCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISnapshotRuntimeProfileCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISnapshotRuntimeProfileCallback, MethodISnapshotRuntimeProfileCallbackOnError)
 	_compiledDescs := []string{
@@ -98,12 +114,20 @@ func (p *SnapshotRuntimeProfileCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISnapshotRuntimeProfileCallback, MethodISnapshotRuntimeProfileCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISnapshotRuntimeProfileCallback, MethodISnapshotRuntimeProfileCallbackOnError, TransactionISnapshotRuntimeProfileCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISnapshotRuntimeProfileCallback, MethodISnapshotRuntimeProfileCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISnapshotRuntimeProfileCallback+"."+MethodISnapshotRuntimeProfileCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

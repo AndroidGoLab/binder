@@ -95,7 +95,7 @@ type IGsiService interface {
 	ZeroPartition(ctx context.Context, name string) (int32, error)
 	OpenImageService(ctx context.Context, prefix string) (IImageService, error)
 	DumpDeviceMapperDevices(ctx context.Context) (string, error)
-	GetAvbPublicKey(ctx context.Context, dst AvbPublicKey) (int32, error)
+	GetAvbPublicKey(ctx context.Context, dst *AvbPublicKey) (int32, error)
 	SuggestScratchSize(ctx context.Context) (int64, error)
 }
 
@@ -129,10 +129,13 @@ func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 	ctx context.Context,
 	stream int32,
 	bytes int64,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromStream, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromStream)
 	_compiledDescs := []string{
@@ -154,16 +157,26 @@ func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromStream)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromStream, TransactionIGsiServiceCommitGsiChunkFromStream)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromStream, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromStream, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromStream)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -179,22 +192,35 @@ func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 
 func (p *GsiServiceProxy) GetInstallProgress(
 	ctx context.Context,
-) (GsiProgress, error) {
-	var _result GsiProgress
+) (_result GsiProgress, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceGetInstallProgress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceGetInstallProgress, TransactionIGsiServiceGetInstallProgress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceGetInstallProgress, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -217,10 +243,13 @@ func (p *GsiServiceProxy) SetGsiAshmem(
 	ctx context.Context,
 	stream int32,
 	size int64,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceSetGsiAshmem, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceSetGsiAshmem)
 	_compiledDescs := []string{
@@ -242,16 +271,26 @@ func (p *GsiServiceProxy) SetGsiAshmem(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceSetGsiAshmem)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceSetGsiAshmem, TransactionIGsiServiceSetGsiAshmem)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceSetGsiAshmem, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceSetGsiAshmem, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceSetGsiAshmem)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -268,10 +307,13 @@ func (p *GsiServiceProxy) SetGsiAshmem(
 func (p *GsiServiceProxy) CommitGsiChunkFromAshmem(
 	ctx context.Context,
 	bytes int64,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromAshmem, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromAshmem)
 	_compiledDescs := []string{
@@ -289,16 +331,26 @@ func (p *GsiServiceProxy) CommitGsiChunkFromAshmem(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromAshmem)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromAshmem, TransactionIGsiServiceCommitGsiChunkFromAshmem)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromAshmem, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromAshmem, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromAshmem)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -316,10 +368,13 @@ func (p *GsiServiceProxy) EnableGsi(
 	ctx context.Context,
 	oneShot bool,
 	dsuSlot string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceEnableGsi, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceEnableGsi)
 	_compiledDescs := []string{
@@ -341,16 +396,26 @@ func (p *GsiServiceProxy) EnableGsi(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceEnableGsi)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceEnableGsi, TransactionIGsiServiceEnableGsi)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceEnableGsi, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceEnableGsi, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceEnableGsi)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -369,13 +434,17 @@ func (p *GsiServiceProxy) EnableGsiAsync(
 	oneShot bool,
 	dsuSlot string,
 	result IGsiServiceCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceEnableGsiAsync, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceEnableGsiAsync)
 	_compiledDescs := []string{
@@ -405,33 +474,54 @@ func (p *GsiServiceProxy) EnableGsiAsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceEnableGsiAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceEnableGsiAsync, TransactionIGsiServiceEnableGsiAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceEnableGsiAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceEnableGsiAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *GsiServiceProxy) IsGsiEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceIsGsiEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceIsGsiEnabled, TransactionIGsiServiceIsGsiEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceIsGsiEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -447,22 +537,35 @@ func (p *GsiServiceProxy) IsGsiEnabled(
 
 func (p *GsiServiceProxy) CancelGsiInstall(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCancelGsiInstall, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceCancelGsiInstall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceCancelGsiInstall, TransactionIGsiServiceCancelGsiInstall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceCancelGsiInstall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCancelGsiInstall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceCancelGsiInstall)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -478,22 +581,35 @@ func (p *GsiServiceProxy) CancelGsiInstall(
 
 func (p *GsiServiceProxy) IsGsiInstallInProgress(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstallInProgress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceIsGsiInstallInProgress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceIsGsiInstallInProgress, TransactionIGsiServiceIsGsiInstallInProgress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceIsGsiInstallInProgress, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstallInProgress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstallInProgress)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -509,22 +625,35 @@ func (p *GsiServiceProxy) IsGsiInstallInProgress(
 
 func (p *GsiServiceProxy) RemoveGsi(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsi, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceRemoveGsi)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceRemoveGsi, TransactionIGsiServiceRemoveGsi)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceRemoveGsi, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsi, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsi)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -541,13 +670,17 @@ func (p *GsiServiceProxy) RemoveGsi(
 func (p *GsiServiceProxy) RemoveGsiAsync(
 	ctx context.Context,
 	result IGsiServiceCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsiAsync, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceRemoveGsiAsync)
 	_compiledDescs := []string{
@@ -569,33 +702,54 @@ func (p *GsiServiceProxy) RemoveGsiAsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceRemoveGsiAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceRemoveGsiAsync, TransactionIGsiServiceRemoveGsiAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceRemoveGsiAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsiAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *GsiServiceProxy) DisableGsi(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceDisableGsi, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceDisableGsi)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceDisableGsi, TransactionIGsiServiceDisableGsi)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceDisableGsi, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceDisableGsi, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceDisableGsi)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -611,22 +765,35 @@ func (p *GsiServiceProxy) DisableGsi(
 
 func (p *GsiServiceProxy) IsGsiInstalled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstalled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceIsGsiInstalled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceIsGsiInstalled, TransactionIGsiServiceIsGsiInstalled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceIsGsiInstalled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstalled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstalled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -642,22 +809,35 @@ func (p *GsiServiceProxy) IsGsiInstalled(
 
 func (p *GsiServiceProxy) IsGsiRunning(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiRunning, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceIsGsiRunning)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceIsGsiRunning, TransactionIGsiServiceIsGsiRunning)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceIsGsiRunning, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiRunning, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiRunning)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -673,22 +853,35 @@ func (p *GsiServiceProxy) IsGsiRunning(
 
 func (p *GsiServiceProxy) GetActiveDsuSlot(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetActiveDsuSlot, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceGetActiveDsuSlot)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceGetActiveDsuSlot, TransactionIGsiServiceGetActiveDsuSlot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceGetActiveDsuSlot, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetActiveDsuSlot, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceGetActiveDsuSlot)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -704,22 +897,35 @@ func (p *GsiServiceProxy) GetActiveDsuSlot(
 
 func (p *GsiServiceProxy) GetInstalledGsiImageDir(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledGsiImageDir, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceGetInstalledGsiImageDir)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceGetInstalledGsiImageDir, TransactionIGsiServiceGetInstalledGsiImageDir)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceGetInstalledGsiImageDir, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledGsiImageDir, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledGsiImageDir)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -735,22 +941,35 @@ func (p *GsiServiceProxy) GetInstalledGsiImageDir(
 
 func (p *GsiServiceProxy) GetInstalledDsuSlots(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceGetInstalledDsuSlots)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceGetInstalledDsuSlots, TransactionIGsiServiceGetInstalledDsuSlots)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceGetInstalledDsuSlots, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -780,10 +999,13 @@ func (p *GsiServiceProxy) GetInstalledDsuSlots(
 func (p *GsiServiceProxy) OpenInstall(
 	ctx context.Context,
 	installDir string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceOpenInstall, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceOpenInstall)
 	_compiledDescs := []string{
@@ -801,16 +1023,26 @@ func (p *GsiServiceProxy) OpenInstall(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceOpenInstall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceOpenInstall, TransactionIGsiServiceOpenInstall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceOpenInstall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceOpenInstall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceOpenInstall)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -826,22 +1058,35 @@ func (p *GsiServiceProxy) OpenInstall(
 
 func (p *GsiServiceProxy) CloseInstall(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCloseInstall, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceCloseInstall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceCloseInstall, TransactionIGsiServiceCloseInstall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceCloseInstall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCloseInstall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceCloseInstall)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -860,10 +1105,13 @@ func (p *GsiServiceProxy) CreatePartition(
 	name string,
 	size int64,
 	readOnly bool,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCreatePartition, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceCreatePartition)
 	_compiledDescs := []string{
@@ -889,16 +1137,26 @@ func (p *GsiServiceProxy) CreatePartition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceCreatePartition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceCreatePartition, TransactionIGsiServiceCreatePartition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceCreatePartition, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCreatePartition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceCreatePartition)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -914,22 +1172,35 @@ func (p *GsiServiceProxy) CreatePartition(
 
 func (p *GsiServiceProxy) ClosePartition(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceClosePartition, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceClosePartition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceClosePartition, TransactionIGsiServiceClosePartition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceClosePartition, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceClosePartition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceClosePartition)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -946,10 +1217,13 @@ func (p *GsiServiceProxy) ClosePartition(
 func (p *GsiServiceProxy) ZeroPartition(
 	ctx context.Context,
 	name string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceZeroPartition, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceZeroPartition)
 	_compiledDescs := []string{
@@ -967,16 +1241,26 @@ func (p *GsiServiceProxy) ZeroPartition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceZeroPartition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceZeroPartition, TransactionIGsiServiceZeroPartition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceZeroPartition, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceZeroPartition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceZeroPartition)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -993,14 +1277,17 @@ func (p *GsiServiceProxy) ZeroPartition(
 func (p *GsiServiceProxy) OpenImageService(
 	ctx context.Context,
 	prefix string,
-) (IImageService, error) {
-	var _result IImageService
+) (_result IImageService, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceOpenImageService)
 	_compiledDescs := []string{
@@ -1018,16 +1305,26 @@ func (p *GsiServiceProxy) OpenImageService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceOpenImageService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceOpenImageService, TransactionIGsiServiceOpenImageService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceOpenImageService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1051,22 +1348,35 @@ func (p *GsiServiceProxy) OpenImageService(
 
 func (p *GsiServiceProxy) DumpDeviceMapperDevices(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceDumpDeviceMapperDevices, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceDumpDeviceMapperDevices)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceDumpDeviceMapperDevices, TransactionIGsiServiceDumpDeviceMapperDevices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceDumpDeviceMapperDevices, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceDumpDeviceMapperDevices, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceDumpDeviceMapperDevices)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1082,23 +1392,39 @@ func (p *GsiServiceProxy) DumpDeviceMapperDevices(
 
 func (p *GsiServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
-	dst AvbPublicKey,
-) (int32, error) {
-	var _result int32
+	dst *AvbPublicKey,
+) (_result int32, _err error) {
+	if dst == nil {
+		return _result, fmt.Errorf("%s: nil dst destination", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceGetAvbPublicKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceGetAvbPublicKey, TransactionIGsiServiceGetAvbPublicKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceGetAvbPublicKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1114,7 +1440,7 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = dst.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -1125,22 +1451,35 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 
 func (p *GsiServiceProxy) SuggestScratchSize(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceSuggestScratchSize, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceSuggestScratchSize)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceSuggestScratchSize, TransactionIGsiServiceSuggestScratchSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceSuggestScratchSize, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceSuggestScratchSize, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceSuggestScratchSize)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1508,7 +1847,7 @@ func (s *GsiServiceStub) OnTransaction(
 		return _reply, nil
 	case TransactionIGsiServiceGetAvbPublicKey:
 		var _arg_dst AvbPublicKey
-		_result, _err := s.Impl.GetAvbPublicKey(ctx, _arg_dst)
+		_result, _err := s.Impl.GetAvbPublicKey(ctx, &_arg_dst)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1564,7 +1903,7 @@ type IGsiServiceServer interface {
 	ZeroPartition(ctx context.Context, name string) (int32, error)
 	OpenImageService(ctx context.Context, prefix string) (IImageService, error)
 	DumpDeviceMapperDevices(ctx context.Context) (string, error)
-	GetAvbPublicKey(ctx context.Context, dst AvbPublicKey) (int32, error)
+	GetAvbPublicKey(ctx context.Context, dst *AvbPublicKey) (int32, error)
 	SuggestScratchSize(ctx context.Context) (int64, error)
 }
 
@@ -1740,7 +2079,7 @@ func (w *gsiServiceStubWrapper) DumpDeviceMapperDevices(
 
 func (w *gsiServiceStubWrapper) GetAvbPublicKey(
 	ctx context.Context,
-	dst AvbPublicKey,
+	dst *AvbPublicKey,
 ) (int32, error) {
 	return w.impl.GetAvbPublicKey(ctx, dst)
 }

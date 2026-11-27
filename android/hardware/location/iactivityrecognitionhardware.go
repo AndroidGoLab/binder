@@ -60,22 +60,35 @@ var _ IActivityRecognitionHardware = (*ActivityRecognitionHardwareProxy)(nil)
 
 func (p *ActivityRecognitionHardwareProxy) GetSupportedActivities(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareGetSupportedActivities, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityRecognitionHardware)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareGetSupportedActivities)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareGetSupportedActivities, TransactionIActivityRecognitionHardwareGetSupportedActivities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareGetSupportedActivities, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareGetSupportedActivities, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareGetSupportedActivities)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -105,10 +118,13 @@ func (p *ActivityRecognitionHardwareProxy) GetSupportedActivities(
 func (p *ActivityRecognitionHardwareProxy) IsActivitySupported(
 	ctx context.Context,
 	activityType string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareIsActivitySupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityRecognitionHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareIsActivitySupported)
 	_compiledDescs := []string{
@@ -126,16 +142,26 @@ func (p *ActivityRecognitionHardwareProxy) IsActivitySupported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareIsActivitySupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareIsActivitySupported, TransactionIActivityRecognitionHardwareIsActivitySupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareIsActivitySupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareIsActivitySupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareIsActivitySupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -152,14 +178,17 @@ func (p *ActivityRecognitionHardwareProxy) IsActivitySupported(
 func (p *ActivityRecognitionHardwareProxy) RegisterSink(
 	ctx context.Context,
 	sink IActivityRecognitionHardwareSink,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareRegisterSink, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityRecognitionHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareRegisterSink)
 	_compiledDescs := []string{
@@ -181,16 +210,26 @@ func (p *ActivityRecognitionHardwareProxy) RegisterSink(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareRegisterSink)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareRegisterSink, TransactionIActivityRecognitionHardwareRegisterSink)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareRegisterSink, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareRegisterSink, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareRegisterSink)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -212,14 +251,17 @@ func (p *ActivityRecognitionHardwareProxy) RegisterSink(
 func (p *ActivityRecognitionHardwareProxy) UnregisterSink(
 	ctx context.Context,
 	sink IActivityRecognitionHardwareSink,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareUnregisterSink, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityRecognitionHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareUnregisterSink)
 	_compiledDescs := []string{
@@ -241,16 +283,26 @@ func (p *ActivityRecognitionHardwareProxy) UnregisterSink(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareUnregisterSink)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareUnregisterSink, TransactionIActivityRecognitionHardwareUnregisterSink)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareUnregisterSink, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareUnregisterSink, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareUnregisterSink)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -274,10 +326,13 @@ func (p *ActivityRecognitionHardwareProxy) EnableActivityEvent(
 	activityType string,
 	eventType int32,
 	reportLatencyNs int64,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareEnableActivityEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityRecognitionHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareEnableActivityEvent)
 	_compiledDescs := []string{
@@ -303,16 +358,26 @@ func (p *ActivityRecognitionHardwareProxy) EnableActivityEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareEnableActivityEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareEnableActivityEvent, TransactionIActivityRecognitionHardwareEnableActivityEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareEnableActivityEvent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareEnableActivityEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareEnableActivityEvent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -330,10 +395,13 @@ func (p *ActivityRecognitionHardwareProxy) DisableActivityEvent(
 	ctx context.Context,
 	activityType string,
 	eventType int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareDisableActivityEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityRecognitionHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareDisableActivityEvent)
 	_compiledDescs := []string{
@@ -355,16 +423,26 @@ func (p *ActivityRecognitionHardwareProxy) DisableActivityEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareDisableActivityEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareDisableActivityEvent, TransactionIActivityRecognitionHardwareDisableActivityEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareDisableActivityEvent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareDisableActivityEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareDisableActivityEvent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -380,22 +458,35 @@ func (p *ActivityRecognitionHardwareProxy) DisableActivityEvent(
 
 func (p *ActivityRecognitionHardwareProxy) Flush(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareFlush, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIActivityRecognitionHardware)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareFlush)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareFlush, TransactionIActivityRecognitionHardwareFlush)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareFlush, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareFlush, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareFlush)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

@@ -45,10 +45,14 @@ var _ IStopUserCallback = (*StopUserCallbackProxy)(nil)
 
 func (p *StopUserCallbackProxy) UserStopped(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStopUserCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopped)
 	_compiledDescs := []string{
@@ -66,16 +70,26 @@ func (p *StopUserCallbackProxy) UserStopped(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopped, TransactionIStopUserCallbackUserStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopped, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopped)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -86,10 +100,14 @@ func (p *StopUserCallbackProxy) UserStopped(
 
 func (p *StopUserCallbackProxy) UserStopAborted(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopAborted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStopUserCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopAborted)
 	_compiledDescs := []string{
@@ -107,16 +125,26 @@ func (p *StopUserCallbackProxy) UserStopAborted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopAborted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopAborted, TransactionIStopUserCallbackUserStopAborted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopAborted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopAborted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopAborted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

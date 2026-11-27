@@ -51,22 +51,35 @@ var _ IBinderThreadPriorityService = (*BinderThreadPriorityServiceProxy)(nil)
 
 func (p *BinderThreadPriorityServiceProxy) GetThreadPriority(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceGetThreadPriority, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBinderThreadPriorityService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceGetThreadPriority)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceGetThreadPriority, TransactionIBinderThreadPriorityServiceGetThreadPriority)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceGetThreadPriority, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceGetThreadPriority, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceGetThreadPriority)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -82,22 +95,35 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadPriority(
 
 func (p *BinderThreadPriorityServiceProxy) GetThreadSchedulerGroup(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceGetThreadSchedulerGroup, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBinderThreadPriorityService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceGetThreadSchedulerGroup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceGetThreadSchedulerGroup, TransactionIBinderThreadPriorityServiceGetThreadSchedulerGroup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceGetThreadSchedulerGroup, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceGetThreadSchedulerGroup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceGetThreadSchedulerGroup)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -114,13 +140,17 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadSchedulerGroup(
 func (p *BinderThreadPriorityServiceProxy) CallBack(
 	ctx context.Context,
 	recurse IBinderThreadPriorityService,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceCallBack, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBinderThreadPriorityService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceCallBack)
 	_compiledDescs := []string{
@@ -142,16 +172,26 @@ func (p *BinderThreadPriorityServiceProxy) CallBack(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceCallBack)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceCallBack, TransactionIBinderThreadPriorityServiceCallBack)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceCallBack, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceCallBack, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceCallBack)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -169,13 +209,17 @@ func (p *BinderThreadPriorityServiceProxy) SetPriorityAndCallBack(
 	ctx context.Context,
 	priority int32,
 	recurse IBinderThreadPriorityService,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceSetPriorityAndCallBack, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBinderThreadPriorityService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceSetPriorityAndCallBack)
 	_compiledDescs := []string{
@@ -201,16 +245,26 @@ func (p *BinderThreadPriorityServiceProxy) SetPriorityAndCallBack(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceSetPriorityAndCallBack)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceSetPriorityAndCallBack, TransactionIBinderThreadPriorityServiceSetPriorityAndCallBack)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceSetPriorityAndCallBack, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceSetPriorityAndCallBack, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceSetPriorityAndCallBack)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

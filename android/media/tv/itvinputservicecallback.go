@@ -50,13 +50,17 @@ func (p *TvInputServiceCallbackProxy) AddHardwareInput(
 	ctx context.Context,
 	deviceId int32,
 	inputInfo TvInputInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackAddHardwareInput, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInputServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHardwareInput)
 	_compiledDescs := []string{
@@ -84,12 +88,20 @@ func (p *TvInputServiceCallbackProxy) AddHardwareInput(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHardwareInput)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHardwareInput, TransactionITvInputServiceCallbackAddHardwareInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHardwareInput, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackAddHardwareInput, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -97,13 +109,17 @@ func (p *TvInputServiceCallbackProxy) AddHdmiInput(
 	ctx context.Context,
 	id int32,
 	inputInfo TvInputInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackAddHdmiInput, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInputServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHdmiInput)
 	_compiledDescs := []string{
@@ -131,21 +147,33 @@ func (p *TvInputServiceCallbackProxy) AddHdmiInput(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHdmiInput)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHdmiInput, TransactionITvInputServiceCallbackAddHdmiInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHdmiInput, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackAddHdmiInput, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvInputServiceCallbackProxy) RemoveHardwareInput(
 	ctx context.Context,
 	inputId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackRemoveHardwareInput, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackRemoveHardwareInput)
 	_compiledDescs := []string{
@@ -163,12 +191,20 @@ func (p *TvInputServiceCallbackProxy) RemoveHardwareInput(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackRemoveHardwareInput)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackRemoveHardwareInput, TransactionITvInputServiceCallbackRemoveHardwareInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackRemoveHardwareInput, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackRemoveHardwareInput, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

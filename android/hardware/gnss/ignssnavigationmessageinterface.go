@@ -46,13 +46,17 @@ var _ IGnssNavigationMessageInterface = (*GnssNavigationMessageInterfaceProxy)(n
 func (p *GnssNavigationMessageInterfaceProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssNavigationMessageCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssNavigationMessageInterface+"."+MethodIGnssNavigationMessageInterfaceSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnssNavigationMessageInterface)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceSetCallback)
 	_compiledDescs := []string{
@@ -74,16 +78,26 @@ func (p *GnssNavigationMessageInterfaceProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceSetCallback, TransactionIGnssNavigationMessageInterfaceSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceSetCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssNavigationMessageInterface+"."+MethodIGnssNavigationMessageInterfaceSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssNavigationMessageInterface+"."+MethodIGnssNavigationMessageInterfaceSetCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -99,21 +113,35 @@ func (p *GnssNavigationMessageInterfaceProxy) SetCallback(
 
 func (p *GnssNavigationMessageInterfaceProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssNavigationMessageInterface+"."+MethodIGnssNavigationMessageInterfaceClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssNavigationMessageInterface)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceClose, TransactionIGnssNavigationMessageInterfaceClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceClose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssNavigationMessageInterface+"."+MethodIGnssNavigationMessageInterfaceClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssNavigationMessageInterface+"."+MethodIGnssNavigationMessageInterfaceClose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

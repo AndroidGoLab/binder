@@ -45,9 +45,13 @@ func (p *KeyboardBacklightListenerProxy) OnBrightnessChanged(
 	deviceId int32,
 	state IKeyboardBacklightState,
 	isTriggeredByKeyPress bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyboardBacklightListener+"."+MethodIKeyboardBacklightListenerOnBrightnessChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyboardBacklightListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyboardBacklightListener, MethodIKeyboardBacklightListenerOnBrightnessChanged)
 	_compiledDescs := []string{
@@ -79,12 +83,20 @@ func (p *KeyboardBacklightListenerProxy) OnBrightnessChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyboardBacklightListener, MethodIKeyboardBacklightListenerOnBrightnessChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyboardBacklightListener, MethodIKeyboardBacklightListenerOnBrightnessChanged, TransactionIKeyboardBacklightListenerOnBrightnessChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyboardBacklightListener, MethodIKeyboardBacklightListenerOnBrightnessChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyboardBacklightListener+"."+MethodIKeyboardBacklightListenerOnBrightnessChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

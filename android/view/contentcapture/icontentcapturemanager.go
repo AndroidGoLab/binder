@@ -87,13 +87,17 @@ func (p *ContentCaptureManagerProxy) StartSession(
 	sessionId int32,
 	flags int32,
 	result os.IResultReceiver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerStartSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerStartSession)
 	_compiledDescs := []string{
@@ -149,21 +153,33 @@ func (p *ContentCaptureManagerProxy) StartSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerStartSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerStartSession, TransactionIContentCaptureManagerStartSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerStartSession, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerStartSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContentCaptureManagerProxy) FinishSession(
 	ctx context.Context,
 	sessionId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerFinishSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerFinishSession)
 	_compiledDescs := []string{
@@ -181,25 +197,37 @@ func (p *ContentCaptureManagerProxy) FinishSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerFinishSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerFinishSession, TransactionIContentCaptureManagerFinishSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerFinishSession, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerFinishSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContentCaptureManagerProxy) GetServiceComponentName(
 	ctx context.Context,
 	result os.IResultReceiver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerGetServiceComponentName, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetServiceComponentName)
 	_compiledDescs := []string{
@@ -221,21 +249,33 @@ func (p *ContentCaptureManagerProxy) GetServiceComponentName(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetServiceComponentName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetServiceComponentName, TransactionIContentCaptureManagerGetServiceComponentName)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetServiceComponentName, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerGetServiceComponentName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContentCaptureManagerProxy) RemoveData(
 	ctx context.Context,
 	request DataRemovalRequest,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerRemoveData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerRemoveData)
 	_compiledDescs := []string{
@@ -259,12 +299,20 @@ func (p *ContentCaptureManagerProxy) RemoveData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerRemoveData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerRemoveData, TransactionIContentCaptureManagerRemoveData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerRemoveData, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerRemoveData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -272,13 +320,17 @@ func (p *ContentCaptureManagerProxy) ShareData(
 	ctx context.Context,
 	request DataShareRequest,
 	adapter IDataShareWriteAdapter,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerShareData, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerShareData)
 	_compiledDescs := []string{
@@ -310,25 +362,37 @@ func (p *ContentCaptureManagerProxy) ShareData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerShareData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerShareData, TransactionIContentCaptureManagerShareData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerShareData, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerShareData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContentCaptureManagerProxy) IsContentCaptureFeatureEnabled(
 	ctx context.Context,
 	result os.IResultReceiver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerIsContentCaptureFeatureEnabled, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerIsContentCaptureFeatureEnabled)
 	_compiledDescs := []string{
@@ -350,25 +414,37 @@ func (p *ContentCaptureManagerProxy) IsContentCaptureFeatureEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerIsContentCaptureFeatureEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerIsContentCaptureFeatureEnabled, TransactionIContentCaptureManagerIsContentCaptureFeatureEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerIsContentCaptureFeatureEnabled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerIsContentCaptureFeatureEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContentCaptureManagerProxy) GetServiceSettingsActivity(
 	ctx context.Context,
 	result os.IResultReceiver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerGetServiceSettingsActivity, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetServiceSettingsActivity)
 	_compiledDescs := []string{
@@ -390,12 +466,20 @@ func (p *ContentCaptureManagerProxy) GetServiceSettingsActivity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetServiceSettingsActivity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetServiceSettingsActivity, TransactionIContentCaptureManagerGetServiceSettingsActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetServiceSettingsActivity, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerGetServiceSettingsActivity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -403,13 +487,17 @@ func (p *ContentCaptureManagerProxy) GetContentCaptureConditions(
 	ctx context.Context,
 	packageName string,
 	result os.IResultReceiver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerGetContentCaptureConditions, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetContentCaptureConditions)
 	_compiledDescs := []string{
@@ -435,21 +523,33 @@ func (p *ContentCaptureManagerProxy) GetContentCaptureConditions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetContentCaptureConditions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetContentCaptureConditions, TransactionIContentCaptureManagerGetContentCaptureConditions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetContentCaptureConditions, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerGetContentCaptureConditions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContentCaptureManagerProxy) ResetTemporaryService(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerResetTemporaryService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerResetTemporaryService)
 	_compiledDescs := []string{
@@ -467,12 +567,20 @@ func (p *ContentCaptureManagerProxy) ResetTemporaryService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerResetTemporaryService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerResetTemporaryService, TransactionIContentCaptureManagerResetTemporaryService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerResetTemporaryService, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerResetTemporaryService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -480,10 +588,14 @@ func (p *ContentCaptureManagerProxy) SetTemporaryService(
 	ctx context.Context,
 	serviceName string,
 	duration int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerSetTemporaryService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerSetTemporaryService)
 	_compiledDescs := []string{
@@ -509,22 +621,34 @@ func (p *ContentCaptureManagerProxy) SetTemporaryService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerSetTemporaryService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerSetTemporaryService, TransactionIContentCaptureManagerSetTemporaryService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerSetTemporaryService, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerSetTemporaryService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContentCaptureManagerProxy) SetDefaultServiceEnabled(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerSetDefaultServiceEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerSetDefaultServiceEnabled)
 	_compiledDescs := []string{
@@ -546,12 +670,20 @@ func (p *ContentCaptureManagerProxy) SetDefaultServiceEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerSetDefaultServiceEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerSetDefaultServiceEnabled, TransactionIContentCaptureManagerSetDefaultServiceEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerSetDefaultServiceEnabled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerSetDefaultServiceEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -559,13 +691,17 @@ func (p *ContentCaptureManagerProxy) RegisterContentCaptureOptionsCallback(
 	ctx context.Context,
 	packageName string,
 	callback IContentCaptureOptionsCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerRegisterContentCaptureOptionsCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerRegisterContentCaptureOptionsCallback)
 	_compiledDescs := []string{
@@ -591,21 +727,33 @@ func (p *ContentCaptureManagerProxy) RegisterContentCaptureOptionsCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerRegisterContentCaptureOptionsCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerRegisterContentCaptureOptionsCallback, TransactionIContentCaptureManagerRegisterContentCaptureOptionsCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerRegisterContentCaptureOptionsCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerRegisterContentCaptureOptionsCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContentCaptureManagerProxy) OnLoginDetected(
 	ctx context.Context,
 	events types.ParceledListSlice,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerOnLoginDetected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerOnLoginDetected)
 	_compiledDescs := []string{
@@ -629,12 +777,20 @@ func (p *ContentCaptureManagerProxy) OnLoginDetected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerOnLoginDetected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerOnLoginDetected, TransactionIContentCaptureManagerOnLoginDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerOnLoginDetected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureManager+"."+MethodIContentCaptureManagerOnLoginDetected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -70,9 +70,13 @@ var _ IWifiRttController = (*WifiRttControllerProxy)(nil)
 func (p *WifiRttControllerProxy) DisableResponder(
 	ctx context.Context,
 	cmdId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerDisableResponder, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiRttController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiRttController, MethodIWifiRttControllerDisableResponder)
 	_compiledDescs := []string{
@@ -90,16 +94,26 @@ func (p *WifiRttControllerProxy) DisableResponder(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiRttController, MethodIWifiRttControllerDisableResponder)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerDisableResponder, TransactionIWifiRttControllerDisableResponder)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerDisableResponder, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerDisableResponder, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiRttController+"."+MethodIWifiRttControllerDisableResponder)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -114,9 +128,13 @@ func (p *WifiRttControllerProxy) EnableResponder(
 	channelHint WifiChannelInfo,
 	maxDurationInSeconds int32,
 	info RttResponder,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerEnableResponder, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiRttController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiRttController, MethodIWifiRttControllerEnableResponder)
 	_compiledDescs := []string{
@@ -158,16 +176,26 @@ func (p *WifiRttControllerProxy) EnableResponder(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiRttController, MethodIWifiRttControllerEnableResponder)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerEnableResponder, TransactionIWifiRttControllerEnableResponder)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerEnableResponder, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerEnableResponder, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiRttController+"."+MethodIWifiRttControllerEnableResponder)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -178,26 +206,39 @@ func (p *WifiRttControllerProxy) EnableResponder(
 
 func (p *WifiRttControllerProxy) GetBoundIface(
 	ctx context.Context,
-) (IWifiStaIface, error) {
-	var _result IWifiStaIface
+) (_result IWifiStaIface, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetBoundIface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiRttController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiRttController, MethodIWifiRttControllerGetBoundIface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerGetBoundIface, TransactionIWifiRttControllerGetBoundIface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerGetBoundIface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetBoundIface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetBoundIface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -221,22 +262,35 @@ func (p *WifiRttControllerProxy) GetBoundIface(
 
 func (p *WifiRttControllerProxy) GetCapabilities(
 	ctx context.Context,
-) (RttCapabilities, error) {
-	var _result RttCapabilities
+) (_result RttCapabilities, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetCapabilities, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiRttController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiRttController, MethodIWifiRttControllerGetCapabilities)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerGetCapabilities, TransactionIWifiRttControllerGetCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerGetCapabilities, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetCapabilities, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetCapabilities)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -257,22 +311,35 @@ func (p *WifiRttControllerProxy) GetCapabilities(
 
 func (p *WifiRttControllerProxy) GetResponderInfo(
 	ctx context.Context,
-) (RttResponder, error) {
-	var _result RttResponder
+) (_result RttResponder, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetResponderInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiRttController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiRttController, MethodIWifiRttControllerGetResponderInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerGetResponderInfo, TransactionIWifiRttControllerGetResponderInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerGetResponderInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetResponderInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiRttController+"."+MethodIWifiRttControllerGetResponderInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -295,9 +362,13 @@ func (p *WifiRttControllerProxy) RangeCancel(
 	ctx context.Context,
 	cmdId int32,
 	addrs []MacAddress,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerRangeCancel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiRttController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiRttController, MethodIWifiRttControllerRangeCancel)
 	_compiledDescs := []string{
@@ -306,9 +377,7 @@ func (p *WifiRttControllerProxy) RangeCancel(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
-		if addrs == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(addrs)))
 			for _, _item := range addrs {
 				_data.WriteInt32(1)
@@ -324,9 +393,7 @@ func (p *WifiRttControllerProxy) RangeCancel(
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:
-				if addrs == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(addrs)))
 					for _, _item := range addrs {
 						_data.WriteInt32(1)
@@ -339,16 +406,26 @@ func (p *WifiRttControllerProxy) RangeCancel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiRttController, MethodIWifiRttControllerRangeCancel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerRangeCancel, TransactionIWifiRttControllerRangeCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerRangeCancel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerRangeCancel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiRttController+"."+MethodIWifiRttControllerRangeCancel)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -361,9 +438,13 @@ func (p *WifiRttControllerProxy) RangeRequest(
 	ctx context.Context,
 	cmdId int32,
 	rttConfigs []RttConfig,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerRangeRequest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiRttController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiRttController, MethodIWifiRttControllerRangeRequest)
 	_compiledDescs := []string{
@@ -372,9 +453,7 @@ func (p *WifiRttControllerProxy) RangeRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
-		if rttConfigs == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(rttConfigs)))
 			for _, _item := range rttConfigs {
 				_data.WriteInt32(1)
@@ -390,9 +469,7 @@ func (p *WifiRttControllerProxy) RangeRequest(
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:
-				if rttConfigs == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(rttConfigs)))
 					for _, _item := range rttConfigs {
 						_data.WriteInt32(1)
@@ -405,16 +482,26 @@ func (p *WifiRttControllerProxy) RangeRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiRttController, MethodIWifiRttControllerRangeRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerRangeRequest, TransactionIWifiRttControllerRangeRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerRangeRequest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerRangeRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiRttController+"."+MethodIWifiRttControllerRangeRequest)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -426,13 +513,17 @@ func (p *WifiRttControllerProxy) RangeRequest(
 func (p *WifiRttControllerProxy) RegisterEventCallback(
 	ctx context.Context,
 	callback IWifiRttControllerEventCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerRegisterEventCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiRttController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiRttController, MethodIWifiRttControllerRegisterEventCallback)
 	_compiledDescs := []string{
@@ -454,16 +545,26 @@ func (p *WifiRttControllerProxy) RegisterEventCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiRttController, MethodIWifiRttControllerRegisterEventCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerRegisterEventCallback, TransactionIWifiRttControllerRegisterEventCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerRegisterEventCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerRegisterEventCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiRttController+"."+MethodIWifiRttControllerRegisterEventCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -481,9 +582,13 @@ func (p *WifiRttControllerProxy) SetLci(
 	ctx context.Context,
 	cmdId int32,
 	lci RttLciInformation,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerSetLci, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiRttController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiRttController, MethodIWifiRttControllerSetLci)
 	_compiledDescs := []string{
@@ -511,16 +616,26 @@ func (p *WifiRttControllerProxy) SetLci(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiRttController, MethodIWifiRttControllerSetLci)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerSetLci, TransactionIWifiRttControllerSetLci)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerSetLci, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerSetLci, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiRttController+"."+MethodIWifiRttControllerSetLci)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -533,9 +648,13 @@ func (p *WifiRttControllerProxy) SetLcr(
 	ctx context.Context,
 	cmdId int32,
 	lcr RttLcrInformation,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerSetLcr, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiRttController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiRttController, MethodIWifiRttControllerSetLcr)
 	_compiledDescs := []string{
@@ -563,16 +682,26 @@ func (p *WifiRttControllerProxy) SetLcr(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiRttController, MethodIWifiRttControllerSetLcr)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerSetLcr, TransactionIWifiRttControllerSetLcr)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerSetLcr, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttController+"."+MethodIWifiRttControllerSetLcr, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWifiRttController+"."+MethodIWifiRttControllerSetLcr)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -565,6 +565,7 @@ More examples: [`examples/`](examples/)
 | [`attention_monitor`](examples/attention_monitor/) | Monitor user presence via PowerManager and display state. |
 | [`attestation_verify`](examples/attestation_verify/) | Query attestation verification and related security services. |
 | [`audio_focus`](examples/audio_focus/) | Query current audio focus state via AudioService. |
+| [`audio_ports`](examples/audio_ports/) | List audio device ports via IAudioPolicyService.listAudioPorts. |
 | [`audio_recording_monitor`](examples/audio_recording_monitor/) | Detect which apps are currently recording audio. |
 | [`audio_status`](examples/audio_status/) | Audio device info, volume state |
 | [`battery_health`](examples/battery_health/) | Capacity, charge status, current draw |
@@ -626,6 +627,7 @@ More examples: [`examples/`](examples/)
 | [`permission_checker`](examples/permission_checker/) | Check permissions for UIDs/PIDs via ActivityManager. |
 | [`power_profiling`](examples/power_profiling/) | Measure battery current draw over time via the Health HAL. |
 | [`power_save_auto`](examples/power_save_auto/) | Query power save mode status and related settings via PowerManager. |
+| [`power_stats`](examples/power_stats/) | Read energy meter rails from the IPowerStats HAL. |
 | [`power_status`](examples/power_status/) | Power supply state, charging info |
 | [`process_watchdog`](examples/process_watchdog/) | List running processes via ActivityManager and check resource usage. |
 | [`qr_scanner_daemon`](examples/qr_scanner_daemon/) | QR/barcode scanner daemon that captures camera frames for processing. |
@@ -641,6 +643,7 @@ More examples: [`examples/`](examples/)
 | [`sensor_reader`](examples/sensor_reader/) | Read sensor data from the SensorManager HAL. |
 | [`server_service`](examples/server_service/) | Register a Go service and call it back via binder |
 | [`server_service_aidl`](examples/server_service_aidl/) | Register a Go binder service using a generated AIDL stub. |
+| [`settings_get`](examples/settings_get/) | Read a Settings value over binder. |
 | [`signage_controller`](examples/signage_controller/) | Display brightness and power control for digital signage. |
 | [`sim_status`](examples/sim_status/) | Query telephony service for SIM state: radio, ICC card, data state. |
 | [`sms_monitor`](examples/sms_monitor/) | Query SMS service: preferred subscription, IMS SMS support. |

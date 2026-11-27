@@ -287,9 +287,13 @@ func (p *StatusBarProxy) SetIcon(
 	ctx context.Context,
 	slot string,
 	icon StatusBarIcon,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSetIcon, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarSetIcon)
 	_compiledDescs := []string{
@@ -317,21 +321,33 @@ func (p *StatusBarProxy) SetIcon(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarSetIcon)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarSetIcon, TransactionIStatusBarSetIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarSetIcon, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSetIcon, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) RemoveIcon(
 	ctx context.Context,
 	slot string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarRemoveIcon, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarRemoveIcon)
 	_compiledDescs := []string{
@@ -349,12 +365,20 @@ func (p *StatusBarProxy) RemoveIcon(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarRemoveIcon)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarRemoveIcon, TransactionIStatusBarRemoveIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarRemoveIcon, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarRemoveIcon, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -363,9 +387,13 @@ func (p *StatusBarProxy) Disable(
 	displayId int32,
 	state1 int32,
 	state2 int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarDisable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarDisable)
 	_compiledDescs := []string{
@@ -391,37 +419,61 @@ func (p *StatusBarProxy) Disable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarDisable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarDisable, TransactionIStatusBarDisable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarDisable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarDisable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) AnimateExpandNotificationsPanel(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAnimateExpandNotificationsPanel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarAnimateExpandNotificationsPanel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarAnimateExpandNotificationsPanel, TransactionIStatusBarAnimateExpandNotificationsPanel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarAnimateExpandNotificationsPanel, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAnimateExpandNotificationsPanel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) AnimateExpandSettingsPanel(
 	ctx context.Context,
 	subPanel string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAnimateExpandSettingsPanel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarAnimateExpandSettingsPanel)
 	_compiledDescs := []string{
@@ -439,53 +491,89 @@ func (p *StatusBarProxy) AnimateExpandSettingsPanel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarAnimateExpandSettingsPanel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarAnimateExpandSettingsPanel, TransactionIStatusBarAnimateExpandSettingsPanel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarAnimateExpandSettingsPanel, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAnimateExpandSettingsPanel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) AnimateCollapsePanels(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAnimateCollapsePanels, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarAnimateCollapsePanels)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarAnimateCollapsePanels, TransactionIStatusBarAnimateCollapsePanels)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarAnimateCollapsePanels, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAnimateCollapsePanels, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) TogglePanel(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarTogglePanel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarTogglePanel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarTogglePanel, TransactionIStatusBarTogglePanel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarTogglePanel, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarTogglePanel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) ShowWirelessChargingAnimation(
 	ctx context.Context,
 	batteryLevel int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowWirelessChargingAnimation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarShowWirelessChargingAnimation)
 	_compiledDescs := []string{
@@ -503,12 +591,20 @@ func (p *StatusBarProxy) ShowWirelessChargingAnimation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarShowWirelessChargingAnimation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarShowWirelessChargingAnimation, TransactionIStatusBarShowWirelessChargingAnimation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarShowWirelessChargingAnimation, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowWirelessChargingAnimation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -519,13 +615,17 @@ func (p *StatusBarProxy) SetImeWindowStatus(
 	vis int32,
 	backDisposition int32,
 	showImeSwitcher bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSetImeWindowStatus, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarSetImeWindowStatus)
 	_compiledDescs := []string{
@@ -563,12 +663,20 @@ func (p *StatusBarProxy) SetImeWindowStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarSetImeWindowStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarSetImeWindowStatus, TransactionIStatusBarSetImeWindowStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarSetImeWindowStatus, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSetImeWindowStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -577,9 +685,13 @@ func (p *StatusBarProxy) SetWindowState(
 	display int32,
 	window int32,
 	state int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSetWindowState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarSetWindowState)
 	_compiledDescs := []string{
@@ -605,21 +717,33 @@ func (p *StatusBarProxy) SetWindowState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarSetWindowState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarSetWindowState, TransactionIStatusBarSetWindowState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarSetWindowState, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSetWindowState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) ShowRecentApps(
 	ctx context.Context,
 	triggeredFromAltTab bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowRecentApps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarShowRecentApps)
 	_compiledDescs := []string{
@@ -637,12 +761,20 @@ func (p *StatusBarProxy) ShowRecentApps(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarShowRecentApps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarShowRecentApps, TransactionIStatusBarShowRecentApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarShowRecentApps, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowRecentApps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -650,9 +782,13 @@ func (p *StatusBarProxy) HideRecentApps(
 	ctx context.Context,
 	triggeredFromAltTab bool,
 	triggeredFromHomeKey bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarHideRecentApps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarHideRecentApps)
 	_compiledDescs := []string{
@@ -674,101 +810,173 @@ func (p *StatusBarProxy) HideRecentApps(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarHideRecentApps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarHideRecentApps, TransactionIStatusBarHideRecentApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarHideRecentApps, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarHideRecentApps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) ToggleRecentApps(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarToggleRecentApps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarToggleRecentApps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarToggleRecentApps, TransactionIStatusBarToggleRecentApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarToggleRecentApps, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarToggleRecentApps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) ToggleTaskbar(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarToggleTaskbar, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarToggleTaskbar)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarToggleTaskbar, TransactionIStatusBarToggleTaskbar)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarToggleTaskbar, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarToggleTaskbar, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) ToggleSplitScreen(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarToggleSplitScreen, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarToggleSplitScreen)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarToggleSplitScreen, TransactionIStatusBarToggleSplitScreen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarToggleSplitScreen, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarToggleSplitScreen, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) PreloadRecentApps(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarPreloadRecentApps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarPreloadRecentApps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarPreloadRecentApps, TransactionIStatusBarPreloadRecentApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarPreloadRecentApps, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarPreloadRecentApps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) CancelPreloadRecentApps(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarCancelPreloadRecentApps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarCancelPreloadRecentApps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarCancelPreloadRecentApps, TransactionIStatusBarCancelPreloadRecentApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarCancelPreloadRecentApps, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarCancelPreloadRecentApps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) ShowScreenPinningRequest(
 	ctx context.Context,
 	taskId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowScreenPinningRequest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarShowScreenPinningRequest)
 	_compiledDescs := []string{
@@ -786,28 +994,48 @@ func (p *StatusBarProxy) ShowScreenPinningRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarShowScreenPinningRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarShowScreenPinningRequest, TransactionIStatusBarShowScreenPinningRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarShowScreenPinningRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowScreenPinningRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) ConfirmImmersivePrompt(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarConfirmImmersivePrompt, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarConfirmImmersivePrompt)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarConfirmImmersivePrompt, TransactionIStatusBarConfirmImmersivePrompt)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarConfirmImmersivePrompt, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarConfirmImmersivePrompt, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -815,9 +1043,13 @@ func (p *StatusBarProxy) ImmersiveModeChanged(
 	ctx context.Context,
 	rootDisplayAreaId int32,
 	isImmersiveMode bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarImmersiveModeChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarImmersiveModeChanged)
 	_compiledDescs := []string{
@@ -839,37 +1071,61 @@ func (p *StatusBarProxy) ImmersiveModeChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarImmersiveModeChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarImmersiveModeChanged, TransactionIStatusBarImmersiveModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarImmersiveModeChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarImmersiveModeChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) DismissKeyboardShortcutsMenu(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarDismissKeyboardShortcutsMenu, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarDismissKeyboardShortcutsMenu)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarDismissKeyboardShortcutsMenu, TransactionIStatusBarDismissKeyboardShortcutsMenu)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarDismissKeyboardShortcutsMenu, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarDismissKeyboardShortcutsMenu, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) ToggleKeyboardShortcutsMenu(
 	ctx context.Context,
 	deviceId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarToggleKeyboardShortcutsMenu, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarToggleKeyboardShortcutsMenu)
 	_compiledDescs := []string{
@@ -887,21 +1143,33 @@ func (p *StatusBarProxy) ToggleKeyboardShortcutsMenu(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarToggleKeyboardShortcutsMenu)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarToggleKeyboardShortcutsMenu, TransactionIStatusBarToggleKeyboardShortcutsMenu)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarToggleKeyboardShortcutsMenu, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarToggleKeyboardShortcutsMenu, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) AppTransitionPending(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAppTransitionPending, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarAppTransitionPending)
 	_compiledDescs := []string{
@@ -919,21 +1187,33 @@ func (p *StatusBarProxy) AppTransitionPending(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarAppTransitionPending)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarAppTransitionPending, TransactionIStatusBarAppTransitionPending)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarAppTransitionPending, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAppTransitionPending, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) AppTransitionCancelled(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAppTransitionCancelled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarAppTransitionCancelled)
 	_compiledDescs := []string{
@@ -951,12 +1231,20 @@ func (p *StatusBarProxy) AppTransitionCancelled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarAppTransitionCancelled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarAppTransitionCancelled, TransactionIStatusBarAppTransitionCancelled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarAppTransitionCancelled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAppTransitionCancelled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -965,9 +1253,13 @@ func (p *StatusBarProxy) AppTransitionStarting(
 	displayId int32,
 	statusBarAnimationsStartTime int64,
 	statusBarAnimationsDuration int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAppTransitionStarting, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarAppTransitionStarting)
 	_compiledDescs := []string{
@@ -993,21 +1285,33 @@ func (p *StatusBarProxy) AppTransitionStarting(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarAppTransitionStarting)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarAppTransitionStarting, TransactionIStatusBarAppTransitionStarting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarAppTransitionStarting, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAppTransitionStarting, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) AppTransitionFinished(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAppTransitionFinished, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarAppTransitionFinished)
 	_compiledDescs := []string{
@@ -1025,37 +1329,65 @@ func (p *StatusBarProxy) AppTransitionFinished(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarAppTransitionFinished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarAppTransitionFinished, TransactionIStatusBarAppTransitionFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarAppTransitionFinished, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAppTransitionFinished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) ShowAssistDisclosure(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowAssistDisclosure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarShowAssistDisclosure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarShowAssistDisclosure, TransactionIStatusBarShowAssistDisclosure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarShowAssistDisclosure, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowAssistDisclosure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) StartAssist(
 	ctx context.Context,
 	args os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarStartAssist, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarStartAssist)
 	_compiledDescs := []string{
@@ -1079,21 +1411,33 @@ func (p *StatusBarProxy) StartAssist(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarStartAssist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarStartAssist, TransactionIStatusBarStartAssist)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarStartAssist, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarStartAssist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) OnCameraLaunchGestureDetected(
 	ctx context.Context,
 	source int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnCameraLaunchGestureDetected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarOnCameraLaunchGestureDetected)
 	_compiledDescs := []string{
@@ -1111,60 +1455,104 @@ func (p *StatusBarProxy) OnCameraLaunchGestureDetected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarOnCameraLaunchGestureDetected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarOnCameraLaunchGestureDetected, TransactionIStatusBarOnCameraLaunchGestureDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarOnCameraLaunchGestureDetected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnCameraLaunchGestureDetected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) OnEmergencyActionLaunchGestureDetected(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnEmergencyActionLaunchGestureDetected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarOnEmergencyActionLaunchGestureDetected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarOnEmergencyActionLaunchGestureDetected, TransactionIStatusBarOnEmergencyActionLaunchGestureDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarOnEmergencyActionLaunchGestureDetected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnEmergencyActionLaunchGestureDetected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) ShowPictureInPictureMenu(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowPictureInPictureMenu, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarShowPictureInPictureMenu)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarShowPictureInPictureMenu, TransactionIStatusBarShowPictureInPictureMenu)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarShowPictureInPictureMenu, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowPictureInPictureMenu, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) ShowGlobalActionsMenu(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowGlobalActionsMenu, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarShowGlobalActionsMenu)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarShowGlobalActionsMenu, TransactionIStatusBarShowGlobalActionsMenu)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarShowGlobalActionsMenu, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowGlobalActionsMenu, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1172,9 +1560,13 @@ func (p *StatusBarProxy) OnProposedRotationChanged(
 	ctx context.Context,
 	rotation int32,
 	isValid bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnProposedRotationChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarOnProposedRotationChanged)
 	_compiledDescs := []string{
@@ -1196,21 +1588,33 @@ func (p *StatusBarProxy) OnProposedRotationChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarOnProposedRotationChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarOnProposedRotationChanged, TransactionIStatusBarOnProposedRotationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarOnProposedRotationChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnProposedRotationChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) SetTopAppHidesStatusBar(
 	ctx context.Context,
 	hidesStatusBar bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSetTopAppHidesStatusBar, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarSetTopAppHidesStatusBar)
 	_compiledDescs := []string{
@@ -1228,21 +1632,33 @@ func (p *StatusBarProxy) SetTopAppHidesStatusBar(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarSetTopAppHidesStatusBar)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarSetTopAppHidesStatusBar, TransactionIStatusBarSetTopAppHidesStatusBar)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarSetTopAppHidesStatusBar, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSetTopAppHidesStatusBar, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) AddQsTile(
 	ctx context.Context,
 	tile content.ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAddQsTile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarAddQsTile)
 	_compiledDescs := []string{
@@ -1266,12 +1682,20 @@ func (p *StatusBarProxy) AddQsTile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarAddQsTile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarAddQsTile, TransactionIStatusBarAddQsTile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarAddQsTile, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAddQsTile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1279,9 +1703,13 @@ func (p *StatusBarProxy) AddQsTileToFrontOrEnd(
 	ctx context.Context,
 	tile content.ComponentName,
 	end bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAddQsTileToFrontOrEnd, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarAddQsTileToFrontOrEnd)
 	_compiledDescs := []string{
@@ -1309,21 +1737,33 @@ func (p *StatusBarProxy) AddQsTileToFrontOrEnd(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarAddQsTileToFrontOrEnd)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarAddQsTileToFrontOrEnd, TransactionIStatusBarAddQsTileToFrontOrEnd)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarAddQsTileToFrontOrEnd, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAddQsTileToFrontOrEnd, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) RemQsTile(
 	ctx context.Context,
 	tile content.ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarRemQsTile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarRemQsTile)
 	_compiledDescs := []string{
@@ -1347,30 +1787,40 @@ func (p *StatusBarProxy) RemQsTile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarRemQsTile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarRemQsTile, TransactionIStatusBarRemQsTile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarRemQsTile, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarRemQsTile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) SetQsTiles(
 	ctx context.Context,
 	tiles []string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSetQsTiles, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarSetQsTiles)
 	_compiledDescs := []string{
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if tiles == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(tiles)))
 			for _, _item := range tiles {
 				_data.WriteString16(_item)
@@ -1381,9 +1831,7 @@ func (p *StatusBarProxy) SetQsTiles(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if tiles == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(tiles)))
 					for _, _item := range tiles {
 						_data.WriteString16(_item)
@@ -1393,21 +1841,33 @@ func (p *StatusBarProxy) SetQsTiles(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarSetQsTiles)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarSetQsTiles, TransactionIStatusBarSetQsTiles)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarSetQsTiles, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSetQsTiles, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) ClickQsTile(
 	ctx context.Context,
 	tile content.ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarClickQsTile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarClickQsTile)
 	_compiledDescs := []string{
@@ -1431,21 +1891,33 @@ func (p *StatusBarProxy) ClickQsTile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarClickQsTile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarClickQsTile, TransactionIStatusBarClickQsTile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarClickQsTile, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarClickQsTile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) HandleSystemKey(
 	ctx context.Context,
 	key view.KeyEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarHandleSystemKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarHandleSystemKey)
 	_compiledDescs := []string{
@@ -1469,21 +1941,33 @@ func (p *StatusBarProxy) HandleSystemKey(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarHandleSystemKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarHandleSystemKey, TransactionIStatusBarHandleSystemKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarHandleSystemKey, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarHandleSystemKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) ShowPinningEnterExitToast(
 	ctx context.Context,
 	entering bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowPinningEnterExitToast, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarShowPinningEnterExitToast)
 	_compiledDescs := []string{
@@ -1501,28 +1985,48 @@ func (p *StatusBarProxy) ShowPinningEnterExitToast(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarShowPinningEnterExitToast)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarShowPinningEnterExitToast, TransactionIStatusBarShowPinningEnterExitToast)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarShowPinningEnterExitToast, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowPinningEnterExitToast, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) ShowPinningEscapeToast(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowPinningEscapeToast, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarShowPinningEscapeToast)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarShowPinningEscapeToast, TransactionIStatusBarShowPinningEscapeToast)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarShowPinningEscapeToast, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowPinningEscapeToast, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1530,9 +2034,13 @@ func (p *StatusBarProxy) ShowShutdownUi(
 	ctx context.Context,
 	isReboot bool,
 	reason string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowShutdownUi, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarShowShutdownUi)
 	_compiledDescs := []string{
@@ -1554,12 +2062,20 @@ func (p *StatusBarProxy) ShowShutdownUi(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarShowShutdownUi)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarShowShutdownUi, TransactionIStatusBarShowShutdownUi)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarShowShutdownUi, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowShutdownUi, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1572,14 +2088,18 @@ func (p *StatusBarProxy) ShowAuthenticationDialog(
 	requireConfirmation bool,
 	operationId int64,
 	requestId int64,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowAuthenticationDialog, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarShowAuthenticationDialog)
 	_compiledDescs := []string{
@@ -1601,9 +2121,7 @@ func (p *StatusBarProxy) ShowAuthenticationDialog(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sysuiReceiver), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if sensorIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(sensorIds)))
 			for _, _item := range sensorIds {
 				_data.WriteInt32(_item)
@@ -1629,9 +2147,7 @@ func (p *StatusBarProxy) ShowAuthenticationDialog(
 					return _err
 				}
 			case 2:
-				if sensorIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(sensorIds)))
 					for _, _item := range sensorIds {
 						_data.WriteInt32(_item)
@@ -1653,21 +2169,33 @@ func (p *StatusBarProxy) ShowAuthenticationDialog(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarShowAuthenticationDialog)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarShowAuthenticationDialog, TransactionIStatusBarShowAuthenticationDialog)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarShowAuthenticationDialog, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowAuthenticationDialog, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) OnBiometricAuthenticated(
 	ctx context.Context,
 	modality int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnBiometricAuthenticated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarOnBiometricAuthenticated)
 	_compiledDescs := []string{
@@ -1685,12 +2213,20 @@ func (p *StatusBarProxy) OnBiometricAuthenticated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarOnBiometricAuthenticated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarOnBiometricAuthenticated, TransactionIStatusBarOnBiometricAuthenticated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarOnBiometricAuthenticated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnBiometricAuthenticated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1698,9 +2234,13 @@ func (p *StatusBarProxy) OnBiometricHelp(
 	ctx context.Context,
 	modality int32,
 	message string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnBiometricHelp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarOnBiometricHelp)
 	_compiledDescs := []string{
@@ -1722,12 +2262,20 @@ func (p *StatusBarProxy) OnBiometricHelp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarOnBiometricHelp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarOnBiometricHelp, TransactionIStatusBarOnBiometricHelp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarOnBiometricHelp, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnBiometricHelp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1736,9 +2284,13 @@ func (p *StatusBarProxy) OnBiometricError(
 	modality int32,
 	error_ int32,
 	vendorCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnBiometricError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarOnBiometricError)
 	_compiledDescs := []string{
@@ -1764,21 +2316,33 @@ func (p *StatusBarProxy) OnBiometricError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarOnBiometricError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarOnBiometricError, TransactionIStatusBarOnBiometricError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarOnBiometricError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnBiometricError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) HideAuthenticationDialog(
 	ctx context.Context,
 	requestId int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarHideAuthenticationDialog, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarHideAuthenticationDialog)
 	_compiledDescs := []string{
@@ -1796,25 +2360,37 @@ func (p *StatusBarProxy) HideAuthenticationDialog(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarHideAuthenticationDialog)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarHideAuthenticationDialog, TransactionIStatusBarHideAuthenticationDialog)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarHideAuthenticationDialog, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarHideAuthenticationDialog, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) SetBiometicContextListener(
 	ctx context.Context,
 	listener biometrics.IBiometricContextListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSetBiometicContextListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarSetBiometicContextListener)
 	_compiledDescs := []string{
@@ -1836,25 +2412,37 @@ func (p *StatusBarProxy) SetBiometicContextListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarSetBiometicContextListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarSetBiometicContextListener, TransactionIStatusBarSetBiometicContextListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarSetBiometicContextListener, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSetBiometicContextListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) SetUdfpsRefreshRateCallback(
 	ctx context.Context,
 	callback fingerprint.IUdfpsRefreshRateRequestCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSetUdfpsRefreshRateCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarSetUdfpsRefreshRateCallback)
 	_compiledDescs := []string{
@@ -1876,21 +2464,33 @@ func (p *StatusBarProxy) SetUdfpsRefreshRateCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarSetUdfpsRefreshRateCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarSetUdfpsRefreshRateCallback, TransactionIStatusBarSetUdfpsRefreshRateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarSetUdfpsRefreshRateCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSetUdfpsRefreshRateCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) OnDisplayReady(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnDisplayReady, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarOnDisplayReady)
 	_compiledDescs := []string{
@@ -1908,21 +2508,33 @@ func (p *StatusBarProxy) OnDisplayReady(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarOnDisplayReady)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarOnDisplayReady, TransactionIStatusBarOnDisplayReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarOnDisplayReady, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnDisplayReady, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) OnRecentsAnimationStateChanged(
 	ctx context.Context,
 	running bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnRecentsAnimationStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarOnRecentsAnimationStateChanged)
 	_compiledDescs := []string{
@@ -1940,12 +2552,20 @@ func (p *StatusBarProxy) OnRecentsAnimationStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarOnRecentsAnimationStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarOnRecentsAnimationStateChanged, TransactionIStatusBarOnRecentsAnimationStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarOnRecentsAnimationStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnRecentsAnimationStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1959,9 +2579,13 @@ func (p *StatusBarProxy) OnSystemBarAttributesChanged(
 	requestedVisibleTypes int32,
 	packageName string,
 	letterboxDetails []LetterboxDetails,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnSystemBarAttributesChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarOnSystemBarAttributesChanged)
 	_compiledDescs := []string{
@@ -1977,9 +2601,7 @@ func (p *StatusBarProxy) OnSystemBarAttributesChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(appearance)
-		if appearanceRegions == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(appearanceRegions)))
 			for _, _item := range appearanceRegions {
 				_data.WriteInt32(1)
@@ -1992,9 +2614,7 @@ func (p *StatusBarProxy) OnSystemBarAttributesChanged(
 		_data.WriteInt32(behavior)
 		_data.WriteInt32(requestedVisibleTypes)
 		_data.WriteString16(packageName)
-		if letterboxDetails == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(letterboxDetails)))
 			for _, _item := range letterboxDetails {
 				_data.WriteInt32(1)
@@ -2012,9 +2632,7 @@ func (p *StatusBarProxy) OnSystemBarAttributesChanged(
 			case 1:
 				_data.WriteInt32(appearance)
 			case 2:
-				if appearanceRegions == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(appearanceRegions)))
 					for _, _item := range appearanceRegions {
 						_data.WriteInt32(1)
@@ -2032,9 +2650,7 @@ func (p *StatusBarProxy) OnSystemBarAttributesChanged(
 			case 6:
 				_data.WriteString16(packageName)
 			case 7:
-				if letterboxDetails == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(letterboxDetails)))
 					for _, _item := range letterboxDetails {
 						_data.WriteInt32(1)
@@ -2047,12 +2663,20 @@ func (p *StatusBarProxy) OnSystemBarAttributesChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarOnSystemBarAttributesChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarOnSystemBarAttributesChanged, TransactionIStatusBarOnSystemBarAttributesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarOnSystemBarAttributesChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarOnSystemBarAttributesChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2061,9 +2685,13 @@ func (p *StatusBarProxy) ShowTransient(
 	displayId int32,
 	types int32,
 	isGestureOnSystemBar bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowTransient, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarShowTransient)
 	_compiledDescs := []string{
@@ -2089,12 +2717,20 @@ func (p *StatusBarProxy) ShowTransient(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarShowTransient)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarShowTransient, TransactionIStatusBarShowTransient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarShowTransient, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowTransient, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2102,9 +2738,13 @@ func (p *StatusBarProxy) AbortTransient(
 	ctx context.Context,
 	displayId int32,
 	types int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAbortTransient, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarAbortTransient)
 	_compiledDescs := []string{
@@ -2126,37 +2766,61 @@ func (p *StatusBarProxy) AbortTransient(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarAbortTransient)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarAbortTransient, TransactionIStatusBarAbortTransient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarAbortTransient, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarAbortTransient, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) ShowInattentiveSleepWarning(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowInattentiveSleepWarning, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarShowInattentiveSleepWarning)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarShowInattentiveSleepWarning, TransactionIStatusBarShowInattentiveSleepWarning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarShowInattentiveSleepWarning, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowInattentiveSleepWarning, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) DismissInattentiveSleepWarning(
 	ctx context.Context,
 	animated bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarDismissInattentiveSleepWarning, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarDismissInattentiveSleepWarning)
 	_compiledDescs := []string{
@@ -2174,12 +2838,20 @@ func (p *StatusBarProxy) DismissInattentiveSleepWarning(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarDismissInattentiveSleepWarning)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarDismissInattentiveSleepWarning, TransactionIStatusBarDismissInattentiveSleepWarning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarDismissInattentiveSleepWarning, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarDismissInattentiveSleepWarning, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2193,13 +2865,17 @@ func (p *StatusBarProxy) ShowToast(
 	duration int32,
 	callback app.ITransientNotificationCallback,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowToast, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarShowToast)
 	_compiledDescs := []string{
@@ -2257,12 +2933,20 @@ func (p *StatusBarProxy) ShowToast(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarShowToast)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarShowToast, TransactionIStatusBarShowToast)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarShowToast, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowToast, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2270,13 +2954,17 @@ func (p *StatusBarProxy) HideToast(
 	ctx context.Context,
 	packageName string,
 	token binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarHideToast, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarHideToast)
 	_compiledDescs := []string{
@@ -2302,53 +2990,89 @@ func (p *StatusBarProxy) HideToast(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarHideToast)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarHideToast, TransactionIStatusBarHideToast)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarHideToast, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarHideToast, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) StartTracing(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarStartTracing, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarStartTracing)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarStartTracing, TransactionIStatusBarStartTracing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarStartTracing, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarStartTracing, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) StopTracing(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarStopTracing, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarStopTracing)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarStopTracing, TransactionIStatusBarStopTracing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarStopTracing, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarStopTracing, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) SuppressAmbientDisplay(
 	ctx context.Context,
 	suppress bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSuppressAmbientDisplay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarSuppressAmbientDisplay)
 	_compiledDescs := []string{
@@ -2366,21 +3090,33 @@ func (p *StatusBarProxy) SuppressAmbientDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarSuppressAmbientDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarSuppressAmbientDisplay, TransactionIStatusBarSuppressAmbientDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarSuppressAmbientDisplay, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSuppressAmbientDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) RequestMagnificationConnection(
 	ctx context.Context,
 	connect bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarRequestMagnificationConnection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarRequestMagnificationConnection)
 	_compiledDescs := []string{
@@ -2398,12 +3134,20 @@ func (p *StatusBarProxy) RequestMagnificationConnection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarRequestMagnificationConnection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarRequestMagnificationConnection, TransactionIStatusBarRequestMagnificationConnection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarRequestMagnificationConnection, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarRequestMagnificationConnection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2411,9 +3155,13 @@ func (p *StatusBarProxy) PassThroughShellCommand(
 	ctx context.Context,
 	args []string,
 	pfd int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarPassThroughShellCommand, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarPassThroughShellCommand)
 	_compiledDescs := []string{
@@ -2421,9 +3169,7 @@ func (p *StatusBarProxy) PassThroughShellCommand(
 		"Landroid/os/ParcelFileDescriptor;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if args == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(args)))
 			for _, _item := range args {
 				_data.WriteString16(_item)
@@ -2435,9 +3181,7 @@ func (p *StatusBarProxy) PassThroughShellCommand(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if args == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(args)))
 					for _, _item := range args {
 						_data.WriteString16(_item)
@@ -2449,12 +3193,20 @@ func (p *StatusBarProxy) PassThroughShellCommand(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarPassThroughShellCommand)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarPassThroughShellCommand, TransactionIStatusBarPassThroughShellCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarPassThroughShellCommand, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarPassThroughShellCommand, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2462,9 +3214,13 @@ func (p *StatusBarProxy) SetNavigationBarLumaSamplingEnabled(
 	ctx context.Context,
 	displayId int32,
 	enable bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSetNavigationBarLumaSamplingEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarSetNavigationBarLumaSamplingEnabled)
 	_compiledDescs := []string{
@@ -2486,37 +3242,61 @@ func (p *StatusBarProxy) SetNavigationBarLumaSamplingEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarSetNavigationBarLumaSamplingEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarSetNavigationBarLumaSamplingEnabled, TransactionIStatusBarSetNavigationBarLumaSamplingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarSetNavigationBarLumaSamplingEnabled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarSetNavigationBarLumaSamplingEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) RunGcForTest(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarRunGcForTest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarRunGcForTest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarRunGcForTest, TransactionIStatusBarRunGcForTest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarRunGcForTest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarRunGcForTest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) RequestTileServiceListeningState(
 	ctx context.Context,
 	componentName content.ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarRequestTileServiceListeningState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarRequestTileServiceListeningState)
 	_compiledDescs := []string{
@@ -2540,12 +3320,20 @@ func (p *StatusBarProxy) RequestTileServiceListeningState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarRequestTileServiceListeningState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarRequestTileServiceListeningState, TransactionIStatusBarRequestTileServiceListeningState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarRequestTileServiceListeningState, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarRequestTileServiceListeningState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2556,14 +3344,18 @@ func (p *StatusBarProxy) RequestAddTile(
 	label string,
 	icon drawable.Icon,
 	callback IAddTileResultCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarRequestAddTile, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarRequestAddTile)
 	_compiledDescs := []string{
@@ -2617,21 +3409,33 @@ func (p *StatusBarProxy) RequestAddTile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarRequestAddTile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarRequestAddTile, TransactionIStatusBarRequestAddTile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarRequestAddTile, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarRequestAddTile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) CancelRequestAddTile(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarCancelRequestAddTile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarCancelRequestAddTile)
 	_compiledDescs := []string{
@@ -2649,12 +3453,20 @@ func (p *StatusBarProxy) CancelRequestAddTile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarCancelRequestAddTile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarCancelRequestAddTile, TransactionIStatusBarCancelRequestAddTile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarCancelRequestAddTile, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarCancelRequestAddTile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2663,13 +3475,17 @@ func (p *StatusBarProxy) UpdateMediaTapToTransferSenderDisplay(
 	displayState int32,
 	routeInfo media.MediaRoute2Info,
 	undoCallback IUndoMediaTransferCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarUpdateMediaTapToTransferSenderDisplay, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarUpdateMediaTapToTransferSenderDisplay)
 	_compiledDescs := []string{
@@ -2705,12 +3521,20 @@ func (p *StatusBarProxy) UpdateMediaTapToTransferSenderDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarUpdateMediaTapToTransferSenderDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarUpdateMediaTapToTransferSenderDisplay, TransactionIStatusBarUpdateMediaTapToTransferSenderDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarUpdateMediaTapToTransferSenderDisplay, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarUpdateMediaTapToTransferSenderDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2720,13 +3544,17 @@ func (p *StatusBarProxy) UpdateMediaTapToTransferReceiverDisplay(
 	routeInfo media.MediaRoute2Info,
 	appIcon drawable.Icon,
 	appName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarUpdateMediaTapToTransferReceiverDisplay, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarUpdateMediaTapToTransferReceiverDisplay)
 	_compiledDescs := []string{
@@ -2768,25 +3596,37 @@ func (p *StatusBarProxy) UpdateMediaTapToTransferReceiverDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarUpdateMediaTapToTransferReceiverDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarUpdateMediaTapToTransferReceiverDisplay, TransactionIStatusBarUpdateMediaTapToTransferReceiverDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarUpdateMediaTapToTransferReceiverDisplay, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarUpdateMediaTapToTransferReceiverDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) RegisterNearbyMediaDevicesProvider(
 	ctx context.Context,
 	provider media.INearbyMediaDevicesProvider,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarRegisterNearbyMediaDevicesProvider, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarRegisterNearbyMediaDevicesProvider)
 	_compiledDescs := []string{
@@ -2808,25 +3648,37 @@ func (p *StatusBarProxy) RegisterNearbyMediaDevicesProvider(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarRegisterNearbyMediaDevicesProvider)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarRegisterNearbyMediaDevicesProvider, TransactionIStatusBarRegisterNearbyMediaDevicesProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarRegisterNearbyMediaDevicesProvider, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarRegisterNearbyMediaDevicesProvider, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) UnregisterNearbyMediaDevicesProvider(
 	ctx context.Context,
 	provider media.INearbyMediaDevicesProvider,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarUnregisterNearbyMediaDevicesProvider, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarUnregisterNearbyMediaDevicesProvider)
 	_compiledDescs := []string{
@@ -2848,12 +3700,20 @@ func (p *StatusBarProxy) UnregisterNearbyMediaDevicesProvider(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarUnregisterNearbyMediaDevicesProvider)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarUnregisterNearbyMediaDevicesProvider, TransactionIStatusBarUnregisterNearbyMediaDevicesProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarUnregisterNearbyMediaDevicesProvider, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarUnregisterNearbyMediaDevicesProvider, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2861,9 +3721,13 @@ func (p *StatusBarProxy) DumpProto(
 	ctx context.Context,
 	args []string,
 	pfd int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarDumpProto, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarDumpProto)
 	_compiledDescs := []string{
@@ -2871,9 +3735,7 @@ func (p *StatusBarProxy) DumpProto(
 		"Landroid/os/ParcelFileDescriptor;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if args == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(args)))
 			for _, _item := range args {
 				_data.WriteString16(_item)
@@ -2885,9 +3747,7 @@ func (p *StatusBarProxy) DumpProto(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if args == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(args)))
 					for _, _item := range args {
 						_data.WriteString16(_item)
@@ -2899,21 +3759,33 @@ func (p *StatusBarProxy) DumpProto(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarDumpProto)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarDumpProto, TransactionIStatusBarDumpProto)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarDumpProto, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarDumpProto, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) ShowRearDisplayDialog(
 	ctx context.Context,
 	currentBaseState int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowRearDisplayDialog, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarShowRearDisplayDialog)
 	_compiledDescs := []string{
@@ -2931,21 +3803,33 @@ func (p *StatusBarProxy) ShowRearDisplayDialog(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarShowRearDisplayDialog)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarShowRearDisplayDialog, TransactionIStatusBarShowRearDisplayDialog)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarShowRearDisplayDialog, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowRearDisplayDialog, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) MoveFocusedTaskToFullscreen(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarMoveFocusedTaskToFullscreen, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarMoveFocusedTaskToFullscreen)
 	_compiledDescs := []string{
@@ -2963,21 +3847,33 @@ func (p *StatusBarProxy) MoveFocusedTaskToFullscreen(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarMoveFocusedTaskToFullscreen)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarMoveFocusedTaskToFullscreen, TransactionIStatusBarMoveFocusedTaskToFullscreen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarMoveFocusedTaskToFullscreen, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarMoveFocusedTaskToFullscreen, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) EnterStageSplitFromRunningApp(
 	ctx context.Context,
 	leftOrTop bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarEnterStageSplitFromRunningApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarEnterStageSplitFromRunningApp)
 	_compiledDescs := []string{
@@ -2995,21 +3891,33 @@ func (p *StatusBarProxy) EnterStageSplitFromRunningApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarEnterStageSplitFromRunningApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarEnterStageSplitFromRunningApp, TransactionIStatusBarEnterStageSplitFromRunningApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarEnterStageSplitFromRunningApp, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarEnterStageSplitFromRunningApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) ShowMediaOutputSwitcher(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowMediaOutputSwitcher, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarShowMediaOutputSwitcher)
 	_compiledDescs := []string{
@@ -3027,21 +3935,33 @@ func (p *StatusBarProxy) ShowMediaOutputSwitcher(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarShowMediaOutputSwitcher)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarShowMediaOutputSwitcher, TransactionIStatusBarShowMediaOutputSwitcher)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarShowMediaOutputSwitcher, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarShowMediaOutputSwitcher, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StatusBarProxy) EnterDesktop(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarEnterDesktop, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarEnterDesktop)
 	_compiledDescs := []string{
@@ -3059,12 +3979,20 @@ func (p *StatusBarProxy) EnterDesktop(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBar, MethodIStatusBarEnterDesktop)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBar, MethodIStatusBarEnterDesktop, TransactionIStatusBarEnterDesktop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBar, MethodIStatusBarEnterDesktop, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBar+"."+MethodIStatusBarEnterDesktop, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

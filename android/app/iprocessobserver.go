@@ -56,9 +56,13 @@ func (p *ProcessObserverProxy) OnProcessStarted(
 	packageUid int32,
 	packageName string,
 	processName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnProcessStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProcessObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessObserver, MethodIProcessObserverOnProcessStarted)
 	_compiledDescs := []string{
@@ -92,12 +96,20 @@ func (p *ProcessObserverProxy) OnProcessStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessObserver, MethodIProcessObserverOnProcessStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessObserver, MethodIProcessObserverOnProcessStarted, TransactionIProcessObserverOnProcessStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessObserver, MethodIProcessObserverOnProcessStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnProcessStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -106,9 +118,13 @@ func (p *ProcessObserverProxy) OnForegroundActivitiesChanged(
 	pid int32,
 	uid int32,
 	foregroundActivities bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnForegroundActivitiesChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProcessObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessObserver, MethodIProcessObserverOnForegroundActivitiesChanged)
 	_compiledDescs := []string{
@@ -134,12 +150,20 @@ func (p *ProcessObserverProxy) OnForegroundActivitiesChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessObserver, MethodIProcessObserverOnForegroundActivitiesChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessObserver, MethodIProcessObserverOnForegroundActivitiesChanged, TransactionIProcessObserverOnForegroundActivitiesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessObserver, MethodIProcessObserverOnForegroundActivitiesChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnForegroundActivitiesChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -148,9 +172,13 @@ func (p *ProcessObserverProxy) OnForegroundServicesChanged(
 	pid int32,
 	uid int32,
 	serviceTypes int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnForegroundServicesChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProcessObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessObserver, MethodIProcessObserverOnForegroundServicesChanged)
 	_compiledDescs := []string{
@@ -176,12 +204,20 @@ func (p *ProcessObserverProxy) OnForegroundServicesChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessObserver, MethodIProcessObserverOnForegroundServicesChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessObserver, MethodIProcessObserverOnForegroundServicesChanged, TransactionIProcessObserverOnForegroundServicesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessObserver, MethodIProcessObserverOnForegroundServicesChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnForegroundServicesChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -189,9 +225,13 @@ func (p *ProcessObserverProxy) OnProcessDied(
 	ctx context.Context,
 	pid int32,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnProcessDied, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProcessObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessObserver, MethodIProcessObserverOnProcessDied)
 	_compiledDescs := []string{
@@ -213,12 +253,20 @@ func (p *ProcessObserverProxy) OnProcessDied(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessObserver, MethodIProcessObserverOnProcessDied)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessObserver, MethodIProcessObserverOnProcessDied, TransactionIProcessObserverOnProcessDied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessObserver, MethodIProcessObserverOnProcessDied, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnProcessDied, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -43,9 +43,13 @@ var _ ICrossWindowBlurEnabledListener = (*CrossWindowBlurEnabledListenerProxy)(n
 func (p *CrossWindowBlurEnabledListenerProxy) OnCrossWindowBlurEnabledChanged(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossWindowBlurEnabledListener+"."+MethodICrossWindowBlurEnabledListenerOnCrossWindowBlurEnabledChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICrossWindowBlurEnabledListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossWindowBlurEnabledListener, MethodICrossWindowBlurEnabledListenerOnCrossWindowBlurEnabledChanged)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *CrossWindowBlurEnabledListenerProxy) OnCrossWindowBlurEnabledChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossWindowBlurEnabledListener, MethodICrossWindowBlurEnabledListenerOnCrossWindowBlurEnabledChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossWindowBlurEnabledListener, MethodICrossWindowBlurEnabledListenerOnCrossWindowBlurEnabledChanged, TransactionICrossWindowBlurEnabledListenerOnCrossWindowBlurEnabledChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossWindowBlurEnabledListener, MethodICrossWindowBlurEnabledListenerOnCrossWindowBlurEnabledChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossWindowBlurEnabledListener+"."+MethodICrossWindowBlurEnabledListenerOnCrossWindowBlurEnabledChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

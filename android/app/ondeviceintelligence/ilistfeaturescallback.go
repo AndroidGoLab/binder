@@ -47,18 +47,20 @@ var _ IListFeaturesCallback = (*ListFeaturesCallbackProxy)(nil)
 func (p *ListFeaturesCallbackProxy) OnSuccess(
 	ctx context.Context,
 	result []Feature,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIListFeaturesCallback+"."+MethodIListFeaturesCallbackOnSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIListFeaturesCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnSuccess)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if result == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(result)))
 			for _, _item := range result {
 				_data.WriteInt32(1)
@@ -72,9 +74,7 @@ func (p *ListFeaturesCallbackProxy) OnSuccess(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if result == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(result)))
 					for _, _item := range result {
 						_data.WriteInt32(1)
@@ -87,16 +87,26 @@ func (p *ListFeaturesCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnSuccess, TransactionIListFeaturesCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnSuccess, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIListFeaturesCallback+"."+MethodIListFeaturesCallbackOnSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIListFeaturesCallback+"."+MethodIListFeaturesCallbackOnSuccess)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -110,9 +120,13 @@ func (p *ListFeaturesCallbackProxy) OnFailure(
 	errorCode int32,
 	errorMessage string,
 	errorParams os.PersistableBundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIListFeaturesCallback+"."+MethodIListFeaturesCallbackOnFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIListFeaturesCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnFailure)
 	_compiledDescs := []string{
@@ -144,16 +158,26 @@ func (p *ListFeaturesCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnFailure, TransactionIListFeaturesCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnFailure, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIListFeaturesCallback+"."+MethodIListFeaturesCallbackOnFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIListFeaturesCallback+"."+MethodIListFeaturesCallbackOnFailure)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -59,9 +59,13 @@ func (p *CameraDeviceCallbackProxy) OnCaptureStarted(
 	ctx context.Context,
 	resultExtras CaptureResultExtras,
 	timestamp int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnCaptureStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnCaptureStarted)
 	_compiledDescs := []string{
@@ -89,12 +93,20 @@ func (p *CameraDeviceCallbackProxy) OnCaptureStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnCaptureStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnCaptureStarted, TransactionICameraDeviceCallbackOnCaptureStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnCaptureStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnCaptureStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -102,9 +114,13 @@ func (p *CameraDeviceCallbackProxy) OnDeviceError(
 	ctx context.Context,
 	errorCode ErrorCode,
 	resultExtras CaptureResultExtras,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnDeviceError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnDeviceError)
 	_compiledDescs := []string{
@@ -132,37 +148,61 @@ func (p *CameraDeviceCallbackProxy) OnDeviceError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnDeviceError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnDeviceError, TransactionICameraDeviceCallbackOnDeviceError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnDeviceError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnDeviceError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *CameraDeviceCallbackProxy) OnDeviceIdle(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnDeviceIdle, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnDeviceIdle)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnDeviceIdle, TransactionICameraDeviceCallbackOnDeviceIdle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnDeviceIdle, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnDeviceIdle, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *CameraDeviceCallbackProxy) OnPrepared(
 	ctx context.Context,
 	streamId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnPrepared, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnPrepared)
 	_compiledDescs := []string{
@@ -180,12 +220,20 @@ func (p *CameraDeviceCallbackProxy) OnPrepared(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnPrepared)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnPrepared, TransactionICameraDeviceCallbackOnPrepared)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnPrepared, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnPrepared, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -193,9 +241,13 @@ func (p *CameraDeviceCallbackProxy) OnRepeatingRequestError(
 	ctx context.Context,
 	lastFrameNumber int64,
 	repeatingRequestId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnRepeatingRequestError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnRepeatingRequestError)
 	_compiledDescs := []string{
@@ -217,12 +269,20 @@ func (p *CameraDeviceCallbackProxy) OnRepeatingRequestError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnRepeatingRequestError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnRepeatingRequestError, TransactionICameraDeviceCallbackOnRepeatingRequestError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnRepeatingRequestError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnRepeatingRequestError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -231,9 +291,13 @@ func (p *CameraDeviceCallbackProxy) OnResultReceived(
 	result CaptureMetadataInfo,
 	resultExtras CaptureResultExtras,
 	physicalCaptureResultInfos []PhysicalCaptureResultInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnResultReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnResultReceived)
 	_compiledDescs := []string{
@@ -250,9 +314,7 @@ func (p *CameraDeviceCallbackProxy) OnResultReceived(
 		if _err := resultExtras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if physicalCaptureResultInfos == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(physicalCaptureResultInfos)))
 			for _, _item := range physicalCaptureResultInfos {
 				_data.WriteInt32(1)
@@ -276,9 +338,7 @@ func (p *CameraDeviceCallbackProxy) OnResultReceived(
 					return _err
 				}
 			case 2:
-				if physicalCaptureResultInfos == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(physicalCaptureResultInfos)))
 					for _, _item := range physicalCaptureResultInfos {
 						_data.WriteInt32(1)
@@ -291,12 +351,20 @@ func (p *CameraDeviceCallbackProxy) OnResultReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnResultReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnResultReceived, TransactionICameraDeviceCallbackOnResultReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnResultReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnResultReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

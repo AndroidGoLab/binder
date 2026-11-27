@@ -59,13 +59,17 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 	version string,
 	rules pm.ParceledListSlice,
 	statusReceiver content.IntentSender,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerUpdateRuleSet, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerUpdateRuleSet)
 	_compiledDescs := []string{
@@ -103,16 +107,26 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerUpdateRuleSet)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerUpdateRuleSet, TransactionIAppIntegrityManagerUpdateRuleSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerUpdateRuleSet, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerUpdateRuleSet, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerUpdateRuleSet)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -128,22 +142,35 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 
 func (p *AppIntegrityManagerProxy) GetCurrentRuleSetVersion(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetVersion, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetVersion)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetVersion, TransactionIAppIntegrityManagerGetCurrentRuleSetVersion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetVersion, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetVersion, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetVersion)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -159,22 +186,35 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetVersion(
 
 func (p *AppIntegrityManagerProxy) GetCurrentRuleSetProvider(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetProvider, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetProvider)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetProvider, TransactionIAppIntegrityManagerGetCurrentRuleSetProvider)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetProvider, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetProvider, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetProvider)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -190,22 +230,35 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetProvider(
 
 func (p *AppIntegrityManagerProxy) GetCurrentRules(
 	ctx context.Context,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRules, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRules)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRules, TransactionIAppIntegrityManagerGetCurrentRules)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRules, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRules, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRules)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -226,22 +279,35 @@ func (p *AppIntegrityManagerProxy) GetCurrentRules(
 
 func (p *AppIntegrityManagerProxy) GetWhitelistedRuleProviders(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetWhitelistedRuleProviders, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetWhitelistedRuleProviders)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetWhitelistedRuleProviders, TransactionIAppIntegrityManagerGetWhitelistedRuleProviders)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetWhitelistedRuleProviders, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetWhitelistedRuleProviders, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetWhitelistedRuleProviders)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

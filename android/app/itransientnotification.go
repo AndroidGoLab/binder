@@ -46,13 +46,17 @@ var _ ITransientNotification = (*TransientNotificationProxy)(nil)
 func (p *TransientNotificationProxy) Show(
 	ctx context.Context,
 	windowToken binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotification+"."+MethodITransientNotificationShow, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITransientNotification)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransientNotification, MethodITransientNotificationShow)
 	_compiledDescs := []string{
@@ -74,28 +78,48 @@ func (p *TransientNotificationProxy) Show(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransientNotification, MethodITransientNotificationShow)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransientNotification, MethodITransientNotificationShow, TransactionITransientNotificationShow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransientNotification, MethodITransientNotificationShow, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotification+"."+MethodITransientNotificationShow, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TransientNotificationProxy) Hide(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotification+"."+MethodITransientNotificationHide, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITransientNotification)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransientNotification, MethodITransientNotificationHide)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransientNotification, MethodITransientNotificationHide, TransactionITransientNotificationHide)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransientNotification, MethodITransientNotificationHide, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotification+"."+MethodITransientNotificationHide, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

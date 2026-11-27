@@ -152,11 +152,14 @@ var _ IPhoneSubInfo = (*PhoneSubInfoProxy)(nil)
 
 func (p *PhoneSubInfoProxy) GetDeviceId(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceId)
 	_compiledDescs := []string{
@@ -174,16 +177,26 @@ func (p *PhoneSubInfoProxy) GetDeviceId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceId, TransactionIPhoneSubInfoGetDeviceId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -199,11 +212,14 @@ func (p *PhoneSubInfoProxy) GetDeviceId(
 
 func (p *PhoneSubInfoProxy) GetDeviceIdWithFeature(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdWithFeature, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceIdWithFeature)
 	_compiledDescs := []string{
@@ -225,16 +241,26 @@ func (p *PhoneSubInfoProxy) GetDeviceIdWithFeature(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceIdWithFeature)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceIdWithFeature, TransactionIPhoneSubInfoGetDeviceIdWithFeature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceIdWithFeature, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdWithFeature, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdWithFeature)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -251,11 +277,14 @@ func (p *PhoneSubInfoProxy) GetDeviceIdWithFeature(
 func (p *PhoneSubInfoProxy) GetNaiForSubscriber(
 	ctx context.Context,
 	subId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetNaiForSubscriber, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetNaiForSubscriber)
 	_compiledDescs := []string{
@@ -281,16 +310,26 @@ func (p *PhoneSubInfoProxy) GetNaiForSubscriber(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetNaiForSubscriber)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetNaiForSubscriber, TransactionIPhoneSubInfoGetNaiForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetNaiForSubscriber, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetNaiForSubscriber, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetNaiForSubscriber)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -307,11 +346,14 @@ func (p *PhoneSubInfoProxy) GetNaiForSubscriber(
 func (p *PhoneSubInfoProxy) GetDeviceIdForPhone(
 	ctx context.Context,
 	phoneId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdForPhone, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceIdForPhone)
 	_compiledDescs := []string{
@@ -337,16 +379,26 @@ func (p *PhoneSubInfoProxy) GetDeviceIdForPhone(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceIdForPhone)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceIdForPhone, TransactionIPhoneSubInfoGetDeviceIdForPhone)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceIdForPhone, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdForPhone, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdForPhone)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -363,11 +415,14 @@ func (p *PhoneSubInfoProxy) GetDeviceIdForPhone(
 func (p *PhoneSubInfoProxy) GetImeiForSubscriber(
 	ctx context.Context,
 	subId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImeiForSubscriber, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImeiForSubscriber)
 	_compiledDescs := []string{
@@ -393,16 +448,26 @@ func (p *PhoneSubInfoProxy) GetImeiForSubscriber(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImeiForSubscriber)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImeiForSubscriber, TransactionIPhoneSubInfoGetImeiForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImeiForSubscriber, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImeiForSubscriber, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImeiForSubscriber)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -418,11 +483,14 @@ func (p *PhoneSubInfoProxy) GetImeiForSubscriber(
 
 func (p *PhoneSubInfoProxy) GetDeviceSvn(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceSvn)
 	_compiledDescs := []string{
@@ -444,16 +512,26 @@ func (p *PhoneSubInfoProxy) GetDeviceSvn(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceSvn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceSvn, TransactionIPhoneSubInfoGetDeviceSvn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceSvn, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvn)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -470,11 +548,14 @@ func (p *PhoneSubInfoProxy) GetDeviceSvn(
 func (p *PhoneSubInfoProxy) GetDeviceSvnUsingSubId(
 	ctx context.Context,
 	subId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvnUsingSubId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceSvnUsingSubId)
 	_compiledDescs := []string{
@@ -500,16 +581,26 @@ func (p *PhoneSubInfoProxy) GetDeviceSvnUsingSubId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceSvnUsingSubId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceSvnUsingSubId, TransactionIPhoneSubInfoGetDeviceSvnUsingSubId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceSvnUsingSubId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvnUsingSubId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvnUsingSubId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -525,11 +616,14 @@ func (p *PhoneSubInfoProxy) GetDeviceSvnUsingSubId(
 
 func (p *PhoneSubInfoProxy) GetSubscriberId(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberId)
 	_compiledDescs := []string{
@@ -547,16 +641,26 @@ func (p *PhoneSubInfoProxy) GetSubscriberId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberId, TransactionIPhoneSubInfoGetSubscriberId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -573,11 +677,14 @@ func (p *PhoneSubInfoProxy) GetSubscriberId(
 func (p *PhoneSubInfoProxy) GetSubscriberIdWithFeature(
 	ctx context.Context,
 	callingComponenId string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdWithFeature, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberIdWithFeature)
 	_compiledDescs := []string{
@@ -599,16 +706,26 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdWithFeature(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberIdWithFeature)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberIdWithFeature, TransactionIPhoneSubInfoGetSubscriberIdWithFeature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberIdWithFeature, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdWithFeature, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdWithFeature)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -625,11 +742,14 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdWithFeature(
 func (p *PhoneSubInfoProxy) GetSubscriberIdForSubscriber(
 	ctx context.Context,
 	subId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdForSubscriber, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberIdForSubscriber)
 	_compiledDescs := []string{
@@ -655,16 +775,26 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdForSubscriber(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberIdForSubscriber)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberIdForSubscriber, TransactionIPhoneSubInfoGetSubscriberIdForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberIdForSubscriber, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdForSubscriber, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdForSubscriber)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -681,11 +811,14 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdForSubscriber(
 func (p *PhoneSubInfoProxy) GetGroupIdLevel1ForSubscriber(
 	ctx context.Context,
 	subId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetGroupIdLevel1ForSubscriber, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetGroupIdLevel1ForSubscriber)
 	_compiledDescs := []string{
@@ -711,16 +844,26 @@ func (p *PhoneSubInfoProxy) GetGroupIdLevel1ForSubscriber(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetGroupIdLevel1ForSubscriber)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetGroupIdLevel1ForSubscriber, TransactionIPhoneSubInfoGetGroupIdLevel1ForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetGroupIdLevel1ForSubscriber, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetGroupIdLevel1ForSubscriber, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetGroupIdLevel1ForSubscriber)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -736,11 +879,14 @@ func (p *PhoneSubInfoProxy) GetGroupIdLevel1ForSubscriber(
 
 func (p *PhoneSubInfoProxy) GetIccSerialNumber(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumber, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumber)
 	_compiledDescs := []string{
@@ -758,16 +904,26 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumber(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumber)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumber, TransactionIPhoneSubInfoGetIccSerialNumber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumber, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumber, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumber)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -783,11 +939,14 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumber(
 
 func (p *PhoneSubInfoProxy) GetIccSerialNumberWithFeature(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberWithFeature, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumberWithFeature)
 	_compiledDescs := []string{
@@ -809,16 +968,26 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberWithFeature(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumberWithFeature)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumberWithFeature, TransactionIPhoneSubInfoGetIccSerialNumberWithFeature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumberWithFeature, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberWithFeature, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberWithFeature)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -835,11 +1004,14 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberWithFeature(
 func (p *PhoneSubInfoProxy) GetIccSerialNumberForSubscriber(
 	ctx context.Context,
 	subId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberForSubscriber, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumberForSubscriber)
 	_compiledDescs := []string{
@@ -865,16 +1037,26 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberForSubscriber(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumberForSubscriber)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumberForSubscriber, TransactionIPhoneSubInfoGetIccSerialNumberForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumberForSubscriber, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberForSubscriber, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberForSubscriber)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -890,11 +1072,14 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberForSubscriber(
 
 func (p *PhoneSubInfoProxy) GetLine1Number(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1Number, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1Number)
 	_compiledDescs := []string{
@@ -916,16 +1101,26 @@ func (p *PhoneSubInfoProxy) GetLine1Number(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1Number)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1Number, TransactionIPhoneSubInfoGetLine1Number)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1Number, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1Number, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1Number)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -942,11 +1137,14 @@ func (p *PhoneSubInfoProxy) GetLine1Number(
 func (p *PhoneSubInfoProxy) GetLine1NumberForSubscriber(
 	ctx context.Context,
 	subId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1NumberForSubscriber, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1NumberForSubscriber)
 	_compiledDescs := []string{
@@ -972,16 +1170,26 @@ func (p *PhoneSubInfoProxy) GetLine1NumberForSubscriber(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1NumberForSubscriber)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1NumberForSubscriber, TransactionIPhoneSubInfoGetLine1NumberForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1NumberForSubscriber, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1NumberForSubscriber, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1NumberForSubscriber)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -997,11 +1205,14 @@ func (p *PhoneSubInfoProxy) GetLine1NumberForSubscriber(
 
 func (p *PhoneSubInfoProxy) GetLine1AlphaTag(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTag, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1AlphaTag)
 	_compiledDescs := []string{
@@ -1023,16 +1234,26 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTag(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1AlphaTag)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1AlphaTag, TransactionIPhoneSubInfoGetLine1AlphaTag)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1AlphaTag, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTag, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTag)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1049,11 +1270,14 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTag(
 func (p *PhoneSubInfoProxy) GetLine1AlphaTagForSubscriber(
 	ctx context.Context,
 	subId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTagForSubscriber, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1AlphaTagForSubscriber)
 	_compiledDescs := []string{
@@ -1079,16 +1303,26 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTagForSubscriber(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1AlphaTagForSubscriber)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1AlphaTagForSubscriber, TransactionIPhoneSubInfoGetLine1AlphaTagForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1AlphaTagForSubscriber, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTagForSubscriber, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTagForSubscriber)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1104,11 +1338,14 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTagForSubscriber(
 
 func (p *PhoneSubInfoProxy) GetMsisdn(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetMsisdn)
 	_compiledDescs := []string{
@@ -1130,16 +1367,26 @@ func (p *PhoneSubInfoProxy) GetMsisdn(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetMsisdn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetMsisdn, TransactionIPhoneSubInfoGetMsisdn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetMsisdn, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdn)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1156,11 +1403,14 @@ func (p *PhoneSubInfoProxy) GetMsisdn(
 func (p *PhoneSubInfoProxy) GetMsisdnForSubscriber(
 	ctx context.Context,
 	subId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdnForSubscriber, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetMsisdnForSubscriber)
 	_compiledDescs := []string{
@@ -1186,16 +1436,26 @@ func (p *PhoneSubInfoProxy) GetMsisdnForSubscriber(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetMsisdnForSubscriber)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetMsisdnForSubscriber, TransactionIPhoneSubInfoGetMsisdnForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetMsisdnForSubscriber, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdnForSubscriber, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdnForSubscriber)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1211,11 +1471,14 @@ func (p *PhoneSubInfoProxy) GetMsisdnForSubscriber(
 
 func (p *PhoneSubInfoProxy) GetVoiceMailNumber(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumber, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailNumber)
 	_compiledDescs := []string{
@@ -1237,16 +1500,26 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumber(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailNumber)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailNumber, TransactionIPhoneSubInfoGetVoiceMailNumber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailNumber, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumber, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumber)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1263,11 +1536,14 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumber(
 func (p *PhoneSubInfoProxy) GetVoiceMailNumberForSubscriber(
 	ctx context.Context,
 	subId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumberForSubscriber, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailNumberForSubscriber)
 	_compiledDescs := []string{
@@ -1293,16 +1569,26 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumberForSubscriber(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailNumberForSubscriber)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailNumberForSubscriber, TransactionIPhoneSubInfoGetVoiceMailNumberForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailNumberForSubscriber, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumberForSubscriber, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumberForSubscriber)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1320,11 +1606,14 @@ func (p *PhoneSubInfoProxy) GetCarrierInfoForImsiEncryption(
 	ctx context.Context,
 	subId int32,
 	keyType int32,
-) (androidTelephony.ImsiEncryptionInfo, error) {
-	var _result androidTelephony.ImsiEncryptionInfo
+) (_result androidTelephony.ImsiEncryptionInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption)
 	_compiledDescs := []string{
@@ -1350,16 +1639,26 @@ func (p *PhoneSubInfoProxy) GetCarrierInfoForImsiEncryption(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, TransactionIPhoneSubInfoGetCarrierInfoForImsiEncryption)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1382,10 +1681,14 @@ func (p *PhoneSubInfoProxy) SetCarrierInfoForImsiEncryption(
 	ctx context.Context,
 	subId int32,
 	imsiEncryptionInfo androidTelephony.ImsiEncryptionInfo,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoSetCarrierInfoForImsiEncryption, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoSetCarrierInfoForImsiEncryption)
 	_compiledDescs := []string{
@@ -1417,16 +1720,26 @@ func (p *PhoneSubInfoProxy) SetCarrierInfoForImsiEncryption(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoSetCarrierInfoForImsiEncryption)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoSetCarrierInfoForImsiEncryption, TransactionIPhoneSubInfoSetCarrierInfoForImsiEncryption)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoSetCarrierInfoForImsiEncryption, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoSetCarrierInfoForImsiEncryption, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoSetCarrierInfoForImsiEncryption)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1438,10 +1751,14 @@ func (p *PhoneSubInfoProxy) SetCarrierInfoForImsiEncryption(
 func (p *PhoneSubInfoProxy) ResetCarrierKeysForImsiEncryption(
 	ctx context.Context,
 	subId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoResetCarrierKeysForImsiEncryption, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoResetCarrierKeysForImsiEncryption)
 	_compiledDescs := []string{
@@ -1463,16 +1780,26 @@ func (p *PhoneSubInfoProxy) ResetCarrierKeysForImsiEncryption(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoResetCarrierKeysForImsiEncryption)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoResetCarrierKeysForImsiEncryption, TransactionIPhoneSubInfoResetCarrierKeysForImsiEncryption)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoResetCarrierKeysForImsiEncryption, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoResetCarrierKeysForImsiEncryption, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoResetCarrierKeysForImsiEncryption)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1483,11 +1810,14 @@ func (p *PhoneSubInfoProxy) ResetCarrierKeysForImsiEncryption(
 
 func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTag(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTag, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailAlphaTag)
 	_compiledDescs := []string{
@@ -1509,16 +1839,26 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTag(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailAlphaTag)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailAlphaTag, TransactionIPhoneSubInfoGetVoiceMailAlphaTag)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailAlphaTag, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTag, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTag)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1535,11 +1875,14 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTag(
 func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTagForSubscriber(
 	ctx context.Context,
 	subId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber)
 	_compiledDescs := []string{
@@ -1565,16 +1908,26 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTagForSubscriber(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber, TransactionIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1591,10 +1944,13 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTagForSubscriber(
 func (p *PhoneSubInfoProxy) GetIsimImpi(
 	ctx context.Context,
 	subId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpi, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimImpi)
 	_compiledDescs := []string{
@@ -1612,16 +1968,26 @@ func (p *PhoneSubInfoProxy) GetIsimImpi(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimImpi)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimImpi, TransactionIPhoneSubInfoGetIsimImpi)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimImpi, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpi, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpi)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1638,11 +2004,14 @@ func (p *PhoneSubInfoProxy) GetIsimImpi(
 func (p *PhoneSubInfoProxy) GetImsPrivateUserIdentity(
 	ctx context.Context,
 	subId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPrivateUserIdentity, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImsPrivateUserIdentity)
 	_compiledDescs := []string{
@@ -1668,16 +2037,26 @@ func (p *PhoneSubInfoProxy) GetImsPrivateUserIdentity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImsPrivateUserIdentity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImsPrivateUserIdentity, TransactionIPhoneSubInfoGetImsPrivateUserIdentity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImsPrivateUserIdentity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPrivateUserIdentity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPrivateUserIdentity)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1694,10 +2073,13 @@ func (p *PhoneSubInfoProxy) GetImsPrivateUserIdentity(
 func (p *PhoneSubInfoProxy) GetIsimDomain(
 	ctx context.Context,
 	subId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimDomain, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimDomain)
 	_compiledDescs := []string{
@@ -1715,16 +2097,26 @@ func (p *PhoneSubInfoProxy) GetIsimDomain(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimDomain)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimDomain, TransactionIPhoneSubInfoGetIsimDomain)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimDomain, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimDomain, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimDomain)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1741,10 +2133,13 @@ func (p *PhoneSubInfoProxy) GetIsimDomain(
 func (p *PhoneSubInfoProxy) GetIsimImpu(
 	ctx context.Context,
 	subId int32,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimImpu)
 	_compiledDescs := []string{
@@ -1762,16 +2157,26 @@ func (p *PhoneSubInfoProxy) GetIsimImpu(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimImpu)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimImpu, TransactionIPhoneSubInfoGetIsimImpu)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimImpu, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1801,11 +2206,14 @@ func (p *PhoneSubInfoProxy) GetIsimImpu(
 func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 	ctx context.Context,
 	subId int32,
-) ([]types.Uri, error) {
-	var _result []types.Uri
+) (_result []types.Uri, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImsPublicUserIdentities)
 	_compiledDescs := []string{
@@ -1831,16 +2239,26 @@ func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImsPublicUserIdentities)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImsPublicUserIdentities, TransactionIPhoneSubInfoGetImsPublicUserIdentities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImsPublicUserIdentities, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1875,10 +2293,13 @@ func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 func (p *PhoneSubInfoProxy) GetIsimIst(
 	ctx context.Context,
 	subId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimIst, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimIst)
 	_compiledDescs := []string{
@@ -1896,16 +2317,26 @@ func (p *PhoneSubInfoProxy) GetIsimIst(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimIst)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimIst, TransactionIPhoneSubInfoGetIsimIst)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimIst, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimIst, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimIst)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1922,10 +2353,13 @@ func (p *PhoneSubInfoProxy) GetIsimIst(
 func (p *PhoneSubInfoProxy) GetIsimPcscf(
 	ctx context.Context,
 	subId int32,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimPcscf)
 	_compiledDescs := []string{
@@ -1943,16 +2377,26 @@ func (p *PhoneSubInfoProxy) GetIsimPcscf(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimPcscf)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimPcscf, TransactionIPhoneSubInfoGetIsimPcscf)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimPcscf, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1985,11 +2429,14 @@ func (p *PhoneSubInfoProxy) GetIccSimChallengeResponse(
 	appType int32,
 	authType int32,
 	data string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSimChallengeResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSimChallengeResponse)
 	_compiledDescs := []string{
@@ -2027,16 +2474,26 @@ func (p *PhoneSubInfoProxy) GetIccSimChallengeResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSimChallengeResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSimChallengeResponse, TransactionIPhoneSubInfoGetIccSimChallengeResponse)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSimChallengeResponse, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSimChallengeResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSimChallengeResponse)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2054,10 +2511,13 @@ func (p *PhoneSubInfoProxy) GetSmscIdentity(
 	ctx context.Context,
 	subId int32,
 	appType int32,
-) (types.Uri, error) {
-	var _result types.Uri
+) (_result types.Uri, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSmscIdentity)
 	_compiledDescs := []string{
@@ -2079,16 +2539,26 @@ func (p *PhoneSubInfoProxy) GetSmscIdentity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSmscIdentity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSmscIdentity, TransactionIPhoneSubInfoGetSmscIdentity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSmscIdentity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2111,10 +2581,13 @@ func (p *PhoneSubInfoProxy) GetSimServiceTable(
 	ctx context.Context,
 	subId int32,
 	appType int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSimServiceTable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSimServiceTable)
 	_compiledDescs := []string{
@@ -2136,16 +2609,26 @@ func (p *PhoneSubInfoProxy) GetSimServiceTable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSimServiceTable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSimServiceTable, TransactionIPhoneSubInfoGetSimServiceTable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSimServiceTable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSimServiceTable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSimServiceTable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

@@ -79,9 +79,13 @@ var _ IBluetoothLeBroadcastAssistantCallback = (*BluetoothLeBroadcastAssistantCa
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStarted(
 	ctx context.Context,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastAssistantCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStarted)
 	_compiledDescs := []string{
@@ -99,16 +103,26 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStarted, TransactionIBluetoothLeBroadcastAssistantCallbackOnSearchStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStarted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStarted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -120,9 +134,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStarted(
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStartFailed(
 	ctx context.Context,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStartFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastAssistantCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStartFailed)
 	_compiledDescs := []string{
@@ -140,16 +158,26 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStartFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStartFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStartFailed, TransactionIBluetoothLeBroadcastAssistantCallbackOnSearchStartFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStartFailed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStartFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStartFailed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -161,9 +189,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStartFailed(
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopped(
 	ctx context.Context,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastAssistantCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopped)
 	_compiledDescs := []string{
@@ -181,16 +213,26 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopped(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopped, TransactionIBluetoothLeBroadcastAssistantCallbackOnSearchStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopped, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopped)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -202,9 +244,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopped(
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopFailed(
 	ctx context.Context,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastAssistantCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopFailed)
 	_compiledDescs := []string{
@@ -222,16 +268,26 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopFailed, TransactionIBluetoothLeBroadcastAssistantCallbackOnSearchStopFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopFailed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopFailed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -243,9 +299,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopFailed(
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceFound(
 	ctx context.Context,
 	source BluetoothLeBroadcastMetadata,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceFound, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastAssistantCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceFound)
 	_compiledDescs := []string{
@@ -269,16 +329,26 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceFound(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceFound)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceFound, TransactionIBluetoothLeBroadcastAssistantCallbackOnSourceFound)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceFound, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceFound, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceFound)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -292,9 +362,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAdded(
 	sink BluetoothDevice,
 	sourceId int32,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAdded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastAssistantCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAdded)
 	_compiledDescs := []string{
@@ -326,16 +400,26 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAdded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAdded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAdded, TransactionIBluetoothLeBroadcastAssistantCallbackOnSourceAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAdded, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAdded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAdded)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -349,9 +433,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAddFailed(
 	sink BluetoothDevice,
 	source BluetoothLeBroadcastMetadata,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAddFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastAssistantCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAddFailed)
 	_compiledDescs := []string{
@@ -389,16 +477,26 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAddFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAddFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAddFailed, TransactionIBluetoothLeBroadcastAssistantCallbackOnSourceAddFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAddFailed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAddFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAddFailed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -412,9 +510,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModified(
 	sink BluetoothDevice,
 	sourceId int32,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModified, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastAssistantCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModified)
 	_compiledDescs := []string{
@@ -446,16 +548,26 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModified(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModified)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModified, TransactionIBluetoothLeBroadcastAssistantCallbackOnSourceModified)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModified, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModified, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModified)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -469,9 +581,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModifyFailed(
 	sink BluetoothDevice,
 	sourceId int32,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModifyFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastAssistantCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModifyFailed)
 	_compiledDescs := []string{
@@ -503,16 +619,26 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModifyFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModifyFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModifyFailed, TransactionIBluetoothLeBroadcastAssistantCallbackOnSourceModifyFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModifyFailed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModifyFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModifyFailed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -526,9 +652,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoved(
 	sink BluetoothDevice,
 	sourceId int32,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastAssistantCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoved)
 	_compiledDescs := []string{
@@ -560,16 +690,26 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoved, TransactionIBluetoothLeBroadcastAssistantCallbackOnSourceRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoved, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoved)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -583,9 +723,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoveFailed(
 	sink BluetoothDevice,
 	sourceId int32,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoveFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastAssistantCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoveFailed)
 	_compiledDescs := []string{
@@ -617,16 +761,26 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoveFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoveFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoveFailed, TransactionIBluetoothLeBroadcastAssistantCallbackOnSourceRemoveFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoveFailed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoveFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoveFailed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -640,9 +794,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnReceiveStateChanged(
 	sink BluetoothDevice,
 	sourceId int32,
 	state BluetoothLeBroadcastReceiveState,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnReceiveStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastAssistantCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnReceiveStateChanged)
 	_compiledDescs := []string{
@@ -680,16 +838,26 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnReceiveStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnReceiveStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnReceiveStateChanged, TransactionIBluetoothLeBroadcastAssistantCallbackOnReceiveStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnReceiveStateChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnReceiveStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnReceiveStateChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -701,9 +869,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnReceiveStateChanged(
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceLost(
 	ctx context.Context,
 	broadcastId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceLost, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastAssistantCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceLost)
 	_compiledDescs := []string{
@@ -721,16 +893,26 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceLost(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceLost)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceLost, TransactionIBluetoothLeBroadcastAssistantCallbackOnSourceLost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistantCallback, MethodIBluetoothLeBroadcastAssistantCallbackOnSourceLost, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceLost, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceLost)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

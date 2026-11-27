@@ -43,9 +43,13 @@ var _ ISoundTriggerDetectionServiceClient = (*SoundTriggerDetectionServiceClient
 func (p *SoundTriggerDetectionServiceClientProxy) OnOpFinished(
 	ctx context.Context,
 	opId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerDetectionServiceClient+"."+MethodISoundTriggerDetectionServiceClientOnOpFinished, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerDetectionServiceClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerDetectionServiceClient, MethodISoundTriggerDetectionServiceClientOnOpFinished)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *SoundTriggerDetectionServiceClientProxy) OnOpFinished(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerDetectionServiceClient, MethodISoundTriggerDetectionServiceClientOnOpFinished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerDetectionServiceClient, MethodISoundTriggerDetectionServiceClientOnOpFinished, TransactionISoundTriggerDetectionServiceClientOnOpFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerDetectionServiceClient, MethodISoundTriggerDetectionServiceClientOnOpFinished, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerDetectionServiceClient+"."+MethodISoundTriggerDetectionServiceClientOnOpFinished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

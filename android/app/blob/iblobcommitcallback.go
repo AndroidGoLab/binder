@@ -43,9 +43,13 @@ var _ IBlobCommitCallback = (*BlobCommitCallbackProxy)(nil)
 func (p *BlobCommitCallbackProxy) OnResult(
 	ctx context.Context,
 	result int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobCommitCallback+"."+MethodIBlobCommitCallbackOnResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBlobCommitCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobCommitCallback, MethodIBlobCommitCallbackOnResult)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *BlobCommitCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobCommitCallback, MethodIBlobCommitCallbackOnResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobCommitCallback, MethodIBlobCommitCallbackOnResult, TransactionIBlobCommitCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobCommitCallback, MethodIBlobCommitCallbackOnResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobCommitCallback+"."+MethodIBlobCommitCallbackOnResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

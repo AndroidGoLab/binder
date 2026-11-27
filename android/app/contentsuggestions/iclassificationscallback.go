@@ -44,9 +44,13 @@ func (p *ClassificationsCallbackProxy) OnContentClassificationsAvailable(
 	ctx context.Context,
 	statusCode int32,
 	classifications []ContentClassification,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClassificationsCallback+"."+MethodIClassificationsCallbackOnContentClassificationsAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIClassificationsCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClassificationsCallback, MethodIClassificationsCallbackOnContentClassificationsAvailable)
 	_compiledDescs := []string{
@@ -55,9 +59,7 @@ func (p *ClassificationsCallbackProxy) OnContentClassificationsAvailable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(statusCode)
-		if classifications == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(classifications)))
 			for _, _item := range classifications {
 				_data.WriteInt32(1)
@@ -73,9 +75,7 @@ func (p *ClassificationsCallbackProxy) OnContentClassificationsAvailable(
 			case 0:
 				_data.WriteInt32(statusCode)
 			case 1:
-				if classifications == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(classifications)))
 					for _, _item := range classifications {
 						_data.WriteInt32(1)
@@ -88,12 +88,20 @@ func (p *ClassificationsCallbackProxy) OnContentClassificationsAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClassificationsCallback, MethodIClassificationsCallbackOnContentClassificationsAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClassificationsCallback, MethodIClassificationsCallbackOnContentClassificationsAvailable, TransactionIClassificationsCallbackOnContentClassificationsAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClassificationsCallback, MethodIClassificationsCallbackOnContentClassificationsAvailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClassificationsCallback+"."+MethodIClassificationsCallbackOnContentClassificationsAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

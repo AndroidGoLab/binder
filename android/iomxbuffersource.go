@@ -54,21 +54,35 @@ var _ IOMXBufferSource = (*OMXBufferSourceProxy)(nil)
 
 func (p *OMXBufferSourceProxy) OnOmxExecuting(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxExecuting, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxExecuting)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxExecuting, TransactionIOMXBufferSourceOnOmxExecuting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxExecuting, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxExecuting, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxExecuting)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -79,21 +93,35 @@ func (p *OMXBufferSourceProxy) OnOmxExecuting(
 
 func (p *OMXBufferSourceProxy) OnOmxIdle(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxIdle, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxIdle)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxIdle, TransactionIOMXBufferSourceOnOmxIdle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxIdle, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxIdle, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxIdle)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -104,21 +132,35 @@ func (p *OMXBufferSourceProxy) OnOmxIdle(
 
 func (p *OMXBufferSourceProxy) OnOmxLoaded(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxLoaded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxLoaded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxLoaded, TransactionIOMXBufferSourceOnOmxLoaded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxLoaded, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxLoaded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxLoaded)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -130,9 +172,13 @@ func (p *OMXBufferSourceProxy) OnOmxLoaded(
 func (p *OMXBufferSourceProxy) OnInputBufferAdded(
 	ctx context.Context,
 	bufferID int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferAdded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferAdded)
 	_compiledDescs := []string{
@@ -150,16 +196,26 @@ func (p *OMXBufferSourceProxy) OnInputBufferAdded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferAdded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferAdded, TransactionIOMXBufferSourceOnInputBufferAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferAdded, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferAdded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferAdded)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -172,9 +228,13 @@ func (p *OMXBufferSourceProxy) OnInputBufferEmptied(
 	ctx context.Context,
 	bufferID int32,
 	fenceParcel OMXFenceParcelable,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferEmptied, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferEmptied)
 	_compiledDescs := []string{
@@ -202,16 +262,26 @@ func (p *OMXBufferSourceProxy) OnInputBufferEmptied(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferEmptied)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferEmptied, TransactionIOMXBufferSourceOnInputBufferEmptied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferEmptied, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferEmptied, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferEmptied)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -43,9 +43,13 @@ var _ IGnssNavigationMessageCallback = (*GnssNavigationMessageCallbackProxy)(nil
 func (p *GnssNavigationMessageCallbackProxy) GnssNavigationMessageCb(
 	ctx context.Context,
 	message IGnssNavigationMessageCallbackGnssNavigationMessage,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssNavigationMessageCallback+"."+MethodIGnssNavigationMessageCallbackGnssNavigationMessageCb, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssNavigationMessageCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssNavigationMessageCallback, MethodIGnssNavigationMessageCallbackGnssNavigationMessageCb)
 	_compiledDescs := []string{
@@ -69,16 +73,26 @@ func (p *GnssNavigationMessageCallbackProxy) GnssNavigationMessageCb(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssNavigationMessageCallback, MethodIGnssNavigationMessageCallbackGnssNavigationMessageCb)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssNavigationMessageCallback, MethodIGnssNavigationMessageCallbackGnssNavigationMessageCb, TransactionIGnssNavigationMessageCallbackGnssNavigationMessageCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssNavigationMessageCallback, MethodIGnssNavigationMessageCallbackGnssNavigationMessageCb, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssNavigationMessageCallback+"."+MethodIGnssNavigationMessageCallbackGnssNavigationMessageCb, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssNavigationMessageCallback+"."+MethodIGnssNavigationMessageCallbackGnssNavigationMessageCb)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

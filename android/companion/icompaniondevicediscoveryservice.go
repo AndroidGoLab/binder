@@ -49,14 +49,18 @@ func (p *CompanionDeviceDiscoveryServiceProxy) StartDiscovery(
 	request AssociationRequest,
 	applicationCallback IAssociationRequestCallback,
 	serviceCallback infra.AndroidFuture,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceDiscoveryService+"."+MethodICompanionDeviceDiscoveryServiceStartDiscovery, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICompanionDeviceDiscoveryService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceStartDiscovery)
 	_compiledDescs := []string{
@@ -102,28 +106,48 @@ func (p *CompanionDeviceDiscoveryServiceProxy) StartDiscovery(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceStartDiscovery)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceStartDiscovery, TransactionICompanionDeviceDiscoveryServiceStartDiscovery)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceStartDiscovery, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceDiscoveryService+"."+MethodICompanionDeviceDiscoveryServiceStartDiscovery, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *CompanionDeviceDiscoveryServiceProxy) OnAssociationCreated(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceDiscoveryService+"."+MethodICompanionDeviceDiscoveryServiceOnAssociationCreated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICompanionDeviceDiscoveryService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceOnAssociationCreated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceOnAssociationCreated, TransactionICompanionDeviceDiscoveryServiceOnAssociationCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceOnAssociationCreated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceDiscoveryService+"."+MethodICompanionDeviceDiscoveryServiceOnAssociationCreated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

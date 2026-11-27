@@ -53,18 +53,18 @@ type IAidlTest interface {
 	AsBinder() binder.IBinder
 	IntMethod(ctx context.Context, a int32) (int32, error)
 	ParcelableIn(ctx context.Context, p_ AidlTestTestParcelable) (AidlTestTestParcelable, error)
-	ParcelableOut(ctx context.Context, p_ AidlTestTestParcelable) (AidlTestTestParcelable, error)
-	ParcelableInOut(ctx context.Context, p_ AidlTestTestParcelable) (AidlTestTestParcelable, error)
-	ListParcelableLonger(ctx context.Context, list []AidlTestTestParcelable, index int32) (AidlTestTestParcelable, error)
-	ListParcelableShorter(ctx context.Context, list []AidlTestTestParcelable, index int32) (int32, error)
-	BooleanArray(ctx context.Context, a0 []bool, a1 []bool, a2 []bool) ([]bool, error)
-	CharArray(ctx context.Context, a0 []uint16, a1 []uint16, a2 []uint16) ([]uint16, error)
-	IntArray(ctx context.Context, a0 []int32, a1 []int32, a2 []int32) ([]int32, error)
-	LongArray(ctx context.Context, a0 []int64, a1 []int64, a2 []int64) ([]int64, error)
-	FloatArray(ctx context.Context, a0 []float32, a1 []float32, a2 []float32) ([]float32, error)
-	DoubleArray(ctx context.Context, a0 []float64, a1 []float64, a2 []float64) ([]float64, error)
-	StringArray(ctx context.Context, a0 []string, a1 []string, a2 []string) ([]string, error)
-	ParcelableArray(ctx context.Context, a0 []AidlTestTestParcelable, a1 []AidlTestTestParcelable, a2 []AidlTestTestParcelable) ([]AidlTestTestParcelable, error)
+	ParcelableOut(ctx context.Context, p_ *AidlTestTestParcelable) (AidlTestTestParcelable, error)
+	ParcelableInOut(ctx context.Context, p_ *AidlTestTestParcelable) (AidlTestTestParcelable, error)
+	ListParcelableLonger(ctx context.Context, list *[]AidlTestTestParcelable, index int32) (AidlTestTestParcelable, error)
+	ListParcelableShorter(ctx context.Context, list *[]AidlTestTestParcelable, index int32) (int32, error)
+	BooleanArray(ctx context.Context, a0 []bool, a1 *[]bool, a2 *[]bool) ([]bool, error)
+	CharArray(ctx context.Context, a0 []uint16, a1 *[]uint16, a2 *[]uint16) ([]uint16, error)
+	IntArray(ctx context.Context, a0 []int32, a1 *[]int32, a2 *[]int32) ([]int32, error)
+	LongArray(ctx context.Context, a0 []int64, a1 *[]int64, a2 *[]int64) ([]int64, error)
+	FloatArray(ctx context.Context, a0 []float32, a1 *[]float32, a2 *[]float32) ([]float32, error)
+	DoubleArray(ctx context.Context, a0 []float64, a1 *[]float64, a2 *[]float64) ([]float64, error)
+	StringArray(ctx context.Context, a0 []string, a1 *[]string, a2 *[]string) ([]string, error)
+	ParcelableArray(ctx context.Context, a0 []AidlTestTestParcelable, a1 *[]AidlTestTestParcelable, a2 *[]AidlTestTestParcelable) ([]AidlTestTestParcelable, error)
 	VoidSecurityException(ctx context.Context) error
 	IntSecurityException(ctx context.Context) (int32, error)
 }
@@ -88,10 +88,13 @@ var _ IAidlTest = (*AidlTestProxy)(nil)
 func (p *AidlTestProxy) IntMethod(
 	ctx context.Context,
 	a int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestIntMethod, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestIntMethod)
 	_compiledDescs := []string{
@@ -109,16 +112,26 @@ func (p *AidlTestProxy) IntMethod(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestIntMethod)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestIntMethod, TransactionIAidlTestIntMethod)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestIntMethod, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestIntMethod, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAidlTest+"."+MethodIAidlTestIntMethod)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -135,10 +148,13 @@ func (p *AidlTestProxy) IntMethod(
 func (p *AidlTestProxy) ParcelableIn(
 	ctx context.Context,
 	p_ AidlTestTestParcelable,
-) (AidlTestTestParcelable, error) {
-	var _result AidlTestTestParcelable
+) (_result AidlTestTestParcelable, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableIn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestParcelableIn)
 	_compiledDescs := []string{
@@ -162,16 +178,26 @@ func (p *AidlTestProxy) ParcelableIn(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestParcelableIn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestParcelableIn, TransactionIAidlTestParcelableIn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestParcelableIn, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableIn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAidlTest+"."+MethodIAidlTestParcelableIn)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -192,23 +218,39 @@ func (p *AidlTestProxy) ParcelableIn(
 
 func (p *AidlTestProxy) ParcelableOut(
 	ctx context.Context,
-	p_ AidlTestTestParcelable,
-) (AidlTestTestParcelable, error) {
-	var _result AidlTestTestParcelable
+	p_ *AidlTestTestParcelable,
+) (_result AidlTestTestParcelable, _err error) {
+	if p_ == nil {
+		return _result, fmt.Errorf("%s: nil p_ destination", DescriptorIAidlTest+"."+MethodIAidlTestParcelableOut)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableOut, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestParcelableOut)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestParcelableOut, TransactionIAidlTestParcelableOut)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestParcelableOut, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableOut, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAidlTest+"."+MethodIAidlTestParcelableOut)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -229,7 +271,7 @@ func (p *AidlTestProxy) ParcelableOut(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = p_.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*p_).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -240,11 +282,17 @@ func (p *AidlTestProxy) ParcelableOut(
 
 func (p *AidlTestProxy) ParcelableInOut(
 	ctx context.Context,
-	p_ AidlTestTestParcelable,
-) (AidlTestTestParcelable, error) {
-	var _result AidlTestTestParcelable
+	p_ *AidlTestTestParcelable,
+) (_result AidlTestTestParcelable, _err error) {
+	if p_ == nil {
+		return _result, fmt.Errorf("%s: nil p_ destination", DescriptorIAidlTest+"."+MethodIAidlTestParcelableInOut)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableInOut, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestParcelableInOut)
 	_compiledDescs := []string{
@@ -252,7 +300,7 @@ func (p *AidlTestProxy) ParcelableInOut(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := p_.MarshalParcel(ctx, _data); _err != nil {
+		if _err := (*p_).MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -261,23 +309,33 @@ func (p *AidlTestProxy) ParcelableInOut(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := p_.MarshalParcel(ctx, _data); _err != nil {
+				if _err := (*p_).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestParcelableInOut)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestParcelableInOut, TransactionIAidlTestParcelableInOut)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestParcelableInOut, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableInOut, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAidlTest+"."+MethodIAidlTestParcelableInOut)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -298,7 +356,7 @@ func (p *AidlTestProxy) ParcelableInOut(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = p_.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*p_).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -309,12 +367,18 @@ func (p *AidlTestProxy) ParcelableInOut(
 
 func (p *AidlTestProxy) ListParcelableLonger(
 	ctx context.Context,
-	list []AidlTestTestParcelable,
+	list *[]AidlTestTestParcelable,
 	index int32,
-) (AidlTestTestParcelable, error) {
-	var _result AidlTestTestParcelable
+) (_result AidlTestTestParcelable, _err error) {
+	if list == nil {
+		return _result, fmt.Errorf("%s: nil list destination", DescriptorIAidlTest+"."+MethodIAidlTestListParcelableLonger)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestListParcelableLonger, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestListParcelableLonger)
 	_compiledDescs := []string{
@@ -322,11 +386,9 @@ func (p *AidlTestProxy) ListParcelableLonger(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if list == nil {
-			_data.WriteInt32(-1)
-		} else {
-			_data.WriteInt32(int32(len(list)))
-			for _, _item := range list {
+		{
+			_data.WriteInt32(int32(len((*list))))
+			for _, _item := range *list {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
@@ -339,11 +401,9 @@ func (p *AidlTestProxy) ListParcelableLonger(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if list == nil {
-					_data.WriteInt32(-1)
-				} else {
-					_data.WriteInt32(int32(len(list)))
-					for _, _item := range list {
+				{
+					_data.WriteInt32(int32(len((*list))))
+					for _, _item := range *list {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
@@ -356,16 +416,26 @@ func (p *AidlTestProxy) ListParcelableLonger(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestListParcelableLonger)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestListParcelableLonger, TransactionIAidlTestListParcelableLonger)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestListParcelableLonger, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestListParcelableLonger, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAidlTest+"."+MethodIAidlTestListParcelableLonger)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -388,12 +458,12 @@ func (p *AidlTestProxy) ListParcelableLonger(
 		return _result, fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		list = make([]AidlTestTestParcelable, _outCount0)
+		(*list) = make([]AidlTestTestParcelable, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
 			if _, _err = _reply.ReadInt32(); _err != nil {
 				return _result, _err
 			}
-			if _err = list[_i].UnmarshalParcel(_reply); _err != nil {
+			if _err = (*list)[_i].UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -404,12 +474,18 @@ func (p *AidlTestProxy) ListParcelableLonger(
 
 func (p *AidlTestProxy) ListParcelableShorter(
 	ctx context.Context,
-	list []AidlTestTestParcelable,
+	list *[]AidlTestTestParcelable,
 	index int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
+	if list == nil {
+		return _result, fmt.Errorf("%s: nil list destination", DescriptorIAidlTest+"."+MethodIAidlTestListParcelableShorter)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestListParcelableShorter, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestListParcelableShorter)
 	_compiledDescs := []string{
@@ -417,11 +493,9 @@ func (p *AidlTestProxy) ListParcelableShorter(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if list == nil {
-			_data.WriteInt32(-1)
-		} else {
-			_data.WriteInt32(int32(len(list)))
-			for _, _item := range list {
+		{
+			_data.WriteInt32(int32(len((*list))))
+			for _, _item := range *list {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
@@ -434,11 +508,9 @@ func (p *AidlTestProxy) ListParcelableShorter(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if list == nil {
-					_data.WriteInt32(-1)
-				} else {
-					_data.WriteInt32(int32(len(list)))
-					for _, _item := range list {
+				{
+					_data.WriteInt32(int32(len((*list))))
+					for _, _item := range *list {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
@@ -451,16 +523,26 @@ func (p *AidlTestProxy) ListParcelableShorter(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestListParcelableShorter)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestListParcelableShorter, TransactionIAidlTestListParcelableShorter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestListParcelableShorter, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestListParcelableShorter, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAidlTest+"."+MethodIAidlTestListParcelableShorter)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -478,12 +560,12 @@ func (p *AidlTestProxy) ListParcelableShorter(
 		return _result, fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		list = make([]AidlTestTestParcelable, _outCount0)
+		(*list) = make([]AidlTestTestParcelable, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
 			if _, _err = _reply.ReadInt32(); _err != nil {
 				return _result, _err
 			}
-			if _err = list[_i].UnmarshalParcel(_reply); _err != nil {
+			if _err = (*list)[_i].UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -495,12 +577,21 @@ func (p *AidlTestProxy) ListParcelableShorter(
 func (p *AidlTestProxy) BooleanArray(
 	ctx context.Context,
 	a0 []bool,
-	a1 []bool,
-	a2 []bool,
-) ([]bool, error) {
-	var _result []bool
+	a1 *[]bool,
+	a2 *[]bool,
+) (_result []bool, _err error) {
+	if a1 == nil {
+		return _result, fmt.Errorf("%s: nil a1 destination", DescriptorIAidlTest+"."+MethodIAidlTestBooleanArray)
+	}
+	if a2 == nil {
+		return _result, fmt.Errorf("%s: nil a2 destination", DescriptorIAidlTest+"."+MethodIAidlTestBooleanArray)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestBooleanArray, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestBooleanArray)
 	_compiledDescs := []string{
@@ -508,19 +599,16 @@ func (p *AidlTestProxy) BooleanArray(
 		"[Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if a0 == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(a0)))
 			for _, _item := range a0 {
 				_data.WriteBool(_item)
 			}
 		}
-		if a2 == nil {
-			_data.WriteInt32(-1)
-		} else {
-			_data.WriteInt32(int32(len(a2)))
-			for _, _item := range a2 {
+		_data.WriteInt32(int32(len((*a1))))
+		{
+			_data.WriteInt32(int32(len((*a2))))
+			for _, _item := range *a2 {
 				_data.WriteBool(_item)
 			}
 		}
@@ -529,37 +617,44 @@ func (p *AidlTestProxy) BooleanArray(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if a0 == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(a0)))
 					for _, _item := range a0 {
 						_data.WriteBool(_item)
 					}
 				}
 			case 1:
-				if a2 == nil {
-					_data.WriteInt32(-1)
-				} else {
-					_data.WriteInt32(int32(len(a2)))
-					for _, _item := range a2 {
+				{
+					_data.WriteInt32(int32(len((*a2))))
+					for _, _item := range *a2 {
 						_data.WriteBool(_item)
 					}
 				}
 			}
 		}
+		_data.WriteInt32(int32(len((*a1))))
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestBooleanArray)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestBooleanArray, TransactionIAidlTestBooleanArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestBooleanArray, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestBooleanArray, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAidlTest+"."+MethodIAidlTestBooleanArray)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -590,9 +685,9 @@ func (p *AidlTestProxy) BooleanArray(
 		return _result, fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		a1 = make([]bool, _outCount0)
+		(*a1) = make([]bool, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
-			a1[_i], _err = _reply.ReadBool()
+			(*a1)[_i], _err = _reply.ReadBool()
 			if _err != nil {
 				return _result, _err
 			}
@@ -606,9 +701,9 @@ func (p *AidlTestProxy) BooleanArray(
 		return _result, fmt.Errorf("array count too large: %d", _outCount1)
 	}
 	if _outCount1 >= 0 {
-		a2 = make([]bool, _outCount1)
+		(*a2) = make([]bool, _outCount1)
 		for _i := int32(0); _i < _outCount1; _i++ {
-			a2[_i], _err = _reply.ReadBool()
+			(*a2)[_i], _err = _reply.ReadBool()
 			if _err != nil {
 				return _result, _err
 			}
@@ -621,12 +716,21 @@ func (p *AidlTestProxy) BooleanArray(
 func (p *AidlTestProxy) CharArray(
 	ctx context.Context,
 	a0 []uint16,
-	a1 []uint16,
-	a2 []uint16,
-) ([]uint16, error) {
-	var _result []uint16
+	a1 *[]uint16,
+	a2 *[]uint16,
+) (_result []uint16, _err error) {
+	if a1 == nil {
+		return _result, fmt.Errorf("%s: nil a1 destination", DescriptorIAidlTest+"."+MethodIAidlTestCharArray)
+	}
+	if a2 == nil {
+		return _result, fmt.Errorf("%s: nil a2 destination", DescriptorIAidlTest+"."+MethodIAidlTestCharArray)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestCharArray, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestCharArray)
 	_compiledDescs := []string{
@@ -634,19 +738,16 @@ func (p *AidlTestProxy) CharArray(
 		"[C",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if a0 == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(a0)))
 			for _, _item := range a0 {
 				_data.WriteInt32(int32(_item))
 			}
 		}
-		if a2 == nil {
-			_data.WriteInt32(-1)
-		} else {
-			_data.WriteInt32(int32(len(a2)))
-			for _, _item := range a2 {
+		_data.WriteInt32(int32(len((*a1))))
+		{
+			_data.WriteInt32(int32(len((*a2))))
+			for _, _item := range *a2 {
 				_data.WriteInt32(int32(_item))
 			}
 		}
@@ -655,37 +756,44 @@ func (p *AidlTestProxy) CharArray(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if a0 == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(a0)))
 					for _, _item := range a0 {
 						_data.WriteInt32(int32(_item))
 					}
 				}
 			case 1:
-				if a2 == nil {
-					_data.WriteInt32(-1)
-				} else {
-					_data.WriteInt32(int32(len(a2)))
-					for _, _item := range a2 {
+				{
+					_data.WriteInt32(int32(len((*a2))))
+					for _, _item := range *a2 {
 						_data.WriteInt32(int32(_item))
 					}
 				}
 			}
 		}
+		_data.WriteInt32(int32(len((*a1))))
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestCharArray)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestCharArray, TransactionIAidlTestCharArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestCharArray, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestCharArray, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAidlTest+"."+MethodIAidlTestCharArray)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -717,13 +825,13 @@ func (p *AidlTestProxy) CharArray(
 		return _result, fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		a1 = make([]uint16, _outCount0)
+		(*a1) = make([]uint16, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
 			_raw, _err := _reply.ReadInt32()
 			if _err != nil {
 				return _result, _err
 			}
-			a1[_i] = uint16(_raw)
+			(*a1)[_i] = uint16(_raw)
 		}
 	}
 	_outCount1, _err := _reply.ReadInt32()
@@ -734,13 +842,13 @@ func (p *AidlTestProxy) CharArray(
 		return _result, fmt.Errorf("array count too large: %d", _outCount1)
 	}
 	if _outCount1 >= 0 {
-		a2 = make([]uint16, _outCount1)
+		(*a2) = make([]uint16, _outCount1)
 		for _i := int32(0); _i < _outCount1; _i++ {
 			_raw, _err := _reply.ReadInt32()
 			if _err != nil {
 				return _result, _err
 			}
-			a2[_i] = uint16(_raw)
+			(*a2)[_i] = uint16(_raw)
 		}
 	}
 
@@ -750,12 +858,21 @@ func (p *AidlTestProxy) CharArray(
 func (p *AidlTestProxy) IntArray(
 	ctx context.Context,
 	a0 []int32,
-	a1 []int32,
-	a2 []int32,
-) ([]int32, error) {
-	var _result []int32
+	a1 *[]int32,
+	a2 *[]int32,
+) (_result []int32, _err error) {
+	if a1 == nil {
+		return _result, fmt.Errorf("%s: nil a1 destination", DescriptorIAidlTest+"."+MethodIAidlTestIntArray)
+	}
+	if a2 == nil {
+		return _result, fmt.Errorf("%s: nil a2 destination", DescriptorIAidlTest+"."+MethodIAidlTestIntArray)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestIntArray, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestIntArray)
 	_compiledDescs := []string{
@@ -763,19 +880,16 @@ func (p *AidlTestProxy) IntArray(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if a0 == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(a0)))
 			for _, _item := range a0 {
 				_data.WriteInt32(_item)
 			}
 		}
-		if a2 == nil {
-			_data.WriteInt32(-1)
-		} else {
-			_data.WriteInt32(int32(len(a2)))
-			for _, _item := range a2 {
+		_data.WriteInt32(int32(len((*a1))))
+		{
+			_data.WriteInt32(int32(len((*a2))))
+			for _, _item := range *a2 {
 				_data.WriteInt32(_item)
 			}
 		}
@@ -784,37 +898,44 @@ func (p *AidlTestProxy) IntArray(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if a0 == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(a0)))
 					for _, _item := range a0 {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 1:
-				if a2 == nil {
-					_data.WriteInt32(-1)
-				} else {
-					_data.WriteInt32(int32(len(a2)))
-					for _, _item := range a2 {
+				{
+					_data.WriteInt32(int32(len((*a2))))
+					for _, _item := range *a2 {
 						_data.WriteInt32(_item)
 					}
 				}
 			}
 		}
+		_data.WriteInt32(int32(len((*a1))))
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestIntArray)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestIntArray, TransactionIAidlTestIntArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestIntArray, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestIntArray, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAidlTest+"."+MethodIAidlTestIntArray)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -845,9 +966,9 @@ func (p *AidlTestProxy) IntArray(
 		return _result, fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		a1 = make([]int32, _outCount0)
+		(*a1) = make([]int32, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
-			a1[_i], _err = _reply.ReadInt32()
+			(*a1)[_i], _err = _reply.ReadInt32()
 			if _err != nil {
 				return _result, _err
 			}
@@ -861,9 +982,9 @@ func (p *AidlTestProxy) IntArray(
 		return _result, fmt.Errorf("array count too large: %d", _outCount1)
 	}
 	if _outCount1 >= 0 {
-		a2 = make([]int32, _outCount1)
+		(*a2) = make([]int32, _outCount1)
 		for _i := int32(0); _i < _outCount1; _i++ {
-			a2[_i], _err = _reply.ReadInt32()
+			(*a2)[_i], _err = _reply.ReadInt32()
 			if _err != nil {
 				return _result, _err
 			}
@@ -876,12 +997,21 @@ func (p *AidlTestProxy) IntArray(
 func (p *AidlTestProxy) LongArray(
 	ctx context.Context,
 	a0 []int64,
-	a1 []int64,
-	a2 []int64,
-) ([]int64, error) {
-	var _result []int64
+	a1 *[]int64,
+	a2 *[]int64,
+) (_result []int64, _err error) {
+	if a1 == nil {
+		return _result, fmt.Errorf("%s: nil a1 destination", DescriptorIAidlTest+"."+MethodIAidlTestLongArray)
+	}
+	if a2 == nil {
+		return _result, fmt.Errorf("%s: nil a2 destination", DescriptorIAidlTest+"."+MethodIAidlTestLongArray)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestLongArray, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestLongArray)
 	_compiledDescs := []string{
@@ -889,19 +1019,16 @@ func (p *AidlTestProxy) LongArray(
 		"[J",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if a0 == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(a0)))
 			for _, _item := range a0 {
 				_data.WriteInt64(_item)
 			}
 		}
-		if a2 == nil {
-			_data.WriteInt32(-1)
-		} else {
-			_data.WriteInt32(int32(len(a2)))
-			for _, _item := range a2 {
+		_data.WriteInt32(int32(len((*a1))))
+		{
+			_data.WriteInt32(int32(len((*a2))))
+			for _, _item := range *a2 {
 				_data.WriteInt64(_item)
 			}
 		}
@@ -910,37 +1037,44 @@ func (p *AidlTestProxy) LongArray(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if a0 == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(a0)))
 					for _, _item := range a0 {
 						_data.WriteInt64(_item)
 					}
 				}
 			case 1:
-				if a2 == nil {
-					_data.WriteInt32(-1)
-				} else {
-					_data.WriteInt32(int32(len(a2)))
-					for _, _item := range a2 {
+				{
+					_data.WriteInt32(int32(len((*a2))))
+					for _, _item := range *a2 {
 						_data.WriteInt64(_item)
 					}
 				}
 			}
 		}
+		_data.WriteInt32(int32(len((*a1))))
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestLongArray)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestLongArray, TransactionIAidlTestLongArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestLongArray, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestLongArray, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAidlTest+"."+MethodIAidlTestLongArray)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -971,9 +1105,9 @@ func (p *AidlTestProxy) LongArray(
 		return _result, fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		a1 = make([]int64, _outCount0)
+		(*a1) = make([]int64, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
-			a1[_i], _err = _reply.ReadInt64()
+			(*a1)[_i], _err = _reply.ReadInt64()
 			if _err != nil {
 				return _result, _err
 			}
@@ -987,9 +1121,9 @@ func (p *AidlTestProxy) LongArray(
 		return _result, fmt.Errorf("array count too large: %d", _outCount1)
 	}
 	if _outCount1 >= 0 {
-		a2 = make([]int64, _outCount1)
+		(*a2) = make([]int64, _outCount1)
 		for _i := int32(0); _i < _outCount1; _i++ {
-			a2[_i], _err = _reply.ReadInt64()
+			(*a2)[_i], _err = _reply.ReadInt64()
 			if _err != nil {
 				return _result, _err
 			}
@@ -1002,12 +1136,21 @@ func (p *AidlTestProxy) LongArray(
 func (p *AidlTestProxy) FloatArray(
 	ctx context.Context,
 	a0 []float32,
-	a1 []float32,
-	a2 []float32,
-) ([]float32, error) {
-	var _result []float32
+	a1 *[]float32,
+	a2 *[]float32,
+) (_result []float32, _err error) {
+	if a1 == nil {
+		return _result, fmt.Errorf("%s: nil a1 destination", DescriptorIAidlTest+"."+MethodIAidlTestFloatArray)
+	}
+	if a2 == nil {
+		return _result, fmt.Errorf("%s: nil a2 destination", DescriptorIAidlTest+"."+MethodIAidlTestFloatArray)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestFloatArray, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestFloatArray)
 	_compiledDescs := []string{
@@ -1015,19 +1158,16 @@ func (p *AidlTestProxy) FloatArray(
 		"[F",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if a0 == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(a0)))
 			for _, _item := range a0 {
 				_data.WriteFloat32(_item)
 			}
 		}
-		if a2 == nil {
-			_data.WriteInt32(-1)
-		} else {
-			_data.WriteInt32(int32(len(a2)))
-			for _, _item := range a2 {
+		_data.WriteInt32(int32(len((*a1))))
+		{
+			_data.WriteInt32(int32(len((*a2))))
+			for _, _item := range *a2 {
 				_data.WriteFloat32(_item)
 			}
 		}
@@ -1036,37 +1176,44 @@ func (p *AidlTestProxy) FloatArray(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if a0 == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(a0)))
 					for _, _item := range a0 {
 						_data.WriteFloat32(_item)
 					}
 				}
 			case 1:
-				if a2 == nil {
-					_data.WriteInt32(-1)
-				} else {
-					_data.WriteInt32(int32(len(a2)))
-					for _, _item := range a2 {
+				{
+					_data.WriteInt32(int32(len((*a2))))
+					for _, _item := range *a2 {
 						_data.WriteFloat32(_item)
 					}
 				}
 			}
 		}
+		_data.WriteInt32(int32(len((*a1))))
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestFloatArray)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestFloatArray, TransactionIAidlTestFloatArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestFloatArray, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestFloatArray, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAidlTest+"."+MethodIAidlTestFloatArray)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1097,9 +1244,9 @@ func (p *AidlTestProxy) FloatArray(
 		return _result, fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		a1 = make([]float32, _outCount0)
+		(*a1) = make([]float32, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
-			a1[_i], _err = _reply.ReadFloat32()
+			(*a1)[_i], _err = _reply.ReadFloat32()
 			if _err != nil {
 				return _result, _err
 			}
@@ -1113,9 +1260,9 @@ func (p *AidlTestProxy) FloatArray(
 		return _result, fmt.Errorf("array count too large: %d", _outCount1)
 	}
 	if _outCount1 >= 0 {
-		a2 = make([]float32, _outCount1)
+		(*a2) = make([]float32, _outCount1)
 		for _i := int32(0); _i < _outCount1; _i++ {
-			a2[_i], _err = _reply.ReadFloat32()
+			(*a2)[_i], _err = _reply.ReadFloat32()
 			if _err != nil {
 				return _result, _err
 			}
@@ -1128,12 +1275,21 @@ func (p *AidlTestProxy) FloatArray(
 func (p *AidlTestProxy) DoubleArray(
 	ctx context.Context,
 	a0 []float64,
-	a1 []float64,
-	a2 []float64,
-) ([]float64, error) {
-	var _result []float64
+	a1 *[]float64,
+	a2 *[]float64,
+) (_result []float64, _err error) {
+	if a1 == nil {
+		return _result, fmt.Errorf("%s: nil a1 destination", DescriptorIAidlTest+"."+MethodIAidlTestDoubleArray)
+	}
+	if a2 == nil {
+		return _result, fmt.Errorf("%s: nil a2 destination", DescriptorIAidlTest+"."+MethodIAidlTestDoubleArray)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestDoubleArray, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestDoubleArray)
 	_compiledDescs := []string{
@@ -1141,19 +1297,16 @@ func (p *AidlTestProxy) DoubleArray(
 		"[D",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if a0 == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(a0)))
 			for _, _item := range a0 {
 				_data.WriteFloat64(_item)
 			}
 		}
-		if a2 == nil {
-			_data.WriteInt32(-1)
-		} else {
-			_data.WriteInt32(int32(len(a2)))
-			for _, _item := range a2 {
+		_data.WriteInt32(int32(len((*a1))))
+		{
+			_data.WriteInt32(int32(len((*a2))))
+			for _, _item := range *a2 {
 				_data.WriteFloat64(_item)
 			}
 		}
@@ -1162,37 +1315,44 @@ func (p *AidlTestProxy) DoubleArray(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if a0 == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(a0)))
 					for _, _item := range a0 {
 						_data.WriteFloat64(_item)
 					}
 				}
 			case 1:
-				if a2 == nil {
-					_data.WriteInt32(-1)
-				} else {
-					_data.WriteInt32(int32(len(a2)))
-					for _, _item := range a2 {
+				{
+					_data.WriteInt32(int32(len((*a2))))
+					for _, _item := range *a2 {
 						_data.WriteFloat64(_item)
 					}
 				}
 			}
 		}
+		_data.WriteInt32(int32(len((*a1))))
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestDoubleArray)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestDoubleArray, TransactionIAidlTestDoubleArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestDoubleArray, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestDoubleArray, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAidlTest+"."+MethodIAidlTestDoubleArray)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1223,9 +1383,9 @@ func (p *AidlTestProxy) DoubleArray(
 		return _result, fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		a1 = make([]float64, _outCount0)
+		(*a1) = make([]float64, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
-			a1[_i], _err = _reply.ReadFloat64()
+			(*a1)[_i], _err = _reply.ReadFloat64()
 			if _err != nil {
 				return _result, _err
 			}
@@ -1239,9 +1399,9 @@ func (p *AidlTestProxy) DoubleArray(
 		return _result, fmt.Errorf("array count too large: %d", _outCount1)
 	}
 	if _outCount1 >= 0 {
-		a2 = make([]float64, _outCount1)
+		(*a2) = make([]float64, _outCount1)
 		for _i := int32(0); _i < _outCount1; _i++ {
-			a2[_i], _err = _reply.ReadFloat64()
+			(*a2)[_i], _err = _reply.ReadFloat64()
 			if _err != nil {
 				return _result, _err
 			}
@@ -1254,12 +1414,21 @@ func (p *AidlTestProxy) DoubleArray(
 func (p *AidlTestProxy) StringArray(
 	ctx context.Context,
 	a0 []string,
-	a1 []string,
-	a2 []string,
-) ([]string, error) {
-	var _result []string
+	a1 *[]string,
+	a2 *[]string,
+) (_result []string, _err error) {
+	if a1 == nil {
+		return _result, fmt.Errorf("%s: nil a1 destination", DescriptorIAidlTest+"."+MethodIAidlTestStringArray)
+	}
+	if a2 == nil {
+		return _result, fmt.Errorf("%s: nil a2 destination", DescriptorIAidlTest+"."+MethodIAidlTestStringArray)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestStringArray, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestStringArray)
 	_compiledDescs := []string{
@@ -1267,19 +1436,16 @@ func (p *AidlTestProxy) StringArray(
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if a0 == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(a0)))
 			for _, _item := range a0 {
 				_data.WriteString16(_item)
 			}
 		}
-		if a2 == nil {
-			_data.WriteInt32(-1)
-		} else {
-			_data.WriteInt32(int32(len(a2)))
-			for _, _item := range a2 {
+		_data.WriteInt32(int32(len((*a1))))
+		{
+			_data.WriteInt32(int32(len((*a2))))
+			for _, _item := range *a2 {
 				_data.WriteString16(_item)
 			}
 		}
@@ -1288,37 +1454,44 @@ func (p *AidlTestProxy) StringArray(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if a0 == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(a0)))
 					for _, _item := range a0 {
 						_data.WriteString16(_item)
 					}
 				}
 			case 1:
-				if a2 == nil {
-					_data.WriteInt32(-1)
-				} else {
-					_data.WriteInt32(int32(len(a2)))
-					for _, _item := range a2 {
+				{
+					_data.WriteInt32(int32(len((*a2))))
+					for _, _item := range *a2 {
 						_data.WriteString16(_item)
 					}
 				}
 			}
 		}
+		_data.WriteInt32(int32(len((*a1))))
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestStringArray)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestStringArray, TransactionIAidlTestStringArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestStringArray, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestStringArray, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAidlTest+"."+MethodIAidlTestStringArray)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1349,9 +1522,9 @@ func (p *AidlTestProxy) StringArray(
 		return _result, fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		a1 = make([]string, _outCount0)
+		(*a1) = make([]string, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
-			a1[_i], _err = _reply.ReadString16()
+			(*a1)[_i], _err = _reply.ReadString16()
 			if _err != nil {
 				return _result, _err
 			}
@@ -1365,9 +1538,9 @@ func (p *AidlTestProxy) StringArray(
 		return _result, fmt.Errorf("array count too large: %d", _outCount1)
 	}
 	if _outCount1 >= 0 {
-		a2 = make([]string, _outCount1)
+		(*a2) = make([]string, _outCount1)
 		for _i := int32(0); _i < _outCount1; _i++ {
-			a2[_i], _err = _reply.ReadString16()
+			(*a2)[_i], _err = _reply.ReadString16()
 			if _err != nil {
 				return _result, _err
 			}
@@ -1380,12 +1553,21 @@ func (p *AidlTestProxy) StringArray(
 func (p *AidlTestProxy) ParcelableArray(
 	ctx context.Context,
 	a0 []AidlTestTestParcelable,
-	a1 []AidlTestTestParcelable,
-	a2 []AidlTestTestParcelable,
-) ([]AidlTestTestParcelable, error) {
-	var _result []AidlTestTestParcelable
+	a1 *[]AidlTestTestParcelable,
+	a2 *[]AidlTestTestParcelable,
+) (_result []AidlTestTestParcelable, _err error) {
+	if a1 == nil {
+		return _result, fmt.Errorf("%s: nil a1 destination", DescriptorIAidlTest+"."+MethodIAidlTestParcelableArray)
+	}
+	if a2 == nil {
+		return _result, fmt.Errorf("%s: nil a2 destination", DescriptorIAidlTest+"."+MethodIAidlTestParcelableArray)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableArray, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestParcelableArray)
 	_compiledDescs := []string{
@@ -1393,9 +1575,7 @@ func (p *AidlTestProxy) ParcelableArray(
 		"[Landroid/os/AidlTest$TestParcelable;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if a0 == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(a0)))
 			for _, _item := range a0 {
 				_data.WriteInt32(1)
@@ -1404,11 +1584,10 @@ func (p *AidlTestProxy) ParcelableArray(
 				}
 			}
 		}
-		if a2 == nil {
-			_data.WriteInt32(-1)
-		} else {
-			_data.WriteInt32(int32(len(a2)))
-			for _, _item := range a2 {
+		_data.WriteInt32(int32(len((*a1))))
+		{
+			_data.WriteInt32(int32(len((*a2))))
+			for _, _item := range *a2 {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
@@ -1420,9 +1599,7 @@ func (p *AidlTestProxy) ParcelableArray(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if a0 == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(a0)))
 					for _, _item := range a0 {
 						_data.WriteInt32(1)
@@ -1432,11 +1609,9 @@ func (p *AidlTestProxy) ParcelableArray(
 					}
 				}
 			case 1:
-				if a2 == nil {
-					_data.WriteInt32(-1)
-				} else {
-					_data.WriteInt32(int32(len(a2)))
-					for _, _item := range a2 {
+				{
+					_data.WriteInt32(int32(len((*a2))))
+					for _, _item := range *a2 {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
@@ -1445,18 +1620,29 @@ func (p *AidlTestProxy) ParcelableArray(
 				}
 			}
 		}
+		_data.WriteInt32(int32(len((*a1))))
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestParcelableArray)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestParcelableArray, TransactionIAidlTestParcelableArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestParcelableArray, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableArray, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAidlTest+"."+MethodIAidlTestParcelableArray)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1492,12 +1678,12 @@ func (p *AidlTestProxy) ParcelableArray(
 		return _result, fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		a1 = make([]AidlTestTestParcelable, _outCount0)
+		(*a1) = make([]AidlTestTestParcelable, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
 			if _, _err = _reply.ReadInt32(); _err != nil {
 				return _result, _err
 			}
-			if _err = a1[_i].UnmarshalParcel(_reply); _err != nil {
+			if _err = (*a1)[_i].UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -1510,12 +1696,12 @@ func (p *AidlTestProxy) ParcelableArray(
 		return _result, fmt.Errorf("array count too large: %d", _outCount1)
 	}
 	if _outCount1 >= 0 {
-		a2 = make([]AidlTestTestParcelable, _outCount1)
+		(*a2) = make([]AidlTestTestParcelable, _outCount1)
 		for _i := int32(0); _i < _outCount1; _i++ {
 			if _, _err = _reply.ReadInt32(); _err != nil {
 				return _result, _err
 			}
-			if _err = a2[_i].UnmarshalParcel(_reply); _err != nil {
+			if _err = (*a2)[_i].UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -1526,21 +1712,35 @@ func (p *AidlTestProxy) ParcelableArray(
 
 func (p *AidlTestProxy) VoidSecurityException(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestVoidSecurityException, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestVoidSecurityException)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestVoidSecurityException, TransactionIAidlTestVoidSecurityException)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestVoidSecurityException, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestVoidSecurityException, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAidlTest+"."+MethodIAidlTestVoidSecurityException)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1551,22 +1751,35 @@ func (p *AidlTestProxy) VoidSecurityException(
 
 func (p *AidlTestProxy) IntSecurityException(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestIntSecurityException, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestIntSecurityException)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestIntSecurityException, TransactionIAidlTestIntSecurityException)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestIntSecurityException, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestIntSecurityException, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAidlTest+"."+MethodIAidlTestIntSecurityException)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1644,7 +1857,7 @@ func (s *AidlTestStub) OnTransaction(
 		return _reply, nil
 	case TransactionIAidlTestParcelableOut:
 		var _arg_p_ AidlTestTestParcelable
-		_result, _err := s.Impl.ParcelableOut(ctx, _arg_p_)
+		_result, _err := s.Impl.ParcelableOut(ctx, &_arg_p_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1673,7 +1886,7 @@ func (s *AidlTestStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ParcelableInOut(ctx, _arg_p_)
+		_result, _err := s.Impl.ParcelableInOut(ctx, &_arg_p_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1718,7 +1931,7 @@ func (s *AidlTestStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ListParcelableLonger(ctx, _arg_list, _arg_index)
+		_result, _err := s.Impl.ListParcelableLonger(ctx, &_arg_list, _arg_index)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1770,7 +1983,7 @@ func (s *AidlTestStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ListParcelableShorter(ctx, _arg_list, _arg_index)
+		_result, _err := s.Impl.ListParcelableShorter(ctx, &_arg_list, _arg_index)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1811,6 +2024,18 @@ func (s *AidlTestStub) OnTransaction(
 			}
 		}
 		var _arg_a1 []bool
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_a1 = make([]bool, _outLen)
+			}
+		}
 		var _arg_a2 []bool
 		{
 			_count, _err := _data.ReadInt32()
@@ -1830,7 +2055,7 @@ func (s *AidlTestStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.BooleanArray(ctx, _arg_a0, _arg_a1, _arg_a2)
+		_result, _err := s.Impl.BooleanArray(ctx, _arg_a0, &_arg_a1, &_arg_a2)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1884,6 +2109,18 @@ func (s *AidlTestStub) OnTransaction(
 			}
 		}
 		var _arg_a1 []uint16
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_a1 = make([]uint16, _outLen)
+			}
+		}
 		var _arg_a2 []uint16
 		{
 			_count, _err := _data.ReadInt32()
@@ -1904,7 +2141,7 @@ func (s *AidlTestStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CharArray(ctx, _arg_a0, _arg_a1, _arg_a2)
+		_result, _err := s.Impl.CharArray(ctx, _arg_a0, &_arg_a1, &_arg_a2)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1957,6 +2194,18 @@ func (s *AidlTestStub) OnTransaction(
 			}
 		}
 		var _arg_a1 []int32
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_a1 = make([]int32, _outLen)
+			}
+		}
 		var _arg_a2 []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -1976,7 +2225,7 @@ func (s *AidlTestStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IntArray(ctx, _arg_a0, _arg_a1, _arg_a2)
+		_result, _err := s.Impl.IntArray(ctx, _arg_a0, &_arg_a1, &_arg_a2)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2029,6 +2278,18 @@ func (s *AidlTestStub) OnTransaction(
 			}
 		}
 		var _arg_a1 []int64
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_a1 = make([]int64, _outLen)
+			}
+		}
 		var _arg_a2 []int64
 		{
 			_count, _err := _data.ReadInt32()
@@ -2048,7 +2309,7 @@ func (s *AidlTestStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.LongArray(ctx, _arg_a0, _arg_a1, _arg_a2)
+		_result, _err := s.Impl.LongArray(ctx, _arg_a0, &_arg_a1, &_arg_a2)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2101,6 +2362,18 @@ func (s *AidlTestStub) OnTransaction(
 			}
 		}
 		var _arg_a1 []float32
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_a1 = make([]float32, _outLen)
+			}
+		}
 		var _arg_a2 []float32
 		{
 			_count, _err := _data.ReadInt32()
@@ -2120,7 +2393,7 @@ func (s *AidlTestStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.FloatArray(ctx, _arg_a0, _arg_a1, _arg_a2)
+		_result, _err := s.Impl.FloatArray(ctx, _arg_a0, &_arg_a1, &_arg_a2)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2173,6 +2446,18 @@ func (s *AidlTestStub) OnTransaction(
 			}
 		}
 		var _arg_a1 []float64
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_a1 = make([]float64, _outLen)
+			}
+		}
 		var _arg_a2 []float64
 		{
 			_count, _err := _data.ReadInt32()
@@ -2192,7 +2477,7 @@ func (s *AidlTestStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.DoubleArray(ctx, _arg_a0, _arg_a1, _arg_a2)
+		_result, _err := s.Impl.DoubleArray(ctx, _arg_a0, &_arg_a1, &_arg_a2)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2245,6 +2530,18 @@ func (s *AidlTestStub) OnTransaction(
 			}
 		}
 		var _arg_a1 []string
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_a1 = make([]string, _outLen)
+			}
+		}
 		var _arg_a2 []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -2264,7 +2561,7 @@ func (s *AidlTestStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StringArray(ctx, _arg_a0, _arg_a1, _arg_a2)
+		_result, _err := s.Impl.StringArray(ctx, _arg_a0, &_arg_a1, &_arg_a2)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2322,6 +2619,18 @@ func (s *AidlTestStub) OnTransaction(
 			}
 		}
 		var _arg_a1 []AidlTestTestParcelable
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_a1 = make([]AidlTestTestParcelable, _outLen)
+			}
+		}
 		var _arg_a2 []AidlTestTestParcelable
 		{
 			_count, _err := _data.ReadInt32()
@@ -2346,7 +2655,7 @@ func (s *AidlTestStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ParcelableArray(ctx, _arg_a0, _arg_a1, _arg_a2)
+		_result, _err := s.Impl.ParcelableArray(ctx, _arg_a0, &_arg_a1, &_arg_a2)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2417,18 +2726,18 @@ func (s *AidlTestStub) OnTransaction(
 type IAidlTestServer interface {
 	IntMethod(ctx context.Context, a int32) (int32, error)
 	ParcelableIn(ctx context.Context, p_ AidlTestTestParcelable) (AidlTestTestParcelable, error)
-	ParcelableOut(ctx context.Context, p_ AidlTestTestParcelable) (AidlTestTestParcelable, error)
-	ParcelableInOut(ctx context.Context, p_ AidlTestTestParcelable) (AidlTestTestParcelable, error)
-	ListParcelableLonger(ctx context.Context, list []AidlTestTestParcelable, index int32) (AidlTestTestParcelable, error)
-	ListParcelableShorter(ctx context.Context, list []AidlTestTestParcelable, index int32) (int32, error)
-	BooleanArray(ctx context.Context, a0 []bool, a1 []bool, a2 []bool) ([]bool, error)
-	CharArray(ctx context.Context, a0 []uint16, a1 []uint16, a2 []uint16) ([]uint16, error)
-	IntArray(ctx context.Context, a0 []int32, a1 []int32, a2 []int32) ([]int32, error)
-	LongArray(ctx context.Context, a0 []int64, a1 []int64, a2 []int64) ([]int64, error)
-	FloatArray(ctx context.Context, a0 []float32, a1 []float32, a2 []float32) ([]float32, error)
-	DoubleArray(ctx context.Context, a0 []float64, a1 []float64, a2 []float64) ([]float64, error)
-	StringArray(ctx context.Context, a0 []string, a1 []string, a2 []string) ([]string, error)
-	ParcelableArray(ctx context.Context, a0 []AidlTestTestParcelable, a1 []AidlTestTestParcelable, a2 []AidlTestTestParcelable) ([]AidlTestTestParcelable, error)
+	ParcelableOut(ctx context.Context, p_ *AidlTestTestParcelable) (AidlTestTestParcelable, error)
+	ParcelableInOut(ctx context.Context, p_ *AidlTestTestParcelable) (AidlTestTestParcelable, error)
+	ListParcelableLonger(ctx context.Context, list *[]AidlTestTestParcelable, index int32) (AidlTestTestParcelable, error)
+	ListParcelableShorter(ctx context.Context, list *[]AidlTestTestParcelable, index int32) (int32, error)
+	BooleanArray(ctx context.Context, a0 []bool, a1 *[]bool, a2 *[]bool) ([]bool, error)
+	CharArray(ctx context.Context, a0 []uint16, a1 *[]uint16, a2 *[]uint16) ([]uint16, error)
+	IntArray(ctx context.Context, a0 []int32, a1 *[]int32, a2 *[]int32) ([]int32, error)
+	LongArray(ctx context.Context, a0 []int64, a1 *[]int64, a2 *[]int64) ([]int64, error)
+	FloatArray(ctx context.Context, a0 []float32, a1 *[]float32, a2 *[]float32) ([]float32, error)
+	DoubleArray(ctx context.Context, a0 []float64, a1 *[]float64, a2 *[]float64) ([]float64, error)
+	StringArray(ctx context.Context, a0 []string, a1 *[]string, a2 *[]string) ([]string, error)
+	ParcelableArray(ctx context.Context, a0 []AidlTestTestParcelable, a1 *[]AidlTestTestParcelable, a2 *[]AidlTestTestParcelable) ([]AidlTestTestParcelable, error)
 	VoidSecurityException(ctx context.Context) error
 	IntSecurityException(ctx context.Context) (int32, error)
 }
@@ -2458,21 +2767,21 @@ func (w *aidlTestStubWrapper) ParcelableIn(
 
 func (w *aidlTestStubWrapper) ParcelableOut(
 	ctx context.Context,
-	p_ AidlTestTestParcelable,
+	p_ *AidlTestTestParcelable,
 ) (AidlTestTestParcelable, error) {
 	return w.impl.ParcelableOut(ctx, p_)
 }
 
 func (w *aidlTestStubWrapper) ParcelableInOut(
 	ctx context.Context,
-	p_ AidlTestTestParcelable,
+	p_ *AidlTestTestParcelable,
 ) (AidlTestTestParcelable, error) {
 	return w.impl.ParcelableInOut(ctx, p_)
 }
 
 func (w *aidlTestStubWrapper) ListParcelableLonger(
 	ctx context.Context,
-	list []AidlTestTestParcelable,
+	list *[]AidlTestTestParcelable,
 	index int32,
 ) (AidlTestTestParcelable, error) {
 	return w.impl.ListParcelableLonger(ctx, list, index)
@@ -2480,7 +2789,7 @@ func (w *aidlTestStubWrapper) ListParcelableLonger(
 
 func (w *aidlTestStubWrapper) ListParcelableShorter(
 	ctx context.Context,
-	list []AidlTestTestParcelable,
+	list *[]AidlTestTestParcelable,
 	index int32,
 ) (int32, error) {
 	return w.impl.ListParcelableShorter(ctx, list, index)
@@ -2489,8 +2798,8 @@ func (w *aidlTestStubWrapper) ListParcelableShorter(
 func (w *aidlTestStubWrapper) BooleanArray(
 	ctx context.Context,
 	a0 []bool,
-	a1 []bool,
-	a2 []bool,
+	a1 *[]bool,
+	a2 *[]bool,
 ) ([]bool, error) {
 	return w.impl.BooleanArray(ctx, a0, a1, a2)
 }
@@ -2498,8 +2807,8 @@ func (w *aidlTestStubWrapper) BooleanArray(
 func (w *aidlTestStubWrapper) CharArray(
 	ctx context.Context,
 	a0 []uint16,
-	a1 []uint16,
-	a2 []uint16,
+	a1 *[]uint16,
+	a2 *[]uint16,
 ) ([]uint16, error) {
 	return w.impl.CharArray(ctx, a0, a1, a2)
 }
@@ -2507,8 +2816,8 @@ func (w *aidlTestStubWrapper) CharArray(
 func (w *aidlTestStubWrapper) IntArray(
 	ctx context.Context,
 	a0 []int32,
-	a1 []int32,
-	a2 []int32,
+	a1 *[]int32,
+	a2 *[]int32,
 ) ([]int32, error) {
 	return w.impl.IntArray(ctx, a0, a1, a2)
 }
@@ -2516,8 +2825,8 @@ func (w *aidlTestStubWrapper) IntArray(
 func (w *aidlTestStubWrapper) LongArray(
 	ctx context.Context,
 	a0 []int64,
-	a1 []int64,
-	a2 []int64,
+	a1 *[]int64,
+	a2 *[]int64,
 ) ([]int64, error) {
 	return w.impl.LongArray(ctx, a0, a1, a2)
 }
@@ -2525,8 +2834,8 @@ func (w *aidlTestStubWrapper) LongArray(
 func (w *aidlTestStubWrapper) FloatArray(
 	ctx context.Context,
 	a0 []float32,
-	a1 []float32,
-	a2 []float32,
+	a1 *[]float32,
+	a2 *[]float32,
 ) ([]float32, error) {
 	return w.impl.FloatArray(ctx, a0, a1, a2)
 }
@@ -2534,8 +2843,8 @@ func (w *aidlTestStubWrapper) FloatArray(
 func (w *aidlTestStubWrapper) DoubleArray(
 	ctx context.Context,
 	a0 []float64,
-	a1 []float64,
-	a2 []float64,
+	a1 *[]float64,
+	a2 *[]float64,
 ) ([]float64, error) {
 	return w.impl.DoubleArray(ctx, a0, a1, a2)
 }
@@ -2543,8 +2852,8 @@ func (w *aidlTestStubWrapper) DoubleArray(
 func (w *aidlTestStubWrapper) StringArray(
 	ctx context.Context,
 	a0 []string,
-	a1 []string,
-	a2 []string,
+	a1 *[]string,
+	a2 *[]string,
 ) ([]string, error) {
 	return w.impl.StringArray(ctx, a0, a1, a2)
 }
@@ -2552,8 +2861,8 @@ func (w *aidlTestStubWrapper) StringArray(
 func (w *aidlTestStubWrapper) ParcelableArray(
 	ctx context.Context,
 	a0 []AidlTestTestParcelable,
-	a1 []AidlTestTestParcelable,
-	a2 []AidlTestTestParcelable,
+	a1 *[]AidlTestTestParcelable,
+	a2 *[]AidlTestTestParcelable,
 ) ([]AidlTestTestParcelable, error) {
 	return w.impl.ParcelableArray(ctx, a0, a1, a2)
 }

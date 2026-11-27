@@ -8337,14 +8337,17 @@ func newCmdAndroidMediaIAudioPolicyService_QueryDefaultPreProcessing() *cobra.Co
 			var flagCount common.Int
 			flagCount.Value, _ = cmd.Flags().GetInt32("count-value")
 
-			result, err := svcProxy.QueryDefaultPreProcessing(ctx, flagAudioSession, flagCount)
+			result, err := svcProxy.QueryDefaultPreProcessing(ctx, flagAudioSession, &flagCount)
 			if err != nil {
 				return fmt.Errorf("android.media.IAudioPolicyService.QueryDefaultPreProcessing: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"count":  flagCount,
+			})
 			return nil
 		},
 	}
@@ -8978,14 +8981,18 @@ func newCmdAndroidMediaIAudioPolicyService_ListAudioPorts() *cobra.Command {
 			flagCount.Value, _ = cmd.Flags().GetInt32("count-value")
 
 			var flagPorts []media.AudioPortFw
-			result, err := svcProxy.ListAudioPorts(ctx, flagRole, flagType_, flagCount, flagPorts)
+			result, err := svcProxy.ListAudioPorts(ctx, flagRole, flagType_, &flagCount, &flagPorts)
 			if err != nil {
 				return fmt.Errorf("android.media.IAudioPolicyService.ListAudioPorts: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"count":  flagCount,
+				"ports":  flagPorts,
+			})
 			return nil
 		},
 	}
@@ -9247,14 +9254,18 @@ func newCmdAndroidMediaIAudioPolicyService_ListAudioPatches() *cobra.Command {
 			flagCount.Value, _ = cmd.Flags().GetInt32("count-value")
 
 			var flagPatches []media.AudioPatchFw
-			result, err := svcProxy.ListAudioPatches(ctx, flagCount, flagPatches)
+			result, err := svcProxy.ListAudioPatches(ctx, &flagCount, &flagPatches)
 			if err != nil {
 				return fmt.Errorf("android.media.IAudioPolicyService.ListAudioPatches: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":  result,
+				"count":   flagCount,
+				"patches": flagPatches,
+			})
 			return nil
 		},
 	}
@@ -10514,14 +10525,19 @@ func newCmdAndroidMediaIAudioPolicyService_GetSurroundFormats() *cobra.Command {
 
 			var flagFormats []common.AudioFormatDescription
 			var flagFormatsEnabled []bool
-			err = svcProxy.GetSurroundFormats(ctx, flagCount, flagFormats, flagFormatsEnabled)
+			err = svcProxy.GetSurroundFormats(ctx, &flagCount, &flagFormats, &flagFormatsEnabled)
 			if err != nil {
 				return fmt.Errorf("android.media.IAudioPolicyService.GetSurroundFormats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":         "ok",
+				"count":          flagCount,
+				"formats":        flagFormats,
+				"formatsEnabled": flagFormatsEnabled,
+			})
 			return nil
 		},
 	}
@@ -10562,14 +10578,18 @@ func newCmdAndroidMediaIAudioPolicyService_GetReportedSurroundFormats() *cobra.C
 			flagCount.Value, _ = cmd.Flags().GetInt32("count-value")
 
 			var flagFormats []common.AudioFormatDescription
-			err = svcProxy.GetReportedSurroundFormats(ctx, flagCount, flagFormats)
+			err = svcProxy.GetReportedSurroundFormats(ctx, &flagCount, &flagFormats)
 			if err != nil {
 				return fmt.Errorf("android.media.IAudioPolicyService.GetReportedSurroundFormats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":  "ok",
+				"count":   flagCount,
+				"formats": flagFormats,
+			})
 			return nil
 		},
 	}
@@ -13311,14 +13331,17 @@ func newCmdAndroidMediaIAudioRecord_GetActiveMicrophones() *cobra.Command {
 			svcProxy := media.NewAudioRecordProxy(svc)
 
 			var flagActiveMicrophones []media.MicrophoneInfoFw
-			err = svcProxy.GetActiveMicrophones(ctx, flagActiveMicrophones)
+			err = svcProxy.GetActiveMicrophones(ctx, &flagActiveMicrophones)
 			if err != nil {
 				return fmt.Errorf("android.media.IAudioRecord.GetActiveMicrophones: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":            "ok",
+				"activeMicrophones": flagActiveMicrophones,
+			})
 			return nil
 		},
 	}
@@ -25803,14 +25826,17 @@ func newCmdAndroidMediaIAudioService_GetSpatializerParameter() *cobra.Command {
 				return fmt.Errorf("invalid hex for value: %w", err)
 			}
 
-			err = svcProxy.GetSpatializerParameter(ctx, flagKey, flagValue)
+			err = svcProxy.GetSpatializerParameter(ctx, flagKey, &flagValue)
 			if err != nil {
 				return fmt.Errorf("android.media.IAudioService.GetSpatializerParameter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status": "ok",
+				"value":  flagValue,
+			})
 			return nil
 		},
 	}
@@ -28282,14 +28308,17 @@ func newCmdAndroidMediaIAudioTrack_GetTimestamp() *cobra.Command {
 			svcProxy := media.NewAudioTrackProxy(svc)
 
 			var flagTimestamp media.AudioTimestampInternal
-			result, err := svcProxy.GetTimestamp(ctx, flagTimestamp)
+			result, err := svcProxy.GetTimestamp(ctx, &flagTimestamp)
 			if err != nil {
 				return fmt.Errorf("android.media.IAudioTrack.GetTimestamp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":    result,
+				"timestamp": flagTimestamp,
+			})
 			return nil
 		},
 	}
@@ -29311,14 +29340,17 @@ func newCmdAndroidMediaIEffect_Command() *cobra.Command {
 			}
 
 			var flagResponse []byte
-			result, err := svcProxy.Command(ctx, flagCmdCode, flagCmdData, flagMaxResponseSize, flagResponse)
+			result, err := svcProxy.Command(ctx, flagCmdCode, flagCmdData, flagMaxResponseSize, &flagResponse)
 			if err != nil {
 				return fmt.Errorf("android.media.IEffect.Command: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":   result,
+				"response": flagResponse,
+			})
 			return nil
 		},
 	}
@@ -29447,14 +29479,17 @@ func newCmdAndroidMediaIEffect_GetConfig() *cobra.Command {
 			svcProxy := media.NewEffectProxy(svc)
 
 			var flagConfig media.EffectConfig
-			result, err := svcProxy.GetConfig(ctx, flagConfig)
+			result, err := svcProxy.GetConfig(ctx, &flagConfig)
 			if err != nil {
 				return fmt.Errorf("android.media.IEffect.GetConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"config": flagConfig,
+			})
 			return nil
 		},
 	}
@@ -40716,14 +40751,17 @@ func newCmdAndroidMediaISpatializer_GetParameter() *cobra.Command {
 				return fmt.Errorf("invalid hex for value: %w", err)
 			}
 
-			err = svcProxy.GetParameter(ctx, flagKey, flagValue)
+			err = svcProxy.GetParameter(ctx, flagKey, &flagValue)
 			if err != nil {
 				return fmt.Errorf("android.media.ISpatializer.GetParameter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status": "ok",
+				"value":  flagValue,
+			})
 			return nil
 		},
 	}
@@ -41593,14 +41631,17 @@ func newCmdAndroidMediaITranscodingClient_SubmitRequest() *cobra.Command {
 			flagRequest.EnableStats, _ = cmd.Flags().GetBool("request-enable-stats")
 
 			var flagSession media.TranscodingSessionParcel
-			result, err := svcProxy.SubmitRequest(ctx, flagRequest, flagSession)
+			result, err := svcProxy.SubmitRequest(ctx, flagRequest, &flagSession)
 			if err != nil {
 				return fmt.Errorf("android.media.ITranscodingClient.SubmitRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":  result,
+				"session": flagSession,
+			})
 			return nil
 		},
 	}
@@ -41715,14 +41756,17 @@ func newCmdAndroidMediaITranscodingClient_GetSessionWithId() *cobra.Command {
 			}
 
 			var flagSession media.TranscodingSessionParcel
-			result, err := svcProxy.GetSessionWithId(ctx, flagSessionId, flagSession)
+			result, err := svcProxy.GetSessionWithId(ctx, flagSessionId, &flagSession)
 			if err != nil {
 				return fmt.Errorf("android.media.ITranscodingClient.GetSessionWithId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":  result,
+				"session": flagSession,
+			})
 			return nil
 		},
 	}

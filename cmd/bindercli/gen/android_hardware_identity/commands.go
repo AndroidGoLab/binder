@@ -538,14 +538,18 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_FinishRetrieval() *cobra.C
 
 			var flagMac []byte
 			var flagDeviceNameSpaces []byte
-			err = svcProxy.FinishRetrieval(ctx, flagMac, flagDeviceNameSpaces)
+			err = svcProxy.FinishRetrieval(ctx, &flagMac, &flagDeviceNameSpaces)
 			if err != nil {
 				return fmt.Errorf("android.hardware.identity.IIdentityCredential.FinishRetrieval: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":           "ok",
+				"mac":              flagMac,
+				"deviceNameSpaces": flagDeviceNameSpaces,
+			})
 			return nil
 		},
 	}
@@ -582,14 +586,17 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_GenerateSigningKeyPair() *
 			svcProxy := identity.NewIdentityCredentialProxy(svc)
 
 			var flagSigningKeyBlob []byte
-			result, err := svcProxy.GenerateSigningKeyPair(ctx, flagSigningKeyBlob)
+			result, err := svcProxy.GenerateSigningKeyPair(ctx, &flagSigningKeyBlob)
 			if err != nil {
 				return fmt.Errorf("android.hardware.identity.IIdentityCredential.GenerateSigningKeyPair: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":         result,
+				"signingKeyBlob": flagSigningKeyBlob,
+			})
 			return nil
 		},
 	}
@@ -895,14 +902,19 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_FinishRetrievalWithSignatu
 			var flagMac []byte
 			var flagDeviceNameSpaces []byte
 			var flagEcdsaSignature []byte
-			err = svcProxy.FinishRetrievalWithSignature(ctx, flagMac, flagDeviceNameSpaces, flagEcdsaSignature)
+			err = svcProxy.FinishRetrievalWithSignature(ctx, &flagMac, &flagDeviceNameSpaces, &flagEcdsaSignature)
 			if err != nil {
 				return fmt.Errorf("android.hardware.identity.IIdentityCredential.FinishRetrievalWithSignature: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":           "ok",
+				"mac":              flagMac,
+				"deviceNameSpaces": flagDeviceNameSpaces,
+				"ecdsaSignature":   flagEcdsaSignature,
+			})
 			return nil
 		},
 	}
@@ -1840,14 +1852,18 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_FinishAddingEntrie
 
 			var flagCredentialData []byte
 			var flagProofOfProvisioningSignature []byte
-			err = svcProxy.FinishAddingEntries(ctx, flagCredentialData, flagProofOfProvisioningSignature)
+			err = svcProxy.FinishAddingEntries(ctx, &flagCredentialData, &flagProofOfProvisioningSignature)
 			if err != nil {
 				return fmt.Errorf("android.hardware.identity.IWritableIdentityCredential.FinishAddingEntries: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":                       "ok",
+				"credentialData":               flagCredentialData,
+				"proofOfProvisioningSignature": flagProofOfProvisioningSignature,
+			})
 			return nil
 		},
 	}

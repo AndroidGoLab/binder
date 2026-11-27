@@ -88,19 +88,20 @@ var _ IPackageManagerNative = (*PackageManagerNativeProxy)(nil)
 func (p *PackageManagerNativeProxy) GetNamesForUids(
 	ctx context.Context,
 	uids []int32,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetNamesForUids, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetNamesForUids)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if uids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(uids)))
 			for _, _item := range uids {
 				_data.WriteInt32(_item)
@@ -111,9 +112,7 @@ func (p *PackageManagerNativeProxy) GetNamesForUids(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if uids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(uids)))
 					for _, _item := range uids {
 						_data.WriteInt32(_item)
@@ -123,16 +122,26 @@ func (p *PackageManagerNativeProxy) GetNamesForUids(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetNamesForUids)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetNamesForUids, TransactionIPackageManagerNativeGetNamesForUids)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetNamesForUids, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetNamesForUids, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetNamesForUids)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -162,10 +171,13 @@ func (p *PackageManagerNativeProxy) GetNamesForUids(
 func (p *PackageManagerNativeProxy) GetInstallerForPackage(
 	ctx context.Context,
 	packageName string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetInstallerForPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetInstallerForPackage)
 	_compiledDescs := []string{
@@ -183,16 +195,26 @@ func (p *PackageManagerNativeProxy) GetInstallerForPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetInstallerForPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetInstallerForPackage, TransactionIPackageManagerNativeGetInstallerForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetInstallerForPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetInstallerForPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetInstallerForPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -209,10 +231,13 @@ func (p *PackageManagerNativeProxy) GetInstallerForPackage(
 func (p *PackageManagerNativeProxy) GetVersionCodeForPackage(
 	ctx context.Context,
 	packageName string,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetVersionCodeForPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetVersionCodeForPackage)
 	_compiledDescs := []string{
@@ -230,16 +255,26 @@ func (p *PackageManagerNativeProxy) GetVersionCodeForPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetVersionCodeForPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetVersionCodeForPackage, TransactionIPackageManagerNativeGetVersionCodeForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetVersionCodeForPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetVersionCodeForPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetVersionCodeForPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -256,19 +291,20 @@ func (p *PackageManagerNativeProxy) GetVersionCodeForPackage(
 func (p *PackageManagerNativeProxy) IsAudioPlaybackCaptureAllowed(
 	ctx context.Context,
 	packageNames []string,
-) ([]bool, error) {
-	var _result []bool
+) (_result []bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeIsAudioPlaybackCaptureAllowed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeIsAudioPlaybackCaptureAllowed)
 	_compiledDescs := []string{
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -279,9 +315,7 @@ func (p *PackageManagerNativeProxy) IsAudioPlaybackCaptureAllowed(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -291,16 +325,26 @@ func (p *PackageManagerNativeProxy) IsAudioPlaybackCaptureAllowed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeIsAudioPlaybackCaptureAllowed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeIsAudioPlaybackCaptureAllowed, TransactionIPackageManagerNativeIsAudioPlaybackCaptureAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeIsAudioPlaybackCaptureAllowed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeIsAudioPlaybackCaptureAllowed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeIsAudioPlaybackCaptureAllowed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -330,10 +374,13 @@ func (p *PackageManagerNativeProxy) IsAudioPlaybackCaptureAllowed(
 func (p *PackageManagerNativeProxy) GetLocationFlags(
 	ctx context.Context,
 	packageName string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetLocationFlags, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetLocationFlags)
 	_compiledDescs := []string{
@@ -351,16 +398,26 @@ func (p *PackageManagerNativeProxy) GetLocationFlags(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetLocationFlags)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetLocationFlags, TransactionIPackageManagerNativeGetLocationFlags)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetLocationFlags, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetLocationFlags, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetLocationFlags)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -377,10 +434,13 @@ func (p *PackageManagerNativeProxy) GetLocationFlags(
 func (p *PackageManagerNativeProxy) GetTargetSdkVersionForPackage(
 	ctx context.Context,
 	packageName string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetTargetSdkVersionForPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetTargetSdkVersionForPackage)
 	_compiledDescs := []string{
@@ -398,16 +458,26 @@ func (p *PackageManagerNativeProxy) GetTargetSdkVersionForPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetTargetSdkVersionForPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetTargetSdkVersionForPackage, TransactionIPackageManagerNativeGetTargetSdkVersionForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetTargetSdkVersionForPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetTargetSdkVersionForPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetTargetSdkVersionForPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -423,22 +493,35 @@ func (p *PackageManagerNativeProxy) GetTargetSdkVersionForPackage(
 
 func (p *PackageManagerNativeProxy) GetModuleMetadataPackageName(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetModuleMetadataPackageName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetModuleMetadataPackageName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetModuleMetadataPackageName, TransactionIPackageManagerNativeGetModuleMetadataPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetModuleMetadataPackageName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetModuleMetadataPackageName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetModuleMetadataPackageName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -456,10 +539,13 @@ func (p *PackageManagerNativeProxy) HasSha256SigningCertificate(
 	ctx context.Context,
 	packageName string,
 	certificate []byte,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeHasSha256SigningCertificate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeHasSha256SigningCertificate)
 	_compiledDescs := []string{
@@ -468,7 +554,11 @@ func (p *PackageManagerNativeProxy) HasSha256SigningCertificate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		_data.WriteByteArray(certificate)
+		if certificate == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(certificate)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -476,21 +566,35 @@ func (p *PackageManagerNativeProxy) HasSha256SigningCertificate(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				_data.WriteByteArray(certificate)
+				if certificate == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(certificate)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeHasSha256SigningCertificate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeHasSha256SigningCertificate, TransactionIPackageManagerNativeHasSha256SigningCertificate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeHasSha256SigningCertificate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeHasSha256SigningCertificate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeHasSha256SigningCertificate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -507,10 +611,13 @@ func (p *PackageManagerNativeProxy) HasSha256SigningCertificate(
 func (p *PackageManagerNativeProxy) IsPackageDebuggable(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeIsPackageDebuggable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeIsPackageDebuggable)
 	_compiledDescs := []string{
@@ -528,16 +635,26 @@ func (p *PackageManagerNativeProxy) IsPackageDebuggable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeIsPackageDebuggable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeIsPackageDebuggable, TransactionIPackageManagerNativeIsPackageDebuggable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeIsPackageDebuggable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeIsPackageDebuggable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeIsPackageDebuggable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -555,10 +672,13 @@ func (p *PackageManagerNativeProxy) HasSystemFeature(
 	ctx context.Context,
 	featureName string,
 	version int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeHasSystemFeature, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeHasSystemFeature)
 	_compiledDescs := []string{
@@ -580,16 +700,26 @@ func (p *PackageManagerNativeProxy) HasSystemFeature(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeHasSystemFeature)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeHasSystemFeature, TransactionIPackageManagerNativeHasSystemFeature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeHasSystemFeature, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeHasSystemFeature, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeHasSystemFeature)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -606,13 +736,17 @@ func (p *PackageManagerNativeProxy) HasSystemFeature(
 func (p *PackageManagerNativeProxy) RegisterStagedApexObserver(
 	ctx context.Context,
 	observer IStagedApexObserver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeRegisterStagedApexObserver, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeRegisterStagedApexObserver)
 	_compiledDescs := []string{
@@ -634,16 +768,26 @@ func (p *PackageManagerNativeProxy) RegisterStagedApexObserver(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeRegisterStagedApexObserver)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeRegisterStagedApexObserver, TransactionIPackageManagerNativeRegisterStagedApexObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeRegisterStagedApexObserver, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeRegisterStagedApexObserver, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeRegisterStagedApexObserver)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -660,13 +804,17 @@ func (p *PackageManagerNativeProxy) RegisterStagedApexObserver(
 func (p *PackageManagerNativeProxy) UnregisterStagedApexObserver(
 	ctx context.Context,
 	observer IStagedApexObserver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeUnregisterStagedApexObserver, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeUnregisterStagedApexObserver)
 	_compiledDescs := []string{
@@ -688,16 +836,26 @@ func (p *PackageManagerNativeProxy) UnregisterStagedApexObserver(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeUnregisterStagedApexObserver)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeUnregisterStagedApexObserver, TransactionIPackageManagerNativeUnregisterStagedApexObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeUnregisterStagedApexObserver, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeUnregisterStagedApexObserver, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeUnregisterStagedApexObserver)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -713,22 +871,35 @@ func (p *PackageManagerNativeProxy) UnregisterStagedApexObserver(
 
 func (p *PackageManagerNativeProxy) GetStagedApexModuleNames(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetStagedApexModuleNames, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetStagedApexModuleNames)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetStagedApexModuleNames, TransactionIPackageManagerNativeGetStagedApexModuleNames)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetStagedApexModuleNames, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetStagedApexModuleNames, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetStagedApexModuleNames)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -758,10 +929,13 @@ func (p *PackageManagerNativeProxy) GetStagedApexModuleNames(
 func (p *PackageManagerNativeProxy) GetStagedApexInfo(
 	ctx context.Context,
 	moduleName string,
-) (StagedApexInfo, error) {
-	var _result StagedApexInfo
+) (_result StagedApexInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetStagedApexInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetStagedApexInfo)
 	_compiledDescs := []string{
@@ -779,16 +953,26 @@ func (p *PackageManagerNativeProxy) GetStagedApexInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetStagedApexInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetStagedApexInfo, TransactionIPackageManagerNativeGetStagedApexInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetStagedApexInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetStagedApexInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManagerNative+"."+MethodIPackageManagerNativeGetStagedApexInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

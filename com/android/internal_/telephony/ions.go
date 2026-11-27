@@ -56,11 +56,14 @@ var _ IOns = (*OnsProxy)(nil)
 func (p *OnsProxy) SetEnable(
 	ctx context.Context,
 	enable bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsSetEnable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOns)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOns, MethodIOnsSetEnable)
 	_compiledDescs := []string{
@@ -82,16 +85,26 @@ func (p *OnsProxy) SetEnable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOns, MethodIOnsSetEnable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOns, MethodIOnsSetEnable, TransactionIOnsSetEnable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOns, MethodIOnsSetEnable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsSetEnable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOns+"."+MethodIOnsSetEnable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -107,11 +120,14 @@ func (p *OnsProxy) SetEnable(
 
 func (p *OnsProxy) IsEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsIsEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOns)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOns, MethodIOnsIsEnabled)
 	_compiledDescs := []string{
@@ -129,16 +145,26 @@ func (p *OnsProxy) IsEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOns, MethodIOnsIsEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOns, MethodIOnsIsEnabled, TransactionIOnsIsEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOns, MethodIOnsIsEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsIsEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOns+"."+MethodIOnsIsEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -157,14 +183,18 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 	subId int32,
 	needValidation bool,
 	callbackStub ISetOpportunisticDataCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsSetPreferredDataSubscriptionId, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOns)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOns, MethodIOnsSetPreferredDataSubscriptionId)
 	_compiledDescs := []string{
@@ -198,16 +228,26 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOns, MethodIOnsSetPreferredDataSubscriptionId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOns, MethodIOnsSetPreferredDataSubscriptionId, TransactionIOnsSetPreferredDataSubscriptionId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOns, MethodIOnsSetPreferredDataSubscriptionId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsSetPreferredDataSubscriptionId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOns+"."+MethodIOnsSetPreferredDataSubscriptionId)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -223,11 +263,14 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 
 func (p *OnsProxy) GetPreferredDataSubscriptionId(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsGetPreferredDataSubscriptionId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOns)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOns, MethodIOnsGetPreferredDataSubscriptionId)
 	_compiledDescs := []string{
@@ -249,16 +292,26 @@ func (p *OnsProxy) GetPreferredDataSubscriptionId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOns, MethodIOnsGetPreferredDataSubscriptionId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOns, MethodIOnsGetPreferredDataSubscriptionId, TransactionIOnsGetPreferredDataSubscriptionId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOns, MethodIOnsGetPreferredDataSubscriptionId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsGetPreferredDataSubscriptionId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOns+"."+MethodIOnsGetPreferredDataSubscriptionId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -276,14 +329,18 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 	ctx context.Context,
 	availableNetworks []androidTelephony.AvailableNetworkInfo,
 	callbackStub IUpdateAvailableNetworksCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsUpdateAvailableNetworks, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOns)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOns, MethodIOnsUpdateAvailableNetworks)
 	_compiledDescs := []string{
@@ -292,9 +349,7 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if availableNetworks == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(availableNetworks)))
 			for _, _item := range availableNetworks {
 				_data.WriteInt32(1)
@@ -312,9 +367,7 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if availableNetworks == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(availableNetworks)))
 					for _, _item := range availableNetworks {
 						_data.WriteInt32(1)
@@ -333,16 +386,26 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOns, MethodIOnsUpdateAvailableNetworks)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOns, MethodIOnsUpdateAvailableNetworks, TransactionIOnsUpdateAvailableNetworks)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOns, MethodIOnsUpdateAvailableNetworks, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsUpdateAvailableNetworks, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOns+"."+MethodIOnsUpdateAvailableNetworks)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

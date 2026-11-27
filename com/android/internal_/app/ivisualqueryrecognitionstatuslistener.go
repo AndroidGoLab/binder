@@ -45,33 +45,57 @@ var _ IVisualQueryRecognitionStatusListener = (*VisualQueryRecognitionStatusList
 
 func (p *VisualQueryRecognitionStatusListenerProxy) OnStartPerceiving(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryRecognitionStatusListener+"."+MethodIVisualQueryRecognitionStatusListenerOnStartPerceiving, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVisualQueryRecognitionStatusListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStartPerceiving)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStartPerceiving, TransactionIVisualQueryRecognitionStatusListenerOnStartPerceiving)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStartPerceiving, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryRecognitionStatusListener+"."+MethodIVisualQueryRecognitionStatusListenerOnStartPerceiving, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VisualQueryRecognitionStatusListenerProxy) OnStopPerceiving(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryRecognitionStatusListener+"."+MethodIVisualQueryRecognitionStatusListenerOnStopPerceiving, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVisualQueryRecognitionStatusListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStopPerceiving)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStopPerceiving, TransactionIVisualQueryRecognitionStatusListenerOnStopPerceiving)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStopPerceiving, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryRecognitionStatusListener+"."+MethodIVisualQueryRecognitionStatusListenerOnStopPerceiving, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

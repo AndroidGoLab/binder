@@ -82,11 +82,15 @@ func main() {
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "  BatteryProperties unavailable: %v\n", err)
 	} else {
-		cap, err := battery.GetProperty(ctx, batteryPropertyCapacity, genOs.BatteryProperty{})
-		if err != nil {
+		var prop genOs.BatteryProperty
+		status, err := battery.GetProperty(ctx, batteryPropertyCapacity, &prop)
+		switch {
+		case err != nil:
 			fmt.Fprintf(os.Stderr, "  Battery level: %v\n", err)
-		} else {
-			fmt.Printf("  Battery level:        %d%%\n", cap)
+		case status != 0:
+			fmt.Fprintf(os.Stderr, "  Battery level: status %d\n", status)
+		default:
+			fmt.Printf("  Battery level:        %d%%\n", prop.ValueLong)
 		}
 	}
 	fmt.Println()

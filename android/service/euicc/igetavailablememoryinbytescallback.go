@@ -46,9 +46,13 @@ var _ IGetAvailableMemoryInBytesCallback = (*GetAvailableMemoryInBytesCallbackPr
 func (p *GetAvailableMemoryInBytesCallbackProxy) OnSuccess(
 	ctx context.Context,
 	availableMemoryInBytes int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetAvailableMemoryInBytesCallback+"."+MethodIGetAvailableMemoryInBytesCallbackOnSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGetAvailableMemoryInBytesCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetAvailableMemoryInBytesCallback, MethodIGetAvailableMemoryInBytesCallbackOnSuccess)
 	_compiledDescs := []string{
@@ -66,21 +70,33 @@ func (p *GetAvailableMemoryInBytesCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetAvailableMemoryInBytesCallback, MethodIGetAvailableMemoryInBytesCallbackOnSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetAvailableMemoryInBytesCallback, MethodIGetAvailableMemoryInBytesCallbackOnSuccess, TransactionIGetAvailableMemoryInBytesCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetAvailableMemoryInBytesCallback, MethodIGetAvailableMemoryInBytesCallbackOnSuccess, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetAvailableMemoryInBytesCallback+"."+MethodIGetAvailableMemoryInBytesCallbackOnSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *GetAvailableMemoryInBytesCallbackProxy) OnUnsupportedOperationException(
 	ctx context.Context,
 	message string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetAvailableMemoryInBytesCallback+"."+MethodIGetAvailableMemoryInBytesCallbackOnUnsupportedOperationException, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGetAvailableMemoryInBytesCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetAvailableMemoryInBytesCallback, MethodIGetAvailableMemoryInBytesCallbackOnUnsupportedOperationException)
 	_compiledDescs := []string{
@@ -98,12 +114,20 @@ func (p *GetAvailableMemoryInBytesCallbackProxy) OnUnsupportedOperationException
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetAvailableMemoryInBytesCallback, MethodIGetAvailableMemoryInBytesCallbackOnUnsupportedOperationException)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetAvailableMemoryInBytesCallback, MethodIGetAvailableMemoryInBytesCallbackOnUnsupportedOperationException, TransactionIGetAvailableMemoryInBytesCallbackOnUnsupportedOperationException)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetAvailableMemoryInBytesCallback, MethodIGetAvailableMemoryInBytesCallbackOnUnsupportedOperationException, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetAvailableMemoryInBytesCallback+"."+MethodIGetAvailableMemoryInBytesCallbackOnUnsupportedOperationException, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

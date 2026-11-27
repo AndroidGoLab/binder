@@ -54,9 +54,13 @@ func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetChanged(
 	device BluetoothDevice,
 	instanceId int32,
 	volumeOffset int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnVolumeOffsetChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControlCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetChanged)
 	_compiledDescs := []string{
@@ -88,12 +92,20 @@ func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetChanged, TransactionIBluetoothVolumeControlCallbackOnVolumeOffsetChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnVolumeOffsetChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -102,9 +114,13 @@ func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetAudioLocationChanged
 	device BluetoothDevice,
 	instanceId int32,
 	audioLocation int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioLocationChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControlCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioLocationChanged)
 	_compiledDescs := []string{
@@ -136,12 +152,20 @@ func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetAudioLocationChanged
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioLocationChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioLocationChanged, TransactionIBluetoothVolumeControlCallbackOnVolumeOffsetAudioLocationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioLocationChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioLocationChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -150,9 +174,13 @@ func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetAudioDescriptionChan
 	device BluetoothDevice,
 	instanceId int32,
 	audioDescription string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioDescriptionChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControlCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioDescriptionChanged)
 	_compiledDescs := []string{
@@ -184,12 +212,20 @@ func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetAudioDescriptionChan
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioDescriptionChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioDescriptionChanged, TransactionIBluetoothVolumeControlCallbackOnVolumeOffsetAudioDescriptionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioDescriptionChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioDescriptionChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -197,9 +233,13 @@ func (p *BluetoothVolumeControlCallbackProxy) OnDeviceVolumeChanged(
 	ctx context.Context,
 	device BluetoothDevice,
 	volume int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnDeviceVolumeChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControlCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnDeviceVolumeChanged)
 	_compiledDescs := []string{
@@ -227,12 +267,20 @@ func (p *BluetoothVolumeControlCallbackProxy) OnDeviceVolumeChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnDeviceVolumeChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnDeviceVolumeChanged, TransactionIBluetoothVolumeControlCallbackOnDeviceVolumeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnDeviceVolumeChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnDeviceVolumeChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

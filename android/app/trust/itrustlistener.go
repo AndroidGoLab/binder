@@ -54,10 +54,14 @@ var _ ITrustListener = (*TrustListenerProxy)(nil)
 
 func (p *TrustListenerProxy) OnEnabledTrustAgentsChanged(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustListener+"."+MethodITrustListenerOnEnabledTrustAgentsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustListener, MethodITrustListenerOnEnabledTrustAgentsChanged)
 	_compiledDescs := []string{
@@ -75,12 +79,20 @@ func (p *TrustListenerProxy) OnEnabledTrustAgentsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustListener, MethodITrustListenerOnEnabledTrustAgentsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustListener, MethodITrustListenerOnEnabledTrustAgentsChanged, TransactionITrustListenerOnEnabledTrustAgentsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustListener, MethodITrustListenerOnEnabledTrustAgentsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustListener+"."+MethodITrustListenerOnEnabledTrustAgentsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -90,10 +102,14 @@ func (p *TrustListenerProxy) OnTrustChanged(
 	newlyUnlocked bool,
 	flags int32,
 	trustGrantedMessages []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustListener+"."+MethodITrustListenerOnTrustChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustListener, MethodITrustListenerOnTrustChanged)
 	_compiledDescs := []string{
@@ -108,9 +124,7 @@ func (p *TrustListenerProxy) OnTrustChanged(
 		_data.WriteBool(newlyUnlocked)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(flags)
-		if trustGrantedMessages == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(trustGrantedMessages)))
 			for _, _item := range trustGrantedMessages {
 				_data.WriteString16(_item)
@@ -129,9 +143,7 @@ func (p *TrustListenerProxy) OnTrustChanged(
 			case 3:
 				_data.WriteInt32(flags)
 			case 4:
-				if trustGrantedMessages == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(trustGrantedMessages)))
 					for _, _item := range trustGrantedMessages {
 						_data.WriteString16(_item)
@@ -141,22 +153,34 @@ func (p *TrustListenerProxy) OnTrustChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustListener, MethodITrustListenerOnTrustChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustListener, MethodITrustListenerOnTrustChanged, TransactionITrustListenerOnTrustChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustListener, MethodITrustListenerOnTrustChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustListener+"."+MethodITrustListenerOnTrustChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TrustListenerProxy) OnTrustManagedChanged(
 	ctx context.Context,
 	managed bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustListener+"."+MethodITrustListenerOnTrustManagedChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustListener, MethodITrustListenerOnTrustManagedChanged)
 	_compiledDescs := []string{
@@ -178,25 +202,37 @@ func (p *TrustListenerProxy) OnTrustManagedChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustListener, MethodITrustListenerOnTrustManagedChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustListener, MethodITrustListenerOnTrustManagedChanged, TransactionITrustListenerOnTrustManagedChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustListener, MethodITrustListenerOnTrustManagedChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustListener+"."+MethodITrustListenerOnTrustManagedChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TrustListenerProxy) OnTrustError(
 	ctx context.Context,
 	message string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustListener+"."+MethodITrustListenerOnTrustError, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITrustListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustListener, MethodITrustListenerOnTrustError)
 	_compiledDescs := []string{
@@ -214,22 +250,34 @@ func (p *TrustListenerProxy) OnTrustError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustListener, MethodITrustListenerOnTrustError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustListener, MethodITrustListenerOnTrustError, TransactionITrustListenerOnTrustError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustListener, MethodITrustListenerOnTrustError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustListener+"."+MethodITrustListenerOnTrustError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TrustListenerProxy) OnIsActiveUnlockRunningChanged(
 	ctx context.Context,
 	isRunning bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustListener+"."+MethodITrustListenerOnIsActiveUnlockRunningChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustListener, MethodITrustListenerOnIsActiveUnlockRunningChanged)
 	_compiledDescs := []string{
@@ -251,12 +299,20 @@ func (p *TrustListenerProxy) OnIsActiveUnlockRunningChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustListener, MethodITrustListenerOnIsActiveUnlockRunningChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustListener, MethodITrustListenerOnIsActiveUnlockRunningChanged, TransactionITrustListenerOnIsActiveUnlockRunningChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustListener, MethodITrustListenerOnIsActiveUnlockRunningChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustListener+"."+MethodITrustListenerOnIsActiveUnlockRunningChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -48,9 +48,13 @@ func (p *CallNotificationEventCallbackProxy) OnCallNotificationPosted(
 	ctx context.Context,
 	packageName string,
 	userHandle os.UserHandle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallNotificationEventCallback+"."+MethodICallNotificationEventCallbackOnCallNotificationPosted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICallNotificationEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallNotificationEventCallback, MethodICallNotificationEventCallbackOnCallNotificationPosted)
 	_compiledDescs := []string{
@@ -78,12 +82,20 @@ func (p *CallNotificationEventCallbackProxy) OnCallNotificationPosted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallNotificationEventCallback, MethodICallNotificationEventCallbackOnCallNotificationPosted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallNotificationEventCallback, MethodICallNotificationEventCallbackOnCallNotificationPosted, TransactionICallNotificationEventCallbackOnCallNotificationPosted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallNotificationEventCallback, MethodICallNotificationEventCallbackOnCallNotificationPosted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallNotificationEventCallback+"."+MethodICallNotificationEventCallbackOnCallNotificationPosted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -91,9 +103,13 @@ func (p *CallNotificationEventCallbackProxy) OnCallNotificationRemoved(
 	ctx context.Context,
 	packageName string,
 	userHandle os.UserHandle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallNotificationEventCallback+"."+MethodICallNotificationEventCallbackOnCallNotificationRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICallNotificationEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallNotificationEventCallback, MethodICallNotificationEventCallbackOnCallNotificationRemoved)
 	_compiledDescs := []string{
@@ -121,12 +137,20 @@ func (p *CallNotificationEventCallbackProxy) OnCallNotificationRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallNotificationEventCallback, MethodICallNotificationEventCallbackOnCallNotificationRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallNotificationEventCallback, MethodICallNotificationEventCallbackOnCallNotificationRemoved, TransactionICallNotificationEventCallbackOnCallNotificationRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallNotificationEventCallback, MethodICallNotificationEventCallbackOnCallNotificationRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallNotificationEventCallback+"."+MethodICallNotificationEventCallbackOnCallNotificationRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

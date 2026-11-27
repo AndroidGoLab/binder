@@ -56,9 +56,13 @@ func (p *ImsSmsListenerProxy) OnSendSmsResult(
 	status int32,
 	reason int32,
 	networkErrorCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSendSmsResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsSmsListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSendSmsResult)
 	_compiledDescs := []string{
@@ -92,12 +96,20 @@ func (p *ImsSmsListenerProxy) OnSendSmsResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSendSmsResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSendSmsResult, TransactionIImsSmsListenerOnSendSmsResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsSmsListener, MethodIImsSmsListenerOnSendSmsResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSendSmsResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -106,9 +118,13 @@ func (p *ImsSmsListenerProxy) OnSmsStatusReportReceived(
 	token int32,
 	format string,
 	pdu []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsStatusReportReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsSmsListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsStatusReportReceived)
 	_compiledDescs := []string{
@@ -119,7 +135,11 @@ func (p *ImsSmsListenerProxy) OnSmsStatusReportReceived(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(token)
 		_data.WriteString16(format)
-		_data.WriteByteArray(pdu)
+		if pdu == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(pdu)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -129,17 +149,29 @@ func (p *ImsSmsListenerProxy) OnSmsStatusReportReceived(
 			case 1:
 				_data.WriteString16(format)
 			case 2:
-				_data.WriteByteArray(pdu)
+				if pdu == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(pdu)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsStatusReportReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsStatusReportReceived, TransactionIImsSmsListenerOnSmsStatusReportReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsStatusReportReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsStatusReportReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -148,9 +180,13 @@ func (p *ImsSmsListenerProxy) OnSmsReceived(
 	token int32,
 	format string,
 	pdu []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsSmsListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsReceived)
 	_compiledDescs := []string{
@@ -161,7 +197,11 @@ func (p *ImsSmsListenerProxy) OnSmsReceived(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(token)
 		_data.WriteString16(format)
-		_data.WriteByteArray(pdu)
+		if pdu == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(pdu)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -171,17 +211,29 @@ func (p *ImsSmsListenerProxy) OnSmsReceived(
 			case 1:
 				_data.WriteString16(format)
 			case 2:
-				_data.WriteByteArray(pdu)
+				if pdu == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(pdu)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsReceived, TransactionIImsSmsListenerOnSmsReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -190,9 +242,13 @@ func (p *ImsSmsListenerProxy) OnMemoryAvailableResult(
 	token int32,
 	status int32,
 	networkErrorCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnMemoryAvailableResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsSmsListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnMemoryAvailableResult)
 	_compiledDescs := []string{
@@ -218,12 +274,20 @@ func (p *ImsSmsListenerProxy) OnMemoryAvailableResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnMemoryAvailableResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsSmsListener, MethodIImsSmsListenerOnMemoryAvailableResult, TransactionIImsSmsListenerOnMemoryAvailableResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsSmsListener, MethodIImsSmsListenerOnMemoryAvailableResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnMemoryAvailableResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

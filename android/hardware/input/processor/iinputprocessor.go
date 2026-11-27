@@ -50,10 +50,13 @@ var _ IInputProcessor = (*InputProcessorProxy)(nil)
 func (p *InputProcessorProxy) Classify(
 	ctx context.Context,
 	event common.MotionEvent,
-) (common.Classification, error) {
-	var _result common.Classification
+) (_result common.Classification, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputProcessor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputProcessor, MethodIInputProcessorClassify)
 	_compiledDescs := []string{
@@ -77,16 +80,26 @@ func (p *InputProcessorProxy) Classify(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputProcessor, MethodIInputProcessorClassify)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputProcessor, MethodIInputProcessorClassify, TransactionIInputProcessorClassify)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputProcessor, MethodIInputProcessorClassify, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputProcessor+"."+MethodIInputProcessorClassify)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -103,21 +116,35 @@ func (p *InputProcessorProxy) Classify(
 
 func (p *InputProcessorProxy) Reset(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputProcessor+"."+MethodIInputProcessorReset, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputProcessor)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputProcessor, MethodIInputProcessorReset)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputProcessor, MethodIInputProcessorReset, TransactionIInputProcessorReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputProcessor, MethodIInputProcessorReset, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputProcessor+"."+MethodIInputProcessorReset, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputProcessor+"."+MethodIInputProcessorReset)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -129,9 +156,13 @@ func (p *InputProcessorProxy) Reset(
 func (p *InputProcessorProxy) ResetDevice(
 	ctx context.Context,
 	deviceId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputProcessor+"."+MethodIInputProcessorResetDevice, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputProcessor)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputProcessor, MethodIInputProcessorResetDevice)
 	_compiledDescs := []string{
@@ -149,16 +180,26 @@ func (p *InputProcessorProxy) ResetDevice(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputProcessor, MethodIInputProcessorResetDevice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputProcessor, MethodIInputProcessorResetDevice, TransactionIInputProcessorResetDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputProcessor, MethodIInputProcessorResetDevice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputProcessor+"."+MethodIInputProcessorResetDevice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputProcessor+"."+MethodIInputProcessorResetDevice)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

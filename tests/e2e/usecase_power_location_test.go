@@ -43,15 +43,15 @@ func TestUseCase11_PowerProfiling(t *testing.T) {
 	proxy, err := genOs.GetBatteryPropertiesRegistrar(ctx, sm)
 	requireOrSkip(t, err)
 
-	now, err := proxy.GetProperty(ctx, batteryPropertyCurrentNow, genOs.BatteryProperty{})
+	now, err := readBatteryProperty(ctx, proxy, batteryPropertyCurrentNow)
 	requireOrSkip(t, err)
 	t.Logf("CurrentNow: %d uA (%.1f mA)", now, float64(now)/1000.0)
 
-	avg, err := proxy.GetProperty(ctx, batteryPropertyCurrentAvg, genOs.BatteryProperty{})
+	avg, err := readBatteryProperty(ctx, proxy, batteryPropertyCurrentAvg)
 	requireOrSkip(t, err)
 	t.Logf("CurrentAverage: %d uA (%.1f mA)", avg, float64(avg)/1000.0)
 
-	counter, err := proxy.GetProperty(ctx, batteryPropertyChargeCounter, genOs.BatteryProperty{})
+	counter, err := readBatteryProperty(ctx, proxy, batteryPropertyChargeCounter)
 	requireOrSkip(t, err)
 	t.Logf("ChargeCounter: %d uAh", counter)
 
@@ -285,13 +285,13 @@ func TestUseCase16_ChargeMonitor(t *testing.T) {
 	proxy, err := genOs.GetBatteryPropertiesRegistrar(ctx, sm)
 	requireOrSkip(t, err)
 
-	capacity, err := proxy.GetProperty(ctx, batteryPropertyCapacity, genOs.BatteryProperty{})
+	capacity, err := readBatteryProperty(ctx, proxy, batteryPropertyCapacity)
 	requireOrSkip(t, err)
 	t.Logf("Battery capacity: %d%%", capacity)
 	assert.True(t, capacity >= 0 && capacity <= 100,
 		"capacity should be 0-100, got %d", capacity)
 
-	current, err := proxy.GetProperty(ctx, batteryPropertyCurrentNow, genOs.BatteryProperty{})
+	current, err := readBatteryProperty(ctx, proxy, batteryPropertyCurrentNow)
 	requireOrSkip(t, err)
 	t.Logf("Battery current: %d uA", current)
 

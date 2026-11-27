@@ -58,22 +58,35 @@ var _ IPlayerService = (*PlayerServiceProxy)(nil)
 
 func (p *PlayerServiceProxy) GetSessionToken(
 	ctx context.Context,
-) (session.MediaSessionToken, error) {
-	var _result session.MediaSessionToken
+) (_result session.MediaSessionToken, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayerService+"."+MethodIPlayerServiceGetSessionToken, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlayerService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayerService, MethodIPlayerServiceGetSessionToken)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayerService, MethodIPlayerServiceGetSessionToken, TransactionIPlayerServiceGetSessionToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayerService, MethodIPlayerServiceGetSessionToken, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayerService+"."+MethodIPlayerServiceGetSessionToken, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlayerService+"."+MethodIPlayerServiceGetSessionToken)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -95,13 +108,17 @@ func (p *PlayerServiceProxy) GetSessionToken(
 func (p *PlayerServiceProxy) RegisterCallback(
 	ctx context.Context,
 	cb IPlayerCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayerService+"."+MethodIPlayerServiceRegisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPlayerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayerService, MethodIPlayerServiceRegisterCallback)
 	_compiledDescs := []string{
@@ -123,16 +140,26 @@ func (p *PlayerServiceProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayerService, MethodIPlayerServiceRegisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayerService, MethodIPlayerServiceRegisterCallback, TransactionIPlayerServiceRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayerService, MethodIPlayerServiceRegisterCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayerService+"."+MethodIPlayerServiceRegisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlayerService+"."+MethodIPlayerServiceRegisterCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -149,13 +176,17 @@ func (p *PlayerServiceProxy) RegisterCallback(
 func (p *PlayerServiceProxy) UnregisterCallback(
 	ctx context.Context,
 	cb IPlayerCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayerService+"."+MethodIPlayerServiceUnregisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPlayerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayerService, MethodIPlayerServiceUnregisterCallback)
 	_compiledDescs := []string{
@@ -177,16 +208,26 @@ func (p *PlayerServiceProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayerService, MethodIPlayerServiceUnregisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayerService, MethodIPlayerServiceUnregisterCallback, TransactionIPlayerServiceUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayerService, MethodIPlayerServiceUnregisterCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayerService+"."+MethodIPlayerServiceUnregisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlayerService+"."+MethodIPlayerServiceUnregisterCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -205,13 +246,17 @@ func (p *PlayerServiceProxy) SendRequest(
 	action string,
 	params os.Bundle,
 	cb playback.IRequestCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayerService+"."+MethodIPlayerServiceSendRequest, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPlayerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayerService, MethodIPlayerServiceSendRequest)
 	_compiledDescs := []string{
@@ -247,16 +292,26 @@ func (p *PlayerServiceProxy) SendRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayerService, MethodIPlayerServiceSendRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayerService, MethodIPlayerServiceSendRequest, TransactionIPlayerServiceSendRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayerService, MethodIPlayerServiceSendRequest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayerService+"."+MethodIPlayerServiceSendRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlayerService+"."+MethodIPlayerServiceSendRequest)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -273,9 +328,13 @@ func (p *PlayerServiceProxy) SendRequest(
 func (p *PlayerServiceProxy) SetIcon(
 	ctx context.Context,
 	icon graphics.Bitmap,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayerService+"."+MethodIPlayerServiceSetIcon, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPlayerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayerService, MethodIPlayerServiceSetIcon)
 	_compiledDescs := []string{
@@ -299,16 +358,26 @@ func (p *PlayerServiceProxy) SetIcon(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayerService, MethodIPlayerServiceSetIcon)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayerService, MethodIPlayerServiceSetIcon, TransactionIPlayerServiceSetIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayerService, MethodIPlayerServiceSetIcon, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayerService+"."+MethodIPlayerServiceSetIcon, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlayerService+"."+MethodIPlayerServiceSetIcon)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

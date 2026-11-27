@@ -61,9 +61,13 @@ func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 	animateSmartspace bool,
 	lockscreenSmartspaceBounds graphics.Rect,
 	selectedPage int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPrepareForUnlock, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPrepareForUnlock)
 	_compiledDescs := []string{
@@ -95,16 +99,26 @@ func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPrepareForUnlock)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPrepareForUnlock, TransactionILauncherUnlockAnimationControllerPrepareForUnlock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPrepareForUnlock, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPrepareForUnlock, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPrepareForUnlock)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -117,9 +131,13 @@ func (p *LauncherUnlockAnimationControllerProxy) SetUnlockAmount(
 	ctx context.Context,
 	amount float32,
 	forceIfAnimating bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetUnlockAmount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetUnlockAmount)
 	_compiledDescs := []string{
@@ -141,12 +159,20 @@ func (p *LauncherUnlockAnimationControllerProxy) SetUnlockAmount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetUnlockAmount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetUnlockAmount, TransactionILauncherUnlockAnimationControllerSetUnlockAmount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetUnlockAmount, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetUnlockAmount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -155,9 +181,13 @@ func (p *LauncherUnlockAnimationControllerProxy) PlayUnlockAnimation(
 	unlocked bool,
 	duration int64,
 	startDelay int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPlayUnlockAnimation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPlayUnlockAnimation)
 	_compiledDescs := []string{
@@ -183,21 +213,33 @@ func (p *LauncherUnlockAnimationControllerProxy) PlayUnlockAnimation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPlayUnlockAnimation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPlayUnlockAnimation, TransactionILauncherUnlockAnimationControllerPlayUnlockAnimation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPlayUnlockAnimation, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPlayUnlockAnimation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceSelectedPage(
 	ctx context.Context,
 	selectedPage int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage)
 	_compiledDescs := []string{
@@ -215,21 +257,33 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceSelectedPage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage, TransactionILauncherUnlockAnimationControllerSetSmartspaceSelectedPage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 	ctx context.Context,
 	visibility int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility)
 	_compiledDescs := []string{
@@ -247,16 +301,26 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility, TransactionILauncherUnlockAnimationControllerSetSmartspaceVisibility)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -267,17 +331,29 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 
 func (p *LauncherUnlockAnimationControllerProxy) DispatchSmartspaceStateToSysui(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui, TransactionILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

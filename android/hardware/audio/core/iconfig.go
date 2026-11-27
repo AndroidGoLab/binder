@@ -46,22 +46,35 @@ var _ IConfig = (*ConfigProxy)(nil)
 
 func (p *ConfigProxy) GetSurroundSoundConfig(
 	ctx context.Context,
-) (SurroundSoundConfig, error) {
-	var _result SurroundSoundConfig
+) (_result SurroundSoundConfig, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConfig)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConfig, MethodIConfigGetSurroundSoundConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfig, MethodIConfigGetSurroundSoundConfig, TransactionIConfigGetSurroundSoundConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfig, MethodIConfigGetSurroundSoundConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -82,22 +95,35 @@ func (p *ConfigProxy) GetSurroundSoundConfig(
 
 func (p *ConfigProxy) GetEngineConfig(
 	ctx context.Context,
-) (common.AudioHalEngineConfig, error) {
-	var _result common.AudioHalEngineConfig
+) (_result common.AudioHalEngineConfig, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfig+"."+MethodIConfigGetEngineConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConfig)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConfig, MethodIConfigGetEngineConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfig, MethodIConfigGetEngineConfig, TransactionIConfigGetEngineConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfig, MethodIConfigGetEngineConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfig+"."+MethodIConfigGetEngineConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIConfig+"."+MethodIConfigGetEngineConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

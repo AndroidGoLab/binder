@@ -55,9 +55,13 @@ var _ IEArc = (*EArcProxy)(nil)
 func (p *EArcProxy) SetEArcEnabled(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcSetEArcEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEArc)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEArc, MethodIEArcSetEArcEnabled)
 	_compiledDescs := []string{
@@ -75,16 +79,26 @@ func (p *EArcProxy) SetEArcEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEArc, MethodIEArcSetEArcEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEArc, MethodIEArcSetEArcEnabled, TransactionIEArcSetEArcEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEArc, MethodIEArcSetEArcEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcSetEArcEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEArc+"."+MethodIEArcSetEArcEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -95,22 +109,35 @@ func (p *EArcProxy) SetEArcEnabled(
 
 func (p *EArcProxy) IsEArcEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcIsEArcEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEArc)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEArc, MethodIEArcIsEArcEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEArc, MethodIEArcIsEArcEnabled, TransactionIEArcIsEArcEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEArc, MethodIEArcIsEArcEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcIsEArcEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEArc+"."+MethodIEArcIsEArcEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -127,13 +154,17 @@ func (p *EArcProxy) IsEArcEnabled(
 func (p *EArcProxy) SetCallback(
 	ctx context.Context,
 	callback IEArcCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEArc)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEArc, MethodIEArcSetCallback)
 	_compiledDescs := []string{
@@ -155,16 +186,26 @@ func (p *EArcProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEArc, MethodIEArcSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEArc, MethodIEArcSetCallback, TransactionIEArcSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEArc, MethodIEArcSetCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEArc+"."+MethodIEArcSetCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -181,10 +222,13 @@ func (p *EArcProxy) SetCallback(
 func (p *EArcProxy) GetState(
 	ctx context.Context,
 	portId int32,
-) (IEArcStatus, error) {
-	var _result IEArcStatus
+) (_result IEArcStatus, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcGetState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEArc)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEArc, MethodIEArcGetState)
 	_compiledDescs := []string{
@@ -202,16 +246,26 @@ func (p *EArcProxy) GetState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEArc, MethodIEArcGetState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEArc, MethodIEArcGetState, TransactionIEArcGetState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEArc, MethodIEArcGetState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcGetState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEArc+"."+MethodIEArcGetState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -229,10 +283,13 @@ func (p *EArcProxy) GetState(
 func (p *EArcProxy) GetLastReportedAudioCapabilities(
 	ctx context.Context,
 	portId int32,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEArc)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEArc, MethodIEArcGetLastReportedAudioCapabilities)
 	_compiledDescs := []string{
@@ -250,16 +307,26 @@ func (p *EArcProxy) GetLastReportedAudioCapabilities(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEArc, MethodIEArcGetLastReportedAudioCapabilities)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEArc, MethodIEArcGetLastReportedAudioCapabilities, TransactionIEArcGetLastReportedAudioCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEArc, MethodIEArcGetLastReportedAudioCapabilities, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

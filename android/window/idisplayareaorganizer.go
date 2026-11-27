@@ -51,13 +51,17 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaAppeared(
 	ctx context.Context,
 	displayAreaInfo DisplayAreaInfo,
 	leash types.SurfaceControl,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaAppeared, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayAreaOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaAppeared)
 	_compiledDescs := []string{
@@ -91,25 +95,37 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaAppeared(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaAppeared)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaAppeared, TransactionIDisplayAreaOrganizerOnDisplayAreaAppeared)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaAppeared, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaAppeared, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DisplayAreaOrganizerProxy) OnDisplayAreaVanished(
 	ctx context.Context,
 	displayAreaInfo DisplayAreaInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaVanished, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayAreaOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaVanished)
 	_compiledDescs := []string{
@@ -133,25 +149,37 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaVanished(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaVanished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaVanished, TransactionIDisplayAreaOrganizerOnDisplayAreaVanished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaVanished, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaVanished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DisplayAreaOrganizerProxy) OnDisplayAreaInfoChanged(
 	ctx context.Context,
 	displayAreaInfo DisplayAreaInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaInfoChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayAreaOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaInfoChanged)
 	_compiledDescs := []string{
@@ -175,12 +203,20 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaInfoChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaInfoChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaInfoChanged, TransactionIDisplayAreaOrganizerOnDisplayAreaInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaInfoChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaInfoChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

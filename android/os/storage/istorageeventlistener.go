@@ -61,9 +61,13 @@ var _ IStorageEventListener = (*StorageEventListenerProxy)(nil)
 func (p *StorageEventListenerProxy) OnUsbMassStorageConnectionChanged(
 	ctx context.Context,
 	connected bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnUsbMassStorageConnectionChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageEventListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnUsbMassStorageConnectionChanged)
 	_compiledDescs := []string{
@@ -81,12 +85,20 @@ func (p *StorageEventListenerProxy) OnUsbMassStorageConnectionChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnUsbMassStorageConnectionChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageEventListener, MethodIStorageEventListenerOnUsbMassStorageConnectionChanged, TransactionIStorageEventListenerOnUsbMassStorageConnectionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageEventListener, MethodIStorageEventListenerOnUsbMassStorageConnectionChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnUsbMassStorageConnectionChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -95,9 +107,13 @@ func (p *StorageEventListenerProxy) OnStorageStateChanged(
 	path string,
 	oldState string,
 	newState string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnStorageStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageEventListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnStorageStateChanged)
 	_compiledDescs := []string{
@@ -123,12 +139,20 @@ func (p *StorageEventListenerProxy) OnStorageStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnStorageStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageEventListener, MethodIStorageEventListenerOnStorageStateChanged, TransactionIStorageEventListenerOnStorageStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageEventListener, MethodIStorageEventListenerOnStorageStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnStorageStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -137,9 +161,13 @@ func (p *StorageEventListenerProxy) OnVolumeStateChanged(
 	vol VolumeInfo,
 	oldState int32,
 	newState int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageEventListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeStateChanged)
 	_compiledDescs := []string{
@@ -171,21 +199,33 @@ func (p *StorageEventListenerProxy) OnVolumeStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeStateChanged, TransactionIStorageEventListenerOnVolumeStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StorageEventListenerProxy) OnVolumeRecordChanged(
 	ctx context.Context,
 	rec VolumeRecord,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeRecordChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageEventListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeRecordChanged)
 	_compiledDescs := []string{
@@ -209,21 +249,33 @@ func (p *StorageEventListenerProxy) OnVolumeRecordChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeRecordChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeRecordChanged, TransactionIStorageEventListenerOnVolumeRecordChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeRecordChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeRecordChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StorageEventListenerProxy) OnVolumeForgotten(
 	ctx context.Context,
 	fsUuid string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeForgotten, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageEventListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeForgotten)
 	_compiledDescs := []string{
@@ -241,12 +293,20 @@ func (p *StorageEventListenerProxy) OnVolumeForgotten(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeForgotten)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeForgotten, TransactionIStorageEventListenerOnVolumeForgotten)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeForgotten, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeForgotten, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -254,9 +314,13 @@ func (p *StorageEventListenerProxy) OnDiskScanned(
 	ctx context.Context,
 	disk DiskInfo,
 	volumeCount int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnDiskScanned, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageEventListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnDiskScanned)
 	_compiledDescs := []string{
@@ -284,21 +348,33 @@ func (p *StorageEventListenerProxy) OnDiskScanned(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnDiskScanned)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageEventListener, MethodIStorageEventListenerOnDiskScanned, TransactionIStorageEventListenerOnDiskScanned)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageEventListener, MethodIStorageEventListenerOnDiskScanned, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnDiskScanned, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *StorageEventListenerProxy) OnDiskDestroyed(
 	ctx context.Context,
 	disk DiskInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnDiskDestroyed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageEventListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnDiskDestroyed)
 	_compiledDescs := []string{
@@ -322,12 +398,20 @@ func (p *StorageEventListenerProxy) OnDiskDestroyed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnDiskDestroyed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageEventListener, MethodIStorageEventListenerOnDiskDestroyed, TransactionIStorageEventListenerOnDiskDestroyed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageEventListener, MethodIStorageEventListenerOnDiskDestroyed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnDiskDestroyed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

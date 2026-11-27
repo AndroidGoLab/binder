@@ -52,9 +52,17 @@ func (p *MusicRecognitionManagerCallbackProxy) OnRecognitionSucceeded(
 	ctx context.Context,
 	result media.MediaMetadata,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionManagerCallback+"."+MethodIMusicRecognitionManagerCallbackOnRecognitionSucceeded, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMusicRecognitionManagerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnRecognitionSucceeded)
 	_compiledDescs := []string{
@@ -88,21 +96,33 @@ func (p *MusicRecognitionManagerCallbackProxy) OnRecognitionSucceeded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnRecognitionSucceeded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnRecognitionSucceeded, TransactionIMusicRecognitionManagerCallbackOnRecognitionSucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnRecognitionSucceeded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionManagerCallback+"."+MethodIMusicRecognitionManagerCallbackOnRecognitionSucceeded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MusicRecognitionManagerCallbackProxy) OnRecognitionFailed(
 	ctx context.Context,
 	failureCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionManagerCallback+"."+MethodIMusicRecognitionManagerCallbackOnRecognitionFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMusicRecognitionManagerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnRecognitionFailed)
 	_compiledDescs := []string{
@@ -120,28 +140,48 @@ func (p *MusicRecognitionManagerCallbackProxy) OnRecognitionFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnRecognitionFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnRecognitionFailed, TransactionIMusicRecognitionManagerCallbackOnRecognitionFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnRecognitionFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionManagerCallback+"."+MethodIMusicRecognitionManagerCallbackOnRecognitionFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MusicRecognitionManagerCallbackProxy) OnAudioStreamClosed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionManagerCallback+"."+MethodIMusicRecognitionManagerCallbackOnAudioStreamClosed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMusicRecognitionManagerCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnAudioStreamClosed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnAudioStreamClosed, TransactionIMusicRecognitionManagerCallbackOnAudioStreamClosed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnAudioStreamClosed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionManagerCallback+"."+MethodIMusicRecognitionManagerCallbackOnAudioStreamClosed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

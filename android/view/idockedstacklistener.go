@@ -55,9 +55,13 @@ var _ IDockedStackListener = (*DockedStackListenerProxy)(nil)
 func (p *DockedStackListenerProxy) OnDividerVisibilityChanged(
 	ctx context.Context,
 	visible bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDividerVisibilityChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDockedStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDividerVisibilityChanged)
 	_compiledDescs := []string{
@@ -75,21 +79,33 @@ func (p *DockedStackListenerProxy) OnDividerVisibilityChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDividerVisibilityChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDividerVisibilityChanged, TransactionIDockedStackListenerOnDividerVisibilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDockedStackListener, MethodIDockedStackListenerOnDividerVisibilityChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDividerVisibilityChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DockedStackListenerProxy) OnDockedStackExistsChanged(
 	ctx context.Context,
 	exists bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackExistsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDockedStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackExistsChanged)
 	_compiledDescs := []string{
@@ -107,12 +123,20 @@ func (p *DockedStackListenerProxy) OnDockedStackExistsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackExistsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackExistsChanged, TransactionIDockedStackListenerOnDockedStackExistsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackExistsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackExistsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -121,9 +145,13 @@ func (p *DockedStackListenerProxy) OnDockedStackMinimizedChanged(
 	minimized bool,
 	animDuration int64,
 	isHomeStackResizable bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackMinimizedChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDockedStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackMinimizedChanged)
 	_compiledDescs := []string{
@@ -149,12 +177,20 @@ func (p *DockedStackListenerProxy) OnDockedStackMinimizedChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackMinimizedChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackMinimizedChanged, TransactionIDockedStackListenerOnDockedStackMinimizedChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackMinimizedChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackMinimizedChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -162,9 +198,13 @@ func (p *DockedStackListenerProxy) OnAdjustedForImeChanged(
 	ctx context.Context,
 	adjustedForIme bool,
 	animDuration int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnAdjustedForImeChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDockedStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnAdjustedForImeChanged)
 	_compiledDescs := []string{
@@ -186,21 +226,33 @@ func (p *DockedStackListenerProxy) OnAdjustedForImeChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnAdjustedForImeChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDockedStackListener, MethodIDockedStackListenerOnAdjustedForImeChanged, TransactionIDockedStackListenerOnAdjustedForImeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDockedStackListener, MethodIDockedStackListenerOnAdjustedForImeChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnAdjustedForImeChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DockedStackListenerProxy) OnDockSideChanged(
 	ctx context.Context,
 	newDockSide int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockSideChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDockedStackListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockSideChanged)
 	_compiledDescs := []string{
@@ -218,12 +270,20 @@ func (p *DockedStackListenerProxy) OnDockSideChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockSideChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockSideChanged, TransactionIDockedStackListenerOnDockSideChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockSideChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockSideChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

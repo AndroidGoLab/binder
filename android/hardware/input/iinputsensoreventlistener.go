@@ -50,9 +50,13 @@ func (p *InputSensorEventListenerProxy) OnInputSensorChanged(
 	accuracy int32,
 	timestamp int64,
 	values []float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSensorEventListener+"."+MethodIInputSensorEventListenerOnInputSensorChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputSensorEventListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputSensorEventListener, MethodIInputSensorEventListenerOnInputSensorChanged)
 	_compiledDescs := []string{
@@ -67,9 +71,7 @@ func (p *InputSensorEventListenerProxy) OnInputSensorChanged(
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(accuracy)
 		_data.WriteInt64(timestamp)
-		if values == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(values)))
 			for _, _item := range values {
 				_data.WriteFloat32(_item)
@@ -88,9 +90,7 @@ func (p *InputSensorEventListenerProxy) OnInputSensorChanged(
 			case 3:
 				_data.WriteInt64(timestamp)
 			case 4:
-				if values == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(values)))
 					for _, _item := range values {
 						_data.WriteFloat32(_item)
@@ -100,12 +100,20 @@ func (p *InputSensorEventListenerProxy) OnInputSensorChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputSensorEventListener, MethodIInputSensorEventListenerOnInputSensorChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputSensorEventListener, MethodIInputSensorEventListenerOnInputSensorChanged, TransactionIInputSensorEventListenerOnInputSensorChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputSensorEventListener, MethodIInputSensorEventListenerOnInputSensorChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSensorEventListener+"."+MethodIInputSensorEventListenerOnInputSensorChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -114,9 +122,13 @@ func (p *InputSensorEventListenerProxy) OnInputSensorAccuracyChanged(
 	deviceId int32,
 	sensorId int32,
 	accuracy int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSensorEventListener+"."+MethodIInputSensorEventListenerOnInputSensorAccuracyChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputSensorEventListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputSensorEventListener, MethodIInputSensorEventListenerOnInputSensorAccuracyChanged)
 	_compiledDescs := []string{
@@ -142,12 +154,20 @@ func (p *InputSensorEventListenerProxy) OnInputSensorAccuracyChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputSensorEventListener, MethodIInputSensorEventListenerOnInputSensorAccuracyChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputSensorEventListener, MethodIInputSensorEventListenerOnInputSensorAccuracyChanged, TransactionIInputSensorEventListenerOnInputSensorAccuracyChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputSensorEventListener, MethodIInputSensorEventListenerOnInputSensorAccuracyChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSensorEventListener+"."+MethodIInputSensorEventListenerOnInputSensorAccuracyChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

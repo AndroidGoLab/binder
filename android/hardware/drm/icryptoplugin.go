@@ -58,10 +58,13 @@ var _ ICryptoPlugin = (*CryptoPluginProxy)(nil)
 func (p *CryptoPluginProxy) Decrypt(
 	ctx context.Context,
 	args DecryptArgs,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginDecrypt, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICryptoPlugin, MethodICryptoPluginDecrypt)
 	_compiledDescs := []string{
@@ -85,16 +88,26 @@ func (p *CryptoPluginProxy) Decrypt(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICryptoPlugin, MethodICryptoPluginDecrypt)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginDecrypt, TransactionICryptoPluginDecrypt)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginDecrypt, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginDecrypt, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICryptoPlugin+"."+MethodICryptoPluginDecrypt)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -110,22 +123,35 @@ func (p *CryptoPluginProxy) Decrypt(
 
 func (p *CryptoPluginProxy) GetLogMessages(
 	ctx context.Context,
-) ([]LogMessage, error) {
-	var _result []LogMessage
+) (_result []LogMessage, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICryptoPlugin, MethodICryptoPluginGetLogMessages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginGetLogMessages, TransactionICryptoPluginGetLogMessages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginGetLogMessages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -161,9 +187,13 @@ func (p *CryptoPluginProxy) NotifyResolution(
 	ctx context.Context,
 	width int32,
 	height int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginNotifyResolution, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICryptoPlugin, MethodICryptoPluginNotifyResolution)
 	_compiledDescs := []string{
@@ -185,16 +215,26 @@ func (p *CryptoPluginProxy) NotifyResolution(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICryptoPlugin, MethodICryptoPluginNotifyResolution)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginNotifyResolution, TransactionICryptoPluginNotifyResolution)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginNotifyResolution, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginNotifyResolution, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICryptoPlugin+"."+MethodICryptoPluginNotifyResolution)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -206,10 +246,13 @@ func (p *CryptoPluginProxy) NotifyResolution(
 func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 	ctx context.Context,
 	mime string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginRequiresSecureDecoderComponent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICryptoPlugin, MethodICryptoPluginRequiresSecureDecoderComponent)
 	_compiledDescs := []string{
@@ -227,16 +270,26 @@ func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICryptoPlugin, MethodICryptoPluginRequiresSecureDecoderComponent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginRequiresSecureDecoderComponent, TransactionICryptoPluginRequiresSecureDecoderComponent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginRequiresSecureDecoderComponent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginRequiresSecureDecoderComponent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICryptoPlugin+"."+MethodICryptoPluginRequiresSecureDecoderComponent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -253,36 +306,58 @@ func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 func (p *CryptoPluginProxy) SetMediaDrmSession(
 	ctx context.Context,
 	sessionId []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginSetMediaDrmSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICryptoPlugin, MethodICryptoPluginSetMediaDrmSession)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(sessionId)
+		if sessionId == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(sessionId)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(sessionId)
+				if sessionId == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(sessionId)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICryptoPlugin, MethodICryptoPluginSetMediaDrmSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginSetMediaDrmSession, TransactionICryptoPluginSetMediaDrmSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginSetMediaDrmSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginSetMediaDrmSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICryptoPlugin+"."+MethodICryptoPluginSetMediaDrmSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -294,9 +369,13 @@ func (p *CryptoPluginProxy) SetMediaDrmSession(
 func (p *CryptoPluginProxy) SetSharedBufferBase(
 	ctx context.Context,
 	base SharedBuffer,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginSetSharedBufferBase, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICryptoPlugin, MethodICryptoPluginSetSharedBufferBase)
 	_compiledDescs := []string{
@@ -320,16 +399,26 @@ func (p *CryptoPluginProxy) SetSharedBufferBase(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICryptoPlugin, MethodICryptoPluginSetSharedBufferBase)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginSetSharedBufferBase, TransactionICryptoPluginSetSharedBufferBase)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginSetSharedBufferBase, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginSetSharedBufferBase, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICryptoPlugin+"."+MethodICryptoPluginSetSharedBufferBase)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

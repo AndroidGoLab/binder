@@ -43,9 +43,13 @@ var _ IUpdateSubscriptionNicknameCallback = (*UpdateSubscriptionNicknameCallback
 func (p *UpdateSubscriptionNicknameCallbackProxy) OnComplete(
 	ctx context.Context,
 	result int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUpdateSubscriptionNicknameCallback+"."+MethodIUpdateSubscriptionNicknameCallbackOnComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUpdateSubscriptionNicknameCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUpdateSubscriptionNicknameCallback, MethodIUpdateSubscriptionNicknameCallbackOnComplete)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *UpdateSubscriptionNicknameCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUpdateSubscriptionNicknameCallback, MethodIUpdateSubscriptionNicknameCallbackOnComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUpdateSubscriptionNicknameCallback, MethodIUpdateSubscriptionNicknameCallbackOnComplete, TransactionIUpdateSubscriptionNicknameCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUpdateSubscriptionNicknameCallback, MethodIUpdateSubscriptionNicknameCallbackOnComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUpdateSubscriptionNicknameCallback+"."+MethodIUpdateSubscriptionNicknameCallbackOnComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

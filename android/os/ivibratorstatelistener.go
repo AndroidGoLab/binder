@@ -43,9 +43,13 @@ var _ IVibratorStateListener = (*VibratorStateListenerProxy)(nil)
 func (p *VibratorStateListenerProxy) OnVibrating(
 	ctx context.Context,
 	vibrating bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorStateListener+"."+MethodIVibratorStateListenerOnVibrating, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVibratorStateListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVibratorStateListener, MethodIVibratorStateListenerOnVibrating)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *VibratorStateListenerProxy) OnVibrating(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorStateListener, MethodIVibratorStateListenerOnVibrating)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorStateListener, MethodIVibratorStateListenerOnVibrating, TransactionIVibratorStateListenerOnVibrating)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorStateListener, MethodIVibratorStateListenerOnVibrating, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorStateListener+"."+MethodIVibratorStateListenerOnVibrating, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

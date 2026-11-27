@@ -76,36 +76,58 @@ var _ ICas = (*CasProxy)(nil)
 func (p *CasProxy) CloseSession(
 	ctx context.Context,
 	sessionId []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasCloseSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICas)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasCloseSession)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(sessionId)
+		if sessionId == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(sessionId)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(sessionId)
+				if sessionId == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(sessionId)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICas, MethodICasCloseSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasCloseSession, TransactionICasCloseSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasCloseSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasCloseSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICas+"."+MethodICasCloseSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -116,22 +138,35 @@ func (p *CasProxy) CloseSession(
 
 func (p *CasProxy) OpenSessionDefault(
 	ctx context.Context,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasOpenSessionDefault, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICas)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICas, MethodICasOpenSessionDefault)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasOpenSessionDefault, TransactionICasOpenSessionDefault)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasOpenSessionDefault, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasOpenSessionDefault, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICas+"."+MethodICasOpenSessionDefault)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -149,10 +184,13 @@ func (p *CasProxy) OpenSession(
 	ctx context.Context,
 	intent SessionIntent,
 	mode ScramblingMode,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasOpenSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICas)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasOpenSession)
 	_compiledDescs := []string{
@@ -174,16 +212,26 @@ func (p *CasProxy) OpenSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICas, MethodICasOpenSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasOpenSession, TransactionICasOpenSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasOpenSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasOpenSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICas+"."+MethodICasOpenSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -201,9 +249,13 @@ func (p *CasProxy) ProcessEcm(
 	ctx context.Context,
 	sessionId []byte,
 	ecm []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasProcessEcm, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICas)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasProcessEcm)
 	_compiledDescs := []string{
@@ -211,30 +263,56 @@ func (p *CasProxy) ProcessEcm(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(sessionId)
-		_data.WriteByteArray(ecm)
+		if sessionId == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(sessionId)
+		}
+		if ecm == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(ecm)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(sessionId)
+				if sessionId == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(sessionId)
+				}
 			case 1:
-				_data.WriteByteArray(ecm)
+				if ecm == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(ecm)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICas, MethodICasProcessEcm)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasProcessEcm, TransactionICasProcessEcm)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasProcessEcm, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasProcessEcm, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICas+"."+MethodICasProcessEcm)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -246,36 +324,58 @@ func (p *CasProxy) ProcessEcm(
 func (p *CasProxy) ProcessEmm(
 	ctx context.Context,
 	emm []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasProcessEmm, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICas)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasProcessEmm)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(emm)
+		if emm == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(emm)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(emm)
+				if emm == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(emm)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICas, MethodICasProcessEmm)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasProcessEmm, TransactionICasProcessEmm)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasProcessEmm, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasProcessEmm, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICas+"."+MethodICasProcessEmm)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -287,9 +387,13 @@ func (p *CasProxy) ProcessEmm(
 func (p *CasProxy) Provision(
 	ctx context.Context,
 	provisionString string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasProvision, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICas)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasProvision)
 	_compiledDescs := []string{
@@ -307,16 +411,26 @@ func (p *CasProxy) Provision(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICas, MethodICasProvision)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasProvision, TransactionICasProvision)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasProvision, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasProvision, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICas+"."+MethodICasProvision)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -329,9 +443,13 @@ func (p *CasProxy) RefreshEntitlements(
 	ctx context.Context,
 	refreshType int32,
 	refreshData []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasRefreshEntitlements, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICas)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasRefreshEntitlements)
 	_compiledDescs := []string{
@@ -340,7 +458,11 @@ func (p *CasProxy) RefreshEntitlements(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(refreshType)
-		_data.WriteByteArray(refreshData)
+		if refreshData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(refreshData)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -348,21 +470,35 @@ func (p *CasProxy) RefreshEntitlements(
 			case 0:
 				_data.WriteInt32(refreshType)
 			case 1:
-				_data.WriteByteArray(refreshData)
+				if refreshData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(refreshData)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICas, MethodICasRefreshEntitlements)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasRefreshEntitlements, TransactionICasRefreshEntitlements)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasRefreshEntitlements, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasRefreshEntitlements, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICas+"."+MethodICasRefreshEntitlements)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -373,21 +509,35 @@ func (p *CasProxy) RefreshEntitlements(
 
 func (p *CasProxy) Release(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasRelease, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICas)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICas, MethodICasRelease)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasRelease, TransactionICasRelease)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasRelease, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasRelease, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICas+"."+MethodICasRelease)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -401,9 +551,13 @@ func (p *CasProxy) SendEvent(
 	event int32,
 	arg int32,
 	eventData []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasSendEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICas)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasSendEvent)
 	_compiledDescs := []string{
@@ -414,7 +568,11 @@ func (p *CasProxy) SendEvent(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(event)
 		_data.WriteInt32(arg)
-		_data.WriteByteArray(eventData)
+		if eventData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(eventData)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -424,21 +582,35 @@ func (p *CasProxy) SendEvent(
 			case 1:
 				_data.WriteInt32(arg)
 			case 2:
-				_data.WriteByteArray(eventData)
+				if eventData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(eventData)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICas, MethodICasSendEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasSendEvent, TransactionICasSendEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasSendEvent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasSendEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICas+"."+MethodICasSendEvent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -453,9 +625,13 @@ func (p *CasProxy) SendSessionEvent(
 	event int32,
 	arg int32,
 	eventData []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasSendSessionEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICas)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasSendSessionEvent)
 	_compiledDescs := []string{
@@ -465,36 +641,62 @@ func (p *CasProxy) SendSessionEvent(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(sessionId)
+		if sessionId == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(sessionId)
+		}
 		_data.WriteInt32(event)
 		_data.WriteInt32(arg)
-		_data.WriteByteArray(eventData)
+		if eventData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(eventData)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(sessionId)
+				if sessionId == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(sessionId)
+				}
 			case 1:
 				_data.WriteInt32(event)
 			case 2:
 				_data.WriteInt32(arg)
 			case 3:
-				_data.WriteByteArray(eventData)
+				if eventData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(eventData)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICas, MethodICasSendSessionEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasSendSessionEvent, TransactionICasSendSessionEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasSendSessionEvent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasSendSessionEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICas+"."+MethodICasSendSessionEvent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -506,36 +708,58 @@ func (p *CasProxy) SendSessionEvent(
 func (p *CasProxy) SetPrivateData(
 	ctx context.Context,
 	pvtData []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasSetPrivateData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICas)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasSetPrivateData)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(pvtData)
+		if pvtData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(pvtData)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(pvtData)
+				if pvtData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(pvtData)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICas, MethodICasSetPrivateData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasSetPrivateData, TransactionICasSetPrivateData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasSetPrivateData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasSetPrivateData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICas+"."+MethodICasSetPrivateData)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -548,9 +772,13 @@ func (p *CasProxy) SetSessionPrivateData(
 	ctx context.Context,
 	sessionId []byte,
 	pvtData []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasSetSessionPrivateData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICas)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasSetSessionPrivateData)
 	_compiledDescs := []string{
@@ -558,30 +786,56 @@ func (p *CasProxy) SetSessionPrivateData(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(sessionId)
-		_data.WriteByteArray(pvtData)
+		if sessionId == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(sessionId)
+		}
+		if pvtData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(pvtData)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(sessionId)
+				if sessionId == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(sessionId)
+				}
 			case 1:
-				_data.WriteByteArray(pvtData)
+				if pvtData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(pvtData)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICas, MethodICasSetSessionPrivateData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasSetSessionPrivateData, TransactionICasSetSessionPrivateData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasSetSessionPrivateData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICas+"."+MethodICasSetSessionPrivateData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICas+"."+MethodICasSetSessionPrivateData)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -47,9 +47,13 @@ func (p *AttentionCallbackProxy) OnSuccess(
 	ctx context.Context,
 	result int32,
 	timestamp int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionCallback+"."+MethodIAttentionCallbackOnSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAttentionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAttentionCallback, MethodIAttentionCallbackOnSuccess)
 	_compiledDescs := []string{
@@ -71,21 +75,33 @@ func (p *AttentionCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttentionCallback, MethodIAttentionCallbackOnSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttentionCallback, MethodIAttentionCallbackOnSuccess, TransactionIAttentionCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttentionCallback, MethodIAttentionCallbackOnSuccess, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionCallback+"."+MethodIAttentionCallbackOnSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AttentionCallbackProxy) OnFailure(
 	ctx context.Context,
 	error_ int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionCallback+"."+MethodIAttentionCallbackOnFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAttentionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAttentionCallback, MethodIAttentionCallbackOnFailure)
 	_compiledDescs := []string{
@@ -103,12 +119,20 @@ func (p *AttentionCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttentionCallback, MethodIAttentionCallbackOnFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttentionCallback, MethodIAttentionCallbackOnFailure, TransactionIAttentionCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttentionCallback, MethodIAttentionCallbackOnFailure, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionCallback+"."+MethodIAttentionCallbackOnFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

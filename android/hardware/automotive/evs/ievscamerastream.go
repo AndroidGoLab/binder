@@ -46,18 +46,20 @@ var _ IEvsCameraStream = (*EvsCameraStreamProxy)(nil)
 func (p *EvsCameraStreamProxy) DeliverFrame(
 	ctx context.Context,
 	buffer []BufferDesc,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsCameraStream+"."+MethodIEvsCameraStreamDeliverFrame, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEvsCameraStream)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsCameraStream, MethodIEvsCameraStreamDeliverFrame)
 	_compiledDescs := []string{
 		"[Landroid/hardware/automotive/evs/BufferDesc;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if buffer == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(buffer)))
 			for _, _item := range buffer {
 				_data.WriteInt32(1)
@@ -71,9 +73,7 @@ func (p *EvsCameraStreamProxy) DeliverFrame(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if buffer == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(buffer)))
 					for _, _item := range buffer {
 						_data.WriteInt32(1)
@@ -86,21 +86,33 @@ func (p *EvsCameraStreamProxy) DeliverFrame(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEvsCameraStream, MethodIEvsCameraStreamDeliverFrame)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCameraStream, MethodIEvsCameraStreamDeliverFrame, TransactionIEvsCameraStreamDeliverFrame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCameraStream, MethodIEvsCameraStreamDeliverFrame, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsCameraStream+"."+MethodIEvsCameraStreamDeliverFrame, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *EvsCameraStreamProxy) Notify(
 	ctx context.Context,
 	event EvsEventDesc,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsCameraStream+"."+MethodIEvsCameraStreamNotify, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEvsCameraStream)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsCameraStream, MethodIEvsCameraStreamNotify)
 	_compiledDescs := []string{
@@ -124,12 +136,20 @@ func (p *EvsCameraStreamProxy) Notify(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEvsCameraStream, MethodIEvsCameraStreamNotify)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCameraStream, MethodIEvsCameraStreamNotify, TransactionIEvsCameraStreamNotify)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCameraStream, MethodIEvsCameraStreamNotify, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsCameraStream+"."+MethodIEvsCameraStreamNotify, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

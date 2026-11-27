@@ -74,9 +74,13 @@ func (p *NetworkManagementEventObserverProxy) InterfaceStatusChanged(
 	ctx context.Context,
 	iface string,
 	up bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceStatusChanged)
 	_compiledDescs := []string{
@@ -98,12 +102,20 @@ func (p *NetworkManagementEventObserverProxy) InterfaceStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceStatusChanged, TransactionINetworkManagementEventObserverInterfaceStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceStatusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -111,9 +123,13 @@ func (p *NetworkManagementEventObserverProxy) InterfaceLinkStateChanged(
 	ctx context.Context,
 	iface string,
 	up bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceLinkStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceLinkStateChanged)
 	_compiledDescs := []string{
@@ -135,21 +151,33 @@ func (p *NetworkManagementEventObserverProxy) InterfaceLinkStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceLinkStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceLinkStateChanged, TransactionINetworkManagementEventObserverInterfaceLinkStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceLinkStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceLinkStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NetworkManagementEventObserverProxy) InterfaceAdded(
 	ctx context.Context,
 	iface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceAdded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceAdded)
 	_compiledDescs := []string{
@@ -167,21 +195,33 @@ func (p *NetworkManagementEventObserverProxy) InterfaceAdded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceAdded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceAdded, TransactionINetworkManagementEventObserverInterfaceAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceAdded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceAdded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NetworkManagementEventObserverProxy) InterfaceRemoved(
 	ctx context.Context,
 	iface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceRemoved)
 	_compiledDescs := []string{
@@ -199,12 +239,20 @@ func (p *NetworkManagementEventObserverProxy) InterfaceRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceRemoved, TransactionINetworkManagementEventObserverInterfaceRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -212,12 +260,16 @@ func (p *NetworkManagementEventObserverProxy) AddressUpdated(
 	ctx context.Context,
 	iface string,
 	address *LinkAddress,
-) error {
+) (_err error) {
 	if address != nil {
 		return fmt.Errorf("android.net.LinkAddress address: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressUpdated)
 	_compiledDescs := []string{
@@ -239,12 +291,20 @@ func (p *NetworkManagementEventObserverProxy) AddressUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressUpdated, TransactionINetworkManagementEventObserverAddressUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -252,12 +312,16 @@ func (p *NetworkManagementEventObserverProxy) AddressRemoved(
 	ctx context.Context,
 	iface string,
 	address *LinkAddress,
-) error {
+) (_err error) {
 	if address != nil {
 		return fmt.Errorf("android.net.LinkAddress address: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressRemoved)
 	_compiledDescs := []string{
@@ -279,12 +343,20 @@ func (p *NetworkManagementEventObserverProxy) AddressRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressRemoved, TransactionINetworkManagementEventObserverAddressRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -292,9 +364,13 @@ func (p *NetworkManagementEventObserverProxy) LimitReached(
 	ctx context.Context,
 	limitName string,
 	iface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverLimitReached, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverLimitReached)
 	_compiledDescs := []string{
@@ -316,12 +392,20 @@ func (p *NetworkManagementEventObserverProxy) LimitReached(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverLimitReached)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverLimitReached, TransactionINetworkManagementEventObserverLimitReached)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverLimitReached, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverLimitReached, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -331,9 +415,13 @@ func (p *NetworkManagementEventObserverProxy) InterfaceClassDataActivityChanged(
 	active bool,
 	tsNanos int64,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged)
 	_compiledDescs := []string{
@@ -363,12 +451,20 @@ func (p *NetworkManagementEventObserverProxy) InterfaceClassDataActivityChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged, TransactionINetworkManagementEventObserverInterfaceClassDataActivityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -377,9 +473,13 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 	iface string,
 	lifetime int64,
 	servers []string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceDnsServerInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceDnsServerInfo)
 	_compiledDescs := []string{
@@ -390,9 +490,7 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
 		_data.WriteInt64(lifetime)
-		if servers == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(servers)))
 			for _, _item := range servers {
 				_data.WriteString16(_item)
@@ -407,9 +505,7 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 			case 1:
 				_data.WriteInt64(lifetime)
 			case 2:
-				if servers == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(servers)))
 					for _, _item := range servers {
 						_data.WriteString16(_item)
@@ -419,24 +515,36 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceDnsServerInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceDnsServerInfo, TransactionINetworkManagementEventObserverInterfaceDnsServerInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceDnsServerInfo, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceDnsServerInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NetworkManagementEventObserverProxy) RouteUpdated(
 	ctx context.Context,
 	route *RouteInfo,
-) error {
+) (_err error) {
 	if route != nil {
 		return fmt.Errorf("android.net.RouteInfo route: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteUpdated)
 	_compiledDescs := []string{
@@ -454,24 +562,36 @@ func (p *NetworkManagementEventObserverProxy) RouteUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteUpdated, TransactionINetworkManagementEventObserverRouteUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NetworkManagementEventObserverProxy) RouteRemoved(
 	ctx context.Context,
 	route *RouteInfo,
-) error {
+) (_err error) {
 	if route != nil {
 		return fmt.Errorf("android.net.RouteInfo route: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteRemoved)
 	_compiledDescs := []string{
@@ -489,12 +609,20 @@ func (p *NetworkManagementEventObserverProxy) RouteRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteRemoved, TransactionINetworkManagementEventObserverRouteRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

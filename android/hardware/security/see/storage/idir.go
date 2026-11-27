@@ -43,10 +43,13 @@ var _ IDir = (*DirProxy)(nil)
 func (p *DirProxy) ReadNextFilenames(
 	ctx context.Context,
 	maxCount int32,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDir+"."+MethodIDirReadNextFilenames, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDir)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDir, MethodIDirReadNextFilenames)
 	_compiledDescs := []string{
@@ -64,16 +67,26 @@ func (p *DirProxy) ReadNextFilenames(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDir, MethodIDirReadNextFilenames)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDir, MethodIDirReadNextFilenames, TransactionIDirReadNextFilenames)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDir, MethodIDirReadNextFilenames, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDir+"."+MethodIDirReadNextFilenames, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDir+"."+MethodIDirReadNextFilenames)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

@@ -46,9 +46,13 @@ func (p *ResourceObserverProxy) OnStatusChanged(
 	uid int32,
 	pid int32,
 	observables []MediaObservableParcel,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceObserver+"."+MethodIResourceObserverOnStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIResourceObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceObserver, MethodIResourceObserverOnStatusChanged)
 	_compiledDescs := []string{
@@ -61,9 +65,7 @@ func (p *ResourceObserverProxy) OnStatusChanged(
 		_data.WriteInt64(int64(event))
 		_data.WriteInt32(uid)
 		_data.WriteInt32(pid)
-		if observables == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(observables)))
 			for _, _item := range observables {
 				_data.WriteInt32(1)
@@ -83,9 +85,7 @@ func (p *ResourceObserverProxy) OnStatusChanged(
 			case 2:
 				_data.WriteInt32(pid)
 			case 3:
-				if observables == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(observables)))
 					for _, _item := range observables {
 						_data.WriteInt32(1)
@@ -98,12 +98,20 @@ func (p *ResourceObserverProxy) OnStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceObserver, MethodIResourceObserverOnStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceObserver, MethodIResourceObserverOnStatusChanged, TransactionIResourceObserverOnStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceObserver, MethodIResourceObserverOnStatusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceObserver+"."+MethodIResourceObserverOnStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

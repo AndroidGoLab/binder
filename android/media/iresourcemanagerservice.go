@@ -84,18 +84,20 @@ var _ IResourceManagerService = (*ResourceManagerServiceProxy)(nil)
 func (p *ResourceManagerServiceProxy) Config(
 	ctx context.Context,
 	policies []MediaResourcePolicyParcel,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceConfig)
 	_compiledDescs := []string{
 		"[Landroid/media/MediaResourcePolicyParcel;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if policies == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(policies)))
 			for _, _item := range policies {
 				_data.WriteInt32(1)
@@ -109,9 +111,7 @@ func (p *ResourceManagerServiceProxy) Config(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if policies == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(policies)))
 					for _, _item := range policies {
 						_data.WriteInt32(1)
@@ -124,16 +124,26 @@ func (p *ResourceManagerServiceProxy) Config(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceConfig, TransactionIResourceManagerServiceConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -147,13 +157,17 @@ func (p *ResourceManagerServiceProxy) AddResource(
 	clientInfo ClientInfoParcel,
 	client IResourceManagerClient,
 	resources []MediaResourceParcel,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceAddResource, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceAddResource)
 	_compiledDescs := []string{
@@ -169,9 +183,7 @@ func (p *ResourceManagerServiceProxy) AddResource(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if resources == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(resources)))
 			for _, _item := range resources {
 				_data.WriteInt32(1)
@@ -194,9 +206,7 @@ func (p *ResourceManagerServiceProxy) AddResource(
 					return _err
 				}
 			case 2:
-				if resources == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(resources)))
 					for _, _item := range resources {
 						_data.WriteInt32(1)
@@ -209,16 +219,26 @@ func (p *ResourceManagerServiceProxy) AddResource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceAddResource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceAddResource, TransactionIResourceManagerServiceAddResource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceAddResource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceAddResource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceAddResource)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -236,9 +256,13 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
 	resources []MediaResourceParcel,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveResource, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceRemoveResource)
 	_compiledDescs := []string{
@@ -250,9 +274,7 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if resources == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(resources)))
 			for _, _item := range resources {
 				_data.WriteInt32(1)
@@ -271,9 +293,7 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 					return _err
 				}
 			case 1:
-				if resources == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(resources)))
 					for _, _item := range resources {
 						_data.WriteInt32(1)
@@ -286,16 +306,26 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceRemoveResource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceRemoveResource, TransactionIResourceManagerServiceRemoveResource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceRemoveResource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveResource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveResource)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -307,9 +337,13 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 func (p *ResourceManagerServiceProxy) RemoveClient(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveClient, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceRemoveClient)
 	_compiledDescs := []string{
@@ -333,16 +367,26 @@ func (p *ResourceManagerServiceProxy) RemoveClient(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceRemoveClient)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceRemoveClient, TransactionIResourceManagerServiceRemoveClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceRemoveClient, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveClient, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveClient)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -355,10 +399,13 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
 	resources []MediaResourceParcel,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResource, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceReclaimResource)
 	_compiledDescs := []string{
@@ -370,9 +417,7 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		if resources == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(resources)))
 			for _, _item := range resources {
 				_data.WriteInt32(1)
@@ -391,9 +436,7 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 					return _result, _err
 				}
 			case 1:
-				if resources == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(resources)))
 					for _, _item := range resources {
 						_data.WriteInt32(1)
@@ -406,16 +449,26 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceReclaimResource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceReclaimResource, TransactionIResourceManagerServiceReclaimResource)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceReclaimResource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResource)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -433,9 +486,13 @@ func (p *ResourceManagerServiceProxy) OverridePid(
 	ctx context.Context,
 	originalPid int32,
 	newPid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceOverridePid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceOverridePid)
 	_compiledDescs := []string{
@@ -457,16 +514,26 @@ func (p *ResourceManagerServiceProxy) OverridePid(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceOverridePid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceOverridePid, TransactionIResourceManagerServiceOverridePid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceOverridePid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceOverridePid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceOverridePid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -481,13 +548,17 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 	pid int32,
 	procState int32,
 	oomScore int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceOverrideProcessInfo, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceOverrideProcessInfo)
 	_compiledDescs := []string{
@@ -521,16 +592,26 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceOverrideProcessInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceOverrideProcessInfo, TransactionIResourceManagerServiceOverrideProcessInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceOverrideProcessInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceOverrideProcessInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceOverrideProcessInfo)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -547,9 +628,13 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 func (p *ResourceManagerServiceProxy) MarkClientForPendingRemoval(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceMarkClientForPendingRemoval, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceMarkClientForPendingRemoval)
 	_compiledDescs := []string{
@@ -573,16 +658,26 @@ func (p *ResourceManagerServiceProxy) MarkClientForPendingRemoval(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceMarkClientForPendingRemoval)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceMarkClientForPendingRemoval, TransactionIResourceManagerServiceMarkClientForPendingRemoval)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceMarkClientForPendingRemoval, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceMarkClientForPendingRemoval, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceMarkClientForPendingRemoval)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -594,9 +689,13 @@ func (p *ResourceManagerServiceProxy) MarkClientForPendingRemoval(
 func (p *ResourceManagerServiceProxy) ReclaimResourcesFromClientsPendingRemoval(
 	ctx context.Context,
 	pid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval)
 	_compiledDescs := []string{
@@ -614,16 +713,26 @@ func (p *ResourceManagerServiceProxy) ReclaimResourcesFromClientsPendingRemoval(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval, TransactionIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -635,9 +744,13 @@ func (p *ResourceManagerServiceProxy) ReclaimResourcesFromClientsPendingRemoval(
 func (p *ResourceManagerServiceProxy) NotifyClientCreated(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientCreated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientCreated)
 	_compiledDescs := []string{
@@ -661,16 +774,26 @@ func (p *ResourceManagerServiceProxy) NotifyClientCreated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientCreated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientCreated, TransactionIResourceManagerServiceNotifyClientCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientCreated, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientCreated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientCreated)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -682,9 +805,13 @@ func (p *ResourceManagerServiceProxy) NotifyClientCreated(
 func (p *ResourceManagerServiceProxy) NotifyClientStarted(
 	ctx context.Context,
 	clientConfig ClientConfigParcel,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientStarted)
 	_compiledDescs := []string{
@@ -708,16 +835,26 @@ func (p *ResourceManagerServiceProxy) NotifyClientStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientStarted, TransactionIResourceManagerServiceNotifyClientStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientStarted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStarted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -729,9 +866,13 @@ func (p *ResourceManagerServiceProxy) NotifyClientStarted(
 func (p *ResourceManagerServiceProxy) NotifyClientStopped(
 	ctx context.Context,
 	clientConfig ClientConfigParcel,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStopped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientStopped)
 	_compiledDescs := []string{
@@ -755,16 +896,26 @@ func (p *ResourceManagerServiceProxy) NotifyClientStopped(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientStopped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientStopped, TransactionIResourceManagerServiceNotifyClientStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientStopped, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStopped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStopped)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -776,9 +927,13 @@ func (p *ResourceManagerServiceProxy) NotifyClientStopped(
 func (p *ResourceManagerServiceProxy) NotifyClientConfigChanged(
 	ctx context.Context,
 	clientConfig ClientConfigParcel,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientConfigChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientConfigChanged)
 	_compiledDescs := []string{
@@ -802,16 +957,26 @@ func (p *ResourceManagerServiceProxy) NotifyClientConfigChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientConfigChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientConfigChanged, TransactionIResourceManagerServiceNotifyClientConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientConfigChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientConfigChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientConfigChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

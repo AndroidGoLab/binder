@@ -47,9 +47,13 @@ var _ ITunerDvrCallback = (*TunerDvrCallbackProxy)(nil)
 func (p *TunerDvrCallbackProxy) OnRecordStatus(
 	ctx context.Context,
 	status tvTuner.RecordStatus,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDvrCallback+"."+MethodITunerDvrCallbackOnRecordStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerDvrCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnRecordStatus)
 	_compiledDescs := []string{
@@ -67,16 +71,26 @@ func (p *TunerDvrCallbackProxy) OnRecordStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnRecordStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnRecordStatus, TransactionITunerDvrCallbackOnRecordStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnRecordStatus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDvrCallback+"."+MethodITunerDvrCallbackOnRecordStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerDvrCallback+"."+MethodITunerDvrCallbackOnRecordStatus)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -88,9 +102,13 @@ func (p *TunerDvrCallbackProxy) OnRecordStatus(
 func (p *TunerDvrCallbackProxy) OnPlaybackStatus(
 	ctx context.Context,
 	status tvTuner.PlaybackStatus,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDvrCallback+"."+MethodITunerDvrCallbackOnPlaybackStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerDvrCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnPlaybackStatus)
 	_compiledDescs := []string{
@@ -108,16 +126,26 @@ func (p *TunerDvrCallbackProxy) OnPlaybackStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnPlaybackStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnPlaybackStatus, TransactionITunerDvrCallbackOnPlaybackStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnPlaybackStatus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDvrCallback+"."+MethodITunerDvrCallbackOnPlaybackStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerDvrCallback+"."+MethodITunerDvrCallbackOnPlaybackStatus)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

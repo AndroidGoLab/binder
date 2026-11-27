@@ -81,21 +81,35 @@ var _ IProtected = (*ProtectedProxy)(nil)
 
 func (p *ProtectedProxy) ProtectedByInternet(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternet, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternet)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByInternet, TransactionIProtectedProtectedByInternet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternet, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternet, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProtected+"."+MethodIProtectedProtectedByInternet)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -106,21 +120,35 @@ func (p *ProtectedProxy) ProtectedByInternet(
 
 func (p *ProtectedProxy) ProtectedByVibrate(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByVibrate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByVibrate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByVibrate, TransactionIProtectedProtectedByVibrate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByVibrate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByVibrate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProtected+"."+MethodIProtectedProtectedByVibrate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -131,21 +159,35 @@ func (p *ProtectedProxy) ProtectedByVibrate(
 
 func (p *ProtectedProxy) ProtectedByInternetAndVibrateImplicitly(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndVibrateImplicitly, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrateImplicitly)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrateImplicitly, TransactionIProtectedProtectedByInternetAndVibrateImplicitly)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrateImplicitly, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndVibrateImplicitly, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndVibrateImplicitly)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -156,21 +198,35 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrateImplicitly(
 
 func (p *ProtectedProxy) ProtectedByInternetAndAccessNetworkStateImplicitly(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly, TransactionIProtectedProtectedByInternetAndAccessNetworkStateImplicitly)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -181,21 +237,35 @@ func (p *ProtectedProxy) ProtectedByInternetAndAccessNetworkStateImplicitly(
 
 func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettingsImplicitly(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly, TransactionIProtectedProtectedByInternetAndReadSyncSettingsImplicitly)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -206,21 +276,35 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettingsImplicitly(
 
 func (p *ProtectedProxy) ProtectedByTurnScreenOn(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByTurnScreenOn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByTurnScreenOn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByTurnScreenOn, TransactionIProtectedProtectedByTurnScreenOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByTurnScreenOn, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByTurnScreenOn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProtected+"."+MethodIProtectedProtectedByTurnScreenOn)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -231,21 +315,35 @@ func (p *ProtectedProxy) ProtectedByTurnScreenOn(
 
 func (p *ProtectedProxy) ProtectedByReadContacts(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByReadContacts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByReadContacts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByReadContacts, TransactionIProtectedProtectedByReadContacts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByReadContacts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByReadContacts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProtected+"."+MethodIProtectedProtectedByReadContacts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -256,21 +354,35 @@ func (p *ProtectedProxy) ProtectedByReadContacts(
 
 func (p *ProtectedProxy) ProtectedByReadCalendar(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByReadCalendar, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByReadCalendar)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByReadCalendar, TransactionIProtectedProtectedByReadCalendar)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByReadCalendar, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByReadCalendar, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProtected+"."+MethodIProtectedProtectedByReadCalendar)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -281,21 +393,35 @@ func (p *ProtectedProxy) ProtectedByReadCalendar(
 
 func (p *ProtectedProxy) ProtectedByInternetAndVibrate(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndVibrate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrate, TransactionIProtectedProtectedByInternetAndVibrate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndVibrate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndVibrate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -306,21 +432,35 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrate(
 
 func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettings(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndReadSyncSettings, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettings)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettings, TransactionIProtectedProtectedByInternetAndReadSyncSettings)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettings, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndReadSyncSettings, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndReadSyncSettings)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -331,21 +471,35 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettings(
 
 func (p *ProtectedProxy) ProtectedByAccessWifiStateOrVibrate(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByAccessWifiStateOrVibrate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByAccessWifiStateOrVibrate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByAccessWifiStateOrVibrate, TransactionIProtectedProtectedByAccessWifiStateOrVibrate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByAccessWifiStateOrVibrate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByAccessWifiStateOrVibrate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProtected+"."+MethodIProtectedProtectedByAccessWifiStateOrVibrate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -356,21 +510,35 @@ func (p *ProtectedProxy) ProtectedByAccessWifiStateOrVibrate(
 
 func (p *ProtectedProxy) ProtectedByInternetOrVibrate(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetOrVibrate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetOrVibrate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByInternetOrVibrate, TransactionIProtectedProtectedByInternetOrVibrate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetOrVibrate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedProtectedByInternetOrVibrate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetOrVibrate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -381,21 +549,35 @@ func (p *ProtectedProxy) ProtectedByInternetOrVibrate(
 
 func (p *ProtectedProxy) NotProtected(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedNotProtected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedNotProtected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedNotProtected, TransactionIProtectedNotProtected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedNotProtected, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedNotProtected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProtected+"."+MethodIProtectedNotProtected)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -406,21 +588,35 @@ func (p *ProtectedProxy) NotProtected(
 
 func (p *ProtectedProxy) ManuallyProtected(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedManuallyProtected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedManuallyProtected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedManuallyProtected, TransactionIProtectedManuallyProtected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedManuallyProtected, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProtected+"."+MethodIProtectedManuallyProtected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProtected+"."+MethodIProtectedManuallyProtected)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

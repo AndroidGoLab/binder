@@ -46,13 +46,17 @@ var _ IWalletContextualLocationsService = (*WalletContextualLocationsServiceProx
 func (p *WalletContextualLocationsServiceProxy) AddWalletCardsUpdatedListener(
 	ctx context.Context,
 	listener IWalletCardsUpdatedListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWalletContextualLocationsService+"."+MethodIWalletContextualLocationsServiceAddWalletCardsUpdatedListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWalletContextualLocationsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWalletContextualLocationsService, MethodIWalletContextualLocationsServiceAddWalletCardsUpdatedListener)
 	_compiledDescs := []string{
@@ -74,16 +78,26 @@ func (p *WalletContextualLocationsServiceProxy) AddWalletCardsUpdatedListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWalletContextualLocationsService, MethodIWalletContextualLocationsServiceAddWalletCardsUpdatedListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWalletContextualLocationsService, MethodIWalletContextualLocationsServiceAddWalletCardsUpdatedListener, TransactionIWalletContextualLocationsServiceAddWalletCardsUpdatedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWalletContextualLocationsService, MethodIWalletContextualLocationsServiceAddWalletCardsUpdatedListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWalletContextualLocationsService+"."+MethodIWalletContextualLocationsServiceAddWalletCardsUpdatedListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWalletContextualLocationsService+"."+MethodIWalletContextualLocationsServiceAddWalletCardsUpdatedListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -100,18 +114,20 @@ func (p *WalletContextualLocationsServiceProxy) AddWalletCardsUpdatedListener(
 func (p *WalletContextualLocationsServiceProxy) OnWalletContextualLocationsStateUpdated(
 	ctx context.Context,
 	storeLocations []string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWalletContextualLocationsService+"."+MethodIWalletContextualLocationsServiceOnWalletContextualLocationsStateUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWalletContextualLocationsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWalletContextualLocationsService, MethodIWalletContextualLocationsServiceOnWalletContextualLocationsStateUpdated)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if storeLocations == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(storeLocations)))
 			for _, _item := range storeLocations {
 				_data.WriteString16(_item)
@@ -122,9 +138,7 @@ func (p *WalletContextualLocationsServiceProxy) OnWalletContextualLocationsState
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if storeLocations == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(storeLocations)))
 					for _, _item := range storeLocations {
 						_data.WriteString16(_item)
@@ -134,16 +148,26 @@ func (p *WalletContextualLocationsServiceProxy) OnWalletContextualLocationsState
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWalletContextualLocationsService, MethodIWalletContextualLocationsServiceOnWalletContextualLocationsStateUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWalletContextualLocationsService, MethodIWalletContextualLocationsServiceOnWalletContextualLocationsStateUpdated, TransactionIWalletContextualLocationsServiceOnWalletContextualLocationsStateUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWalletContextualLocationsService, MethodIWalletContextualLocationsServiceOnWalletContextualLocationsStateUpdated, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWalletContextualLocationsService+"."+MethodIWalletContextualLocationsServiceOnWalletContextualLocationsStateUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWalletContextualLocationsService+"."+MethodIWalletContextualLocationsServiceOnWalletContextualLocationsStateUpdated)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

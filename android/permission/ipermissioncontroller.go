@@ -100,9 +100,17 @@ func (p *PermissionControllerProxy) RevokeRuntimePermissions(
 	reason int32,
 	callerPackageName string,
 	callback infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerRevokeRuntimePermissions, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerRevokeRuntimePermissions)
 	_compiledDescs := []string{
@@ -148,12 +156,20 @@ func (p *PermissionControllerProxy) RevokeRuntimePermissions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerRevokeRuntimePermissions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerRevokeRuntimePermissions, TransactionIPermissionControllerRevokeRuntimePermissions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerRevokeRuntimePermissions, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerRevokeRuntimePermissions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -161,9 +177,13 @@ func (p *PermissionControllerProxy) GetRuntimePermissionBackup(
 	ctx context.Context,
 	user os.UserHandle,
 	pipe int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetRuntimePermissionBackup, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerGetRuntimePermissionBackup)
 	_compiledDescs := []string{
@@ -191,12 +211,20 @@ func (p *PermissionControllerProxy) GetRuntimePermissionBackup(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetRuntimePermissionBackup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetRuntimePermissionBackup, TransactionIPermissionControllerGetRuntimePermissionBackup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetRuntimePermissionBackup, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetRuntimePermissionBackup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -204,9 +232,13 @@ func (p *PermissionControllerProxy) StageAndApplyRuntimePermissionsBackup(
 	ctx context.Context,
 	user os.UserHandle,
 	pipe int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerStageAndApplyRuntimePermissionsBackup, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerStageAndApplyRuntimePermissionsBackup)
 	_compiledDescs := []string{
@@ -234,12 +266,20 @@ func (p *PermissionControllerProxy) StageAndApplyRuntimePermissionsBackup(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerStageAndApplyRuntimePermissionsBackup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerStageAndApplyRuntimePermissionsBackup, TransactionIPermissionControllerStageAndApplyRuntimePermissionsBackup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerStageAndApplyRuntimePermissionsBackup, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerStageAndApplyRuntimePermissionsBackup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -248,9 +288,13 @@ func (p *PermissionControllerProxy) ApplyStagedRuntimePermissionBackup(
 	packageName string,
 	user os.UserHandle,
 	callback infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerApplyStagedRuntimePermissionBackup, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerApplyStagedRuntimePermissionBackup)
 	_compiledDescs := []string{
@@ -288,12 +332,20 @@ func (p *PermissionControllerProxy) ApplyStagedRuntimePermissionBackup(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerApplyStagedRuntimePermissionBackup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerApplyStagedRuntimePermissionBackup, TransactionIPermissionControllerApplyStagedRuntimePermissionBackup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerApplyStagedRuntimePermissionBackup, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerApplyStagedRuntimePermissionBackup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -301,9 +353,13 @@ func (p *PermissionControllerProxy) GetAppPermissions(
 	ctx context.Context,
 	packageName string,
 	callback infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetAppPermissions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerGetAppPermissions)
 	_compiledDescs := []string{
@@ -331,12 +387,20 @@ func (p *PermissionControllerProxy) GetAppPermissions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetAppPermissions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetAppPermissions, TransactionIPermissionControllerGetAppPermissions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetAppPermissions, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetAppPermissions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -344,9 +408,13 @@ func (p *PermissionControllerProxy) RevokeRuntimePermission(
 	ctx context.Context,
 	packageName string,
 	permissionName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerRevokeRuntimePermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerRevokeRuntimePermission)
 	_compiledDescs := []string{
@@ -368,12 +436,20 @@ func (p *PermissionControllerProxy) RevokeRuntimePermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerRevokeRuntimePermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerRevokeRuntimePermission, TransactionIPermissionControllerRevokeRuntimePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerRevokeRuntimePermission, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerRevokeRuntimePermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -382,9 +458,13 @@ func (p *PermissionControllerProxy) CountPermissionApps(
 	permissionNames []string,
 	flags int32,
 	callback infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerCountPermissionApps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerCountPermissionApps)
 	_compiledDescs := []string{
@@ -393,9 +473,7 @@ func (p *PermissionControllerProxy) CountPermissionApps(
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if permissionNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(permissionNames)))
 			for _, _item := range permissionNames {
 				_data.WriteString16(_item)
@@ -411,9 +489,7 @@ func (p *PermissionControllerProxy) CountPermissionApps(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if permissionNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(permissionNames)))
 					for _, _item := range permissionNames {
 						_data.WriteString16(_item)
@@ -430,12 +506,20 @@ func (p *PermissionControllerProxy) CountPermissionApps(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerCountPermissionApps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerCountPermissionApps, TransactionIPermissionControllerCountPermissionApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerCountPermissionApps, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerCountPermissionApps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -444,9 +528,13 @@ func (p *PermissionControllerProxy) GetPermissionUsages(
 	countSystem bool,
 	numMillis int64,
 	callback infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetPermissionUsages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerGetPermissionUsages)
 	_compiledDescs := []string{
@@ -478,12 +566,20 @@ func (p *PermissionControllerProxy) GetPermissionUsages(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetPermissionUsages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetPermissionUsages, TransactionIPermissionControllerGetPermissionUsages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetPermissionUsages, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetPermissionUsages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -492,9 +588,13 @@ func (p *PermissionControllerProxy) SetRuntimePermissionGrantStateByDeviceAdminF
 	callerPackageName string,
 	params AdminPermissionControlParams,
 	callback infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerSetRuntimePermissionGrantStateByDeviceAdminFromParams, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerSetRuntimePermissionGrantStateByDeviceAdminFromParams)
 	_compiledDescs := []string{
@@ -532,21 +632,33 @@ func (p *PermissionControllerProxy) SetRuntimePermissionGrantStateByDeviceAdminF
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerSetRuntimePermissionGrantStateByDeviceAdminFromParams)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerSetRuntimePermissionGrantStateByDeviceAdminFromParams, TransactionIPermissionControllerSetRuntimePermissionGrantStateByDeviceAdminFromParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerSetRuntimePermissionGrantStateByDeviceAdminFromParams, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerSetRuntimePermissionGrantStateByDeviceAdminFromParams, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PermissionControllerProxy) GrantOrUpgradeDefaultRuntimePermissions(
 	ctx context.Context,
 	callback infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGrantOrUpgradeDefaultRuntimePermissions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerGrantOrUpgradeDefaultRuntimePermissions)
 	_compiledDescs := []string{
@@ -570,12 +682,20 @@ func (p *PermissionControllerProxy) GrantOrUpgradeDefaultRuntimePermissions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGrantOrUpgradeDefaultRuntimePermissions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGrantOrUpgradeDefaultRuntimePermissions, TransactionIPermissionControllerGrantOrUpgradeDefaultRuntimePermissions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGrantOrUpgradeDefaultRuntimePermissions, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGrantOrUpgradeDefaultRuntimePermissions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -583,9 +703,13 @@ func (p *PermissionControllerProxy) NotifyOneTimePermissionSessionTimeout(
 	ctx context.Context,
 	packageName string,
 	deviceId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerNotifyOneTimePermissionSessionTimeout, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerNotifyOneTimePermissionSessionTimeout)
 	_compiledDescs := []string{
@@ -607,12 +731,20 @@ func (p *PermissionControllerProxy) NotifyOneTimePermissionSessionTimeout(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerNotifyOneTimePermissionSessionTimeout)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerNotifyOneTimePermissionSessionTimeout, TransactionIPermissionControllerNotifyOneTimePermissionSessionTimeout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerNotifyOneTimePermissionSessionTimeout, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerNotifyOneTimePermissionSessionTimeout, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -620,9 +752,13 @@ func (p *PermissionControllerProxy) UpdateUserSensitiveForApp(
 	ctx context.Context,
 	uid int32,
 	callback infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerUpdateUserSensitiveForApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerUpdateUserSensitiveForApp)
 	_compiledDescs := []string{
@@ -650,12 +786,20 @@ func (p *PermissionControllerProxy) UpdateUserSensitiveForApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerUpdateUserSensitiveForApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerUpdateUserSensitiveForApp, TransactionIPermissionControllerUpdateUserSensitiveForApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerUpdateUserSensitiveForApp, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerUpdateUserSensitiveForApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -663,9 +807,13 @@ func (p *PermissionControllerProxy) GetPrivilegesDescriptionStringForProfile(
 	ctx context.Context,
 	deviceProfileName string,
 	callback infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetPrivilegesDescriptionStringForProfile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerGetPrivilegesDescriptionStringForProfile)
 	_compiledDescs := []string{
@@ -693,12 +841,20 @@ func (p *PermissionControllerProxy) GetPrivilegesDescriptionStringForProfile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetPrivilegesDescriptionStringForProfile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetPrivilegesDescriptionStringForProfile, TransactionIPermissionControllerGetPrivilegesDescriptionStringForProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetPrivilegesDescriptionStringForProfile, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetPrivilegesDescriptionStringForProfile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -706,9 +862,13 @@ func (p *PermissionControllerProxy) GetPlatformPermissionsForGroup(
 	ctx context.Context,
 	permissionGroupName string,
 	callback infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetPlatformPermissionsForGroup, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerGetPlatformPermissionsForGroup)
 	_compiledDescs := []string{
@@ -736,12 +896,20 @@ func (p *PermissionControllerProxy) GetPlatformPermissionsForGroup(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetPlatformPermissionsForGroup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetPlatformPermissionsForGroup, TransactionIPermissionControllerGetPlatformPermissionsForGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetPlatformPermissionsForGroup, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetPlatformPermissionsForGroup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -749,9 +917,13 @@ func (p *PermissionControllerProxy) GetGroupOfPlatformPermission(
 	ctx context.Context,
 	permissionName string,
 	callback infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetGroupOfPlatformPermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerGetGroupOfPlatformPermission)
 	_compiledDescs := []string{
@@ -779,21 +951,33 @@ func (p *PermissionControllerProxy) GetGroupOfPlatformPermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetGroupOfPlatformPermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetGroupOfPlatformPermission, TransactionIPermissionControllerGetGroupOfPlatformPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetGroupOfPlatformPermission, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetGroupOfPlatformPermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PermissionControllerProxy) GetUnusedAppCount(
 	ctx context.Context,
 	callback infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetUnusedAppCount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerGetUnusedAppCount)
 	_compiledDescs := []string{
@@ -817,12 +1001,20 @@ func (p *PermissionControllerProxy) GetUnusedAppCount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetUnusedAppCount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetUnusedAppCount, TransactionIPermissionControllerGetUnusedAppCount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetUnusedAppCount, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetUnusedAppCount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -830,9 +1022,13 @@ func (p *PermissionControllerProxy) GetHibernationEligibility(
 	ctx context.Context,
 	packageName string,
 	callback infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetHibernationEligibility, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerGetHibernationEligibility)
 	_compiledDescs := []string{
@@ -860,12 +1056,20 @@ func (p *PermissionControllerProxy) GetHibernationEligibility(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetHibernationEligibility)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetHibernationEligibility, TransactionIPermissionControllerGetHibernationEligibility)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetHibernationEligibility, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetHibernationEligibility, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -875,9 +1079,13 @@ func (p *PermissionControllerProxy) RevokeSelfPermissionsOnKill(
 	permissions []string,
 	deviceId int32,
 	callback infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerRevokeSelfPermissionsOnKill, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionController, MethodIPermissionControllerRevokeSelfPermissionsOnKill)
 	_compiledDescs := []string{
@@ -888,9 +1096,7 @@ func (p *PermissionControllerProxy) RevokeSelfPermissionsOnKill(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if permissions == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(permissions)))
 			for _, _item := range permissions {
 				_data.WriteString16(_item)
@@ -908,9 +1114,7 @@ func (p *PermissionControllerProxy) RevokeSelfPermissionsOnKill(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if permissions == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(permissions)))
 					for _, _item := range permissions {
 						_data.WriteString16(_item)
@@ -927,12 +1131,20 @@ func (p *PermissionControllerProxy) RevokeSelfPermissionsOnKill(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerRevokeSelfPermissionsOnKill)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerRevokeSelfPermissionsOnKill, TransactionIPermissionControllerRevokeSelfPermissionsOnKill)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerRevokeSelfPermissionsOnKill, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerRevokeSelfPermissionsOnKill, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

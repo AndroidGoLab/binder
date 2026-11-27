@@ -58,19 +58,20 @@ var _ IFeatureFlags = (*FeatureFlagsProxy)(nil)
 func (p *FeatureFlagsProxy) SyncFlags(
 	ctx context.Context,
 	flagList []SyncableFlag,
-) ([]SyncableFlag, error) {
-	var _result []SyncableFlag
+) (_result []SyncableFlag, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsSyncFlags, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFeatureFlags)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsSyncFlags)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if flagList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(flagList)))
 			for _, _item := range flagList {
 				_data.WriteInt32(1)
@@ -84,9 +85,7 @@ func (p *FeatureFlagsProxy) SyncFlags(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if flagList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(flagList)))
 					for _, _item := range flagList {
 						_data.WriteInt32(1)
@@ -99,16 +98,26 @@ func (p *FeatureFlagsProxy) SyncFlags(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsSyncFlags)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureFlags, MethodIFeatureFlagsSyncFlags, TransactionIFeatureFlagsSyncFlags)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureFlags, MethodIFeatureFlagsSyncFlags, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsSyncFlags, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsSyncFlags)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -143,13 +152,17 @@ func (p *FeatureFlagsProxy) SyncFlags(
 func (p *FeatureFlagsProxy) RegisterCallback(
 	ctx context.Context,
 	callback IFeatureFlagsCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsRegisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIFeatureFlags)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsRegisterCallback)
 	_compiledDescs := []string{
@@ -171,16 +184,26 @@ func (p *FeatureFlagsProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsRegisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureFlags, MethodIFeatureFlagsRegisterCallback, TransactionIFeatureFlagsRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureFlags, MethodIFeatureFlagsRegisterCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsRegisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsRegisterCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -197,13 +220,17 @@ func (p *FeatureFlagsProxy) RegisterCallback(
 func (p *FeatureFlagsProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IFeatureFlagsCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsUnregisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIFeatureFlags)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsUnregisterCallback)
 	_compiledDescs := []string{
@@ -225,16 +252,26 @@ func (p *FeatureFlagsProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsUnregisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureFlags, MethodIFeatureFlagsUnregisterCallback, TransactionIFeatureFlagsUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureFlags, MethodIFeatureFlagsUnregisterCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsUnregisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsUnregisterCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -251,19 +288,20 @@ func (p *FeatureFlagsProxy) UnregisterCallback(
 func (p *FeatureFlagsProxy) QueryFlags(
 	ctx context.Context,
 	flagList []SyncableFlag,
-) ([]SyncableFlag, error) {
-	var _result []SyncableFlag
+) (_result []SyncableFlag, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsQueryFlags, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFeatureFlags)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsQueryFlags)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if flagList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(flagList)))
 			for _, _item := range flagList {
 				_data.WriteInt32(1)
@@ -277,9 +315,7 @@ func (p *FeatureFlagsProxy) QueryFlags(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if flagList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(flagList)))
 					for _, _item := range flagList {
 						_data.WriteInt32(1)
@@ -292,16 +328,26 @@ func (p *FeatureFlagsProxy) QueryFlags(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsQueryFlags)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureFlags, MethodIFeatureFlagsQueryFlags, TransactionIFeatureFlagsQueryFlags)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureFlags, MethodIFeatureFlagsQueryFlags, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsQueryFlags, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsQueryFlags)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -336,9 +382,13 @@ func (p *FeatureFlagsProxy) QueryFlags(
 func (p *FeatureFlagsProxy) OverrideFlag(
 	ctx context.Context,
 	flag SyncableFlag,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsOverrideFlag, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFeatureFlags)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsOverrideFlag)
 	_compiledDescs := []string{
@@ -362,16 +412,26 @@ func (p *FeatureFlagsProxy) OverrideFlag(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsOverrideFlag)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureFlags, MethodIFeatureFlagsOverrideFlag, TransactionIFeatureFlagsOverrideFlag)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureFlags, MethodIFeatureFlagsOverrideFlag, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsOverrideFlag, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsOverrideFlag)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -383,9 +443,13 @@ func (p *FeatureFlagsProxy) OverrideFlag(
 func (p *FeatureFlagsProxy) ResetFlag(
 	ctx context.Context,
 	flag SyncableFlag,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsResetFlag, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFeatureFlags)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsResetFlag)
 	_compiledDescs := []string{
@@ -409,16 +473,26 @@ func (p *FeatureFlagsProxy) ResetFlag(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsResetFlag)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureFlags, MethodIFeatureFlagsResetFlag, TransactionIFeatureFlagsResetFlag)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureFlags, MethodIFeatureFlagsResetFlag, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureFlags+"."+MethodIFeatureFlagsResetFlag, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFeatureFlags+"."+MethodIFeatureFlagsResetFlag)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

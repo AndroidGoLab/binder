@@ -44,10 +44,13 @@ func (p *ParcelFileDescriptorFactoryProxy) Open(
 	ctx context.Context,
 	name string,
 	mode int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIParcelFileDescriptorFactory+"."+MethodIParcelFileDescriptorFactoryOpen, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIParcelFileDescriptorFactory)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIParcelFileDescriptorFactory, MethodIParcelFileDescriptorFactoryOpen)
 	_compiledDescs := []string{
@@ -69,16 +72,26 @@ func (p *ParcelFileDescriptorFactoryProxy) Open(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIParcelFileDescriptorFactory, MethodIParcelFileDescriptorFactoryOpen)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIParcelFileDescriptorFactory, MethodIParcelFileDescriptorFactoryOpen, TransactionIParcelFileDescriptorFactoryOpen)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIParcelFileDescriptorFactory, MethodIParcelFileDescriptorFactoryOpen, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIParcelFileDescriptorFactory+"."+MethodIParcelFileDescriptorFactoryOpen, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIParcelFileDescriptorFactory+"."+MethodIParcelFileDescriptorFactoryOpen)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

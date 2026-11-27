@@ -57,78 +57,130 @@ var _ IQSTileService = (*QSTileServiceProxy)(nil)
 
 func (p *QSTileServiceProxy) OnTileAdded(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnTileAdded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIQSTileService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnTileAdded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSTileService, MethodIQSTileServiceOnTileAdded, TransactionIQSTileServiceOnTileAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnTileAdded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnTileAdded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *QSTileServiceProxy) OnTileRemoved(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnTileRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIQSTileService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnTileRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSTileService, MethodIQSTileServiceOnTileRemoved, TransactionIQSTileServiceOnTileRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnTileRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnTileRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *QSTileServiceProxy) OnStartListening(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnStartListening, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIQSTileService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnStartListening)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSTileService, MethodIQSTileServiceOnStartListening, TransactionIQSTileServiceOnStartListening)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnStartListening, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnStartListening, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *QSTileServiceProxy) OnStopListening(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnStopListening, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIQSTileService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnStopListening)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSTileService, MethodIQSTileServiceOnStopListening, TransactionIQSTileServiceOnStopListening)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnStopListening, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnStopListening, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *QSTileServiceProxy) OnClick(
 	ctx context.Context,
 	wtoken binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnClick, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSTileService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSTileService, MethodIQSTileServiceOnClick)
 	_compiledDescs := []string{
@@ -150,28 +202,48 @@ func (p *QSTileServiceProxy) OnClick(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnClick)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSTileService, MethodIQSTileServiceOnClick, TransactionIQSTileServiceOnClick)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnClick, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnClick, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *QSTileServiceProxy) OnUnlockComplete(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnUnlockComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIQSTileService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnUnlockComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSTileService, MethodIQSTileServiceOnUnlockComplete, TransactionIQSTileServiceOnUnlockComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnUnlockComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnUnlockComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

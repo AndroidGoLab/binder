@@ -55,9 +55,13 @@ var _ IPackageInstallerCallback = (*PackageInstallerCallbackProxy)(nil)
 func (p *PackageInstallerCallbackProxy) OnSessionCreated(
 	ctx context.Context,
 	sessionId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionCreated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionCreated)
 	_compiledDescs := []string{
@@ -75,21 +79,33 @@ func (p *PackageInstallerCallbackProxy) OnSessionCreated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionCreated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionCreated, TransactionIPackageInstallerCallbackOnSessionCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionCreated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionCreated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PackageInstallerCallbackProxy) OnSessionBadgingChanged(
 	ctx context.Context,
 	sessionId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionBadgingChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionBadgingChanged)
 	_compiledDescs := []string{
@@ -107,12 +123,20 @@ func (p *PackageInstallerCallbackProxy) OnSessionBadgingChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionBadgingChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionBadgingChanged, TransactionIPackageInstallerCallbackOnSessionBadgingChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionBadgingChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionBadgingChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -120,9 +144,13 @@ func (p *PackageInstallerCallbackProxy) OnSessionActiveChanged(
 	ctx context.Context,
 	sessionId int32,
 	active bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionActiveChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionActiveChanged)
 	_compiledDescs := []string{
@@ -144,12 +172,20 @@ func (p *PackageInstallerCallbackProxy) OnSessionActiveChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionActiveChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionActiveChanged, TransactionIPackageInstallerCallbackOnSessionActiveChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionActiveChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionActiveChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -157,9 +193,13 @@ func (p *PackageInstallerCallbackProxy) OnSessionProgressChanged(
 	ctx context.Context,
 	sessionId int32,
 	progress float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionProgressChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionProgressChanged)
 	_compiledDescs := []string{
@@ -181,12 +221,20 @@ func (p *PackageInstallerCallbackProxy) OnSessionProgressChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionProgressChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionProgressChanged, TransactionIPackageInstallerCallbackOnSessionProgressChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionProgressChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionProgressChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -194,9 +242,13 @@ func (p *PackageInstallerCallbackProxy) OnSessionFinished(
 	ctx context.Context,
 	sessionId int32,
 	success bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionFinished, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionFinished)
 	_compiledDescs := []string{
@@ -218,12 +270,20 @@ func (p *PackageInstallerCallbackProxy) OnSessionFinished(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionFinished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionFinished, TransactionIPackageInstallerCallbackOnSessionFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionFinished, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionFinished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

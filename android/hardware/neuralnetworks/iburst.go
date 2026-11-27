@@ -53,10 +53,13 @@ func (p *BurstProxy) ExecuteSynchronously(
 	measureTiming bool,
 	deadlineNs int64,
 	loopTimeoutDurationNs int64,
-) (ExecutionResult, error) {
-	var _result ExecutionResult
+) (_result ExecutionResult, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBurst+"."+MethodIBurstExecuteSynchronously, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBurst)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBurst, MethodIBurstExecuteSynchronously)
 	_compiledDescs := []string{
@@ -71,9 +74,7 @@ func (p *BurstProxy) ExecuteSynchronously(
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		if memoryIdentifierTokens == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(memoryIdentifierTokens)))
 			for _, _item := range memoryIdentifierTokens {
 				_data.WriteInt64(_item)
@@ -92,9 +93,7 @@ func (p *BurstProxy) ExecuteSynchronously(
 					return _result, _err
 				}
 			case 1:
-				if memoryIdentifierTokens == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(memoryIdentifierTokens)))
 					for _, _item := range memoryIdentifierTokens {
 						_data.WriteInt64(_item)
@@ -110,16 +109,26 @@ func (p *BurstProxy) ExecuteSynchronously(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBurst, MethodIBurstExecuteSynchronously)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBurst, MethodIBurstExecuteSynchronously, TransactionIBurstExecuteSynchronously)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBurst, MethodIBurstExecuteSynchronously, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBurst+"."+MethodIBurstExecuteSynchronously, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBurst+"."+MethodIBurstExecuteSynchronously)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -141,9 +150,13 @@ func (p *BurstProxy) ExecuteSynchronously(
 func (p *BurstProxy) ReleaseMemoryResource(
 	ctx context.Context,
 	memoryIdentifierToken int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBurst+"."+MethodIBurstReleaseMemoryResource, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBurst)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBurst, MethodIBurstReleaseMemoryResource)
 	_compiledDescs := []string{
@@ -161,16 +174,26 @@ func (p *BurstProxy) ReleaseMemoryResource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBurst, MethodIBurstReleaseMemoryResource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBurst, MethodIBurstReleaseMemoryResource, TransactionIBurstReleaseMemoryResource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBurst, MethodIBurstReleaseMemoryResource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBurst+"."+MethodIBurstReleaseMemoryResource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBurst+"."+MethodIBurstReleaseMemoryResource)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -185,10 +208,13 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 	memoryIdentifierTokens []int64,
 	config ExecutionConfig,
 	deadlineNs int64,
-) (ExecutionResult, error) {
-	var _result ExecutionResult
+) (_result ExecutionResult, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBurst)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBurst, MethodIBurstExecuteSynchronouslyWithConfig)
 	_compiledDescs := []string{
@@ -202,9 +228,7 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		if memoryIdentifierTokens == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(memoryIdentifierTokens)))
 			for _, _item := range memoryIdentifierTokens {
 				_data.WriteInt64(_item)
@@ -225,9 +249,7 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 					return _result, _err
 				}
 			case 1:
-				if memoryIdentifierTokens == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(memoryIdentifierTokens)))
 					for _, _item := range memoryIdentifierTokens {
 						_data.WriteInt64(_item)
@@ -244,16 +266,26 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBurst, MethodIBurstExecuteSynchronouslyWithConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBurst, MethodIBurstExecuteSynchronouslyWithConfig, TransactionIBurstExecuteSynchronouslyWithConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBurst, MethodIBurstExecuteSynchronouslyWithConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

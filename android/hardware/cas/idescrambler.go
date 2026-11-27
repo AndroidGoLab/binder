@@ -57,10 +57,13 @@ func (p *DescramblerProxy) Descramble(
 	srcOffset int64,
 	dstBuffer DestinationBuffer,
 	dstOffset int64,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDescrambler+"."+MethodIDescramblerDescramble, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDescrambler)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDescrambler, MethodIDescramblerDescramble)
 	_compiledDescs := []string{
@@ -73,9 +76,7 @@ func (p *DescramblerProxy) Descramble(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(scramblingControl))
-		if subSamples == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(subSamples)))
 			for _, _item := range subSamples {
 				_data.WriteInt32(1)
@@ -101,9 +102,7 @@ func (p *DescramblerProxy) Descramble(
 			case 0:
 				_data.WriteInt32(int32(scramblingControl))
 			case 1:
-				if subSamples == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(subSamples)))
 					for _, _item := range subSamples {
 						_data.WriteInt32(1)
@@ -130,16 +129,26 @@ func (p *DescramblerProxy) Descramble(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDescrambler, MethodIDescramblerDescramble)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerDescramble, TransactionIDescramblerDescramble)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDescrambler, MethodIDescramblerDescramble, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDescrambler+"."+MethodIDescramblerDescramble, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDescrambler+"."+MethodIDescramblerDescramble)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -155,21 +164,35 @@ func (p *DescramblerProxy) Descramble(
 
 func (p *DescramblerProxy) Release(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDescrambler+"."+MethodIDescramblerRelease, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDescrambler)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDescrambler, MethodIDescramblerRelease)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerRelease, TransactionIDescramblerRelease)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDescrambler, MethodIDescramblerRelease, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDescrambler+"."+MethodIDescramblerRelease, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDescrambler+"."+MethodIDescramblerRelease)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -181,10 +204,13 @@ func (p *DescramblerProxy) Release(
 func (p *DescramblerProxy) RequiresSecureDecoderComponent(
 	ctx context.Context,
 	mime string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDescrambler+"."+MethodIDescramblerRequiresSecureDecoderComponent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDescrambler)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDescrambler, MethodIDescramblerRequiresSecureDecoderComponent)
 	_compiledDescs := []string{
@@ -202,16 +228,26 @@ func (p *DescramblerProxy) RequiresSecureDecoderComponent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDescrambler, MethodIDescramblerRequiresSecureDecoderComponent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerRequiresSecureDecoderComponent, TransactionIDescramblerRequiresSecureDecoderComponent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDescrambler, MethodIDescramblerRequiresSecureDecoderComponent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDescrambler+"."+MethodIDescramblerRequiresSecureDecoderComponent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDescrambler+"."+MethodIDescramblerRequiresSecureDecoderComponent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -228,36 +264,58 @@ func (p *DescramblerProxy) RequiresSecureDecoderComponent(
 func (p *DescramblerProxy) SetMediaCasSession(
 	ctx context.Context,
 	sessionId []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDescrambler+"."+MethodIDescramblerSetMediaCasSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDescrambler)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDescrambler, MethodIDescramblerSetMediaCasSession)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(sessionId)
+		if sessionId == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(sessionId)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(sessionId)
+				if sessionId == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(sessionId)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDescrambler, MethodIDescramblerSetMediaCasSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerSetMediaCasSession, TransactionIDescramblerSetMediaCasSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDescrambler, MethodIDescramblerSetMediaCasSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDescrambler+"."+MethodIDescramblerSetMediaCasSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDescrambler+"."+MethodIDescramblerSetMediaCasSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

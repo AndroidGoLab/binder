@@ -53,13 +53,17 @@ func (p *ControlsSubscriberProxy) OnSubscribe(
 	ctx context.Context,
 	token binder.IBinder,
 	cs IControlsSubscription,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnSubscribe, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIControlsSubscriber)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnSubscribe)
 	_compiledDescs := []string{
@@ -89,12 +93,20 @@ func (p *ControlsSubscriberProxy) OnSubscribe(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnSubscribe)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnSubscribe, TransactionIControlsSubscriberOnSubscribe)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsSubscriber, MethodIControlsSubscriberOnSubscribe, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnSubscribe, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -102,13 +114,17 @@ func (p *ControlsSubscriberProxy) OnNext(
 	ctx context.Context,
 	token binder.IBinder,
 	c Control,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnNext, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIControlsSubscriber)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnNext)
 	_compiledDescs := []string{
@@ -140,12 +156,20 @@ func (p *ControlsSubscriberProxy) OnNext(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnNext)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnNext, TransactionIControlsSubscriberOnNext)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsSubscriber, MethodIControlsSubscriberOnNext, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnNext, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -153,13 +177,17 @@ func (p *ControlsSubscriberProxy) OnError(
 	ctx context.Context,
 	token binder.IBinder,
 	s_ string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnError, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIControlsSubscriber)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnError)
 	_compiledDescs := []string{
@@ -185,25 +213,37 @@ func (p *ControlsSubscriberProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnError, TransactionIControlsSubscriberOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsSubscriber, MethodIControlsSubscriberOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ControlsSubscriberProxy) OnComplete(
 	ctx context.Context,
 	token binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnComplete, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIControlsSubscriber)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnComplete)
 	_compiledDescs := []string{
@@ -225,12 +265,20 @@ func (p *ControlsSubscriberProxy) OnComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnComplete, TransactionIControlsSubscriberOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsSubscriber, MethodIControlsSubscriberOnComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

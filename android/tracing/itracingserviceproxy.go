@@ -46,9 +46,13 @@ var _ ITracingServiceProxy = (*TracingServiceProxyProxy)(nil)
 func (p *TracingServiceProxyProxy) NotifyTraceSessionEnded(
 	ctx context.Context,
 	sessionStolen bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITracingServiceProxy+"."+MethodITracingServiceProxyNotifyTraceSessionEnded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITracingServiceProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITracingServiceProxy, MethodITracingServiceProxyNotifyTraceSessionEnded)
 	_compiledDescs := []string{
@@ -66,21 +70,33 @@ func (p *TracingServiceProxyProxy) NotifyTraceSessionEnded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITracingServiceProxy, MethodITracingServiceProxyNotifyTraceSessionEnded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITracingServiceProxy, MethodITracingServiceProxyNotifyTraceSessionEnded, TransactionITracingServiceProxyNotifyTraceSessionEnded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITracingServiceProxy, MethodITracingServiceProxyNotifyTraceSessionEnded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITracingServiceProxy+"."+MethodITracingServiceProxyNotifyTraceSessionEnded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TracingServiceProxyProxy) ReportTrace(
 	ctx context.Context,
 	params TraceReportParams,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITracingServiceProxy+"."+MethodITracingServiceProxyReportTrace, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITracingServiceProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITracingServiceProxy, MethodITracingServiceProxyReportTrace)
 	_compiledDescs := []string{
@@ -104,12 +120,20 @@ func (p *TracingServiceProxyProxy) ReportTrace(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITracingServiceProxy, MethodITracingServiceProxyReportTrace)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITracingServiceProxy, MethodITracingServiceProxyReportTrace, TransactionITracingServiceProxyReportTrace)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITracingServiceProxy, MethodITracingServiceProxyReportTrace, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITracingServiceProxy+"."+MethodITracingServiceProxyReportTrace, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

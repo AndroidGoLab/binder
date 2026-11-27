@@ -44,18 +44,20 @@ var _ IImsExternalCallStateListener = (*ImsExternalCallStateListenerProxy)(nil)
 func (p *ImsExternalCallStateListenerProxy) OnImsExternalCallStateUpdate(
 	ctx context.Context,
 	externalCallDialogs []ims.ImsExternalCallState,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsExternalCallStateListener+"."+MethodIImsExternalCallStateListenerOnImsExternalCallStateUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsExternalCallStateListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsExternalCallStateListener, MethodIImsExternalCallStateListenerOnImsExternalCallStateUpdate)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if externalCallDialogs == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(externalCallDialogs)))
 			for _, _item := range externalCallDialogs {
 				_data.WriteInt32(1)
@@ -69,9 +71,7 @@ func (p *ImsExternalCallStateListenerProxy) OnImsExternalCallStateUpdate(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if externalCallDialogs == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(externalCallDialogs)))
 					for _, _item := range externalCallDialogs {
 						_data.WriteInt32(1)
@@ -84,12 +84,20 @@ func (p *ImsExternalCallStateListenerProxy) OnImsExternalCallStateUpdate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsExternalCallStateListener, MethodIImsExternalCallStateListenerOnImsExternalCallStateUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsExternalCallStateListener, MethodIImsExternalCallStateListenerOnImsExternalCallStateUpdate, TransactionIImsExternalCallStateListenerOnImsExternalCallStateUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsExternalCallStateListener, MethodIImsExternalCallStateListenerOnImsExternalCallStateUpdate, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsExternalCallStateListener+"."+MethodIImsExternalCallStateListenerOnImsExternalCallStateUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

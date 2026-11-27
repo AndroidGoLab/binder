@@ -60,9 +60,13 @@ var _ IImsRegistrationCallback = (*ImsRegistrationCallbackProxy)(nil)
 func (p *ImsRegistrationCallbackProxy) OnRegistered(
 	ctx context.Context,
 	attr ims.ImsRegistrationAttributes,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnRegistered, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistered)
 	_compiledDescs := []string{
@@ -86,21 +90,33 @@ func (p *ImsRegistrationCallbackProxy) OnRegistered(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistered)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistered, TransactionIImsRegistrationCallbackOnRegistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistered, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnRegistered, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsRegistrationCallbackProxy) OnRegistering(
 	ctx context.Context,
 	attr ims.ImsRegistrationAttributes,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnRegistering, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistering)
 	_compiledDescs := []string{
@@ -124,12 +140,20 @@ func (p *ImsRegistrationCallbackProxy) OnRegistering(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistering)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistering, TransactionIImsRegistrationCallbackOnRegistering)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistering, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnRegistering, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -138,9 +162,13 @@ func (p *ImsRegistrationCallbackProxy) OnDeregistered(
 	info ims.ImsReasonInfo,
 	suggestedAction int32,
 	imsRadioTech int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnDeregistered, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregistered)
 	_compiledDescs := []string{
@@ -172,12 +200,20 @@ func (p *ImsRegistrationCallbackProxy) OnDeregistered(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregistered)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregistered, TransactionIImsRegistrationCallbackOnDeregistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregistered, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnDeregistered, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -187,9 +223,13 @@ func (p *ImsRegistrationCallbackProxy) OnDeregisteredWithDetails(
 	suggestedAction int32,
 	imsRadioTech int32,
 	detail ims.SipDetails,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnDeregisteredWithDetails, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregisteredWithDetails)
 	_compiledDescs := []string{
@@ -231,12 +271,20 @@ func (p *ImsRegistrationCallbackProxy) OnDeregisteredWithDetails(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregisteredWithDetails)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregisteredWithDetails, TransactionIImsRegistrationCallbackOnDeregisteredWithDetails)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregisteredWithDetails, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnDeregisteredWithDetails, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -244,9 +292,13 @@ func (p *ImsRegistrationCallbackProxy) OnTechnologyChangeFailed(
 	ctx context.Context,
 	imsRadioTech int32,
 	info ims.ImsReasonInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnTechnologyChangeFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnTechnologyChangeFailed)
 	_compiledDescs := []string{
@@ -274,30 +326,40 @@ func (p *ImsRegistrationCallbackProxy) OnTechnologyChangeFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnTechnologyChangeFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnTechnologyChangeFailed, TransactionIImsRegistrationCallbackOnTechnologyChangeFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnTechnologyChangeFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnTechnologyChangeFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsRegistrationCallbackProxy) OnSubscriberAssociatedUriChanged(
 	ctx context.Context,
 	uris []types.Uri,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged)
 	_compiledDescs := []string{
 		"[Landroid/net/Uri;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if uris == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(uris)))
 			for _, _item := range uris {
 				_data.WriteInt32(1)
@@ -311,9 +373,7 @@ func (p *ImsRegistrationCallbackProxy) OnSubscriberAssociatedUriChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if uris == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(uris)))
 					for _, _item := range uris {
 						_data.WriteInt32(1)
@@ -326,12 +386,20 @@ func (p *ImsRegistrationCallbackProxy) OnSubscriberAssociatedUriChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged, TransactionIImsRegistrationCallbackOnSubscriberAssociatedUriChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

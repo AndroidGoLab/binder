@@ -49,9 +49,13 @@ var _ IDataShareReadAdapter = (*DataShareReadAdapterProxy)(nil)
 func (p *DataShareReadAdapterProxy) Start(
 	ctx context.Context,
 	fd int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterStart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataShareReadAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterStart)
 	_compiledDescs := []string{
@@ -69,21 +73,33 @@ func (p *DataShareReadAdapterProxy) Start(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterStart, TransactionIDataShareReadAdapterStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterStart, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DataShareReadAdapterProxy) Error(
 	ctx context.Context,
 	errorCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataShareReadAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterError)
 	_compiledDescs := []string{
@@ -101,28 +117,48 @@ func (p *DataShareReadAdapterProxy) Error(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterError, TransactionIDataShareReadAdapterError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DataShareReadAdapterProxy) Finish(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterFinish, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataShareReadAdapter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterFinish)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterFinish, TransactionIDataShareReadAdapterFinish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterFinish, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterFinish, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

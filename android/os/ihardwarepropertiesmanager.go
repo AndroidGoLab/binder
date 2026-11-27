@@ -50,11 +50,14 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 	ctx context.Context,
 	type_ int32,
 	source int32,
-) ([]float32, error) {
-	var _result []float32
+) (_result []float32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHardwarePropertiesManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetDeviceTemperatures)
 	_compiledDescs := []string{
@@ -80,16 +83,26 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetDeviceTemperatures)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetDeviceTemperatures, TransactionIHardwarePropertiesManagerGetDeviceTemperatures)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetDeviceTemperatures, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -118,11 +131,14 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 
 func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 	ctx context.Context,
-) ([]CpuUsageInfo, error) {
-	var _result []CpuUsageInfo
+) (_result []CpuUsageInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHardwarePropertiesManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetCpuUsages)
 	_compiledDescs := []string{
@@ -140,16 +156,26 @@ func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetCpuUsages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetCpuUsages, TransactionIHardwarePropertiesManagerGetCpuUsages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetCpuUsages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -183,11 +209,14 @@ func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 
 func (p *HardwarePropertiesManagerProxy) GetFanSpeeds(
 	ctx context.Context,
-) ([]float32, error) {
-	var _result []float32
+) (_result []float32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHardwarePropertiesManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetFanSpeeds)
 	_compiledDescs := []string{
@@ -205,16 +234,26 @@ func (p *HardwarePropertiesManagerProxy) GetFanSpeeds(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetFanSpeeds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetFanSpeeds, TransactionIHardwarePropertiesManagerGetFanSpeeds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetFanSpeeds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

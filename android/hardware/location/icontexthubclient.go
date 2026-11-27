@@ -58,10 +58,13 @@ var _ IContextHubClient = (*ContextHubClientProxy)(nil)
 func (p *ContextHubClientProxy) SendMessageToNanoApp(
 	ctx context.Context,
 	message NanoAppMessage,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClient+"."+MethodIContextHubClientSendMessageToNanoApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubClient, MethodIContextHubClientSendMessageToNanoApp)
 	_compiledDescs := []string{
@@ -85,16 +88,26 @@ func (p *ContextHubClientProxy) SendMessageToNanoApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubClient, MethodIContextHubClientSendMessageToNanoApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubClient, MethodIContextHubClientSendMessageToNanoApp, TransactionIContextHubClientSendMessageToNanoApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubClient, MethodIContextHubClientSendMessageToNanoApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClient+"."+MethodIContextHubClientSendMessageToNanoApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubClient+"."+MethodIContextHubClientSendMessageToNanoApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -110,21 +123,35 @@ func (p *ContextHubClientProxy) SendMessageToNanoApp(
 
 func (p *ContextHubClientProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClient+"."+MethodIContextHubClientClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubClient)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubClient, MethodIContextHubClientClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubClient, MethodIContextHubClientClose, TransactionIContextHubClientClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubClient, MethodIContextHubClientClose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClient+"."+MethodIContextHubClientClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubClient+"."+MethodIContextHubClientClose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -135,22 +162,35 @@ func (p *ContextHubClientProxy) Close(
 
 func (p *ContextHubClientProxy) GetId(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClient+"."+MethodIContextHubClientGetId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubClient)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubClient, MethodIContextHubClientGetId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubClient, MethodIContextHubClientGetId, TransactionIContextHubClientGetId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubClient, MethodIContextHubClientGetId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClient+"."+MethodIContextHubClientGetId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubClient+"."+MethodIContextHubClientGetId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -166,21 +206,35 @@ func (p *ContextHubClientProxy) GetId(
 
 func (p *ContextHubClientProxy) CallbackFinished(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClient+"."+MethodIContextHubClientCallbackFinished, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubClient)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubClient, MethodIContextHubClientCallbackFinished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubClient, MethodIContextHubClientCallbackFinished, TransactionIContextHubClientCallbackFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubClient, MethodIContextHubClientCallbackFinished, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClient+"."+MethodIContextHubClientCallbackFinished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubClient+"."+MethodIContextHubClientCallbackFinished)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -193,9 +247,13 @@ func (p *ContextHubClientProxy) ReliableMessageCallbackFinished(
 	ctx context.Context,
 	messageSequenceNumber int32,
 	errorCode byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClient+"."+MethodIContextHubClientReliableMessageCallbackFinished, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubClient, MethodIContextHubClientReliableMessageCallbackFinished)
 	_compiledDescs := []string{
@@ -217,16 +275,26 @@ func (p *ContextHubClientProxy) ReliableMessageCallbackFinished(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubClient, MethodIContextHubClientReliableMessageCallbackFinished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubClient, MethodIContextHubClientReliableMessageCallbackFinished, TransactionIContextHubClientReliableMessageCallbackFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubClient, MethodIContextHubClientReliableMessageCallbackFinished, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClient+"."+MethodIContextHubClientReliableMessageCallbackFinished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubClient+"."+MethodIContextHubClientReliableMessageCallbackFinished)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -239,14 +307,17 @@ func (p *ContextHubClientProxy) SendReliableMessageToNanoApp(
 	ctx context.Context,
 	message NanoAppMessage,
 	transactionCallback IContextHubTransactionCallback,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClient+"."+MethodIContextHubClientSendReliableMessageToNanoApp, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContextHubClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubClient, MethodIContextHubClientSendReliableMessageToNanoApp)
 	_compiledDescs := []string{
@@ -278,16 +349,26 @@ func (p *ContextHubClientProxy) SendReliableMessageToNanoApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubClient, MethodIContextHubClientSendReliableMessageToNanoApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubClient, MethodIContextHubClientSendReliableMessageToNanoApp, TransactionIContextHubClientSendReliableMessageToNanoApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubClient, MethodIContextHubClientSendReliableMessageToNanoApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubClient+"."+MethodIContextHubClientSendReliableMessageToNanoApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContextHubClient+"."+MethodIContextHubClientSendReliableMessageToNanoApp)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

@@ -73,19 +73,20 @@ var _ INetworkScoreService = (*NetworkScoreServiceProxy)(nil)
 func (p *NetworkScoreServiceProxy) UpdateScores(
 	ctx context.Context,
 	networks []ScoredNetwork,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceUpdateScores, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceUpdateScores)
 	_compiledDescs := []string{
 		"[Landroid/net/ScoredNetwork;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if networks == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(networks)))
 			for _, _item := range networks {
 				_data.WriteInt32(1)
@@ -99,9 +100,7 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if networks == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(networks)))
 					for _, _item := range networks {
 						_data.WriteInt32(1)
@@ -114,16 +113,26 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceUpdateScores)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceUpdateScores, TransactionINetworkScoreServiceUpdateScores)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceUpdateScores, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceUpdateScores, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceUpdateScores)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -139,22 +148,35 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 
 func (p *NetworkScoreServiceProxy) ClearScores(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceClearScores, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceClearScores)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceClearScores, TransactionINetworkScoreServiceClearScores)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceClearScores, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceClearScores, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceClearScores)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -171,10 +193,13 @@ func (p *NetworkScoreServiceProxy) ClearScores(
 func (p *NetworkScoreServiceProxy) SetActiveScorer(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceSetActiveScorer, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceSetActiveScorer)
 	_compiledDescs := []string{
@@ -192,16 +217,26 @@ func (p *NetworkScoreServiceProxy) SetActiveScorer(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceSetActiveScorer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceSetActiveScorer, TransactionINetworkScoreServiceSetActiveScorer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceSetActiveScorer, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceSetActiveScorer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceSetActiveScorer)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -217,21 +252,35 @@ func (p *NetworkScoreServiceProxy) SetActiveScorer(
 
 func (p *NetworkScoreServiceProxy) DisableScoring(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceDisableScoring, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceDisableScoring)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceDisableScoring, TransactionINetworkScoreServiceDisableScoring)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceDisableScoring, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceDisableScoring, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceDisableScoring)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -245,13 +294,17 @@ func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 	networkType int32,
 	scoreCache INetworkScoreCache,
 	filterType int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceRegisterNetworkScoreCache, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceRegisterNetworkScoreCache)
 	_compiledDescs := []string{
@@ -281,16 +334,26 @@ func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceRegisterNetworkScoreCache)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceRegisterNetworkScoreCache, TransactionINetworkScoreServiceRegisterNetworkScoreCache)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceRegisterNetworkScoreCache, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceRegisterNetworkScoreCache, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceRegisterNetworkScoreCache)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -308,13 +371,17 @@ func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 	ctx context.Context,
 	networkType int32,
 	scoreCache INetworkScoreCache,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceUnregisterNetworkScoreCache, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceUnregisterNetworkScoreCache)
 	_compiledDescs := []string{
@@ -340,16 +407,26 @@ func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceUnregisterNetworkScoreCache)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceUnregisterNetworkScoreCache, TransactionINetworkScoreServiceUnregisterNetworkScoreCache)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceUnregisterNetworkScoreCache, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceUnregisterNetworkScoreCache, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceUnregisterNetworkScoreCache)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -366,19 +443,20 @@ func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 func (p *NetworkScoreServiceProxy) RequestScores(
 	ctx context.Context,
 	networks []NetworkKey,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceRequestScores, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceRequestScores)
 	_compiledDescs := []string{
 		"[Landroid/net/NetworkKey;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if networks == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(networks)))
 			for _, _item := range networks {
 				_data.WriteInt32(1)
@@ -392,9 +470,7 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if networks == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(networks)))
 					for _, _item := range networks {
 						_data.WriteInt32(1)
@@ -407,16 +483,26 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceRequestScores)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceRequestScores, TransactionINetworkScoreServiceRequestScores)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceRequestScores, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceRequestScores, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceRequestScores)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -432,11 +518,14 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 
 func (p *NetworkScoreServiceProxy) IsCallerActiveScorer(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceIsCallerActiveScorer, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceIsCallerActiveScorer)
 	_compiledDescs := []string{
@@ -454,16 +543,26 @@ func (p *NetworkScoreServiceProxy) IsCallerActiveScorer(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceIsCallerActiveScorer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceIsCallerActiveScorer, TransactionINetworkScoreServiceIsCallerActiveScorer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceIsCallerActiveScorer, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceIsCallerActiveScorer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceIsCallerActiveScorer)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -479,22 +578,35 @@ func (p *NetworkScoreServiceProxy) IsCallerActiveScorer(
 
 func (p *NetworkScoreServiceProxy) GetActiveScorerPackage(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorerPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceGetActiveScorerPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceGetActiveScorerPackage, TransactionINetworkScoreServiceGetActiveScorerPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceGetActiveScorerPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorerPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorerPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -510,22 +622,35 @@ func (p *NetworkScoreServiceProxy) GetActiveScorerPackage(
 
 func (p *NetworkScoreServiceProxy) GetActiveScorer(
 	ctx context.Context,
-) (NetworkScorerAppData, error) {
-	var _result NetworkScorerAppData
+) (_result NetworkScorerAppData, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceGetActiveScorer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceGetActiveScorer, TransactionINetworkScoreServiceGetActiveScorer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceGetActiveScorer, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -546,22 +671,35 @@ func (p *NetworkScoreServiceProxy) GetActiveScorer(
 
 func (p *NetworkScoreServiceProxy) GetAllValidScorers(
 	ctx context.Context,
-) ([]NetworkScorerAppData, error) {
-	var _result []NetworkScorerAppData
+) (_result []NetworkScorerAppData, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceGetAllValidScorers)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceGetAllValidScorers, TransactionINetworkScoreServiceGetAllValidScorers)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceGetAllValidScorers, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

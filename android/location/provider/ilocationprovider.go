@@ -53,13 +53,17 @@ var _ ILocationProvider = (*LocationProviderProxy)(nil)
 func (p *LocationProviderProxy) SetLocationProviderManager(
 	ctx context.Context,
 	manager ILocationProviderManager,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationProvider+"."+MethodILocationProviderSetLocationProviderManager, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationProvider, MethodILocationProviderSetLocationProviderManager)
 	_compiledDescs := []string{
@@ -81,21 +85,33 @@ func (p *LocationProviderProxy) SetLocationProviderManager(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProvider, MethodILocationProviderSetLocationProviderManager)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationProvider, MethodILocationProviderSetLocationProviderManager, TransactionILocationProviderSetLocationProviderManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProvider, MethodILocationProviderSetLocationProviderManager, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationProvider+"."+MethodILocationProviderSetLocationProviderManager, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *LocationProviderProxy) SetRequest(
 	ctx context.Context,
 	request ProviderRequest,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationProvider+"."+MethodILocationProviderSetRequest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationProvider, MethodILocationProviderSetRequest)
 	_compiledDescs := []string{
@@ -119,28 +135,48 @@ func (p *LocationProviderProxy) SetRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProvider, MethodILocationProviderSetRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationProvider, MethodILocationProviderSetRequest, TransactionILocationProviderSetRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProvider, MethodILocationProviderSetRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationProvider+"."+MethodILocationProviderSetRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *LocationProviderProxy) Flush(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationProvider+"."+MethodILocationProviderFlush, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILocationProvider)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProvider, MethodILocationProviderFlush)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationProvider, MethodILocationProviderFlush, TransactionILocationProviderFlush)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProvider, MethodILocationProviderFlush, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationProvider+"."+MethodILocationProviderFlush, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -148,9 +184,17 @@ func (p *LocationProviderProxy) SendExtraCommand(
 	ctx context.Context,
 	command string,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationProvider+"."+MethodILocationProviderSendExtraCommand, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILocationProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationProvider, MethodILocationProviderSendExtraCommand)
 	_compiledDescs := []string{
@@ -178,12 +222,20 @@ func (p *LocationProviderProxy) SendExtraCommand(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProvider, MethodILocationProviderSendExtraCommand)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationProvider, MethodILocationProviderSendExtraCommand, TransactionILocationProviderSendExtraCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProvider, MethodILocationProviderSendExtraCommand, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationProvider+"."+MethodILocationProviderSendExtraCommand, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

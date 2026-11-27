@@ -48,9 +48,13 @@ func (p *AudioFlingerClientProxy) IoConfigChanged(
 	ctx context.Context,
 	event AudioIoConfigEvent,
 	ioDesc AudioIoDescriptor,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioFlingerClient+"."+MethodIAudioFlingerClientIoConfigChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerClient, MethodIAudioFlingerClientIoConfigChanged)
 	_compiledDescs := []string{
@@ -78,12 +82,20 @@ func (p *AudioFlingerClientProxy) IoConfigChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerClient, MethodIAudioFlingerClientIoConfigChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerClient, MethodIAudioFlingerClientIoConfigChanged, TransactionIAudioFlingerClientIoConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerClient, MethodIAudioFlingerClientIoConfigChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioFlingerClient+"."+MethodIAudioFlingerClientIoConfigChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -91,9 +103,13 @@ func (p *AudioFlingerClientProxy) OnSupportedLatencyModesChanged(
 	ctx context.Context,
 	output int32,
 	latencyModes []common.AudioLatencyMode,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioFlingerClient+"."+MethodIAudioFlingerClientOnSupportedLatencyModesChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerClient, MethodIAudioFlingerClientOnSupportedLatencyModesChanged)
 	_compiledDescs := []string{
@@ -102,9 +118,7 @@ func (p *AudioFlingerClientProxy) OnSupportedLatencyModesChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(output)
-		if latencyModes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(latencyModes)))
 			for _, _item := range latencyModes {
 				_data.WritePaddedByte(byte(_item))
@@ -117,9 +131,7 @@ func (p *AudioFlingerClientProxy) OnSupportedLatencyModesChanged(
 			case 0:
 				_data.WriteInt32(output)
 			case 1:
-				if latencyModes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(latencyModes)))
 					for _, _item := range latencyModes {
 						_data.WritePaddedByte(byte(_item))
@@ -129,12 +141,20 @@ func (p *AudioFlingerClientProxy) OnSupportedLatencyModesChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerClient, MethodIAudioFlingerClientOnSupportedLatencyModesChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerClient, MethodIAudioFlingerClientOnSupportedLatencyModesChanged, TransactionIAudioFlingerClientOnSupportedLatencyModesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerClient, MethodIAudioFlingerClientOnSupportedLatencyModesChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioFlingerClient+"."+MethodIAudioFlingerClientOnSupportedLatencyModesChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

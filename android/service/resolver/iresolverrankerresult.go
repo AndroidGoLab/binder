@@ -43,18 +43,20 @@ var _ IResolverRankerResult = (*ResolverRankerResultProxy)(nil)
 func (p *ResolverRankerResultProxy) SendResult(
 	ctx context.Context,
 	results []ResolverTarget,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResolverRankerResult+"."+MethodIResolverRankerResultSendResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIResolverRankerResult)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResolverRankerResult, MethodIResolverRankerResultSendResult)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if results == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(results)))
 			for _, _item := range results {
 				_data.WriteInt32(1)
@@ -68,9 +70,7 @@ func (p *ResolverRankerResultProxy) SendResult(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if results == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(results)))
 					for _, _item := range results {
 						_data.WriteInt32(1)
@@ -83,12 +83,20 @@ func (p *ResolverRankerResultProxy) SendResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResolverRankerResult, MethodIResolverRankerResultSendResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResolverRankerResult, MethodIResolverRankerResultSendResult, TransactionIResolverRankerResultSendResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResolverRankerResult, MethodIResolverRankerResultSendResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResolverRankerResult+"."+MethodIResolverRankerResultSendResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

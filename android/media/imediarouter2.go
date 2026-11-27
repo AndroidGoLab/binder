@@ -60,13 +60,17 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 	ctx context.Context,
 	currentRoutes []MediaRoute2Info,
 	currentSystemSessionInfo RoutingSessionInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifyRouterRegistered, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRouterRegistered)
 	_compiledDescs := []string{
@@ -74,9 +78,7 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 		"Landroid/media/RoutingSessionInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if currentRoutes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(currentRoutes)))
 			for _, _item := range currentRoutes {
 				_data.WriteInt32(1)
@@ -94,9 +96,7 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if currentRoutes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(currentRoutes)))
 					for _, _item := range currentRoutes {
 						_data.WriteInt32(1)
@@ -114,34 +114,44 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRouterRegistered)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRouterRegistered, TransactionIMediaRouter2NotifyRouterRegistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRouterRegistered, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifyRouterRegistered, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 	ctx context.Context,
 	routes []MediaRoute2Info,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifyRoutesUpdated, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRoutesUpdated)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if routes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(routes)))
 			for _, _item := range routes {
 				_data.WriteInt32(1)
@@ -155,9 +165,7 @@ func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if routes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(routes)))
 					for _, _item := range routes {
 						_data.WriteInt32(1)
@@ -170,12 +178,20 @@ func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRoutesUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRoutesUpdated, TransactionIMediaRouter2NotifyRoutesUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRoutesUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifyRoutesUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -183,9 +199,13 @@ func (p *MediaRouter2Proxy) NotifySessionCreated(
 	ctx context.Context,
 	requestId int32,
 	sessionInfo *RoutingSessionInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionCreated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionCreated)
 	_compiledDescs := []string{
@@ -221,21 +241,33 @@ func (p *MediaRouter2Proxy) NotifySessionCreated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionCreated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionCreated, TransactionIMediaRouter2NotifySessionCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionCreated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionCreated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MediaRouter2Proxy) NotifySessionInfoChanged(
 	ctx context.Context,
 	sessionInfo RoutingSessionInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionInfoChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionInfoChanged)
 	_compiledDescs := []string{
@@ -259,21 +291,33 @@ func (p *MediaRouter2Proxy) NotifySessionInfoChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionInfoChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionInfoChanged, TransactionIMediaRouter2NotifySessionInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionInfoChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionInfoChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MediaRouter2Proxy) NotifySessionReleased(
 	ctx context.Context,
 	sessionInfo RoutingSessionInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionReleased, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionReleased)
 	_compiledDescs := []string{
@@ -297,12 +341,20 @@ func (p *MediaRouter2Proxy) NotifySessionReleased(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionReleased)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionReleased, TransactionIMediaRouter2NotifySessionReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionReleased, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionReleased, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -313,13 +365,17 @@ func (p *MediaRouter2Proxy) RequestCreateSessionByManager(
 	route MediaRoute2Info,
 	transferInitiatorUserHandle os.UserHandle,
 	transferInitiatorPackageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2RequestCreateSessionByManager, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2RequestCreateSessionByManager)
 	_compiledDescs := []string{
@@ -371,12 +427,20 @@ func (p *MediaRouter2Proxy) RequestCreateSessionByManager(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2RequestCreateSessionByManager)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2, MethodIMediaRouter2RequestCreateSessionByManager, TransactionIMediaRouter2RequestCreateSessionByManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2RequestCreateSessionByManager, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2RequestCreateSessionByManager, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

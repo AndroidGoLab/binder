@@ -161,13 +161,17 @@ var _ INetworkManagementService = (*NetworkManagementServiceProxy)(nil)
 func (p *NetworkManagementServiceProxy) RegisterObserver(
 	ctx context.Context,
 	obs net.INetworkManagementEventObserver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceRegisterObserver, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceRegisterObserver)
 	_compiledDescs := []string{
@@ -189,16 +193,26 @@ func (p *NetworkManagementServiceProxy) RegisterObserver(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceRegisterObserver)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceRegisterObserver, TransactionINetworkManagementServiceRegisterObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceRegisterObserver, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceRegisterObserver, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceRegisterObserver)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -215,13 +229,17 @@ func (p *NetworkManagementServiceProxy) RegisterObserver(
 func (p *NetworkManagementServiceProxy) UnregisterObserver(
 	ctx context.Context,
 	obs net.INetworkManagementEventObserver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceUnregisterObserver, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceUnregisterObserver)
 	_compiledDescs := []string{
@@ -243,16 +261,26 @@ func (p *NetworkManagementServiceProxy) UnregisterObserver(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceUnregisterObserver)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceUnregisterObserver, TransactionINetworkManagementServiceUnregisterObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceUnregisterObserver, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceUnregisterObserver, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceUnregisterObserver)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -268,22 +296,35 @@ func (p *NetworkManagementServiceProxy) UnregisterObserver(
 
 func (p *NetworkManagementServiceProxy) ListInterfaces(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceListInterfaces, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceListInterfaces)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceListInterfaces, TransactionINetworkManagementServiceListInterfaces)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceListInterfaces, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceListInterfaces, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceListInterfaces)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -313,10 +354,13 @@ func (p *NetworkManagementServiceProxy) ListInterfaces(
 func (p *NetworkManagementServiceProxy) GetInterfaceConfig(
 	ctx context.Context,
 	iface string,
-) (net.InterfaceConfiguration, error) {
-	var _result net.InterfaceConfiguration
+) (_result net.InterfaceConfiguration, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceGetInterfaceConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceGetInterfaceConfig)
 	_compiledDescs := []string{
@@ -334,16 +378,26 @@ func (p *NetworkManagementServiceProxy) GetInterfaceConfig(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceGetInterfaceConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceGetInterfaceConfig, TransactionINetworkManagementServiceGetInterfaceConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceGetInterfaceConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceGetInterfaceConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceGetInterfaceConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -366,9 +420,13 @@ func (p *NetworkManagementServiceProxy) SetInterfaceConfig(
 	ctx context.Context,
 	iface string,
 	cfg net.InterfaceConfiguration,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceConfig)
 	_compiledDescs := []string{
@@ -396,16 +454,26 @@ func (p *NetworkManagementServiceProxy) SetInterfaceConfig(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceConfig, TransactionINetworkManagementServiceSetInterfaceConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -417,9 +485,13 @@ func (p *NetworkManagementServiceProxy) SetInterfaceConfig(
 func (p *NetworkManagementServiceProxy) ClearInterfaceAddresses(
 	ctx context.Context,
 	iface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceClearInterfaceAddresses, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceClearInterfaceAddresses)
 	_compiledDescs := []string{
@@ -437,16 +509,26 @@ func (p *NetworkManagementServiceProxy) ClearInterfaceAddresses(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceClearInterfaceAddresses)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceClearInterfaceAddresses, TransactionINetworkManagementServiceClearInterfaceAddresses)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceClearInterfaceAddresses, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceClearInterfaceAddresses, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceClearInterfaceAddresses)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -458,9 +540,13 @@ func (p *NetworkManagementServiceProxy) ClearInterfaceAddresses(
 func (p *NetworkManagementServiceProxy) SetInterfaceDown(
 	ctx context.Context,
 	iface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceDown, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceDown)
 	_compiledDescs := []string{
@@ -478,16 +564,26 @@ func (p *NetworkManagementServiceProxy) SetInterfaceDown(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceDown)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceDown, TransactionINetworkManagementServiceSetInterfaceDown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceDown, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceDown, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceDown)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -499,9 +595,13 @@ func (p *NetworkManagementServiceProxy) SetInterfaceDown(
 func (p *NetworkManagementServiceProxy) SetInterfaceUp(
 	ctx context.Context,
 	iface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceUp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceUp)
 	_compiledDescs := []string{
@@ -519,16 +619,26 @@ func (p *NetworkManagementServiceProxy) SetInterfaceUp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceUp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceUp, TransactionINetworkManagementServiceSetInterfaceUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceUp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceUp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceUp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -541,9 +651,13 @@ func (p *NetworkManagementServiceProxy) SetInterfaceIpv6PrivacyExtensions(
 	ctx context.Context,
 	iface string,
 	enable bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceIpv6PrivacyExtensions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceIpv6PrivacyExtensions)
 	_compiledDescs := []string{
@@ -565,16 +679,26 @@ func (p *NetworkManagementServiceProxy) SetInterfaceIpv6PrivacyExtensions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceIpv6PrivacyExtensions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceIpv6PrivacyExtensions, TransactionINetworkManagementServiceSetInterfaceIpv6PrivacyExtensions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceIpv6PrivacyExtensions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceIpv6PrivacyExtensions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceIpv6PrivacyExtensions)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -586,9 +710,13 @@ func (p *NetworkManagementServiceProxy) SetInterfaceIpv6PrivacyExtensions(
 func (p *NetworkManagementServiceProxy) DisableIpv6(
 	ctx context.Context,
 	iface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDisableIpv6, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceDisableIpv6)
 	_compiledDescs := []string{
@@ -606,16 +734,26 @@ func (p *NetworkManagementServiceProxy) DisableIpv6(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceDisableIpv6)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceDisableIpv6, TransactionINetworkManagementServiceDisableIpv6)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceDisableIpv6, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDisableIpv6, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDisableIpv6)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -627,9 +765,13 @@ func (p *NetworkManagementServiceProxy) DisableIpv6(
 func (p *NetworkManagementServiceProxy) EnableIpv6(
 	ctx context.Context,
 	iface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceEnableIpv6, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceEnableIpv6)
 	_compiledDescs := []string{
@@ -647,16 +789,26 @@ func (p *NetworkManagementServiceProxy) EnableIpv6(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceEnableIpv6)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceEnableIpv6, TransactionINetworkManagementServiceEnableIpv6)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceEnableIpv6, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceEnableIpv6, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceEnableIpv6)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -669,9 +821,13 @@ func (p *NetworkManagementServiceProxy) SetIPv6AddrGenMode(
 	ctx context.Context,
 	iface string,
 	mode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetIPv6AddrGenMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetIPv6AddrGenMode)
 	_compiledDescs := []string{
@@ -693,16 +849,26 @@ func (p *NetworkManagementServiceProxy) SetIPv6AddrGenMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetIPv6AddrGenMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetIPv6AddrGenMode, TransactionINetworkManagementServiceSetIPv6AddrGenMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetIPv6AddrGenMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetIPv6AddrGenMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetIPv6AddrGenMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -713,21 +879,35 @@ func (p *NetworkManagementServiceProxy) SetIPv6AddrGenMode(
 
 func (p *NetworkManagementServiceProxy) Shutdown(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceShutdown, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceShutdown)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceShutdown, TransactionINetworkManagementServiceShutdown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceShutdown, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceShutdown, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceShutdown)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -738,22 +918,35 @@ func (p *NetworkManagementServiceProxy) Shutdown(
 
 func (p *NetworkManagementServiceProxy) GetIpForwardingEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceGetIpForwardingEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceGetIpForwardingEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceGetIpForwardingEnabled, TransactionINetworkManagementServiceGetIpForwardingEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceGetIpForwardingEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceGetIpForwardingEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceGetIpForwardingEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -770,9 +963,13 @@ func (p *NetworkManagementServiceProxy) GetIpForwardingEnabled(
 func (p *NetworkManagementServiceProxy) SetIpForwardingEnabled(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetIpForwardingEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetIpForwardingEnabled)
 	_compiledDescs := []string{
@@ -790,16 +987,26 @@ func (p *NetworkManagementServiceProxy) SetIpForwardingEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetIpForwardingEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetIpForwardingEnabled, TransactionINetworkManagementServiceSetIpForwardingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetIpForwardingEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetIpForwardingEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetIpForwardingEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -811,18 +1018,20 @@ func (p *NetworkManagementServiceProxy) SetIpForwardingEnabled(
 func (p *NetworkManagementServiceProxy) StartTethering(
 	ctx context.Context,
 	dhcpRanges []string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceStartTethering, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceStartTethering)
 	_compiledDescs := []string{
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if dhcpRanges == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(dhcpRanges)))
 			for _, _item := range dhcpRanges {
 				_data.WriteString16(_item)
@@ -833,9 +1042,7 @@ func (p *NetworkManagementServiceProxy) StartTethering(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if dhcpRanges == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(dhcpRanges)))
 					for _, _item := range dhcpRanges {
 						_data.WriteString16(_item)
@@ -845,16 +1052,26 @@ func (p *NetworkManagementServiceProxy) StartTethering(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceStartTethering)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceStartTethering, TransactionINetworkManagementServiceStartTethering)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceStartTethering, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceStartTethering, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceStartTethering)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -865,21 +1082,35 @@ func (p *NetworkManagementServiceProxy) StartTethering(
 
 func (p *NetworkManagementServiceProxy) StopTethering(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceStopTethering, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceStopTethering)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceStopTethering, TransactionINetworkManagementServiceStopTethering)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceStopTethering, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceStopTethering, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceStopTethering)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -890,22 +1121,35 @@ func (p *NetworkManagementServiceProxy) StopTethering(
 
 func (p *NetworkManagementServiceProxy) IsTetheringStarted(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsTetheringStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceIsTetheringStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceIsTetheringStarted, TransactionINetworkManagementServiceIsTetheringStarted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceIsTetheringStarted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsTetheringStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsTetheringStarted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -922,9 +1166,13 @@ func (p *NetworkManagementServiceProxy) IsTetheringStarted(
 func (p *NetworkManagementServiceProxy) TetherInterface(
 	ctx context.Context,
 	iface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceTetherInterface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceTetherInterface)
 	_compiledDescs := []string{
@@ -942,16 +1190,26 @@ func (p *NetworkManagementServiceProxy) TetherInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceTetherInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceTetherInterface, TransactionINetworkManagementServiceTetherInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceTetherInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceTetherInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceTetherInterface)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -963,9 +1221,13 @@ func (p *NetworkManagementServiceProxy) TetherInterface(
 func (p *NetworkManagementServiceProxy) UntetherInterface(
 	ctx context.Context,
 	iface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceUntetherInterface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceUntetherInterface)
 	_compiledDescs := []string{
@@ -983,16 +1245,26 @@ func (p *NetworkManagementServiceProxy) UntetherInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceUntetherInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceUntetherInterface, TransactionINetworkManagementServiceUntetherInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceUntetherInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceUntetherInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceUntetherInterface)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1003,22 +1275,35 @@ func (p *NetworkManagementServiceProxy) UntetherInterface(
 
 func (p *NetworkManagementServiceProxy) ListTetheredInterfaces(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceListTetheredInterfaces, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceListTetheredInterfaces)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceListTetheredInterfaces, TransactionINetworkManagementServiceListTetheredInterfaces)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceListTetheredInterfaces, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceListTetheredInterfaces, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceListTetheredInterfaces)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1049,9 +1334,13 @@ func (p *NetworkManagementServiceProxy) EnableNat(
 	ctx context.Context,
 	internalInterface string,
 	externalInterface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceEnableNat, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceEnableNat)
 	_compiledDescs := []string{
@@ -1073,16 +1362,26 @@ func (p *NetworkManagementServiceProxy) EnableNat(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceEnableNat)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceEnableNat, TransactionINetworkManagementServiceEnableNat)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceEnableNat, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceEnableNat, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceEnableNat)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1095,9 +1394,13 @@ func (p *NetworkManagementServiceProxy) DisableNat(
 	ctx context.Context,
 	internalInterface string,
 	externalInterface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDisableNat, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceDisableNat)
 	_compiledDescs := []string{
@@ -1119,16 +1422,26 @@ func (p *NetworkManagementServiceProxy) DisableNat(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceDisableNat)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceDisableNat, TransactionINetworkManagementServiceDisableNat)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceDisableNat, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDisableNat, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDisableNat)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1141,9 +1454,13 @@ func (p *NetworkManagementServiceProxy) SetInterfaceQuota(
 	ctx context.Context,
 	iface string,
 	quotaBytes int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceQuota, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceQuota)
 	_compiledDescs := []string{
@@ -1165,16 +1482,26 @@ func (p *NetworkManagementServiceProxy) SetInterfaceQuota(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceQuota)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceQuota, TransactionINetworkManagementServiceSetInterfaceQuota)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceQuota, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceQuota, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceQuota)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1186,9 +1513,13 @@ func (p *NetworkManagementServiceProxy) SetInterfaceQuota(
 func (p *NetworkManagementServiceProxy) RemoveInterfaceQuota(
 	ctx context.Context,
 	iface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceRemoveInterfaceQuota, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceRemoveInterfaceQuota)
 	_compiledDescs := []string{
@@ -1206,16 +1537,26 @@ func (p *NetworkManagementServiceProxy) RemoveInterfaceQuota(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceRemoveInterfaceQuota)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceRemoveInterfaceQuota, TransactionINetworkManagementServiceRemoveInterfaceQuota)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceRemoveInterfaceQuota, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceRemoveInterfaceQuota, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceRemoveInterfaceQuota)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1228,9 +1569,13 @@ func (p *NetworkManagementServiceProxy) SetInterfaceAlert(
 	ctx context.Context,
 	iface string,
 	alertBytes int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceAlert, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceAlert)
 	_compiledDescs := []string{
@@ -1252,16 +1597,26 @@ func (p *NetworkManagementServiceProxy) SetInterfaceAlert(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceAlert)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceAlert, TransactionINetworkManagementServiceSetInterfaceAlert)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceAlert, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceAlert, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceAlert)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1273,9 +1628,13 @@ func (p *NetworkManagementServiceProxy) SetInterfaceAlert(
 func (p *NetworkManagementServiceProxy) RemoveInterfaceAlert(
 	ctx context.Context,
 	iface string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceRemoveInterfaceAlert, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceRemoveInterfaceAlert)
 	_compiledDescs := []string{
@@ -1293,16 +1652,26 @@ func (p *NetworkManagementServiceProxy) RemoveInterfaceAlert(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceRemoveInterfaceAlert)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceRemoveInterfaceAlert, TransactionINetworkManagementServiceRemoveInterfaceAlert)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceRemoveInterfaceAlert, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceRemoveInterfaceAlert, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceRemoveInterfaceAlert)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1315,9 +1684,13 @@ func (p *NetworkManagementServiceProxy) SetUidOnMeteredNetworkDenylist(
 	ctx context.Context,
 	uid int32,
 	enable bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidOnMeteredNetworkDenylist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidOnMeteredNetworkDenylist)
 	_compiledDescs := []string{
@@ -1339,16 +1712,26 @@ func (p *NetworkManagementServiceProxy) SetUidOnMeteredNetworkDenylist(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidOnMeteredNetworkDenylist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidOnMeteredNetworkDenylist, TransactionINetworkManagementServiceSetUidOnMeteredNetworkDenylist)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidOnMeteredNetworkDenylist, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidOnMeteredNetworkDenylist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidOnMeteredNetworkDenylist)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1361,9 +1744,13 @@ func (p *NetworkManagementServiceProxy) SetUidOnMeteredNetworkAllowlist(
 	ctx context.Context,
 	uid int32,
 	enable bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidOnMeteredNetworkAllowlist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidOnMeteredNetworkAllowlist)
 	_compiledDescs := []string{
@@ -1385,16 +1772,26 @@ func (p *NetworkManagementServiceProxy) SetUidOnMeteredNetworkAllowlist(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidOnMeteredNetworkAllowlist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidOnMeteredNetworkAllowlist, TransactionINetworkManagementServiceSetUidOnMeteredNetworkAllowlist)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidOnMeteredNetworkAllowlist, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidOnMeteredNetworkAllowlist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidOnMeteredNetworkAllowlist)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1406,10 +1803,13 @@ func (p *NetworkManagementServiceProxy) SetUidOnMeteredNetworkAllowlist(
 func (p *NetworkManagementServiceProxy) SetDataSaverModeEnabled(
 	ctx context.Context,
 	enable bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetDataSaverModeEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetDataSaverModeEnabled)
 	_compiledDescs := []string{
@@ -1427,16 +1827,26 @@ func (p *NetworkManagementServiceProxy) SetDataSaverModeEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetDataSaverModeEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetDataSaverModeEnabled, TransactionINetworkManagementServiceSetDataSaverModeEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetDataSaverModeEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetDataSaverModeEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetDataSaverModeEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1454,9 +1864,13 @@ func (p *NetworkManagementServiceProxy) SetUidCleartextNetworkPolicy(
 	ctx context.Context,
 	uid int32,
 	policy int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidCleartextNetworkPolicy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidCleartextNetworkPolicy)
 	_compiledDescs := []string{
@@ -1478,16 +1892,26 @@ func (p *NetworkManagementServiceProxy) SetUidCleartextNetworkPolicy(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidCleartextNetworkPolicy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidCleartextNetworkPolicy, TransactionINetworkManagementServiceSetUidCleartextNetworkPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidCleartextNetworkPolicy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidCleartextNetworkPolicy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidCleartextNetworkPolicy)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1498,22 +1922,35 @@ func (p *NetworkManagementServiceProxy) SetUidCleartextNetworkPolicy(
 
 func (p *NetworkManagementServiceProxy) IsBandwidthControlEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsBandwidthControlEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceIsBandwidthControlEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceIsBandwidthControlEnabled, TransactionINetworkManagementServiceIsBandwidthControlEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceIsBandwidthControlEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsBandwidthControlEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsBandwidthControlEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1530,9 +1967,13 @@ func (p *NetworkManagementServiceProxy) IsBandwidthControlEnabled(
 func (p *NetworkManagementServiceProxy) SetFirewallEnabled(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallEnabled)
 	_compiledDescs := []string{
@@ -1550,16 +1991,26 @@ func (p *NetworkManagementServiceProxy) SetFirewallEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallEnabled, TransactionINetworkManagementServiceSetFirewallEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1570,22 +2021,35 @@ func (p *NetworkManagementServiceProxy) SetFirewallEnabled(
 
 func (p *NetworkManagementServiceProxy) IsFirewallEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsFirewallEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceIsFirewallEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceIsFirewallEnabled, TransactionINetworkManagementServiceIsFirewallEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceIsFirewallEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsFirewallEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsFirewallEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1604,9 +2068,13 @@ func (p *NetworkManagementServiceProxy) SetFirewallUidRule(
 	chain int32,
 	uid int32,
 	rule int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallUidRule, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallUidRule)
 	_compiledDescs := []string{
@@ -1632,16 +2100,26 @@ func (p *NetworkManagementServiceProxy) SetFirewallUidRule(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallUidRule)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallUidRule, TransactionINetworkManagementServiceSetFirewallUidRule)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallUidRule, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallUidRule, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallUidRule)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1655,9 +2133,13 @@ func (p *NetworkManagementServiceProxy) SetFirewallUidRules(
 	chain int32,
 	uids []int32,
 	rules []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallUidRules, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallUidRules)
 	_compiledDescs := []string{
@@ -1667,17 +2149,13 @@ func (p *NetworkManagementServiceProxy) SetFirewallUidRules(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(chain)
-		if uids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(uids)))
 			for _, _item := range uids {
 				_data.WriteInt32(_item)
 			}
 		}
-		if rules == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(rules)))
 			for _, _item := range rules {
 				_data.WriteInt32(_item)
@@ -1690,18 +2168,14 @@ func (p *NetworkManagementServiceProxy) SetFirewallUidRules(
 			case 0:
 				_data.WriteInt32(chain)
 			case 1:
-				if uids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(uids)))
 					for _, _item := range uids {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 2:
-				if rules == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(rules)))
 					for _, _item := range rules {
 						_data.WriteInt32(_item)
@@ -1711,16 +2185,26 @@ func (p *NetworkManagementServiceProxy) SetFirewallUidRules(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallUidRules)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallUidRules, TransactionINetworkManagementServiceSetFirewallUidRules)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallUidRules, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallUidRules, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallUidRules)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1733,9 +2217,13 @@ func (p *NetworkManagementServiceProxy) SetFirewallChainEnabled(
 	ctx context.Context,
 	chain int32,
 	enable bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallChainEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallChainEnabled)
 	_compiledDescs := []string{
@@ -1757,16 +2245,26 @@ func (p *NetworkManagementServiceProxy) SetFirewallChainEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallChainEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallChainEnabled, TransactionINetworkManagementServiceSetFirewallChainEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallChainEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallChainEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallChainEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1778,9 +2276,13 @@ func (p *NetworkManagementServiceProxy) SetFirewallChainEnabled(
 func (p *NetworkManagementServiceProxy) AllowProtect(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceAllowProtect, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceAllowProtect)
 	_compiledDescs := []string{
@@ -1798,16 +2300,26 @@ func (p *NetworkManagementServiceProxy) AllowProtect(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceAllowProtect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceAllowProtect, TransactionINetworkManagementServiceAllowProtect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceAllowProtect, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceAllowProtect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceAllowProtect)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1819,9 +2331,13 @@ func (p *NetworkManagementServiceProxy) AllowProtect(
 func (p *NetworkManagementServiceProxy) DenyProtect(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDenyProtect, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceDenyProtect)
 	_compiledDescs := []string{
@@ -1839,16 +2355,26 @@ func (p *NetworkManagementServiceProxy) DenyProtect(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceDenyProtect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceDenyProtect, TransactionINetworkManagementServiceDenyProtect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceDenyProtect, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDenyProtect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDenyProtect)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1860,10 +2386,13 @@ func (p *NetworkManagementServiceProxy) DenyProtect(
 func (p *NetworkManagementServiceProxy) IsNetworkRestricted(
 	ctx context.Context,
 	uid int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsNetworkRestricted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceIsNetworkRestricted)
 	_compiledDescs := []string{
@@ -1881,16 +2410,26 @@ func (p *NetworkManagementServiceProxy) IsNetworkRestricted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceIsNetworkRestricted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceIsNetworkRestricted, TransactionINetworkManagementServiceIsNetworkRestricted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceIsNetworkRestricted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsNetworkRestricted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsNetworkRestricted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

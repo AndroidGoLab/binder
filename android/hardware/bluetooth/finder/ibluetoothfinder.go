@@ -49,18 +49,20 @@ var _ IBluetoothFinder = (*BluetoothFinderProxy)(nil)
 func (p *BluetoothFinderProxy) SendEids(
 	ctx context.Context,
 	eids []Eid,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSendEids, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothFinder)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothFinder, MethodIBluetoothFinderSendEids)
 	_compiledDescs := []string{
 		"[Landroid/hardware/bluetooth/finder/Eid;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if eids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(eids)))
 			for _, _item := range eids {
 				_data.WriteInt32(1)
@@ -74,9 +76,7 @@ func (p *BluetoothFinderProxy) SendEids(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if eids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(eids)))
 					for _, _item := range eids {
 						_data.WriteInt32(1)
@@ -89,16 +89,26 @@ func (p *BluetoothFinderProxy) SendEids(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothFinder, MethodIBluetoothFinderSendEids)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothFinder, MethodIBluetoothFinderSendEids, TransactionIBluetoothFinderSendEids)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothFinder, MethodIBluetoothFinderSendEids, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSendEids, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSendEids)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -110,9 +120,13 @@ func (p *BluetoothFinderProxy) SendEids(
 func (p *BluetoothFinderProxy) SetPoweredOffFinderMode(
 	ctx context.Context,
 	enable bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSetPoweredOffFinderMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothFinder)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothFinder, MethodIBluetoothFinderSetPoweredOffFinderMode)
 	_compiledDescs := []string{
@@ -130,16 +144,26 @@ func (p *BluetoothFinderProxy) SetPoweredOffFinderMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothFinder, MethodIBluetoothFinderSetPoweredOffFinderMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothFinder, MethodIBluetoothFinderSetPoweredOffFinderMode, TransactionIBluetoothFinderSetPoweredOffFinderMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothFinder, MethodIBluetoothFinderSetPoweredOffFinderMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSetPoweredOffFinderMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSetPoweredOffFinderMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -150,22 +174,35 @@ func (p *BluetoothFinderProxy) SetPoweredOffFinderMode(
 
 func (p *BluetoothFinderProxy) GetPoweredOffFinderMode(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderGetPoweredOffFinderMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothFinder)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothFinder, MethodIBluetoothFinderGetPoweredOffFinderMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothFinder, MethodIBluetoothFinderGetPoweredOffFinderMode, TransactionIBluetoothFinderGetPoweredOffFinderMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothFinder, MethodIBluetoothFinderGetPoweredOffFinderMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderGetPoweredOffFinderMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderGetPoweredOffFinderMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

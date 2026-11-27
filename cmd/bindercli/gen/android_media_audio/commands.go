@@ -135,14 +135,18 @@ func newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseVendorParameters() *
 
 			var flagSyncParameters []core.VendorParameter
 			var flagAsyncParameters []core.VendorParameter
-			err = svcProxy.ParseVendorParameters(ctx, flagScope, flagRawKeysAndValues, flagSyncParameters, flagAsyncParameters)
+			err = svcProxy.ParseVendorParameters(ctx, flagScope, flagRawKeysAndValues, &flagSyncParameters, &flagAsyncParameters)
 			if err != nil {
 				return fmt.Errorf("android.media.audio.IHalAdapterVendorExtension.ParseVendorParameters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":          "ok",
+				"syncParameters":  flagSyncParameters,
+				"asyncParameters": flagAsyncParameters,
+			})
 			return nil
 		},
 	}

@@ -98,10 +98,13 @@ func (p *NfcTagProxy) Connect(
 	ctx context.Context,
 	nativeHandle int32,
 	technology int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagConnect, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagConnect)
 	_compiledDescs := []string{
@@ -123,16 +126,26 @@ func (p *NfcTagProxy) Connect(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagConnect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagConnect, TransactionINfcTagConnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagConnect, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagConnect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagConnect)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -149,10 +162,13 @@ func (p *NfcTagProxy) Connect(
 func (p *NfcTagProxy) Reconnect(
 	ctx context.Context,
 	nativeHandle int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagReconnect, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagReconnect)
 	_compiledDescs := []string{
@@ -170,16 +186,26 @@ func (p *NfcTagProxy) Reconnect(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagReconnect)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagReconnect, TransactionINfcTagReconnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagReconnect, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagReconnect, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagReconnect)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -196,10 +222,13 @@ func (p *NfcTagProxy) Reconnect(
 func (p *NfcTagProxy) GetTechList(
 	ctx context.Context,
 	nativeHandle int32,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagGetTechList, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagGetTechList)
 	_compiledDescs := []string{
@@ -217,16 +246,26 @@ func (p *NfcTagProxy) GetTechList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagGetTechList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagGetTechList, TransactionINfcTagGetTechList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagGetTechList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagGetTechList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagGetTechList)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -256,10 +295,13 @@ func (p *NfcTagProxy) GetTechList(
 func (p *NfcTagProxy) IsNdef(
 	ctx context.Context,
 	nativeHandle int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagIsNdef, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagIsNdef)
 	_compiledDescs := []string{
@@ -277,16 +319,26 @@ func (p *NfcTagProxy) IsNdef(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagIsNdef)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagIsNdef, TransactionINfcTagIsNdef)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagIsNdef, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagIsNdef, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagIsNdef)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -303,10 +355,13 @@ func (p *NfcTagProxy) IsNdef(
 func (p *NfcTagProxy) IsPresent(
 	ctx context.Context,
 	nativeHandle int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagIsPresent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagIsPresent)
 	_compiledDescs := []string{
@@ -324,16 +379,26 @@ func (p *NfcTagProxy) IsPresent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagIsPresent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagIsPresent, TransactionINfcTagIsPresent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagIsPresent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagIsPresent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagIsPresent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -352,10 +417,13 @@ func (p *NfcTagProxy) Transceive(
 	nativeHandle int32,
 	data []byte,
 	raw bool,
-) (TransceiveResult, error) {
-	var _result TransceiveResult
+) (_result TransceiveResult, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagTransceive, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagTransceive)
 	_compiledDescs := []string{
@@ -365,7 +433,11 @@ func (p *NfcTagProxy) Transceive(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(nativeHandle)
-		_data.WriteByteArray(data)
+		if data == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(data)
+		}
 		_data.WriteBool(raw)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -374,23 +446,37 @@ func (p *NfcTagProxy) Transceive(
 			case 0:
 				_data.WriteInt32(nativeHandle)
 			case 1:
-				_data.WriteByteArray(data)
+				if data == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(data)
+				}
 			case 2:
 				_data.WriteBool(raw)
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagTransceive)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagTransceive, TransactionINfcTagTransceive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagTransceive, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagTransceive, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagTransceive)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -412,10 +498,13 @@ func (p *NfcTagProxy) Transceive(
 func (p *NfcTagProxy) NdefRead(
 	ctx context.Context,
 	nativeHandle int32,
-) (NdefMessage, error) {
-	var _result NdefMessage
+) (_result NdefMessage, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagNdefRead, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagNdefRead)
 	_compiledDescs := []string{
@@ -433,16 +522,26 @@ func (p *NfcTagProxy) NdefRead(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagNdefRead)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagNdefRead, TransactionINfcTagNdefRead)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagNdefRead, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagNdefRead, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagNdefRead)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -465,10 +564,13 @@ func (p *NfcTagProxy) NdefWrite(
 	ctx context.Context,
 	nativeHandle int32,
 	msg NdefMessage,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagNdefWrite, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagNdefWrite)
 	_compiledDescs := []string{
@@ -496,16 +598,26 @@ func (p *NfcTagProxy) NdefWrite(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagNdefWrite)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagNdefWrite, TransactionINfcTagNdefWrite)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagNdefWrite, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagNdefWrite, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagNdefWrite)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -522,10 +634,13 @@ func (p *NfcTagProxy) NdefWrite(
 func (p *NfcTagProxy) NdefMakeReadOnly(
 	ctx context.Context,
 	nativeHandle int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagNdefMakeReadOnly, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagNdefMakeReadOnly)
 	_compiledDescs := []string{
@@ -543,16 +658,26 @@ func (p *NfcTagProxy) NdefMakeReadOnly(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagNdefMakeReadOnly)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagNdefMakeReadOnly, TransactionINfcTagNdefMakeReadOnly)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagNdefMakeReadOnly, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagNdefMakeReadOnly, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagNdefMakeReadOnly)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -569,10 +694,13 @@ func (p *NfcTagProxy) NdefMakeReadOnly(
 func (p *NfcTagProxy) NdefIsWritable(
 	ctx context.Context,
 	nativeHandle int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagNdefIsWritable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagNdefIsWritable)
 	_compiledDescs := []string{
@@ -590,16 +718,26 @@ func (p *NfcTagProxy) NdefIsWritable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagNdefIsWritable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagNdefIsWritable, TransactionINfcTagNdefIsWritable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagNdefIsWritable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagNdefIsWritable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagNdefIsWritable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -617,10 +755,13 @@ func (p *NfcTagProxy) FormatNdef(
 	ctx context.Context,
 	nativeHandle int32,
 	key []byte,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagFormatNdef, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagFormatNdef)
 	_compiledDescs := []string{
@@ -629,7 +770,11 @@ func (p *NfcTagProxy) FormatNdef(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(nativeHandle)
-		_data.WriteByteArray(key)
+		if key == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(key)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -637,21 +782,35 @@ func (p *NfcTagProxy) FormatNdef(
 			case 0:
 				_data.WriteInt32(nativeHandle)
 			case 1:
-				_data.WriteByteArray(key)
+				if key == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(key)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagFormatNdef)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagFormatNdef, TransactionINfcTagFormatNdef)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagFormatNdef, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagFormatNdef, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagFormatNdef)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -668,14 +827,17 @@ func (p *NfcTagProxy) FormatNdef(
 func (p *NfcTagProxy) Rediscover(
 	ctx context.Context,
 	nativehandle int32,
-) (Tag, error) {
-	var _result Tag
+) (_result Tag, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagRediscover, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagRediscover)
 	_compiledDescs := []string{
@@ -693,16 +855,26 @@ func (p *NfcTagProxy) Rediscover(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagRediscover)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagRediscover, TransactionINfcTagRediscover)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagRediscover, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagRediscover, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagRediscover)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -730,10 +902,13 @@ func (p *NfcTagProxy) SetTimeout(
 	ctx context.Context,
 	technology int32,
 	timeout int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagSetTimeout, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagSetTimeout)
 	_compiledDescs := []string{
@@ -755,16 +930,26 @@ func (p *NfcTagProxy) SetTimeout(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagSetTimeout)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagSetTimeout, TransactionINfcTagSetTimeout)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagSetTimeout, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagSetTimeout, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagSetTimeout)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -781,10 +966,13 @@ func (p *NfcTagProxy) SetTimeout(
 func (p *NfcTagProxy) GetTimeout(
 	ctx context.Context,
 	technology int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagGetTimeout, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagGetTimeout)
 	_compiledDescs := []string{
@@ -802,16 +990,26 @@ func (p *NfcTagProxy) GetTimeout(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagGetTimeout)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagGetTimeout, TransactionINfcTagGetTimeout)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagGetTimeout, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagGetTimeout, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagGetTimeout)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -827,21 +1025,35 @@ func (p *NfcTagProxy) GetTimeout(
 
 func (p *NfcTagProxy) ResetTimeouts(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagResetTimeouts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagResetTimeouts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagResetTimeouts, TransactionINfcTagResetTimeouts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagResetTimeouts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagResetTimeouts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagResetTimeouts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -853,10 +1065,13 @@ func (p *NfcTagProxy) ResetTimeouts(
 func (p *NfcTagProxy) CanMakeReadOnly(
 	ctx context.Context,
 	ndefType int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagCanMakeReadOnly, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagCanMakeReadOnly)
 	_compiledDescs := []string{
@@ -874,16 +1089,26 @@ func (p *NfcTagProxy) CanMakeReadOnly(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagCanMakeReadOnly)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagCanMakeReadOnly, TransactionINfcTagCanMakeReadOnly)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagCanMakeReadOnly, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagCanMakeReadOnly, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagCanMakeReadOnly)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -900,10 +1125,13 @@ func (p *NfcTagProxy) CanMakeReadOnly(
 func (p *NfcTagProxy) GetMaxTransceiveLength(
 	ctx context.Context,
 	technology int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagGetMaxTransceiveLength, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagGetMaxTransceiveLength)
 	_compiledDescs := []string{
@@ -921,16 +1149,26 @@ func (p *NfcTagProxy) GetMaxTransceiveLength(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagGetMaxTransceiveLength)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagGetMaxTransceiveLength, TransactionINfcTagGetMaxTransceiveLength)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagGetMaxTransceiveLength, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagGetMaxTransceiveLength, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagGetMaxTransceiveLength)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -946,22 +1184,35 @@ func (p *NfcTagProxy) GetMaxTransceiveLength(
 
 func (p *NfcTagProxy) GetExtendedLengthApdusSupported(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagGetExtendedLengthApdusSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagGetExtendedLengthApdusSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagGetExtendedLengthApdusSupported, TransactionINfcTagGetExtendedLengthApdusSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagGetExtendedLengthApdusSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagGetExtendedLengthApdusSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagGetExtendedLengthApdusSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -978,10 +1229,13 @@ func (p *NfcTagProxy) GetExtendedLengthApdusSupported(
 func (p *NfcTagProxy) IsTagUpToDate(
 	ctx context.Context,
 	cookie int64,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagIsTagUpToDate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagIsTagUpToDate)
 	_compiledDescs := []string{
@@ -999,16 +1253,26 @@ func (p *NfcTagProxy) IsTagUpToDate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagIsTagUpToDate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagIsTagUpToDate, TransactionINfcTagIsTagUpToDate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagIsTagUpToDate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcTag+"."+MethodINfcTagIsTagUpToDate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINfcTag+"."+MethodINfcTagIsTagUpToDate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

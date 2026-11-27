@@ -61,9 +61,13 @@ var _ IVolumeController = (*VolumeControllerProxy)(nil)
 func (p *VolumeControllerProxy) DisplaySafeVolumeWarning(
 	ctx context.Context,
 	flags int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerDisplaySafeVolumeWarning, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVolumeController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVolumeController, MethodIVolumeControllerDisplaySafeVolumeWarning)
 	_compiledDescs := []string{
@@ -81,12 +85,20 @@ func (p *VolumeControllerProxy) DisplaySafeVolumeWarning(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerDisplaySafeVolumeWarning)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVolumeController, MethodIVolumeControllerDisplaySafeVolumeWarning, TransactionIVolumeControllerDisplaySafeVolumeWarning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerDisplaySafeVolumeWarning, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerDisplaySafeVolumeWarning, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -94,9 +106,13 @@ func (p *VolumeControllerProxy) VolumeChanged(
 	ctx context.Context,
 	streamType int32,
 	flags int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerVolumeChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVolumeController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVolumeController, MethodIVolumeControllerVolumeChanged)
 	_compiledDescs := []string{
@@ -118,21 +134,33 @@ func (p *VolumeControllerProxy) VolumeChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerVolumeChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVolumeController, MethodIVolumeControllerVolumeChanged, TransactionIVolumeControllerVolumeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerVolumeChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerVolumeChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VolumeControllerProxy) MasterMuteChanged(
 	ctx context.Context,
 	flags int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerMasterMuteChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVolumeController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVolumeController, MethodIVolumeControllerMasterMuteChanged)
 	_compiledDescs := []string{
@@ -150,21 +178,33 @@ func (p *VolumeControllerProxy) MasterMuteChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerMasterMuteChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVolumeController, MethodIVolumeControllerMasterMuteChanged, TransactionIVolumeControllerMasterMuteChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerMasterMuteChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerMasterMuteChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VolumeControllerProxy) SetLayoutDirection(
 	ctx context.Context,
 	layoutDirection int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerSetLayoutDirection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVolumeController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVolumeController, MethodIVolumeControllerSetLayoutDirection)
 	_compiledDescs := []string{
@@ -182,37 +222,61 @@ func (p *VolumeControllerProxy) SetLayoutDirection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerSetLayoutDirection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVolumeController, MethodIVolumeControllerSetLayoutDirection, TransactionIVolumeControllerSetLayoutDirection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerSetLayoutDirection, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerSetLayoutDirection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VolumeControllerProxy) Dismiss(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerDismiss, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVolumeController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerDismiss)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVolumeController, MethodIVolumeControllerDismiss, TransactionIVolumeControllerDismiss)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerDismiss, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerDismiss, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VolumeControllerProxy) SetA11yMode(
 	ctx context.Context,
 	mode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerSetA11yMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVolumeController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVolumeController, MethodIVolumeControllerSetA11yMode)
 	_compiledDescs := []string{
@@ -230,12 +294,20 @@ func (p *VolumeControllerProxy) SetA11yMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerSetA11yMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVolumeController, MethodIVolumeControllerSetA11yMode, TransactionIVolumeControllerSetA11yMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerSetA11yMode, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerSetA11yMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -243,9 +315,13 @@ func (p *VolumeControllerProxy) DisplayCsdWarning(
 	ctx context.Context,
 	warning int32,
 	displayDurationMs int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerDisplayCsdWarning, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVolumeController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVolumeController, MethodIVolumeControllerDisplayCsdWarning)
 	_compiledDescs := []string{
@@ -267,12 +343,20 @@ func (p *VolumeControllerProxy) DisplayCsdWarning(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerDisplayCsdWarning)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVolumeController, MethodIVolumeControllerDisplayCsdWarning, TransactionIVolumeControllerDisplayCsdWarning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerDisplayCsdWarning, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVolumeController+"."+MethodIVolumeControllerDisplayCsdWarning, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

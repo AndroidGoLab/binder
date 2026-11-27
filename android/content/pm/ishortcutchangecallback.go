@@ -49,9 +49,13 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 	packageName string,
 	shortcuts []ShortcutInfo,
 	user os.UserHandle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutChangeCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated)
 	_compiledDescs := []string{
@@ -61,9 +65,7 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if shortcuts == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(shortcuts)))
 			for _, _item := range shortcuts {
 				_data.WriteInt32(1)
@@ -83,9 +85,7 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if shortcuts == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(shortcuts)))
 					for _, _item := range shortcuts {
 						_data.WriteInt32(1)
@@ -103,12 +103,20 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated, TransactionIShortcutChangeCallbackOnShortcutsAddedOrUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -117,9 +125,13 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 	packageName string,
 	shortcuts []ShortcutInfo,
 	user os.UserHandle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutChangeCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsRemoved)
 	_compiledDescs := []string{
@@ -129,9 +141,7 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if shortcuts == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(shortcuts)))
 			for _, _item := range shortcuts {
 				_data.WriteInt32(1)
@@ -151,9 +161,7 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if shortcuts == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(shortcuts)))
 					for _, _item := range shortcuts {
 						_data.WriteInt32(1)
@@ -171,12 +179,20 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsRemoved, TransactionIShortcutChangeCallbackOnShortcutsRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

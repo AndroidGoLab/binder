@@ -78,22 +78,35 @@ var _ IRemoteAccess = (*RemoteAccessProxy)(nil)
 
 func (p *RemoteAccessProxy) GetVehicleId(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetVehicleId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccess, MethodIRemoteAccessGetVehicleId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetVehicleId, TransactionIRemoteAccessGetVehicleId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessGetVehicleId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetVehicleId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetVehicleId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -109,22 +122,35 @@ func (p *RemoteAccessProxy) GetVehicleId(
 
 func (p *RemoteAccessProxy) GetWakeupServiceName(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetWakeupServiceName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccess, MethodIRemoteAccessGetWakeupServiceName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetWakeupServiceName, TransactionIRemoteAccessGetWakeupServiceName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessGetWakeupServiceName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetWakeupServiceName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetWakeupServiceName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -140,22 +166,35 @@ func (p *RemoteAccessProxy) GetWakeupServiceName(
 
 func (p *RemoteAccessProxy) GetProcessorId(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetProcessorId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccess, MethodIRemoteAccessGetProcessorId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetProcessorId, TransactionIRemoteAccessGetProcessorId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessGetProcessorId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetProcessorId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetProcessorId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -172,13 +211,17 @@ func (p *RemoteAccessProxy) GetProcessorId(
 func (p *RemoteAccessProxy) SetRemoteTaskCallback(
 	ctx context.Context,
 	callback IRemoteTaskCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessSetRemoteTaskCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteAccess, MethodIRemoteAccessSetRemoteTaskCallback)
 	_compiledDescs := []string{
@@ -200,16 +243,26 @@ func (p *RemoteAccessProxy) SetRemoteTaskCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccess, MethodIRemoteAccessSetRemoteTaskCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessSetRemoteTaskCallback, TransactionIRemoteAccessSetRemoteTaskCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessSetRemoteTaskCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessSetRemoteTaskCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteAccess+"."+MethodIRemoteAccessSetRemoteTaskCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -225,21 +278,35 @@ func (p *RemoteAccessProxy) SetRemoteTaskCallback(
 
 func (p *RemoteAccessProxy) ClearRemoteTaskCallback(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessClearRemoteTaskCallback, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccess, MethodIRemoteAccessClearRemoteTaskCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessClearRemoteTaskCallback, TransactionIRemoteAccessClearRemoteTaskCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessClearRemoteTaskCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessClearRemoteTaskCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteAccess+"."+MethodIRemoteAccessClearRemoteTaskCallback)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -251,9 +318,13 @@ func (p *RemoteAccessProxy) ClearRemoteTaskCallback(
 func (p *RemoteAccessProxy) NotifyApStateChange(
 	ctx context.Context,
 	state ApState,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessNotifyApStateChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteAccess, MethodIRemoteAccessNotifyApStateChange)
 	_compiledDescs := []string{
@@ -277,16 +348,26 @@ func (p *RemoteAccessProxy) NotifyApStateChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccess, MethodIRemoteAccessNotifyApStateChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessNotifyApStateChange, TransactionIRemoteAccessNotifyApStateChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessNotifyApStateChange, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessNotifyApStateChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteAccess+"."+MethodIRemoteAccessNotifyApStateChange)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -297,22 +378,35 @@ func (p *RemoteAccessProxy) NotifyApStateChange(
 
 func (p *RemoteAccessProxy) IsTaskScheduleSupported(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduleSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduleSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduleSupported, TransactionIRemoteAccessIsTaskScheduleSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduleSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduleSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduleSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -328,22 +422,35 @@ func (p *RemoteAccessProxy) IsTaskScheduleSupported(
 
 func (p *RemoteAccessProxy) GetSupportedTaskTypesForScheduling(
 	ctx context.Context,
-) ([]TaskType, error) {
-	var _result []TaskType
+) (_result []TaskType, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccess, MethodIRemoteAccessGetSupportedTaskTypesForScheduling)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetSupportedTaskTypesForScheduling, TransactionIRemoteAccessGetSupportedTaskTypesForScheduling)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessGetSupportedTaskTypesForScheduling, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -374,9 +481,13 @@ func (p *RemoteAccessProxy) GetSupportedTaskTypesForScheduling(
 func (p *RemoteAccessProxy) ScheduleTask(
 	ctx context.Context,
 	scheduleInfo ScheduleInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessScheduleTask, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteAccess, MethodIRemoteAccessScheduleTask)
 	_compiledDescs := []string{
@@ -400,16 +511,26 @@ func (p *RemoteAccessProxy) ScheduleTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccess, MethodIRemoteAccessScheduleTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessScheduleTask, TransactionIRemoteAccessScheduleTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessScheduleTask, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessScheduleTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteAccess+"."+MethodIRemoteAccessScheduleTask)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -422,9 +543,13 @@ func (p *RemoteAccessProxy) UnscheduleTask(
 	ctx context.Context,
 	clientId string,
 	scheduleId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleTask, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleTask)
 	_compiledDescs := []string{
@@ -446,16 +571,26 @@ func (p *RemoteAccessProxy) UnscheduleTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleTask, TransactionIRemoteAccessUnscheduleTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleTask, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleTask)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -467,9 +602,13 @@ func (p *RemoteAccessProxy) UnscheduleTask(
 func (p *RemoteAccessProxy) UnscheduleAllTasks(
 	ctx context.Context,
 	clientId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleAllTasks, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleAllTasks)
 	_compiledDescs := []string{
@@ -487,16 +626,26 @@ func (p *RemoteAccessProxy) UnscheduleAllTasks(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleAllTasks)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleAllTasks, TransactionIRemoteAccessUnscheduleAllTasks)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleAllTasks, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleAllTasks, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleAllTasks)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -509,10 +658,13 @@ func (p *RemoteAccessProxy) IsTaskScheduled(
 	ctx context.Context,
 	clientId string,
 	scheduleId string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduled)
 	_compiledDescs := []string{
@@ -534,16 +686,26 @@ func (p *RemoteAccessProxy) IsTaskScheduled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduled, TransactionIRemoteAccessIsTaskScheduled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -560,10 +722,13 @@ func (p *RemoteAccessProxy) IsTaskScheduled(
 func (p *RemoteAccessProxy) GetAllPendingScheduledTasks(
 	ctx context.Context,
 	clientId string,
-) ([]ScheduleInfo, error) {
-	var _result []ScheduleInfo
+) (_result []ScheduleInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteAccess, MethodIRemoteAccessGetAllPendingScheduledTasks)
 	_compiledDescs := []string{
@@ -581,16 +746,26 @@ func (p *RemoteAccessProxy) GetAllPendingScheduledTasks(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccess, MethodIRemoteAccessGetAllPendingScheduledTasks)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetAllPendingScheduledTasks, TransactionIRemoteAccessGetAllPendingScheduledTasks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessGetAllPendingScheduledTasks, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

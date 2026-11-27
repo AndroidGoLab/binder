@@ -44,9 +44,13 @@ var _ IPredictionCallback = (*PredictionCallbackProxy)(nil)
 func (p *PredictionCallbackProxy) OnResult(
 	ctx context.Context,
 	result pm.ParceledListSlice,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionCallback+"."+MethodIPredictionCallbackOnResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPredictionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionCallback, MethodIPredictionCallbackOnResult)
 	_compiledDescs := []string{
@@ -70,12 +74,20 @@ func (p *PredictionCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionCallback, MethodIPredictionCallbackOnResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionCallback, MethodIPredictionCallbackOnResult, TransactionIPredictionCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionCallback, MethodIPredictionCallbackOnResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionCallback+"."+MethodIPredictionCallbackOnResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

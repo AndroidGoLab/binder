@@ -91,21 +91,35 @@ var _ IDreamManager = (*DreamManagerProxy)(nil)
 
 func (p *DreamManagerProxy) Dream(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerDream, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerDream)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerDream, TransactionIDreamManagerDream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerDream, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerDream, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerDream)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -116,21 +130,35 @@ func (p *DreamManagerProxy) Dream(
 
 func (p *DreamManagerProxy) Awaken(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerAwaken, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerAwaken)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerAwaken, TransactionIDreamManagerAwaken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerAwaken, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerAwaken, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerAwaken)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -142,18 +170,20 @@ func (p *DreamManagerProxy) Awaken(
 func (p *DreamManagerProxy) SetDreamComponents(
 	ctx context.Context,
 	componentNames []content.ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponents, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerSetDreamComponents)
 	_compiledDescs := []string{
 		"[Landroid/content/ComponentName;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if componentNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(componentNames)))
 			for _, _item := range componentNames {
 				_data.WriteInt32(1)
@@ -167,9 +197,7 @@ func (p *DreamManagerProxy) SetDreamComponents(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if componentNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(componentNames)))
 					for _, _item := range componentNames {
 						_data.WriteInt32(1)
@@ -182,16 +210,26 @@ func (p *DreamManagerProxy) SetDreamComponents(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerSetDreamComponents)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerSetDreamComponents, TransactionIDreamManagerSetDreamComponents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerSetDreamComponents, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponents, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponents)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -202,22 +240,35 @@ func (p *DreamManagerProxy) SetDreamComponents(
 
 func (p *DreamManagerProxy) GetDreamComponents(
 	ctx context.Context,
-) ([]content.ComponentName, error) {
-	var _result []content.ComponentName
+) (_result []content.ComponentName, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerGetDreamComponents)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerGetDreamComponents, TransactionIDreamManagerGetDreamComponents)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerGetDreamComponents, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -251,11 +302,14 @@ func (p *DreamManagerProxy) GetDreamComponents(
 
 func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 	ctx context.Context,
-) (content.ComponentName, error) {
-	var _result content.ComponentName
+) (_result content.ComponentName, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerGetDefaultDreamComponentForUser)
 	_compiledDescs := []string{
@@ -273,16 +327,26 @@ func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerGetDefaultDreamComponentForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerGetDefaultDreamComponentForUser, TransactionIDreamManagerGetDefaultDreamComponentForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerGetDefaultDreamComponentForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -304,10 +368,14 @@ func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 func (p *DreamManagerProxy) TestDream(
 	ctx context.Context,
 	componentName content.ComponentName,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerTestDream, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerTestDream)
 	_compiledDescs := []string{
@@ -335,16 +403,26 @@ func (p *DreamManagerProxy) TestDream(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerTestDream)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerTestDream, TransactionIDreamManagerTestDream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerTestDream, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerTestDream, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerTestDream)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -355,22 +433,35 @@ func (p *DreamManagerProxy) TestDream(
 
 func (p *DreamManagerProxy) IsDreaming(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerIsDreaming, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerIsDreaming)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerIsDreaming, TransactionIDreamManagerIsDreaming)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerIsDreaming, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerIsDreaming, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerIsDreaming)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -386,22 +477,35 @@ func (p *DreamManagerProxy) IsDreaming(
 
 func (p *DreamManagerProxy) IsDreamingOrInPreview(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerIsDreamingOrInPreview, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerIsDreamingOrInPreview)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerIsDreamingOrInPreview, TransactionIDreamManagerIsDreamingOrInPreview)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerIsDreamingOrInPreview, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerIsDreamingOrInPreview, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerIsDreamingOrInPreview)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -419,13 +523,17 @@ func (p *DreamManagerProxy) FinishSelf(
 	ctx context.Context,
 	token binder.IBinder,
 	immediate bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerFinishSelf, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerFinishSelf)
 	_compiledDescs := []string{
@@ -451,16 +559,26 @@ func (p *DreamManagerProxy) FinishSelf(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerFinishSelf)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerFinishSelf, TransactionIDreamManagerFinishSelf)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerFinishSelf, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerFinishSelf, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerFinishSelf)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -479,13 +597,17 @@ func (p *DreamManagerProxy) StartDozing(
 	token binder.IBinder,
 	screenState int32,
 	screenBrightness int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerStartDozing, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerStartDozing)
 	_compiledDescs := []string{
@@ -515,16 +637,26 @@ func (p *DreamManagerProxy) StartDozing(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerStartDozing)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerStartDozing, TransactionIDreamManagerStartDozing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerStartDozing, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerStartDozing, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerStartDozing)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -541,13 +673,17 @@ func (p *DreamManagerProxy) StartDozing(
 func (p *DreamManagerProxy) StopDozing(
 	ctx context.Context,
 	token binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerStopDozing, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerStopDozing)
 	_compiledDescs := []string{
@@ -569,16 +705,26 @@ func (p *DreamManagerProxy) StopDozing(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerStopDozing)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerStopDozing, TransactionIDreamManagerStopDozing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerStopDozing, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerStopDozing, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerStopDozing)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -595,9 +741,13 @@ func (p *DreamManagerProxy) StopDozing(
 func (p *DreamManagerProxy) ForceAmbientDisplayEnabled(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerForceAmbientDisplayEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerForceAmbientDisplayEnabled)
 	_compiledDescs := []string{
@@ -615,16 +765,26 @@ func (p *DreamManagerProxy) ForceAmbientDisplayEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerForceAmbientDisplayEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerForceAmbientDisplayEnabled, TransactionIDreamManagerForceAmbientDisplayEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerForceAmbientDisplayEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerForceAmbientDisplayEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerForceAmbientDisplayEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -635,11 +795,14 @@ func (p *DreamManagerProxy) ForceAmbientDisplayEnabled(
 
 func (p *DreamManagerProxy) GetDreamComponentsForUser(
 	ctx context.Context,
-) ([]content.ComponentName, error) {
-	var _result []content.ComponentName
+) (_result []content.ComponentName, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerGetDreamComponentsForUser)
 	_compiledDescs := []string{
@@ -657,16 +820,26 @@ func (p *DreamManagerProxy) GetDreamComponentsForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerGetDreamComponentsForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerGetDreamComponentsForUser, TransactionIDreamManagerGetDreamComponentsForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerGetDreamComponentsForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -701,10 +874,14 @@ func (p *DreamManagerProxy) GetDreamComponentsForUser(
 func (p *DreamManagerProxy) SetDreamComponentsForUser(
 	ctx context.Context,
 	componentNames []content.ComponentName,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponentsForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerSetDreamComponentsForUser)
 	_compiledDescs := []string{
@@ -713,9 +890,7 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		if componentNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(componentNames)))
 			for _, _item := range componentNames {
 				_data.WriteInt32(1)
@@ -731,9 +906,7 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				if componentNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(componentNames)))
 					for _, _item := range componentNames {
 						_data.WriteInt32(1)
@@ -746,16 +919,26 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerSetDreamComponentsForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerSetDreamComponentsForUser, TransactionIDreamManagerSetDreamComponentsForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerSetDreamComponentsForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponentsForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponentsForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -767,9 +950,13 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 func (p *DreamManagerProxy) SetSystemDreamComponent(
 	ctx context.Context,
 	componentName content.ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerSetSystemDreamComponent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerSetSystemDreamComponent)
 	_compiledDescs := []string{
@@ -793,16 +980,26 @@ func (p *DreamManagerProxy) SetSystemDreamComponent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerSetSystemDreamComponent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerSetSystemDreamComponent, TransactionIDreamManagerSetSystemDreamComponent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerSetSystemDreamComponent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerSetSystemDreamComponent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerSetSystemDreamComponent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -814,9 +1011,13 @@ func (p *DreamManagerProxy) SetSystemDreamComponent(
 func (p *DreamManagerProxy) RegisterDreamOverlayService(
 	ctx context.Context,
 	componentName content.ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerRegisterDreamOverlayService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerRegisterDreamOverlayService)
 	_compiledDescs := []string{
@@ -840,16 +1041,26 @@ func (p *DreamManagerProxy) RegisterDreamOverlayService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerRegisterDreamOverlayService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerRegisterDreamOverlayService, TransactionIDreamManagerRegisterDreamOverlayService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerRegisterDreamOverlayService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerRegisterDreamOverlayService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerRegisterDreamOverlayService)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -861,13 +1072,17 @@ func (p *DreamManagerProxy) RegisterDreamOverlayService(
 func (p *DreamManagerProxy) StartDreamActivity(
 	ctx context.Context,
 	intent content.Intent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerStartDreamActivity, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerStartDreamActivity)
 	_compiledDescs := []string{
@@ -891,16 +1106,26 @@ func (p *DreamManagerProxy) StartDreamActivity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerStartDreamActivity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerStartDreamActivity, TransactionIDreamManagerStartDreamActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerStartDreamActivity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerStartDreamActivity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamManager+"."+MethodIDreamManagerStartDreamActivity)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

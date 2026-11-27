@@ -605,6 +605,8 @@ func writeUnmarshalParcel(
 				f.P("\t\treturn _err")
 				f.P("\t}")
 			}
+		// TODO: binder reads below have no transport or caller identity, so
+		// decoded proxies cannot transact; thread the reply's transport here.
 		case info.IsInterface:
 			proxyConstructor := interfaceProxyConstructor(typeRef, field.Type)
 			f.P("")

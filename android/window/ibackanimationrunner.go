@@ -46,17 +46,29 @@ var _ IBackAnimationRunner = (*BackAnimationRunnerProxy)(nil)
 
 func (p *BackAnimationRunnerProxy) OnAnimationCancelled(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimationRunner+"."+MethodIBackAnimationRunnerOnAnimationCancelled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackAnimationRunner)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationCancelled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationCancelled, TransactionIBackAnimationRunnerOnAnimationCancelled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationCancelled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimationRunner+"."+MethodIBackAnimationRunnerOnAnimationCancelled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -66,13 +78,17 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 	wallpapers []types.RemoteAnimationTarget,
 	nonApps []types.RemoteAnimationTarget,
 	finishedCallback IBackAnimationFinishedCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimationRunner+"."+MethodIBackAnimationRunnerOnAnimationStart, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackAnimationRunner)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationStart)
 	_compiledDescs := []string{
@@ -82,9 +98,7 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 		"Landroid/window/IBackAnimationFinishedCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if apps == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(apps)))
 			for _, _item := range apps {
 				_data.WriteInt32(1)
@@ -93,9 +107,7 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 				}
 			}
 		}
-		if wallpapers == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(wallpapers)))
 			for _, _item := range wallpapers {
 				_data.WriteInt32(1)
@@ -104,9 +116,7 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 				}
 			}
 		}
-		if nonApps == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(nonApps)))
 			for _, _item := range nonApps {
 				_data.WriteInt32(1)
@@ -123,9 +133,7 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if apps == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(apps)))
 					for _, _item := range apps {
 						_data.WriteInt32(1)
@@ -135,9 +143,7 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 					}
 				}
 			case 1:
-				if wallpapers == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(wallpapers)))
 					for _, _item := range wallpapers {
 						_data.WriteInt32(1)
@@ -147,9 +153,7 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 					}
 				}
 			case 2:
-				if nonApps == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(nonApps)))
 					for _, _item := range nonApps {
 						_data.WriteInt32(1)
@@ -166,12 +170,20 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationStart, TransactionIBackAnimationRunnerOnAnimationStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationStart, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimationRunner+"."+MethodIBackAnimationRunnerOnAnimationStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

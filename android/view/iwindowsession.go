@@ -110,11 +110,11 @@ const (
 
 type IWindowSession interface {
 	AsBinder() binder.IBinder
-	AddToDisplay(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, viewVisibility int32, layerStackId int32, requestedVisibleTypes int32, outInputChannel InputChannel, insetsState InsetsState, activeControls InsetsSourceControlArray, attachedFrame graphics.Rect, sizeCompatScale []float32) (int32, error)
-	AddToDisplayAsUser(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, viewVisibility int32, layerStackId int32, requestedVisibleTypes int32, outInputChannel InputChannel, insetsState InsetsState, activeControls InsetsSourceControlArray, attachedFrame graphics.Rect, sizeCompatScale []float32) (int32, error)
-	AddToDisplayWithoutInputChannel(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, viewVisibility int32, layerStackId int32, insetsState InsetsState, attachedFrame graphics.Rect, sizeCompatScale []float32) (int32, error)
+	AddToDisplay(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, viewVisibility int32, layerStackId int32, requestedVisibleTypes int32, outInputChannel *InputChannel, insetsState *InsetsState, activeControls *InsetsSourceControlArray, attachedFrame *graphics.Rect, sizeCompatScale *[]float32) (int32, error)
+	AddToDisplayAsUser(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, viewVisibility int32, layerStackId int32, requestedVisibleTypes int32, outInputChannel *InputChannel, insetsState *InsetsState, activeControls *InsetsSourceControlArray, attachedFrame *graphics.Rect, sizeCompatScale *[]float32) (int32, error)
+	AddToDisplayWithoutInputChannel(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, viewVisibility int32, layerStackId int32, insetsState *InsetsState, attachedFrame *graphics.Rect, sizeCompatScale *[]float32) (int32, error)
 	Remove(ctx context.Context, clientToken binder.IBinder) error
-	Relayout(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, requestedWidth int32, requestedHeight int32, viewVisibility int32, flags int32, seq int32, lastSyncSeqId int32, outFrames androidWindow.ClientWindowFrames, outMergedConfiguration util.MergedConfiguration, outSurfaceControl SurfaceControl, insetsState InsetsState, activeControls InsetsSourceControlArray, bundle types.Bundle) (int32, error)
+	Relayout(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, requestedWidth int32, requestedHeight int32, viewVisibility int32, flags int32, seq int32, lastSyncSeqId int32, outFrames *androidWindow.ClientWindowFrames, outMergedConfiguration *util.MergedConfiguration, outSurfaceControl *SurfaceControl, insetsState *InsetsState, activeControls *InsetsSourceControlArray, bundle *types.Bundle) (int32, error)
 	RelayoutAsync(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, requestedWidth int32, requestedHeight int32, viewVisibility int32, flags int32, seq int32, lastSyncSeqId int32) error
 	OutOfMemory(ctx context.Context, window IWindow) (bool, error)
 	SetInsets(ctx context.Context, window IWindow, touchableInsets int32, contentInsets graphics.Rect, visibleInsets graphics.Rect, touchableRegion graphics.Region) error
@@ -145,7 +145,7 @@ type IWindowSession interface {
 	ReportSystemGestureExclusionChanged(ctx context.Context, window IWindow, exclusionRects []graphics.Rect) error
 	ReportDecorViewGestureInterceptionChanged(ctx context.Context, window IWindow, intercepted bool) error
 	ReportKeepClearAreasChanged(ctx context.Context, window IWindow, restricted []graphics.Rect, unrestricted []graphics.Rect) error
-	GrantInputChannel(ctx context.Context, displayId int32, surface SurfaceControl, clientToken binder.IBinder, hostInputTransferToken *androidWindow.InputTransferToken, flags int32, privateFlags int32, inputFeatures int32, type_ int32, windowToken binder.IBinder, embeddedInputTransferToken androidWindow.InputTransferToken, inputHandleName string, outInputChannel InputChannel) error
+	GrantInputChannel(ctx context.Context, displayId int32, surface SurfaceControl, clientToken binder.IBinder, hostInputTransferToken *androidWindow.InputTransferToken, flags int32, privateFlags int32, inputFeatures int32, type_ int32, windowToken binder.IBinder, embeddedInputTransferToken androidWindow.InputTransferToken, inputHandleName string, outInputChannel *InputChannel) error
 	UpdateInputChannel(ctx context.Context, channelToken binder.IBinder, displayId int32, surface SurfaceControl, flags int32, privateFlags int32, inputFeatures int32, region graphics.Region) error
 	GrantEmbeddedWindowFocus(ctx context.Context, window IWindow, inputToken androidWindow.InputTransferToken, grantFocus bool) error
 	GenerateDisplayHash(ctx context.Context, window IWindow, boundsInWindow graphics.Rect, hashAlgorithm string, callback types.RemoteCallback) error
@@ -178,19 +178,37 @@ func (p *WindowSessionProxy) AddToDisplay(
 	viewVisibility int32,
 	layerStackId int32,
 	requestedVisibleTypes int32,
-	outInputChannel InputChannel,
-	insetsState InsetsState,
-	activeControls InsetsSourceControlArray,
-	attachedFrame graphics.Rect,
-	sizeCompatScale []float32,
-) (int32, error) {
-	var _result int32
+	outInputChannel *InputChannel,
+	insetsState *InsetsState,
+	activeControls *InsetsSourceControlArray,
+	attachedFrame *graphics.Rect,
+	sizeCompatScale *[]float32,
+) (_result int32, _err error) {
+	if outInputChannel == nil {
+		return _result, fmt.Errorf("%s: nil outInputChannel destination", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay)
+	}
+	if insetsState == nil {
+		return _result, fmt.Errorf("%s: nil insetsState destination", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay)
+	}
+	if activeControls == nil {
+		return _result, fmt.Errorf("%s: nil activeControls destination", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay)
+	}
+	if attachedFrame == nil {
+		return _result, fmt.Errorf("%s: nil attachedFrame destination", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay)
+	}
+	if sizeCompatScale == nil {
+		return _result, fmt.Errorf("%s: nil sizeCompatScale destination", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay)
+	}
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionAddToDisplay)
 	_compiledDescs := []string{
@@ -211,6 +229,7 @@ func (p *WindowSessionProxy) AddToDisplay(
 		_data.WriteInt32(viewVisibility)
 		_data.WriteInt32(layerStackId)
 		_data.WriteInt32(requestedVisibleTypes)
+		_data.WriteInt32(int32(len((*sizeCompatScale))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -232,18 +251,29 @@ func (p *WindowSessionProxy) AddToDisplay(
 				_data.WriteInt32(requestedVisibleTypes)
 			}
 		}
+		_data.WriteInt32(int32(len((*sizeCompatScale))))
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionAddToDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionAddToDisplay, TransactionIWindowSessionAddToDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionAddToDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -264,7 +294,7 @@ func (p *WindowSessionProxy) AddToDisplay(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = outInputChannel.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*outInputChannel).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -275,7 +305,7 @@ func (p *WindowSessionProxy) AddToDisplay(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = insetsState.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*insetsState).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -286,7 +316,7 @@ func (p *WindowSessionProxy) AddToDisplay(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = activeControls.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*activeControls).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -297,7 +327,7 @@ func (p *WindowSessionProxy) AddToDisplay(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = attachedFrame.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*attachedFrame).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -310,9 +340,9 @@ func (p *WindowSessionProxy) AddToDisplay(
 		return _result, fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		sizeCompatScale = make([]float32, _outCount0)
+		(*sizeCompatScale) = make([]float32, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
-			sizeCompatScale[_i], _err = _reply.ReadFloat32()
+			(*sizeCompatScale)[_i], _err = _reply.ReadFloat32()
 			if _err != nil {
 				return _result, _err
 			}
@@ -329,20 +359,38 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 	viewVisibility int32,
 	layerStackId int32,
 	requestedVisibleTypes int32,
-	outInputChannel InputChannel,
-	insetsState InsetsState,
-	activeControls InsetsSourceControlArray,
-	attachedFrame graphics.Rect,
-	sizeCompatScale []float32,
-) (int32, error) {
-	var _result int32
+	outInputChannel *InputChannel,
+	insetsState *InsetsState,
+	activeControls *InsetsSourceControlArray,
+	attachedFrame *graphics.Rect,
+	sizeCompatScale *[]float32,
+) (_result int32, _err error) {
+	if outInputChannel == nil {
+		return _result, fmt.Errorf("%s: nil outInputChannel destination", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser)
+	}
+	if insetsState == nil {
+		return _result, fmt.Errorf("%s: nil insetsState destination", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser)
+	}
+	if activeControls == nil {
+		return _result, fmt.Errorf("%s: nil activeControls destination", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser)
+	}
+	if attachedFrame == nil {
+		return _result, fmt.Errorf("%s: nil attachedFrame destination", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser)
+	}
+	if sizeCompatScale == nil {
+		return _result, fmt.Errorf("%s: nil sizeCompatScale destination", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionAddToDisplayAsUser)
 	_compiledDescs := []string{
@@ -365,6 +413,7 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 		_data.WriteInt32(layerStackId)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(requestedVisibleTypes)
+		_data.WriteInt32(int32(len((*sizeCompatScale))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -388,18 +437,29 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 				_data.WriteInt32(requestedVisibleTypes)
 			}
 		}
+		_data.WriteInt32(int32(len((*sizeCompatScale))))
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionAddToDisplayAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionAddToDisplayAsUser, TransactionIWindowSessionAddToDisplayAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionAddToDisplayAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -420,7 +480,7 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = outInputChannel.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*outInputChannel).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -431,7 +491,7 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = insetsState.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*insetsState).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -442,7 +502,7 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = activeControls.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*activeControls).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -453,7 +513,7 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = attachedFrame.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*attachedFrame).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -466,9 +526,9 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 		return _result, fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		sizeCompatScale = make([]float32, _outCount0)
+		(*sizeCompatScale) = make([]float32, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
-			sizeCompatScale[_i], _err = _reply.ReadFloat32()
+			(*sizeCompatScale)[_i], _err = _reply.ReadFloat32()
 			if _err != nil {
 				return _result, _err
 			}
@@ -484,17 +544,29 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 	attrs WindowManagerLayoutParams,
 	viewVisibility int32,
 	layerStackId int32,
-	insetsState InsetsState,
-	attachedFrame graphics.Rect,
-	sizeCompatScale []float32,
-) (int32, error) {
-	var _result int32
+	insetsState *InsetsState,
+	attachedFrame *graphics.Rect,
+	sizeCompatScale *[]float32,
+) (_result int32, _err error) {
+	if insetsState == nil {
+		return _result, fmt.Errorf("%s: nil insetsState destination", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel)
+	}
+	if attachedFrame == nil {
+		return _result, fmt.Errorf("%s: nil attachedFrame destination", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel)
+	}
+	if sizeCompatScale == nil {
+		return _result, fmt.Errorf("%s: nil sizeCompatScale destination", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel)
+	}
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionAddToDisplayWithoutInputChannel)
 	_compiledDescs := []string{
@@ -513,6 +585,7 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 		}
 		_data.WriteInt32(viewVisibility)
 		_data.WriteInt32(layerStackId)
+		_data.WriteInt32(int32(len((*sizeCompatScale))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -532,18 +605,29 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 				_data.WriteInt32(layerStackId)
 			}
 		}
+		_data.WriteInt32(int32(len((*sizeCompatScale))))
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionAddToDisplayWithoutInputChannel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionAddToDisplayWithoutInputChannel, TransactionIWindowSessionAddToDisplayWithoutInputChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionAddToDisplayWithoutInputChannel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -564,7 +648,7 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = insetsState.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*insetsState).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -575,7 +659,7 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = attachedFrame.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*attachedFrame).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -588,9 +672,9 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 		return _result, fmt.Errorf("array count too large: %d", _outCount0)
 	}
 	if _outCount0 >= 0 {
-		sizeCompatScale = make([]float32, _outCount0)
+		(*sizeCompatScale) = make([]float32, _outCount0)
 		for _i := int32(0); _i < _outCount0; _i++ {
-			sizeCompatScale[_i], _err = _reply.ReadFloat32()
+			(*sizeCompatScale)[_i], _err = _reply.ReadFloat32()
 			if _err != nil {
 				return _result, _err
 			}
@@ -603,13 +687,17 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 func (p *WindowSessionProxy) Remove(
 	ctx context.Context,
 	clientToken binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionRemove, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionRemove)
 	_compiledDescs := []string{
@@ -631,16 +719,26 @@ func (p *WindowSessionProxy) Remove(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionRemove)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionRemove, TransactionIWindowSessionRemove)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionRemove, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionRemove, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionRemove)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -664,20 +762,41 @@ func (p *WindowSessionProxy) Relayout(
 	flags int32,
 	seq int32,
 	lastSyncSeqId int32,
-	outFrames androidWindow.ClientWindowFrames,
-	outMergedConfiguration util.MergedConfiguration,
-	outSurfaceControl SurfaceControl,
-	insetsState InsetsState,
-	activeControls InsetsSourceControlArray,
-	bundle types.Bundle,
-) (int32, error) {
-	var _result int32
+	outFrames *androidWindow.ClientWindowFrames,
+	outMergedConfiguration *util.MergedConfiguration,
+	outSurfaceControl *SurfaceControl,
+	insetsState *InsetsState,
+	activeControls *InsetsSourceControlArray,
+	bundle *types.Bundle,
+) (_result int32, _err error) {
+	if outFrames == nil {
+		return _result, fmt.Errorf("%s: nil outFrames destination", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout)
+	}
+	if outMergedConfiguration == nil {
+		return _result, fmt.Errorf("%s: nil outMergedConfiguration destination", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout)
+	}
+	if outSurfaceControl == nil {
+		return _result, fmt.Errorf("%s: nil outSurfaceControl destination", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout)
+	}
+	if insetsState == nil {
+		return _result, fmt.Errorf("%s: nil insetsState destination", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout)
+	}
+	if activeControls == nil {
+		return _result, fmt.Errorf("%s: nil activeControls destination", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout)
+	}
+	if bundle == nil {
+		return _result, fmt.Errorf("%s: nil bundle destination", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout)
+	}
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionRelayout, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionRelayout)
 	_compiledDescs := []string{
@@ -733,16 +852,26 @@ func (p *WindowSessionProxy) Relayout(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionRelayout)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionRelayout, TransactionIWindowSessionRelayout)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionRelayout, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionRelayout, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -763,7 +892,7 @@ func (p *WindowSessionProxy) Relayout(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = outFrames.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*outFrames).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -774,7 +903,7 @@ func (p *WindowSessionProxy) Relayout(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = outMergedConfiguration.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*outMergedConfiguration).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -785,7 +914,7 @@ func (p *WindowSessionProxy) Relayout(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = outSurfaceControl.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*outSurfaceControl).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -796,7 +925,7 @@ func (p *WindowSessionProxy) Relayout(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = insetsState.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*insetsState).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -807,7 +936,7 @@ func (p *WindowSessionProxy) Relayout(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = activeControls.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*activeControls).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -818,7 +947,7 @@ func (p *WindowSessionProxy) Relayout(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = bundle.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*bundle).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -837,13 +966,17 @@ func (p *WindowSessionProxy) RelayoutAsync(
 	flags int32,
 	seq int32,
 	lastSyncSeqId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionRelayoutAsync, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionRelayoutAsync)
 	_compiledDescs := []string{
@@ -899,26 +1032,37 @@ func (p *WindowSessionProxy) RelayoutAsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionRelayoutAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionRelayoutAsync, TransactionIWindowSessionRelayoutAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionRelayoutAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionRelayoutAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WindowSessionProxy) OutOfMemory(
 	ctx context.Context,
 	window IWindow,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionOutOfMemory, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionOutOfMemory)
 	_compiledDescs := []string{
@@ -940,16 +1084,26 @@ func (p *WindowSessionProxy) OutOfMemory(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionOutOfMemory)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionOutOfMemory, TransactionIWindowSessionOutOfMemory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionOutOfMemory, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionOutOfMemory, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionOutOfMemory)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -975,13 +1129,17 @@ func (p *WindowSessionProxy) SetInsets(
 	contentInsets graphics.Rect,
 	visibleInsets graphics.Rect,
 	touchableRegion graphics.Region,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionSetInsets, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionSetInsets)
 	_compiledDescs := []string{
@@ -1037,12 +1195,20 @@ func (p *WindowSessionProxy) SetInsets(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionSetInsets)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionSetInsets, TransactionIWindowSessionSetInsets)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionSetInsets, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionSetInsets, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1051,13 +1217,17 @@ func (p *WindowSessionProxy) FinishDrawing(
 	window IWindow,
 	postDrawTransaction SurfaceControlTransaction,
 	seqId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionFinishDrawing, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionFinishDrawing)
 	_compiledDescs := []string{
@@ -1093,12 +1263,20 @@ func (p *WindowSessionProxy) FinishDrawing(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionFinishDrawing)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionFinishDrawing, TransactionIWindowSessionFinishDrawing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionFinishDrawing, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionFinishDrawing, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1107,10 +1285,13 @@ func (p *WindowSessionProxy) PerformHapticFeedback(
 	effectId int32,
 	always bool,
 	fromIme bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionPerformHapticFeedback, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionPerformHapticFeedback)
 	_compiledDescs := []string{
@@ -1136,16 +1317,26 @@ func (p *WindowSessionProxy) PerformHapticFeedback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionPerformHapticFeedback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionPerformHapticFeedback, TransactionIWindowSessionPerformHapticFeedback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionPerformHapticFeedback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionPerformHapticFeedback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionPerformHapticFeedback)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1164,9 +1355,13 @@ func (p *WindowSessionProxy) PerformHapticFeedbackAsync(
 	effectId int32,
 	always bool,
 	fromIme bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionPerformHapticFeedbackAsync, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionPerformHapticFeedbackAsync)
 	_compiledDescs := []string{
@@ -1192,12 +1387,20 @@ func (p *WindowSessionProxy) PerformHapticFeedbackAsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionPerformHapticFeedbackAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionPerformHapticFeedbackAsync, TransactionIWindowSessionPerformHapticFeedbackAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionPerformHapticFeedbackAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionPerformHapticFeedbackAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1214,14 +1417,17 @@ func (p *WindowSessionProxy) PerformDrag(
 	thumbCenterX float32,
 	thumbCenterY float32,
 	data contentTypes.ClipData,
-) (binder.IBinder, error) {
-	var _result binder.IBinder
+) (_result binder.IBinder, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionPerformDrag, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionPerformDrag)
 	_compiledDescs := []string{
@@ -1295,16 +1501,26 @@ func (p *WindowSessionProxy) PerformDrag(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionPerformDrag)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionPerformDrag, TransactionIWindowSessionPerformDrag)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionPerformDrag, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionPerformDrag, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionPerformDrag)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1329,14 +1545,17 @@ func (p *WindowSessionProxy) DropForAccessibility(
 	window IWindow,
 	x int32,
 	y int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionDropForAccessibility, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionDropForAccessibility)
 	_compiledDescs := []string{
@@ -1366,16 +1585,26 @@ func (p *WindowSessionProxy) DropForAccessibility(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionDropForAccessibility)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionDropForAccessibility, TransactionIWindowSessionDropForAccessibility)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionDropForAccessibility, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionDropForAccessibility, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionDropForAccessibility)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1398,13 +1627,17 @@ func (p *WindowSessionProxy) ReportDropResult(
 	ctx context.Context,
 	window IWindow,
 	consumed bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionReportDropResult, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionReportDropResult)
 	_compiledDescs := []string{
@@ -1430,12 +1663,20 @@ func (p *WindowSessionProxy) ReportDropResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionReportDropResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionReportDropResult, TransactionIWindowSessionReportDropResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionReportDropResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionReportDropResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1443,13 +1684,17 @@ func (p *WindowSessionProxy) CancelDragAndDrop(
 	ctx context.Context,
 	dragToken binder.IBinder,
 	skipAnimation bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionCancelDragAndDrop, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionCancelDragAndDrop)
 	_compiledDescs := []string{
@@ -1475,25 +1720,37 @@ func (p *WindowSessionProxy) CancelDragAndDrop(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionCancelDragAndDrop)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionCancelDragAndDrop, TransactionIWindowSessionCancelDragAndDrop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionCancelDragAndDrop, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionCancelDragAndDrop, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WindowSessionProxy) DragRecipientEntered(
 	ctx context.Context,
 	window IWindow,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionDragRecipientEntered, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionDragRecipientEntered)
 	_compiledDescs := []string{
@@ -1515,25 +1772,37 @@ func (p *WindowSessionProxy) DragRecipientEntered(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionDragRecipientEntered)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionDragRecipientEntered, TransactionIWindowSessionDragRecipientEntered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionDragRecipientEntered, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionDragRecipientEntered, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WindowSessionProxy) DragRecipientExited(
 	ctx context.Context,
 	window IWindow,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionDragRecipientExited, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionDragRecipientExited)
 	_compiledDescs := []string{
@@ -1555,12 +1824,20 @@ func (p *WindowSessionProxy) DragRecipientExited(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionDragRecipientExited)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionDragRecipientExited, TransactionIWindowSessionDragRecipientExited)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionDragRecipientExited, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionDragRecipientExited, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1571,13 +1848,17 @@ func (p *WindowSessionProxy) SetWallpaperPosition(
 	y float32,
 	xstep float32,
 	ystep float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionSetWallpaperPosition, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionSetWallpaperPosition)
 	_compiledDescs := []string{
@@ -1615,12 +1896,20 @@ func (p *WindowSessionProxy) SetWallpaperPosition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionSetWallpaperPosition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionSetWallpaperPosition, TransactionIWindowSessionSetWallpaperPosition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionSetWallpaperPosition, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionSetWallpaperPosition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1628,13 +1917,17 @@ func (p *WindowSessionProxy) SetWallpaperZoomOut(
 	ctx context.Context,
 	windowToken binder.IBinder,
 	scale float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionSetWallpaperZoomOut, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionSetWallpaperZoomOut)
 	_compiledDescs := []string{
@@ -1660,12 +1953,20 @@ func (p *WindowSessionProxy) SetWallpaperZoomOut(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionSetWallpaperZoomOut)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionSetWallpaperZoomOut, TransactionIWindowSessionSetWallpaperZoomOut)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionSetWallpaperZoomOut, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionSetWallpaperZoomOut, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1673,13 +1974,17 @@ func (p *WindowSessionProxy) SetShouldZoomOutWallpaper(
 	ctx context.Context,
 	windowToken binder.IBinder,
 	shouldZoom bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionSetShouldZoomOutWallpaper, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionSetShouldZoomOutWallpaper)
 	_compiledDescs := []string{
@@ -1705,25 +2010,37 @@ func (p *WindowSessionProxy) SetShouldZoomOutWallpaper(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionSetShouldZoomOutWallpaper)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionSetShouldZoomOutWallpaper, TransactionIWindowSessionSetShouldZoomOutWallpaper)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionSetShouldZoomOutWallpaper, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionSetShouldZoomOutWallpaper, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WindowSessionProxy) WallpaperOffsetsComplete(
 	ctx context.Context,
 	window binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionWallpaperOffsetsComplete, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionWallpaperOffsetsComplete)
 	_compiledDescs := []string{
@@ -1745,12 +2062,20 @@ func (p *WindowSessionProxy) WallpaperOffsetsComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionWallpaperOffsetsComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionWallpaperOffsetsComplete, TransactionIWindowSessionWallpaperOffsetsComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionWallpaperOffsetsComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionWallpaperOffsetsComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1759,13 +2084,17 @@ func (p *WindowSessionProxy) SetWallpaperDisplayOffset(
 	windowToken binder.IBinder,
 	x int32,
 	y int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionSetWallpaperDisplayOffset, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionSetWallpaperDisplayOffset)
 	_compiledDescs := []string{
@@ -1795,12 +2124,20 @@ func (p *WindowSessionProxy) SetWallpaperDisplayOffset(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionSetWallpaperDisplayOffset)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionSetWallpaperDisplayOffset, TransactionIWindowSessionSetWallpaperDisplayOffset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionSetWallpaperDisplayOffset, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionSetWallpaperDisplayOffset, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1813,13 +2150,17 @@ func (p *WindowSessionProxy) SendWallpaperCommand(
 	z int32,
 	extras types.Bundle,
 	sync bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionSendWallpaperCommand, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionSendWallpaperCommand)
 	_compiledDescs := []string{
@@ -1871,12 +2212,20 @@ func (p *WindowSessionProxy) SendWallpaperCommand(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionSendWallpaperCommand)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionSendWallpaperCommand, TransactionIWindowSessionSendWallpaperCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionSendWallpaperCommand, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionSendWallpaperCommand, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1884,13 +2233,17 @@ func (p *WindowSessionProxy) WallpaperCommandComplete(
 	ctx context.Context,
 	window binder.IBinder,
 	result types.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionWallpaperCommandComplete, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionWallpaperCommandComplete)
 	_compiledDescs := []string{
@@ -1922,12 +2275,20 @@ func (p *WindowSessionProxy) WallpaperCommandComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionWallpaperCommandComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionWallpaperCommandComplete, TransactionIWindowSessionWallpaperCommandComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionWallpaperCommandComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionWallpaperCommandComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1935,13 +2296,17 @@ func (p *WindowSessionProxy) OnRectangleOnScreenRequested(
 	ctx context.Context,
 	token binder.IBinder,
 	rectangle graphics.Rect,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionOnRectangleOnScreenRequested, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionOnRectangleOnScreenRequested)
 	_compiledDescs := []string{
@@ -1973,26 +2338,37 @@ func (p *WindowSessionProxy) OnRectangleOnScreenRequested(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionOnRectangleOnScreenRequested)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionOnRectangleOnScreenRequested, TransactionIWindowSessionOnRectangleOnScreenRequested)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionOnRectangleOnScreenRequested, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionOnRectangleOnScreenRequested, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WindowSessionProxy) GetWindowId(
 	ctx context.Context,
 	window binder.IBinder,
-) (IWindowId, error) {
-	var _result IWindowId
+) (_result IWindowId, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionGetWindowId, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionGetWindowId)
 	_compiledDescs := []string{
@@ -2014,16 +2390,26 @@ func (p *WindowSessionProxy) GetWindowId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionGetWindowId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionGetWindowId, TransactionIWindowSessionGetWindowId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionGetWindowId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionGetWindowId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionGetWindowId)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2048,13 +2434,17 @@ func (p *WindowSessionProxy) GetWindowId(
 func (p *WindowSessionProxy) PokeDrawLock(
 	ctx context.Context,
 	window binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionPokeDrawLock, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionPokeDrawLock)
 	_compiledDescs := []string{
@@ -2076,16 +2466,26 @@ func (p *WindowSessionProxy) PokeDrawLock(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionPokeDrawLock)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionPokeDrawLock, TransactionIWindowSessionPokeDrawLock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionPokeDrawLock, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionPokeDrawLock, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionPokeDrawLock)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2104,14 +2504,17 @@ func (p *WindowSessionProxy) StartMovingTask(
 	window IWindow,
 	startX float32,
 	startY float32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionStartMovingTask, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionStartMovingTask)
 	_compiledDescs := []string{
@@ -2141,16 +2544,26 @@ func (p *WindowSessionProxy) StartMovingTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionStartMovingTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionStartMovingTask, TransactionIWindowSessionStartMovingTask)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionStartMovingTask, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionStartMovingTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionStartMovingTask)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2172,13 +2585,17 @@ func (p *WindowSessionProxy) StartMovingTask(
 func (p *WindowSessionProxy) FinishMovingTask(
 	ctx context.Context,
 	window IWindow,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionFinishMovingTask, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionFinishMovingTask)
 	_compiledDescs := []string{
@@ -2200,25 +2617,37 @@ func (p *WindowSessionProxy) FinishMovingTask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionFinishMovingTask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionFinishMovingTask, TransactionIWindowSessionFinishMovingTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionFinishMovingTask, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionFinishMovingTask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WindowSessionProxy) UpdatePointerIcon(
 	ctx context.Context,
 	window IWindow,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionUpdatePointerIcon, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionUpdatePointerIcon)
 	_compiledDescs := []string{
@@ -2240,12 +2669,20 @@ func (p *WindowSessionProxy) UpdatePointerIcon(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionUpdatePointerIcon)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionUpdatePointerIcon, TransactionIWindowSessionUpdatePointerIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionUpdatePointerIcon, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionUpdatePointerIcon, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2253,13 +2690,17 @@ func (p *WindowSessionProxy) UpdateTapExcludeRegion(
 	ctx context.Context,
 	window IWindow,
 	region graphics.Region,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionUpdateTapExcludeRegion, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionUpdateTapExcludeRegion)
 	_compiledDescs := []string{
@@ -2291,12 +2732,20 @@ func (p *WindowSessionProxy) UpdateTapExcludeRegion(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionUpdateTapExcludeRegion)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionUpdateTapExcludeRegion, TransactionIWindowSessionUpdateTapExcludeRegion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionUpdateTapExcludeRegion, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionUpdateTapExcludeRegion, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2304,13 +2753,17 @@ func (p *WindowSessionProxy) UpdateRequestedVisibleTypes(
 	ctx context.Context,
 	window IWindow,
 	requestedVisibleTypes int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionUpdateRequestedVisibleTypes, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionUpdateRequestedVisibleTypes)
 	_compiledDescs := []string{
@@ -2336,12 +2789,20 @@ func (p *WindowSessionProxy) UpdateRequestedVisibleTypes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionUpdateRequestedVisibleTypes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionUpdateRequestedVisibleTypes, TransactionIWindowSessionUpdateRequestedVisibleTypes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionUpdateRequestedVisibleTypes, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionUpdateRequestedVisibleTypes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2349,13 +2810,17 @@ func (p *WindowSessionProxy) ReportSystemGestureExclusionChanged(
 	ctx context.Context,
 	window IWindow,
 	exclusionRects []graphics.Rect,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionReportSystemGestureExclusionChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionReportSystemGestureExclusionChanged)
 	_compiledDescs := []string{
@@ -2366,9 +2831,7 @@ func (p *WindowSessionProxy) ReportSystemGestureExclusionChanged(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if exclusionRects == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(exclusionRects)))
 			for _, _item := range exclusionRects {
 				_data.WriteInt32(1)
@@ -2386,9 +2849,7 @@ func (p *WindowSessionProxy) ReportSystemGestureExclusionChanged(
 					return _err
 				}
 			case 1:
-				if exclusionRects == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(exclusionRects)))
 					for _, _item := range exclusionRects {
 						_data.WriteInt32(1)
@@ -2401,12 +2862,20 @@ func (p *WindowSessionProxy) ReportSystemGestureExclusionChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionReportSystemGestureExclusionChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionReportSystemGestureExclusionChanged, TransactionIWindowSessionReportSystemGestureExclusionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionReportSystemGestureExclusionChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionReportSystemGestureExclusionChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2414,13 +2883,17 @@ func (p *WindowSessionProxy) ReportDecorViewGestureInterceptionChanged(
 	ctx context.Context,
 	window IWindow,
 	intercepted bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionReportDecorViewGestureInterceptionChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionReportDecorViewGestureInterceptionChanged)
 	_compiledDescs := []string{
@@ -2446,12 +2919,20 @@ func (p *WindowSessionProxy) ReportDecorViewGestureInterceptionChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionReportDecorViewGestureInterceptionChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionReportDecorViewGestureInterceptionChanged, TransactionIWindowSessionReportDecorViewGestureInterceptionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionReportDecorViewGestureInterceptionChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionReportDecorViewGestureInterceptionChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2460,13 +2941,17 @@ func (p *WindowSessionProxy) ReportKeepClearAreasChanged(
 	window IWindow,
 	restricted []graphics.Rect,
 	unrestricted []graphics.Rect,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionReportKeepClearAreasChanged, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionReportKeepClearAreasChanged)
 	_compiledDescs := []string{
@@ -2478,9 +2963,7 @@ func (p *WindowSessionProxy) ReportKeepClearAreasChanged(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if restricted == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(restricted)))
 			for _, _item := range restricted {
 				_data.WriteInt32(1)
@@ -2489,9 +2972,7 @@ func (p *WindowSessionProxy) ReportKeepClearAreasChanged(
 				}
 			}
 		}
-		if unrestricted == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(unrestricted)))
 			for _, _item := range unrestricted {
 				_data.WriteInt32(1)
@@ -2509,9 +2990,7 @@ func (p *WindowSessionProxy) ReportKeepClearAreasChanged(
 					return _err
 				}
 			case 1:
-				if restricted == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(restricted)))
 					for _, _item := range restricted {
 						_data.WriteInt32(1)
@@ -2521,9 +3000,7 @@ func (p *WindowSessionProxy) ReportKeepClearAreasChanged(
 					}
 				}
 			case 2:
-				if unrestricted == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(unrestricted)))
 					for _, _item := range unrestricted {
 						_data.WriteInt32(1)
@@ -2536,12 +3013,20 @@ func (p *WindowSessionProxy) ReportKeepClearAreasChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionReportKeepClearAreasChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionReportKeepClearAreasChanged, TransactionIWindowSessionReportKeepClearAreasChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionReportKeepClearAreasChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionReportKeepClearAreasChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2558,14 +3043,21 @@ func (p *WindowSessionProxy) GrantInputChannel(
 	windowToken binder.IBinder,
 	embeddedInputTransferToken androidWindow.InputTransferToken,
 	inputHandleName string,
-	outInputChannel InputChannel,
-) error {
+	outInputChannel *InputChannel,
+) (_err error) {
+	if outInputChannel == nil {
+		return fmt.Errorf("%s: nil outInputChannel destination", DescriptorIWindowSession+"."+MethodIWindowSessionGrantInputChannel)
+	}
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionGrantInputChannel, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionGrantInputChannel)
 	_compiledDescs := []string{
@@ -2657,16 +3149,26 @@ func (p *WindowSessionProxy) GrantInputChannel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionGrantInputChannel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionGrantInputChannel, TransactionIWindowSessionGrantInputChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionGrantInputChannel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionGrantInputChannel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionGrantInputChannel)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2682,7 +3184,7 @@ func (p *WindowSessionProxy) GrantInputChannel(
 			return _err
 		}
 		if _nullInd != 0 {
-			if _err = outInputChannel.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*outInputChannel).UnmarshalParcel(_reply); _err != nil {
 				return _err
 			}
 		}
@@ -2700,13 +3202,17 @@ func (p *WindowSessionProxy) UpdateInputChannel(
 	privateFlags int32,
 	inputFeatures int32,
 	region graphics.Region,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionUpdateInputChannel, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionUpdateInputChannel)
 	_compiledDescs := []string{
@@ -2764,12 +3270,20 @@ func (p *WindowSessionProxy) UpdateInputChannel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionUpdateInputChannel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionUpdateInputChannel, TransactionIWindowSessionUpdateInputChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionUpdateInputChannel, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionUpdateInputChannel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2778,13 +3292,17 @@ func (p *WindowSessionProxy) GrantEmbeddedWindowFocus(
 	window IWindow,
 	inputToken androidWindow.InputTransferToken,
 	grantFocus bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionGrantEmbeddedWindowFocus, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionGrantEmbeddedWindowFocus)
 	_compiledDescs := []string{
@@ -2820,16 +3338,26 @@ func (p *WindowSessionProxy) GrantEmbeddedWindowFocus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionGrantEmbeddedWindowFocus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionGrantEmbeddedWindowFocus, TransactionIWindowSessionGrantEmbeddedWindowFocus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionGrantEmbeddedWindowFocus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionGrantEmbeddedWindowFocus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionGrantEmbeddedWindowFocus)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2849,13 +3377,17 @@ func (p *WindowSessionProxy) GenerateDisplayHash(
 	boundsInWindow graphics.Rect,
 	hashAlgorithm string,
 	callback types.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionGenerateDisplayHash, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionGenerateDisplayHash)
 	_compiledDescs := []string{
@@ -2901,12 +3433,20 @@ func (p *WindowSessionProxy) GenerateDisplayHash(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionGenerateDisplayHash)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionGenerateDisplayHash, TransactionIWindowSessionGenerateDisplayHash)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionGenerateDisplayHash, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionGenerateDisplayHash, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -2914,13 +3454,17 @@ func (p *WindowSessionProxy) SetOnBackInvokedCallbackInfo(
 	ctx context.Context,
 	window IWindow,
 	callbackInfo androidWindow.OnBackInvokedCallbackInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionSetOnBackInvokedCallbackInfo, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionSetOnBackInvokedCallbackInfo)
 	_compiledDescs := []string{
@@ -2952,25 +3496,37 @@ func (p *WindowSessionProxy) SetOnBackInvokedCallbackInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionSetOnBackInvokedCallbackInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionSetOnBackInvokedCallbackInfo, TransactionIWindowSessionSetOnBackInvokedCallbackInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionSetOnBackInvokedCallbackInfo, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionSetOnBackInvokedCallbackInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WindowSessionProxy) ClearTouchableRegion(
 	ctx context.Context,
 	window IWindow,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionClearTouchableRegion, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionClearTouchableRegion)
 	_compiledDescs := []string{
@@ -2992,16 +3548,26 @@ func (p *WindowSessionProxy) ClearTouchableRegion(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionClearTouchableRegion)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionClearTouchableRegion, TransactionIWindowSessionClearTouchableRegion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionClearTouchableRegion, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionClearTouchableRegion, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionClearTouchableRegion)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3018,14 +3584,17 @@ func (p *WindowSessionProxy) ClearTouchableRegion(
 func (p *WindowSessionProxy) CancelDraw(
 	ctx context.Context,
 	window IWindow,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionCancelDraw, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionCancelDraw)
 	_compiledDescs := []string{
@@ -3047,16 +3616,26 @@ func (p *WindowSessionProxy) CancelDraw(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionCancelDraw)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionCancelDraw, TransactionIWindowSessionCancelDraw)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionCancelDraw, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionCancelDraw, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionCancelDraw)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3079,14 +3658,17 @@ func (p *WindowSessionProxy) MoveFocusToAdjacentWindow(
 	ctx context.Context,
 	fromWindow IWindow,
 	direction int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionMoveFocusToAdjacentWindow, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowSession, MethodIWindowSessionMoveFocusToAdjacentWindow)
 	_compiledDescs := []string{
@@ -3112,16 +3694,26 @@ func (p *WindowSessionProxy) MoveFocusToAdjacentWindow(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionMoveFocusToAdjacentWindow)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionMoveFocusToAdjacentWindow, TransactionIWindowSessionMoveFocusToAdjacentWindow)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionMoveFocusToAdjacentWindow, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionMoveFocusToAdjacentWindow, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowSession+"."+MethodIWindowSessionMoveFocusToAdjacentWindow)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3203,7 +3795,19 @@ func (s *WindowSessionStub) OnTransaction(
 		var _arg_activeControls InsetsSourceControlArray
 		var _arg_attachedFrame graphics.Rect
 		var _arg_sizeCompatScale []float32
-		_result, _err := s.Impl.AddToDisplay(ctx, _arg_window, _arg_attrs, _arg_viewVisibility, _arg_layerStackId, _arg_requestedVisibleTypes, _arg_outInputChannel, _arg_insetsState, _arg_activeControls, _arg_attachedFrame, _arg_sizeCompatScale)
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_sizeCompatScale = make([]float32, _outLen)
+			}
+		}
+		_result, _err := s.Impl.AddToDisplay(ctx, _arg_window, _arg_attrs, _arg_viewVisibility, _arg_layerStackId, _arg_requestedVisibleTypes, &_arg_outInputChannel, &_arg_insetsState, &_arg_activeControls, &_arg_attachedFrame, &_arg_sizeCompatScale)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3290,7 +3894,19 @@ func (s *WindowSessionStub) OnTransaction(
 		var _arg_activeControls InsetsSourceControlArray
 		var _arg_attachedFrame graphics.Rect
 		var _arg_sizeCompatScale []float32
-		_result, _err := s.Impl.AddToDisplayAsUser(ctx, _arg_window, _arg_attrs, _arg_viewVisibility, _arg_layerStackId, _arg_requestedVisibleTypes, _arg_outInputChannel, _arg_insetsState, _arg_activeControls, _arg_attachedFrame, _arg_sizeCompatScale)
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_sizeCompatScale = make([]float32, _outLen)
+			}
+		}
+		_result, _err := s.Impl.AddToDisplayAsUser(ctx, _arg_window, _arg_attrs, _arg_viewVisibility, _arg_layerStackId, _arg_requestedVisibleTypes, &_arg_outInputChannel, &_arg_insetsState, &_arg_activeControls, &_arg_attachedFrame, &_arg_sizeCompatScale)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3368,7 +3984,19 @@ func (s *WindowSessionStub) OnTransaction(
 		var _arg_insetsState InsetsState
 		var _arg_attachedFrame graphics.Rect
 		var _arg_sizeCompatScale []float32
-		_result, _err := s.Impl.AddToDisplayWithoutInputChannel(ctx, _arg_window, _arg_attrs, _arg_viewVisibility, _arg_layerStackId, _arg_insetsState, _arg_attachedFrame, _arg_sizeCompatScale)
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			if _outLen >= 0 {
+				_arg_sizeCompatScale = make([]float32, _outLen)
+			}
+		}
+		_result, _err := s.Impl.AddToDisplayWithoutInputChannel(ctx, _arg_window, _arg_attrs, _arg_viewVisibility, _arg_layerStackId, &_arg_insetsState, &_arg_attachedFrame, &_arg_sizeCompatScale)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3485,7 +4113,7 @@ func (s *WindowSessionStub) OnTransaction(
 		var _arg_insetsState InsetsState
 		var _arg_activeControls InsetsSourceControlArray
 		var _arg_bundle types.Bundle
-		_result, _err := s.Impl.Relayout(ctx, _arg_window, _arg_attrs, _arg_requestedWidth, _arg_requestedHeight, _arg_viewVisibility, _arg_flags, _arg_seq, _arg_lastSyncSeqId, _arg_outFrames, _arg_outMergedConfiguration, _arg_outSurfaceControl, _arg_insetsState, _arg_activeControls, _arg_bundle)
+		_result, _err := s.Impl.Relayout(ctx, _arg_window, _arg_attrs, _arg_requestedWidth, _arg_requestedHeight, _arg_viewVisibility, _arg_flags, _arg_seq, _arg_lastSyncSeqId, &_arg_outFrames, &_arg_outMergedConfiguration, &_arg_outSurfaceControl, &_arg_insetsState, &_arg_activeControls, &_arg_bundle)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4450,7 +5078,7 @@ func (s *WindowSessionStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_outInputChannel InputChannel
-		_err = s.Impl.GrantInputChannel(ctx, _arg_displayId, _arg_surface, _arg_clientToken, _arg_hostInputTransferToken, _arg_flags, _arg_privateFlags, _arg_inputFeatures, _arg_type_, _arg_windowToken, _arg_embeddedInputTransferToken, _arg_inputHandleName, _arg_outInputChannel)
+		_err = s.Impl.GrantInputChannel(ctx, _arg_displayId, _arg_surface, _arg_clientToken, _arg_hostInputTransferToken, _arg_flags, _arg_privateFlags, _arg_inputFeatures, _arg_type_, _arg_windowToken, _arg_embeddedInputTransferToken, _arg_inputHandleName, &_arg_outInputChannel)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4741,11 +5369,11 @@ func (s *WindowSessionStub) OnTransaction(
 // provide to NewWindowSessionStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IWindowSessionServer interface {
-	AddToDisplay(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, viewVisibility int32, layerStackId int32, requestedVisibleTypes int32, outInputChannel InputChannel, insetsState InsetsState, activeControls InsetsSourceControlArray, attachedFrame graphics.Rect, sizeCompatScale []float32) (int32, error)
-	AddToDisplayAsUser(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, viewVisibility int32, layerStackId int32, requestedVisibleTypes int32, outInputChannel InputChannel, insetsState InsetsState, activeControls InsetsSourceControlArray, attachedFrame graphics.Rect, sizeCompatScale []float32) (int32, error)
-	AddToDisplayWithoutInputChannel(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, viewVisibility int32, layerStackId int32, insetsState InsetsState, attachedFrame graphics.Rect, sizeCompatScale []float32) (int32, error)
+	AddToDisplay(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, viewVisibility int32, layerStackId int32, requestedVisibleTypes int32, outInputChannel *InputChannel, insetsState *InsetsState, activeControls *InsetsSourceControlArray, attachedFrame *graphics.Rect, sizeCompatScale *[]float32) (int32, error)
+	AddToDisplayAsUser(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, viewVisibility int32, layerStackId int32, requestedVisibleTypes int32, outInputChannel *InputChannel, insetsState *InsetsState, activeControls *InsetsSourceControlArray, attachedFrame *graphics.Rect, sizeCompatScale *[]float32) (int32, error)
+	AddToDisplayWithoutInputChannel(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, viewVisibility int32, layerStackId int32, insetsState *InsetsState, attachedFrame *graphics.Rect, sizeCompatScale *[]float32) (int32, error)
 	Remove(ctx context.Context, clientToken binder.IBinder) error
-	Relayout(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, requestedWidth int32, requestedHeight int32, viewVisibility int32, flags int32, seq int32, lastSyncSeqId int32, outFrames androidWindow.ClientWindowFrames, outMergedConfiguration util.MergedConfiguration, outSurfaceControl SurfaceControl, insetsState InsetsState, activeControls InsetsSourceControlArray, bundle types.Bundle) (int32, error)
+	Relayout(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, requestedWidth int32, requestedHeight int32, viewVisibility int32, flags int32, seq int32, lastSyncSeqId int32, outFrames *androidWindow.ClientWindowFrames, outMergedConfiguration *util.MergedConfiguration, outSurfaceControl *SurfaceControl, insetsState *InsetsState, activeControls *InsetsSourceControlArray, bundle *types.Bundle) (int32, error)
 	RelayoutAsync(ctx context.Context, window IWindow, attrs WindowManagerLayoutParams, requestedWidth int32, requestedHeight int32, viewVisibility int32, flags int32, seq int32, lastSyncSeqId int32) error
 	OutOfMemory(ctx context.Context, window IWindow) (bool, error)
 	SetInsets(ctx context.Context, window IWindow, touchableInsets int32, contentInsets graphics.Rect, visibleInsets graphics.Rect, touchableRegion graphics.Region) error
@@ -4776,7 +5404,7 @@ type IWindowSessionServer interface {
 	ReportSystemGestureExclusionChanged(ctx context.Context, window IWindow, exclusionRects []graphics.Rect) error
 	ReportDecorViewGestureInterceptionChanged(ctx context.Context, window IWindow, intercepted bool) error
 	ReportKeepClearAreasChanged(ctx context.Context, window IWindow, restricted []graphics.Rect, unrestricted []graphics.Rect) error
-	GrantInputChannel(ctx context.Context, displayId int32, surface SurfaceControl, clientToken binder.IBinder, hostInputTransferToken *androidWindow.InputTransferToken, flags int32, privateFlags int32, inputFeatures int32, type_ int32, windowToken binder.IBinder, embeddedInputTransferToken androidWindow.InputTransferToken, inputHandleName string, outInputChannel InputChannel) error
+	GrantInputChannel(ctx context.Context, displayId int32, surface SurfaceControl, clientToken binder.IBinder, hostInputTransferToken *androidWindow.InputTransferToken, flags int32, privateFlags int32, inputFeatures int32, type_ int32, windowToken binder.IBinder, embeddedInputTransferToken androidWindow.InputTransferToken, inputHandleName string, outInputChannel *InputChannel) error
 	UpdateInputChannel(ctx context.Context, channelToken binder.IBinder, displayId int32, surface SurfaceControl, flags int32, privateFlags int32, inputFeatures int32, region graphics.Region) error
 	GrantEmbeddedWindowFocus(ctx context.Context, window IWindow, inputToken androidWindow.InputTransferToken, grantFocus bool) error
 	GenerateDisplayHash(ctx context.Context, window IWindow, boundsInWindow graphics.Rect, hashAlgorithm string, callback types.RemoteCallback) error
@@ -4802,11 +5430,11 @@ func (w *windowSessionStubWrapper) AddToDisplay(
 	viewVisibility int32,
 	layerStackId int32,
 	requestedVisibleTypes int32,
-	outInputChannel InputChannel,
-	insetsState InsetsState,
-	activeControls InsetsSourceControlArray,
-	attachedFrame graphics.Rect,
-	sizeCompatScale []float32,
+	outInputChannel *InputChannel,
+	insetsState *InsetsState,
+	activeControls *InsetsSourceControlArray,
+	attachedFrame *graphics.Rect,
+	sizeCompatScale *[]float32,
 ) (int32, error) {
 	return w.impl.AddToDisplay(ctx, window, attrs, viewVisibility, layerStackId, requestedVisibleTypes, outInputChannel, insetsState, activeControls, attachedFrame, sizeCompatScale)
 }
@@ -4818,11 +5446,11 @@ func (w *windowSessionStubWrapper) AddToDisplayAsUser(
 	viewVisibility int32,
 	layerStackId int32,
 	requestedVisibleTypes int32,
-	outInputChannel InputChannel,
-	insetsState InsetsState,
-	activeControls InsetsSourceControlArray,
-	attachedFrame graphics.Rect,
-	sizeCompatScale []float32,
+	outInputChannel *InputChannel,
+	insetsState *InsetsState,
+	activeControls *InsetsSourceControlArray,
+	attachedFrame *graphics.Rect,
+	sizeCompatScale *[]float32,
 ) (int32, error) {
 	return w.impl.AddToDisplayAsUser(ctx, window, attrs, viewVisibility, layerStackId, requestedVisibleTypes, outInputChannel, insetsState, activeControls, attachedFrame, sizeCompatScale)
 }
@@ -4833,9 +5461,9 @@ func (w *windowSessionStubWrapper) AddToDisplayWithoutInputChannel(
 	attrs WindowManagerLayoutParams,
 	viewVisibility int32,
 	layerStackId int32,
-	insetsState InsetsState,
-	attachedFrame graphics.Rect,
-	sizeCompatScale []float32,
+	insetsState *InsetsState,
+	attachedFrame *graphics.Rect,
+	sizeCompatScale *[]float32,
 ) (int32, error) {
 	return w.impl.AddToDisplayWithoutInputChannel(ctx, window, attrs, viewVisibility, layerStackId, insetsState, attachedFrame, sizeCompatScale)
 }
@@ -4857,12 +5485,12 @@ func (w *windowSessionStubWrapper) Relayout(
 	flags int32,
 	seq int32,
 	lastSyncSeqId int32,
-	outFrames androidWindow.ClientWindowFrames,
-	outMergedConfiguration util.MergedConfiguration,
-	outSurfaceControl SurfaceControl,
-	insetsState InsetsState,
-	activeControls InsetsSourceControlArray,
-	bundle types.Bundle,
+	outFrames *androidWindow.ClientWindowFrames,
+	outMergedConfiguration *util.MergedConfiguration,
+	outSurfaceControl *SurfaceControl,
+	insetsState *InsetsState,
+	activeControls *InsetsSourceControlArray,
+	bundle *types.Bundle,
 ) (int32, error) {
 	return w.impl.Relayout(ctx, window, attrs, requestedWidth, requestedHeight, viewVisibility, flags, seq, lastSyncSeqId, outFrames, outMergedConfiguration, outSurfaceControl, insetsState, activeControls, bundle)
 }
@@ -5145,7 +5773,7 @@ func (w *windowSessionStubWrapper) GrantInputChannel(
 	windowToken binder.IBinder,
 	embeddedInputTransferToken androidWindow.InputTransferToken,
 	inputHandleName string,
-	outInputChannel InputChannel,
+	outInputChannel *InputChannel,
 ) error {
 	return w.impl.GrantInputChannel(ctx, displayId, surface, clientToken, hostInputTransferToken, flags, privateFlags, inputFeatures, type_, windowToken, embeddedInputTransferToken, inputHandleName, outInputChannel)
 }

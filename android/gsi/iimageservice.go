@@ -49,11 +49,11 @@ type IImageService interface {
 	AsBinder() binder.IBinder
 	CreateBackingImage(ctx context.Context, name string, size int64, flags int32, on_progress IProgressCallback) error
 	DeleteBackingImage(ctx context.Context, name string) error
-	MapImageDevice(ctx context.Context, name string, timeout_ms int32, mapping MappedImage) error
+	MapImageDevice(ctx context.Context, name string, timeout_ms int32, mapping *MappedImage) error
 	UnmapImageDevice(ctx context.Context, name string) error
 	BackingImageExists(ctx context.Context, name string) (bool, error)
 	IsImageMapped(ctx context.Context, name string) (bool, error)
-	GetAvbPublicKey(ctx context.Context, name string, dst AvbPublicKey) (int32, error)
+	GetAvbPublicKey(ctx context.Context, name string, dst *AvbPublicKey) (int32, error)
 	GetAllBackingImages(ctx context.Context) ([]string, error)
 	ZeroFillNewImage(ctx context.Context, name string, bytes int64) error
 	RemoveAllImages(ctx context.Context) error
@@ -93,13 +93,17 @@ func (p *ImageServiceProxy) CreateBackingImage(
 	size int64,
 	flags int32,
 	on_progress IProgressCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceCreateBackingImage, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceCreateBackingImage)
 	_compiledDescs := []string{
@@ -133,16 +137,26 @@ func (p *ImageServiceProxy) CreateBackingImage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceCreateBackingImage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceCreateBackingImage, TransactionIImageServiceCreateBackingImage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceCreateBackingImage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceCreateBackingImage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceCreateBackingImage)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -159,9 +173,13 @@ func (p *ImageServiceProxy) CreateBackingImage(
 func (p *ImageServiceProxy) DeleteBackingImage(
 	ctx context.Context,
 	name string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceDeleteBackingImage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceDeleteBackingImage)
 	_compiledDescs := []string{
@@ -179,16 +197,26 @@ func (p *ImageServiceProxy) DeleteBackingImage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceDeleteBackingImage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceDeleteBackingImage, TransactionIImageServiceDeleteBackingImage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceDeleteBackingImage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceDeleteBackingImage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceDeleteBackingImage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -201,10 +229,17 @@ func (p *ImageServiceProxy) MapImageDevice(
 	ctx context.Context,
 	name string,
 	timeout_ms int32,
-	mapping MappedImage,
-) error {
+	mapping *MappedImage,
+) (_err error) {
+	if mapping == nil {
+		return fmt.Errorf("%s: nil mapping destination", DescriptorIImageService+"."+MethodIImageServiceMapImageDevice)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceMapImageDevice, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceMapImageDevice)
 	_compiledDescs := []string{
@@ -226,16 +261,26 @@ func (p *ImageServiceProxy) MapImageDevice(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceMapImageDevice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceMapImageDevice, TransactionIImageServiceMapImageDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceMapImageDevice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceMapImageDevice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceMapImageDevice)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -246,7 +291,7 @@ func (p *ImageServiceProxy) MapImageDevice(
 			return _err
 		}
 		if _nullInd != 0 {
-			if _err = mapping.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*mapping).UnmarshalParcel(_reply); _err != nil {
 				return _err
 			}
 		}
@@ -258,9 +303,13 @@ func (p *ImageServiceProxy) MapImageDevice(
 func (p *ImageServiceProxy) UnmapImageDevice(
 	ctx context.Context,
 	name string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceUnmapImageDevice, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceUnmapImageDevice)
 	_compiledDescs := []string{
@@ -278,16 +327,26 @@ func (p *ImageServiceProxy) UnmapImageDevice(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceUnmapImageDevice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceUnmapImageDevice, TransactionIImageServiceUnmapImageDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceUnmapImageDevice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceUnmapImageDevice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceUnmapImageDevice)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -299,10 +358,13 @@ func (p *ImageServiceProxy) UnmapImageDevice(
 func (p *ImageServiceProxy) BackingImageExists(
 	ctx context.Context,
 	name string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceBackingImageExists, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceBackingImageExists)
 	_compiledDescs := []string{
@@ -320,16 +382,26 @@ func (p *ImageServiceProxy) BackingImageExists(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceBackingImageExists)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceBackingImageExists, TransactionIImageServiceBackingImageExists)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceBackingImageExists, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceBackingImageExists, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceBackingImageExists)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -346,10 +418,13 @@ func (p *ImageServiceProxy) BackingImageExists(
 func (p *ImageServiceProxy) IsImageMapped(
 	ctx context.Context,
 	name string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceIsImageMapped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceIsImageMapped)
 	_compiledDescs := []string{
@@ -367,16 +442,26 @@ func (p *ImageServiceProxy) IsImageMapped(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceIsImageMapped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceIsImageMapped, TransactionIImageServiceIsImageMapped)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceIsImageMapped, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceIsImageMapped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceIsImageMapped)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -393,11 +478,17 @@ func (p *ImageServiceProxy) IsImageMapped(
 func (p *ImageServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
 	name string,
-	dst AvbPublicKey,
-) (int32, error) {
-	var _result int32
+	dst *AvbPublicKey,
+) (_result int32, _err error) {
+	if dst == nil {
+		return _result, fmt.Errorf("%s: nil dst destination", DescriptorIImageService+"."+MethodIImageServiceGetAvbPublicKey)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceGetAvbPublicKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceGetAvbPublicKey)
 	_compiledDescs := []string{
@@ -415,16 +506,26 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceGetAvbPublicKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceGetAvbPublicKey, TransactionIImageServiceGetAvbPublicKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceGetAvbPublicKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceGetAvbPublicKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceGetAvbPublicKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -440,7 +541,7 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = dst.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -451,22 +552,35 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 
 func (p *ImageServiceProxy) GetAllBackingImages(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceGetAllBackingImages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceGetAllBackingImages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceGetAllBackingImages, TransactionIImageServiceGetAllBackingImages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceGetAllBackingImages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceGetAllBackingImages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceGetAllBackingImages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -497,9 +611,13 @@ func (p *ImageServiceProxy) ZeroFillNewImage(
 	ctx context.Context,
 	name string,
 	bytes int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceZeroFillNewImage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceZeroFillNewImage)
 	_compiledDescs := []string{
@@ -521,16 +639,26 @@ func (p *ImageServiceProxy) ZeroFillNewImage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceZeroFillNewImage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceZeroFillNewImage, TransactionIImageServiceZeroFillNewImage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceZeroFillNewImage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceZeroFillNewImage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceZeroFillNewImage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -541,21 +669,35 @@ func (p *ImageServiceProxy) ZeroFillNewImage(
 
 func (p *ImageServiceProxy) RemoveAllImages(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceRemoveAllImages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceRemoveAllImages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceRemoveAllImages, TransactionIImageServiceRemoveAllImages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceRemoveAllImages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceRemoveAllImages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceRemoveAllImages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -567,9 +709,13 @@ func (p *ImageServiceProxy) RemoveAllImages(
 func (p *ImageServiceProxy) DisableImage(
 	ctx context.Context,
 	name string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceDisableImage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceDisableImage)
 	_compiledDescs := []string{
@@ -587,16 +733,26 @@ func (p *ImageServiceProxy) DisableImage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceDisableImage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceDisableImage, TransactionIImageServiceDisableImage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceDisableImage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceDisableImage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceDisableImage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -607,21 +763,35 @@ func (p *ImageServiceProxy) DisableImage(
 
 func (p *ImageServiceProxy) RemoveDisabledImages(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceRemoveDisabledImages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceRemoveDisabledImages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceRemoveDisabledImages, TransactionIImageServiceRemoveDisabledImages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceRemoveDisabledImages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceRemoveDisabledImages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceRemoveDisabledImages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -633,10 +803,13 @@ func (p *ImageServiceProxy) RemoveDisabledImages(
 func (p *ImageServiceProxy) IsImageDisabled(
 	ctx context.Context,
 	name string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceIsImageDisabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceIsImageDisabled)
 	_compiledDescs := []string{
@@ -654,16 +827,26 @@ func (p *ImageServiceProxy) IsImageDisabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceIsImageDisabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceIsImageDisabled, TransactionIImageServiceIsImageDisabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceIsImageDisabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceIsImageDisabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceIsImageDisabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -680,10 +863,13 @@ func (p *ImageServiceProxy) IsImageDisabled(
 func (p *ImageServiceProxy) GetMappedImageDevice(
 	ctx context.Context,
 	name string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceGetMappedImageDevice, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceGetMappedImageDevice)
 	_compiledDescs := []string{
@@ -701,16 +887,26 @@ func (p *ImageServiceProxy) GetMappedImageDevice(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceGetMappedImageDevice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceGetMappedImageDevice, TransactionIImageServiceGetMappedImageDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceGetMappedImageDevice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceGetMappedImageDevice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceGetMappedImageDevice)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -812,7 +1008,7 @@ func (s *ImageServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_mapping MappedImage
-		_err = s.Impl.MapImageDevice(ctx, _arg_name, _arg_timeout_ms, _arg_mapping)
+		_err = s.Impl.MapImageDevice(ctx, _arg_name, _arg_timeout_ms, &_arg_mapping)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -871,7 +1067,7 @@ func (s *ImageServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_dst AvbPublicKey
-		_result, _err := s.Impl.GetAvbPublicKey(ctx, _arg_name, _arg_dst)
+		_result, _err := s.Impl.GetAvbPublicKey(ctx, _arg_name, &_arg_dst)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -988,11 +1184,11 @@ func (s *ImageServiceStub) OnTransaction(
 type IImageServiceServer interface {
 	CreateBackingImage(ctx context.Context, name string, size int64, flags int32, on_progress IProgressCallback) error
 	DeleteBackingImage(ctx context.Context, name string) error
-	MapImageDevice(ctx context.Context, name string, timeout_ms int32, mapping MappedImage) error
+	MapImageDevice(ctx context.Context, name string, timeout_ms int32, mapping *MappedImage) error
 	UnmapImageDevice(ctx context.Context, name string) error
 	BackingImageExists(ctx context.Context, name string) (bool, error)
 	IsImageMapped(ctx context.Context, name string) (bool, error)
-	GetAvbPublicKey(ctx context.Context, name string, dst AvbPublicKey) (int32, error)
+	GetAvbPublicKey(ctx context.Context, name string, dst *AvbPublicKey) (int32, error)
 	GetAllBackingImages(ctx context.Context) ([]string, error)
 	ZeroFillNewImage(ctx context.Context, name string, bytes int64) error
 	RemoveAllImages(ctx context.Context) error
@@ -1032,7 +1228,7 @@ func (w *imageServiceStubWrapper) MapImageDevice(
 	ctx context.Context,
 	name string,
 	timeout_ms int32,
-	mapping MappedImage,
+	mapping *MappedImage,
 ) error {
 	return w.impl.MapImageDevice(ctx, name, timeout_ms, mapping)
 }
@@ -1061,7 +1257,7 @@ func (w *imageServiceStubWrapper) IsImageMapped(
 func (w *imageServiceStubWrapper) GetAvbPublicKey(
 	ctx context.Context,
 	name string,
-	dst AvbPublicKey,
+	dst *AvbPublicKey,
 ) (int32, error) {
 	return w.impl.GetAvbPublicKey(ctx, name, dst)
 }

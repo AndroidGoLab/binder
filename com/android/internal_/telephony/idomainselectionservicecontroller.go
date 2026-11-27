@@ -51,13 +51,17 @@ func (p *DomainSelectionServiceControllerProxy) SelectDomain(
 	ctx context.Context,
 	attr androidTelephony.DomainSelectionServiceSelectionAttributes,
 	callback ITransportSelectorCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelectionServiceController+"."+MethodIDomainSelectionServiceControllerSelectDomain, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDomainSelectionServiceController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerSelectDomain)
 	_compiledDescs := []string{
@@ -89,12 +93,20 @@ func (p *DomainSelectionServiceControllerProxy) SelectDomain(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerSelectDomain)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerSelectDomain, TransactionIDomainSelectionServiceControllerSelectDomain)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerSelectDomain, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelectionServiceController+"."+MethodIDomainSelectionServiceControllerSelectDomain, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -103,9 +115,13 @@ func (p *DomainSelectionServiceControllerProxy) UpdateServiceState(
 	slotId int32,
 	subId int32,
 	serviceState androidTelephony.ServiceState,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelectionServiceController+"."+MethodIDomainSelectionServiceControllerUpdateServiceState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDomainSelectionServiceController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerUpdateServiceState)
 	_compiledDescs := []string{
@@ -137,12 +153,20 @@ func (p *DomainSelectionServiceControllerProxy) UpdateServiceState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerUpdateServiceState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerUpdateServiceState, TransactionIDomainSelectionServiceControllerUpdateServiceState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerUpdateServiceState, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelectionServiceController+"."+MethodIDomainSelectionServiceControllerUpdateServiceState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -151,9 +175,13 @@ func (p *DomainSelectionServiceControllerProxy) UpdateBarringInfo(
 	slotId int32,
 	subId int32,
 	info androidTelephony.BarringInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelectionServiceController+"."+MethodIDomainSelectionServiceControllerUpdateBarringInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDomainSelectionServiceController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerUpdateBarringInfo)
 	_compiledDescs := []string{
@@ -185,12 +213,20 @@ func (p *DomainSelectionServiceControllerProxy) UpdateBarringInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerUpdateBarringInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerUpdateBarringInfo, TransactionIDomainSelectionServiceControllerUpdateBarringInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerUpdateBarringInfo, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelectionServiceController+"."+MethodIDomainSelectionServiceControllerUpdateBarringInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

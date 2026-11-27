@@ -43,9 +43,13 @@ var _ IStatsBootstrapAtomService = (*StatsBootstrapAtomServiceProxy)(nil)
 func (p *StatsBootstrapAtomServiceProxy) ReportBootstrapAtom(
 	ctx context.Context,
 	atom StatsBootstrapAtom,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatsBootstrapAtomService+"."+MethodIStatsBootstrapAtomServiceReportBootstrapAtom, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStatsBootstrapAtomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatsBootstrapAtomService, MethodIStatsBootstrapAtomServiceReportBootstrapAtom)
 	_compiledDescs := []string{
@@ -69,12 +73,20 @@ func (p *StatsBootstrapAtomServiceProxy) ReportBootstrapAtom(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatsBootstrapAtomService, MethodIStatsBootstrapAtomServiceReportBootstrapAtom)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatsBootstrapAtomService, MethodIStatsBootstrapAtomServiceReportBootstrapAtom, TransactionIStatsBootstrapAtomServiceReportBootstrapAtom)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatsBootstrapAtomService, MethodIStatsBootstrapAtomServiceReportBootstrapAtom, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatsBootstrapAtomService+"."+MethodIStatsBootstrapAtomServiceReportBootstrapAtom, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

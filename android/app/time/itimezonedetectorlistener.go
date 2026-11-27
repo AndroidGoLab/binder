@@ -42,17 +42,29 @@ var _ ITimeZoneDetectorListener = (*TimeZoneDetectorListenerProxy)(nil)
 
 func (p *TimeZoneDetectorListenerProxy) OnChange(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorListener+"."+MethodITimeZoneDetectorListenerOnChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorListener, MethodITimeZoneDetectorListenerOnChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorListener, MethodITimeZoneDetectorListenerOnChange, TransactionITimeZoneDetectorListenerOnChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorListener, MethodITimeZoneDetectorListenerOnChange, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorListener+"."+MethodITimeZoneDetectorListenerOnChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

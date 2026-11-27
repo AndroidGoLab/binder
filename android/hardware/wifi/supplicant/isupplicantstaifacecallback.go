@@ -150,9 +150,13 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAnqpQueryDone(
 	bssid []byte,
 	data AnqpData,
 	hs20Data Hs20AnqpData,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnAnqpQueryDone, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAnqpQueryDone)
 	_compiledDescs := []string{
@@ -161,7 +165,11 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAnqpQueryDone(
 		"Landroid/hardware/wifi/supplicant/Hs20AnqpData;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(bssid)
+		if bssid == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(bssid)
+		}
 		_data.WriteInt32(1)
 		if _err := data.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -175,7 +183,11 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAnqpQueryDone(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(bssid)
+				if bssid == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(bssid)
+				}
 			case 1:
 				_data.WriteInt32(1)
 				if _err := data.MarshalParcel(ctx, _data); _err != nil {
@@ -190,21 +202,33 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAnqpQueryDone(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAnqpQueryDone)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAnqpQueryDone, TransactionISupplicantStaIfaceCallbackOnAnqpQueryDone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAnqpQueryDone, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnAnqpQueryDone, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnAssociationRejected(
 	ctx context.Context,
 	assocRejectData AssociationRejectionData,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnAssociationRejected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAssociationRejected)
 	_compiledDescs := []string{
@@ -228,44 +252,72 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAssociationRejected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAssociationRejected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAssociationRejected, TransactionISupplicantStaIfaceCallbackOnAssociationRejected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAssociationRejected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnAssociationRejected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnAuthenticationTimeout(
 	ctx context.Context,
 	bssid []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnAuthenticationTimeout, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAuthenticationTimeout)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(bssid)
+		if bssid == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(bssid)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(bssid)
+				if bssid == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(bssid)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAuthenticationTimeout)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAuthenticationTimeout, TransactionISupplicantStaIfaceCallbackOnAuthenticationTimeout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAuthenticationTimeout, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnAuthenticationTimeout, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -274,9 +326,13 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAuxiliarySupplicantEvent(
 	eventCode AuxiliarySupplicantEventCode,
 	bssid []byte,
 	reasonString string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnAuxiliarySupplicantEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAuxiliarySupplicantEvent)
 	_compiledDescs := []string{
@@ -286,7 +342,11 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAuxiliarySupplicantEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(eventCode))
-		_data.WriteByteArray(bssid)
+		if bssid == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(bssid)
+		}
 		_data.WriteString16(reasonString)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -295,28 +355,44 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAuxiliarySupplicantEvent(
 			case 0:
 				_data.WriteInt32(int32(eventCode))
 			case 1:
-				_data.WriteByteArray(bssid)
+				if bssid == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(bssid)
+				}
 			case 2:
 				_data.WriteString16(reasonString)
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAuxiliarySupplicantEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAuxiliarySupplicantEvent, TransactionISupplicantStaIfaceCallbackOnAuxiliarySupplicantEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAuxiliarySupplicantEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnAuxiliarySupplicantEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnBssTmHandlingDone(
 	ctx context.Context,
 	tmData BssTmData,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnBssTmHandlingDone, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssTmHandlingDone)
 	_compiledDescs := []string{
@@ -340,12 +416,20 @@ func (p *SupplicantStaIfaceCallbackProxy) OnBssTmHandlingDone(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssTmHandlingDone)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssTmHandlingDone, TransactionISupplicantStaIfaceCallbackOnBssTmHandlingDone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssTmHandlingDone, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnBssTmHandlingDone, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -353,9 +437,13 @@ func (p *SupplicantStaIfaceCallbackProxy) OnBssidChanged(
 	ctx context.Context,
 	reason BssidChangeReason,
 	bssid []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnBssidChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssidChanged)
 	_compiledDescs := []string{
@@ -364,7 +452,11 @@ func (p *SupplicantStaIfaceCallbackProxy) OnBssidChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(reason))
-		_data.WriteByteArray(bssid)
+		if bssid == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(bssid)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -372,17 +464,29 @@ func (p *SupplicantStaIfaceCallbackProxy) OnBssidChanged(
 			case 0:
 				_data.WritePaddedByte(byte(reason))
 			case 1:
-				_data.WriteByteArray(bssid)
+				if bssid == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(bssid)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssidChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssidChanged, TransactionISupplicantStaIfaceCallbackOnBssidChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssidChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnBssidChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -391,9 +495,13 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDisconnected(
 	bssid []byte,
 	locallyGenerated bool,
 	reasonCode StaIfaceReasonCode,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnDisconnected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDisconnected)
 	_compiledDescs := []string{
@@ -402,7 +510,11 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDisconnected(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(bssid)
+		if bssid == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(bssid)
+		}
 		_data.WriteBool(locallyGenerated)
 		_data.WriteInt32(int32(reasonCode))
 	} else {
@@ -410,7 +522,11 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDisconnected(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(bssid)
+				if bssid == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(bssid)
+				}
 			case 1:
 				_data.WriteBool(locallyGenerated)
 			case 2:
@@ -419,12 +535,20 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDisconnected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDisconnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDisconnected, TransactionISupplicantStaIfaceCallbackOnDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDisconnected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnDisconnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -434,9 +558,13 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppFailure(
 	ssid string,
 	channelList string,
 	bandList []uint16,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnDppFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppFailure)
 	_compiledDescs := []string{
@@ -449,9 +577,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppFailure(
 		_data.WriteInt32(int32(code))
 		_data.WriteString16(ssid)
 		_data.WriteString16(channelList)
-		if bandList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(bandList)))
 			for _, _item := range bandList {
 				_data.WriteInt32(int32(_item))
@@ -468,9 +594,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppFailure(
 			case 2:
 				_data.WriteString16(channelList)
 			case 3:
-				if bandList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(bandList)))
 					for _, _item := range bandList {
 						_data.WriteInt32(int32(_item))
@@ -480,21 +604,33 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppFailure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppFailure, TransactionISupplicantStaIfaceCallbackOnDppFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppFailure, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnDppFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnDppProgress(
 	ctx context.Context,
 	code DppProgressCode,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnDppProgress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppProgress)
 	_compiledDescs := []string{
@@ -512,21 +648,33 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppProgress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppProgress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppProgress, TransactionISupplicantStaIfaceCallbackOnDppProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppProgress, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnDppProgress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccess(
 	ctx context.Context,
 	event DppEventType,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnDppSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccess)
 	_compiledDescs := []string{
@@ -544,12 +692,20 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccess, TransactionISupplicantStaIfaceCallbackOnDppSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccess, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnDppSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -560,9 +716,13 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccessConfigReceived(
 	psk []byte,
 	securityAkm DppAkm,
 	dppConnectionKeys DppConnectionKeys,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnDppSuccessConfigReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccessConfigReceived)
 	_compiledDescs := []string{
@@ -573,9 +733,17 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccessConfigReceived(
 		"Landroid/hardware/wifi/supplicant/DppConnectionKeys;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(ssid)
+		if ssid == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(ssid)
+		}
 		_data.WriteString16(password)
-		_data.WriteByteArray(psk)
+		if psk == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(psk)
+		}
 		_data.WriteInt32(int32(securityAkm))
 		_data.WriteInt32(1)
 		if _err := dppConnectionKeys.MarshalParcel(ctx, _data); _err != nil {
@@ -586,11 +754,19 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccessConfigReceived(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(ssid)
+				if ssid == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(ssid)
+				}
 			case 1:
 				_data.WriteString16(password)
 			case 2:
-				_data.WriteByteArray(psk)
+				if psk == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(psk)
+				}
 			case 3:
 				_data.WriteInt32(int32(securityAkm))
 			case 4:
@@ -602,28 +778,48 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccessConfigReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccessConfigReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccessConfigReceived, TransactionISupplicantStaIfaceCallbackOnDppSuccessConfigReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccessConfigReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnDppSuccessConfigReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccessConfigSent(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnDppSuccessConfigSent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccessConfigSent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccessConfigSent, TransactionISupplicantStaIfaceCallbackOnDppSuccessConfigSent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccessConfigSent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnDppSuccessConfigSent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -631,9 +827,13 @@ func (p *SupplicantStaIfaceCallbackProxy) OnEapFailure(
 	ctx context.Context,
 	bssid []byte,
 	errorCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnEapFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnEapFailure)
 	_compiledDescs := []string{
@@ -641,35 +841,55 @@ func (p *SupplicantStaIfaceCallbackProxy) OnEapFailure(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(bssid)
+		if bssid == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(bssid)
+		}
 		_data.WriteInt32(errorCode)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(bssid)
+				if bssid == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(bssid)
+				}
 			case 1:
 				_data.WriteInt32(errorCode)
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnEapFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnEapFailure, TransactionISupplicantStaIfaceCallbackOnEapFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnEapFailure, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnEapFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnExtRadioWorkStart(
 	ctx context.Context,
 	id int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnExtRadioWorkStart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnExtRadioWorkStart)
 	_compiledDescs := []string{
@@ -687,21 +907,33 @@ func (p *SupplicantStaIfaceCallbackProxy) OnExtRadioWorkStart(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnExtRadioWorkStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnExtRadioWorkStart, TransactionISupplicantStaIfaceCallbackOnExtRadioWorkStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnExtRadioWorkStart, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnExtRadioWorkStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnExtRadioWorkTimeout(
 	ctx context.Context,
 	id int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnExtRadioWorkTimeout, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnExtRadioWorkTimeout)
 	_compiledDescs := []string{
@@ -719,12 +951,20 @@ func (p *SupplicantStaIfaceCallbackProxy) OnExtRadioWorkTimeout(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnExtRadioWorkTimeout)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnExtRadioWorkTimeout, TransactionISupplicantStaIfaceCallbackOnExtRadioWorkTimeout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnExtRadioWorkTimeout, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnExtRadioWorkTimeout, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -734,9 +974,13 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20DeauthImminentNotice(
 	reasonCode int32,
 	reAuthDelayInSec int32,
 	url string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnHs20DeauthImminentNotice, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20DeauthImminentNotice)
 	_compiledDescs := []string{
@@ -746,7 +990,11 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20DeauthImminentNotice(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(bssid)
+		if bssid == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(bssid)
+		}
 		_data.WriteInt32(reasonCode)
 		_data.WriteInt32(reAuthDelayInSec)
 		_data.WriteString16(url)
@@ -755,7 +1003,11 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20DeauthImminentNotice(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(bssid)
+				if bssid == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(bssid)
+				}
 			case 1:
 				_data.WriteInt32(reasonCode)
 			case 2:
@@ -766,12 +1018,20 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20DeauthImminentNotice(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20DeauthImminentNotice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20DeauthImminentNotice, TransactionISupplicantStaIfaceCallbackOnHs20DeauthImminentNotice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20DeauthImminentNotice, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnHs20DeauthImminentNotice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -780,9 +1040,13 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20IconQueryDone(
 	bssid []byte,
 	fileName string,
 	data []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnHs20IconQueryDone, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20IconQueryDone)
 	_compiledDescs := []string{
@@ -791,29 +1055,53 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20IconQueryDone(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(bssid)
+		if bssid == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(bssid)
+		}
 		_data.WriteString16(fileName)
-		_data.WriteByteArray(data)
+		if data == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(data)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(bssid)
+				if bssid == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(bssid)
+				}
 			case 1:
 				_data.WriteString16(fileName)
 			case 2:
-				_data.WriteByteArray(data)
+				if data == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(data)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20IconQueryDone)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20IconQueryDone, TransactionISupplicantStaIfaceCallbackOnHs20IconQueryDone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20IconQueryDone, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnHs20IconQueryDone, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -822,9 +1110,13 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20SubscriptionRemediation(
 	bssid []byte,
 	osuMethod OsuMethod,
 	url string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnHs20SubscriptionRemediation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20SubscriptionRemediation)
 	_compiledDescs := []string{
@@ -833,7 +1125,11 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20SubscriptionRemediation(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(bssid)
+		if bssid == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(bssid)
+		}
 		_data.WritePaddedByte(byte(osuMethod))
 		_data.WriteString16(url)
 	} else {
@@ -841,7 +1137,11 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20SubscriptionRemediation(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(bssid)
+				if bssid == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(bssid)
+				}
 			case 1:
 				_data.WritePaddedByte(byte(osuMethod))
 			case 2:
@@ -850,12 +1150,20 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20SubscriptionRemediation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20SubscriptionRemediation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20SubscriptionRemediation, TransactionISupplicantStaIfaceCallbackOnHs20SubscriptionRemediation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20SubscriptionRemediation, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnHs20SubscriptionRemediation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -863,9 +1171,13 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20TermsAndConditionsAcceptanceRequ
 	ctx context.Context,
 	bssid []byte,
 	url string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnHs20TermsAndConditionsAcceptanceRequestedNotification, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20TermsAndConditionsAcceptanceRequestedNotification)
 	_compiledDescs := []string{
@@ -873,35 +1185,55 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20TermsAndConditionsAcceptanceRequ
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(bssid)
+		if bssid == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(bssid)
+		}
 		_data.WriteString16(url)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(bssid)
+				if bssid == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(bssid)
+				}
 			case 1:
 				_data.WriteString16(url)
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20TermsAndConditionsAcceptanceRequestedNotification)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20TermsAndConditionsAcceptanceRequestedNotification, TransactionISupplicantStaIfaceCallbackOnHs20TermsAndConditionsAcceptanceRequestedNotification)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20TermsAndConditionsAcceptanceRequestedNotification, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnHs20TermsAndConditionsAcceptanceRequestedNotification, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnNetworkAdded(
 	ctx context.Context,
 	id int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnNetworkAdded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkAdded)
 	_compiledDescs := []string{
@@ -919,53 +1251,85 @@ func (p *SupplicantStaIfaceCallbackProxy) OnNetworkAdded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkAdded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkAdded, TransactionISupplicantStaIfaceCallbackOnNetworkAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkAdded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnNetworkAdded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnNetworkNotFound(
 	ctx context.Context,
 	ssid []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnNetworkNotFound, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkNotFound)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(ssid)
+		if ssid == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(ssid)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(ssid)
+				if ssid == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(ssid)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkNotFound)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkNotFound, TransactionISupplicantStaIfaceCallbackOnNetworkNotFound)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkNotFound, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnNetworkNotFound, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnNetworkRemoved(
 	ctx context.Context,
 	id int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnNetworkRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkRemoved)
 	_compiledDescs := []string{
@@ -983,12 +1347,20 @@ func (p *SupplicantStaIfaceCallbackProxy) OnNetworkRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkRemoved, TransactionISupplicantStaIfaceCallbackOnNetworkRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnNetworkRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -996,9 +1368,13 @@ func (p *SupplicantStaIfaceCallbackProxy) OnPmkCacheAdded(
 	ctx context.Context,
 	expirationTimeInSec int64,
 	serializedEntry []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnPmkCacheAdded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnPmkCacheAdded)
 	_compiledDescs := []string{
@@ -1007,7 +1383,11 @@ func (p *SupplicantStaIfaceCallbackProxy) OnPmkCacheAdded(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(expirationTimeInSec)
-		_data.WriteByteArray(serializedEntry)
+		if serializedEntry == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(serializedEntry)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1015,17 +1395,29 @@ func (p *SupplicantStaIfaceCallbackProxy) OnPmkCacheAdded(
 			case 0:
 				_data.WriteInt64(expirationTimeInSec)
 			case 1:
-				_data.WriteByteArray(serializedEntry)
+				if serializedEntry == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(serializedEntry)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnPmkCacheAdded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnPmkCacheAdded, TransactionISupplicantStaIfaceCallbackOnPmkCacheAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnPmkCacheAdded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnPmkCacheAdded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1036,9 +1428,13 @@ func (p *SupplicantStaIfaceCallbackProxy) OnStateChanged(
 	id int32,
 	ssid []byte,
 	filsHlpSent bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnStateChanged)
 	_compiledDescs := []string{
@@ -1050,9 +1446,17 @@ func (p *SupplicantStaIfaceCallbackProxy) OnStateChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(newState))
-		_data.WriteByteArray(bssid)
+		if bssid == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(bssid)
+		}
 		_data.WriteInt32(id)
-		_data.WriteByteArray(ssid)
+		if ssid == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(ssid)
+		}
 		_data.WriteBool(filsHlpSent)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -1061,23 +1465,39 @@ func (p *SupplicantStaIfaceCallbackProxy) OnStateChanged(
 			case 0:
 				_data.WriteInt32(int32(newState))
 			case 1:
-				_data.WriteByteArray(bssid)
+				if bssid == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(bssid)
+				}
 			case 2:
 				_data.WriteInt32(id)
 			case 3:
-				_data.WriteByteArray(ssid)
+				if ssid == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(ssid)
+				}
 			case 4:
 				_data.WriteBool(filsHlpSent)
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnStateChanged, TransactionISupplicantStaIfaceCallbackOnStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1086,9 +1506,13 @@ func (p *SupplicantStaIfaceCallbackProxy) OnWpsEventFail(
 	bssid []byte,
 	configError WpsConfigError,
 	errorInd WpsErrorIndication,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnWpsEventFail, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventFail)
 	_compiledDescs := []string{
@@ -1097,7 +1521,11 @@ func (p *SupplicantStaIfaceCallbackProxy) OnWpsEventFail(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(bssid)
+		if bssid == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(bssid)
+		}
 		_data.WriteInt32(int32(configError))
 		_data.WriteInt32(int32(errorInd))
 	} else {
@@ -1105,7 +1533,11 @@ func (p *SupplicantStaIfaceCallbackProxy) OnWpsEventFail(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(bssid)
+				if bssid == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(bssid)
+				}
 			case 1:
 				_data.WriteInt32(int32(configError))
 			case 2:
@@ -1114,60 +1546,104 @@ func (p *SupplicantStaIfaceCallbackProxy) OnWpsEventFail(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventFail)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventFail, TransactionISupplicantStaIfaceCallbackOnWpsEventFail)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventFail, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnWpsEventFail, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnWpsEventPbcOverlap(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnWpsEventPbcOverlap, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventPbcOverlap)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventPbcOverlap, TransactionISupplicantStaIfaceCallbackOnWpsEventPbcOverlap)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventPbcOverlap, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnWpsEventPbcOverlap, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnWpsEventSuccess(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnWpsEventSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventSuccess, TransactionISupplicantStaIfaceCallbackOnWpsEventSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventSuccess, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnWpsEventSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyReset(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnQosPolicyReset, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyReset)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyReset, TransactionISupplicantStaIfaceCallbackOnQosPolicyReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyReset, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnQosPolicyReset, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1175,9 +1651,13 @@ func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyRequest(
 	ctx context.Context,
 	qosPolicyRequestId int32,
 	qosPolicyData []QosPolicyData,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnQosPolicyRequest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyRequest)
 	_compiledDescs := []string{
@@ -1186,9 +1666,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(qosPolicyRequestId)
-		if qosPolicyData == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(qosPolicyData)))
 			for _, _item := range qosPolicyData {
 				_data.WriteInt32(1)
@@ -1204,9 +1682,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyRequest(
 			case 0:
 				_data.WriteInt32(qosPolicyRequestId)
 			case 1:
-				if qosPolicyData == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(qosPolicyData)))
 					for _, _item := range qosPolicyData {
 						_data.WriteInt32(1)
@@ -1219,21 +1695,33 @@ func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyRequest, TransactionISupplicantStaIfaceCallbackOnQosPolicyRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnQosPolicyRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnMloLinksInfoChanged(
 	ctx context.Context,
 	reason ISupplicantStaIfaceCallbackMloLinkInfoChangeReason,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnMloLinksInfoChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnMloLinksInfoChanged)
 	_compiledDescs := []string{
@@ -1251,21 +1739,33 @@ func (p *SupplicantStaIfaceCallbackProxy) OnMloLinksInfoChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnMloLinksInfoChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnMloLinksInfoChanged, TransactionISupplicantStaIfaceCallbackOnMloLinksInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnMloLinksInfoChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnMloLinksInfoChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnDppConfigReceived(
 	ctx context.Context,
 	configData DppConfigurationData,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnDppConfigReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppConfigReceived)
 	_compiledDescs := []string{
@@ -1289,21 +1789,33 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppConfigReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppConfigReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppConfigReceived, TransactionISupplicantStaIfaceCallbackOnDppConfigReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppConfigReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnDppConfigReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnDppConnectionStatusResultSent(
 	ctx context.Context,
 	code DppStatusErrorCode,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnDppConnectionStatusResultSent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppConnectionStatusResultSent)
 	_compiledDescs := []string{
@@ -1321,21 +1833,33 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppConnectionStatusResultSent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppConnectionStatusResultSent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppConnectionStatusResultSent, TransactionISupplicantStaIfaceCallbackOnDppConnectionStatusResultSent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppConnectionStatusResultSent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnDppConnectionStatusResultSent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnBssFrequencyChanged(
 	ctx context.Context,
 	frequencyMhz int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnBssFrequencyChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssFrequencyChanged)
 	_compiledDescs := []string{
@@ -1353,21 +1877,33 @@ func (p *SupplicantStaIfaceCallbackProxy) OnBssFrequencyChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssFrequencyChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssFrequencyChanged, TransactionISupplicantStaIfaceCallbackOnBssFrequencyChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssFrequencyChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnBssFrequencyChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnSupplicantStateChanged(
 	ctx context.Context,
 	stateChangeData SupplicantStateChangeData,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnSupplicantStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnSupplicantStateChanged)
 	_compiledDescs := []string{
@@ -1391,30 +1927,40 @@ func (p *SupplicantStaIfaceCallbackProxy) OnSupplicantStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnSupplicantStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnSupplicantStateChanged, TransactionISupplicantStaIfaceCallbackOnSupplicantStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnSupplicantStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnSupplicantStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyResponseForScs(
 	ctx context.Context,
 	qosPolicyScsResponseStatus []QosPolicyScsResponseStatus,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnQosPolicyResponseForScs, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyResponseForScs)
 	_compiledDescs := []string{
 		"[Landroid/hardware/wifi/supplicant/QosPolicyScsResponseStatus;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if qosPolicyScsResponseStatus == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(qosPolicyScsResponseStatus)))
 			for _, _item := range qosPolicyScsResponseStatus {
 				_data.WriteInt32(1)
@@ -1428,9 +1974,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyResponseForScs(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if qosPolicyScsResponseStatus == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(qosPolicyScsResponseStatus)))
 					for _, _item := range qosPolicyScsResponseStatus {
 						_data.WriteInt32(1)
@@ -1443,21 +1987,33 @@ func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyResponseForScs(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyResponseForScs)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyResponseForScs, TransactionISupplicantStaIfaceCallbackOnQosPolicyResponseForScs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyResponseForScs, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnQosPolicyResponseForScs, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SupplicantStaIfaceCallbackProxy) OnPmkSaCacheAdded(
 	ctx context.Context,
 	pmkSaData PmkSaCacheData,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnPmkSaCacheAdded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnPmkSaCacheAdded)
 	_compiledDescs := []string{
@@ -1481,12 +2037,20 @@ func (p *SupplicantStaIfaceCallbackProxy) OnPmkSaCacheAdded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnPmkSaCacheAdded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnPmkSaCacheAdded, TransactionISupplicantStaIfaceCallbackOnPmkSaCacheAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnPmkSaCacheAdded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaIfaceCallback+"."+MethodISupplicantStaIfaceCallbackOnPmkSaCacheAdded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

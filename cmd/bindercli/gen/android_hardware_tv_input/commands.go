@@ -372,14 +372,17 @@ func newCmdAndroidHardwareTvInputITvInput_GetTvMessageQueueDesc() *cobra.Command
 				return fmt.Errorf("reading flag streamId: %w", err)
 			}
 
-			err = svcProxy.GetTvMessageQueueDesc(ctx, flagQueue, flagDeviceId, flagStreamId)
+			err = svcProxy.GetTvMessageQueueDesc(ctx, &flagQueue, flagDeviceId, flagStreamId)
 			if err != nil {
 				return fmt.Errorf("android.hardware.tv.input.ITvInput.GetTvMessageQueueDesc: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status": "ok",
+				"queue":  flagQueue,
+			})
 			return nil
 		},
 	}

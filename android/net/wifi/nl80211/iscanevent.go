@@ -48,42 +48,70 @@ var _ IScanEvent = (*ScanEventProxy)(nil)
 
 func (p *ScanEventProxy) OnScanResultReady(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScanEvent+"."+MethodIScanEventOnScanResultReady, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIScanEvent)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScanEvent, MethodIScanEventOnScanResultReady)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScanEvent, MethodIScanEventOnScanResultReady, TransactionIScanEventOnScanResultReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScanEvent, MethodIScanEventOnScanResultReady, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScanEvent+"."+MethodIScanEventOnScanResultReady, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ScanEventProxy) OnScanFailed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScanEvent+"."+MethodIScanEventOnScanFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIScanEvent)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScanEvent, MethodIScanEventOnScanFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScanEvent, MethodIScanEventOnScanFailed, TransactionIScanEventOnScanFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScanEvent, MethodIScanEventOnScanFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScanEvent+"."+MethodIScanEventOnScanFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ScanEventProxy) OnScanRequestFailed(
 	ctx context.Context,
 	errorCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScanEvent+"."+MethodIScanEventOnScanRequestFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIScanEvent)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScanEvent, MethodIScanEventOnScanRequestFailed)
 	_compiledDescs := []string{
@@ -101,12 +129,20 @@ func (p *ScanEventProxy) OnScanRequestFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScanEvent, MethodIScanEventOnScanRequestFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScanEvent, MethodIScanEventOnScanRequestFailed, TransactionIScanEventOnScanRequestFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScanEvent, MethodIScanEventOnScanRequestFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScanEvent+"."+MethodIScanEventOnScanRequestFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

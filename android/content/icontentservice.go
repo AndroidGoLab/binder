@@ -167,13 +167,17 @@ var _ IContentService = (*ContentServiceProxy)(nil)
 func (p *ContentServiceProxy) UnregisterContentObserver(
 	ctx context.Context,
 	observer database.IContentObserver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceUnregisterContentObserver, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceUnregisterContentObserver)
 	_compiledDescs := []string{
@@ -195,16 +199,26 @@ func (p *ContentServiceProxy) UnregisterContentObserver(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceUnregisterContentObserver)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceUnregisterContentObserver, TransactionIContentServiceUnregisterContentObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceUnregisterContentObserver, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceUnregisterContentObserver, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceUnregisterContentObserver)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -224,14 +238,18 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 	notifyForDescendants bool,
 	observer database.IContentObserver,
 	targetSdkVersion int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRegisterContentObserver, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceRegisterContentObserver)
 	_compiledDescs := []string{
@@ -275,16 +293,26 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceRegisterContentObserver)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceRegisterContentObserver, TransactionIContentServiceRegisterContentObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceRegisterContentObserver, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRegisterContentObserver, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceRegisterContentObserver)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -305,14 +333,18 @@ func (p *ContentServiceProxy) NotifyChange(
 	observerWantsSelfNotifications bool,
 	flags int32,
 	targetSdkVersion int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceNotifyChange, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceNotifyChange)
 	_compiledDescs := []string{
@@ -325,9 +357,7 @@ func (p *ContentServiceProxy) NotifyChange(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if uris == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(uris)))
 			for _, _item := range uris {
 				_data.WriteInt32(1)
@@ -349,9 +379,7 @@ func (p *ContentServiceProxy) NotifyChange(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if uris == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(uris)))
 					for _, _item := range uris {
 						_data.WriteInt32(1)
@@ -378,16 +406,26 @@ func (p *ContentServiceProxy) NotifyChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceNotifyChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceNotifyChange, TransactionIContentServiceNotifyChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceNotifyChange, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceNotifyChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceNotifyChange)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -406,10 +444,18 @@ func (p *ContentServiceProxy) RequestSync(
 	account accounts.Account,
 	authority string,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRequestSync, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceRequestSync)
 	_compiledDescs := []string{
@@ -451,16 +497,31 @@ func (p *ContentServiceProxy) RequestSync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceRequestSync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceRequestSync, TransactionIContentServiceRequestSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceRequestSync, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRequestSync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceRequestSync)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -472,10 +533,14 @@ func (p *ContentServiceProxy) RequestSync(
 func (p *ContentServiceProxy) Sync(
 	ctx context.Context,
 	request SyncRequest,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSync, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceSync)
 	_compiledDescs := []string{
@@ -503,16 +568,26 @@ func (p *ContentServiceProxy) Sync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceSync, TransactionIContentServiceSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSync, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceSync)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -524,10 +599,14 @@ func (p *ContentServiceProxy) Sync(
 func (p *ContentServiceProxy) SyncAsUser(
 	ctx context.Context,
 	request SyncRequest,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSyncAsUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceSyncAsUser)
 	_compiledDescs := []string{
@@ -559,16 +638,26 @@ func (p *ContentServiceProxy) SyncAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSyncAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceSyncAsUser, TransactionIContentServiceSyncAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSyncAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSyncAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceSyncAsUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -582,9 +671,13 @@ func (p *ContentServiceProxy) CancelSync(
 	account accounts.Account,
 	authority string,
 	cname ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceCancelSync, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceCancelSync)
 	_compiledDescs := []string{
@@ -622,16 +715,26 @@ func (p *ContentServiceProxy) CancelSync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceCancelSync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceCancelSync, TransactionIContentServiceCancelSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceCancelSync, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceCancelSync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceCancelSync)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -645,10 +748,14 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 	account accounts.Account,
 	authority string,
 	cname ComponentName,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceCancelSyncAsUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceCancelSyncAsUser)
 	_compiledDescs := []string{
@@ -690,16 +797,26 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceCancelSyncAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceCancelSyncAsUser, TransactionIContentServiceCancelSyncAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceCancelSyncAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceCancelSyncAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceCancelSyncAsUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -711,9 +828,13 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 func (p *ContentServiceProxy) CancelRequest(
 	ctx context.Context,
 	request SyncRequest,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceCancelRequest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceCancelRequest)
 	_compiledDescs := []string{
@@ -737,16 +858,26 @@ func (p *ContentServiceProxy) CancelRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceCancelRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceCancelRequest, TransactionIContentServiceCancelRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceCancelRequest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceCancelRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceCancelRequest)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -759,10 +890,13 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 	ctx context.Context,
 	account accounts.Account,
 	providerName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomatically, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetSyncAutomatically)
 	_compiledDescs := []string{
@@ -790,16 +924,26 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAutomatically)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetSyncAutomatically, TransactionIContentServiceGetSyncAutomatically)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAutomatically, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomatically, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomatically)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -817,11 +961,14 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 	ctx context.Context,
 	account accounts.Account,
 	providerName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomaticallyAsUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetSyncAutomaticallyAsUser)
 	_compiledDescs := []string{
@@ -853,16 +1000,26 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAutomaticallyAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetSyncAutomaticallyAsUser, TransactionIContentServiceGetSyncAutomaticallyAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAutomaticallyAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomaticallyAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomaticallyAsUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -881,9 +1038,13 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 	account accounts.Account,
 	providerName string,
 	sync bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomatically, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceSetSyncAutomatically)
 	_compiledDescs := []string{
@@ -915,16 +1076,26 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetSyncAutomatically)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceSetSyncAutomatically, TransactionIContentServiceSetSyncAutomatically)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetSyncAutomatically, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomatically, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomatically)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -938,10 +1109,14 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 	account accounts.Account,
 	providerName string,
 	sync bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomaticallyAsUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceSetSyncAutomaticallyAsUser)
 	_compiledDescs := []string{
@@ -977,16 +1152,26 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetSyncAutomaticallyAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceSetSyncAutomaticallyAsUser, TransactionIContentServiceSetSyncAutomaticallyAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetSyncAutomaticallyAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomaticallyAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomaticallyAsUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1000,10 +1185,13 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 	account accounts.Account,
 	providerName string,
 	cname ComponentName,
-) ([]PeriodicSync, error) {
-	var _result []PeriodicSync
+) (_result []PeriodicSync, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetPeriodicSyncs)
 	_compiledDescs := []string{
@@ -1041,16 +1229,26 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetPeriodicSyncs)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetPeriodicSyncs, TransactionIContentServiceGetPeriodicSyncs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetPeriodicSyncs, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1088,9 +1286,17 @@ func (p *ContentServiceProxy) AddPeriodicSync(
 	providerName string,
 	extras os.Bundle,
 	pollFrequency int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceAddPeriodicSync, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceAddPeriodicSync)
 	_compiledDescs := []string{
@@ -1132,16 +1338,31 @@ func (p *ContentServiceProxy) AddPeriodicSync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceAddPeriodicSync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceAddPeriodicSync, TransactionIContentServiceAddPeriodicSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceAddPeriodicSync, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceAddPeriodicSync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceAddPeriodicSync)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1155,9 +1376,17 @@ func (p *ContentServiceProxy) RemovePeriodicSync(
 	account accounts.Account,
 	providerName string,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRemovePeriodicSync, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceRemovePeriodicSync)
 	_compiledDescs := []string{
@@ -1195,16 +1424,31 @@ func (p *ContentServiceProxy) RemovePeriodicSync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceRemovePeriodicSync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceRemovePeriodicSync, TransactionIContentServiceRemovePeriodicSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceRemovePeriodicSync, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRemovePeriodicSync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceRemovePeriodicSync)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1217,10 +1461,13 @@ func (p *ContentServiceProxy) GetIsSyncable(
 	ctx context.Context,
 	account accounts.Account,
 	providerName string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetIsSyncable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetIsSyncable)
 	_compiledDescs := []string{
@@ -1248,16 +1495,26 @@ func (p *ContentServiceProxy) GetIsSyncable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetIsSyncable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetIsSyncable, TransactionIContentServiceGetIsSyncable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetIsSyncable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetIsSyncable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetIsSyncable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1275,11 +1532,14 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 	ctx context.Context,
 	account accounts.Account,
 	providerName string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetIsSyncableAsUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetIsSyncableAsUser)
 	_compiledDescs := []string{
@@ -1311,16 +1571,26 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetIsSyncableAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetIsSyncableAsUser, TransactionIContentServiceGetIsSyncableAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetIsSyncableAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetIsSyncableAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetIsSyncableAsUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1339,9 +1609,13 @@ func (p *ContentServiceProxy) SetIsSyncable(
 	account accounts.Account,
 	providerName string,
 	syncable int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetIsSyncable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceSetIsSyncable)
 	_compiledDescs := []string{
@@ -1373,16 +1647,26 @@ func (p *ContentServiceProxy) SetIsSyncable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetIsSyncable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceSetIsSyncable, TransactionIContentServiceSetIsSyncable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetIsSyncable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetIsSyncable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceSetIsSyncable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1396,10 +1680,14 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 	account accounts.Account,
 	providerName string,
 	syncable int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetIsSyncableAsUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceSetIsSyncableAsUser)
 	_compiledDescs := []string{
@@ -1435,16 +1723,26 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetIsSyncableAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceSetIsSyncableAsUser, TransactionIContentServiceSetIsSyncableAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetIsSyncableAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetIsSyncableAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceSetIsSyncableAsUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1456,9 +1754,13 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 	ctx context.Context,
 	flag bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomatically, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomatically)
 	_compiledDescs := []string{
@@ -1476,16 +1778,26 @@ func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomatically)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomatically, TransactionIContentServiceSetMasterSyncAutomatically)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomatically, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomatically, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomatically)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1497,10 +1809,14 @@ func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 	ctx context.Context,
 	flag bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomaticallyAsUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomaticallyAsUser)
 	_compiledDescs := []string{
@@ -1522,16 +1838,26 @@ func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomaticallyAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomaticallyAsUser, TransactionIContentServiceSetMasterSyncAutomaticallyAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomaticallyAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomaticallyAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomaticallyAsUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1542,22 +1868,35 @@ func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 
 func (p *ContentServiceProxy) GetMasterSyncAutomatically(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomatically, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomatically)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomatically, TransactionIContentServiceGetMasterSyncAutomatically)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomatically, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomatically, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomatically)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1573,11 +1912,14 @@ func (p *ContentServiceProxy) GetMasterSyncAutomatically(
 
 func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomaticallyAsUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomaticallyAsUser)
 	_compiledDescs := []string{
@@ -1595,16 +1937,26 @@ func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomaticallyAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomaticallyAsUser, TransactionIContentServiceGetMasterSyncAutomaticallyAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomaticallyAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomaticallyAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomaticallyAsUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1620,22 +1972,35 @@ func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 
 func (p *ContentServiceProxy) GetCurrentSyncs(
 	ctx context.Context,
-) ([]SyncInfo, error) {
-	var _result []SyncInfo
+) (_result []SyncInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetCurrentSyncs)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetCurrentSyncs, TransactionIContentServiceGetCurrentSyncs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetCurrentSyncs, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1669,11 +2034,14 @@ func (p *ContentServiceProxy) GetCurrentSyncs(
 
 func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 	ctx context.Context,
-) ([]SyncInfo, error) {
-	var _result []SyncInfo
+) (_result []SyncInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetCurrentSyncsAsUser)
 	_compiledDescs := []string{
@@ -1691,16 +2059,26 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetCurrentSyncsAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetCurrentSyncsAsUser, TransactionIContentServiceGetCurrentSyncsAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetCurrentSyncsAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1734,22 +2112,35 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 
 func (p *ContentServiceProxy) GetSyncAdapterTypes(
 	ctx context.Context,
-) ([]SyncAdapterType, error) {
-	var _result []SyncAdapterType
+) (_result []SyncAdapterType, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypes, TransactionIContentServiceGetSyncAdapterTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1783,11 +2174,14 @@ func (p *ContentServiceProxy) GetSyncAdapterTypes(
 
 func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 	ctx context.Context,
-) ([]SyncAdapterType, error) {
-	var _result []SyncAdapterType
+) (_result []SyncAdapterType, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypesAsUser)
 	_compiledDescs := []string{
@@ -1805,16 +2199,26 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypesAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypesAsUser, TransactionIContentServiceGetSyncAdapterTypesAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypesAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1849,11 +2253,14 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 	ctx context.Context,
 	authority string,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser)
 	_compiledDescs := []string{
@@ -1875,16 +2282,26 @@ func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, TransactionIContentServiceGetSyncAdapterPackagesForAuthorityAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1915,11 +2332,14 @@ func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 	ctx context.Context,
 	accountType string,
 	authority string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackageAsUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackageAsUser)
 	_compiledDescs := []string{
@@ -1945,16 +2365,26 @@ func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackageAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackageAsUser, TransactionIContentServiceGetSyncAdapterPackageAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackageAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackageAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackageAsUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1973,10 +2403,13 @@ func (p *ContentServiceProxy) IsSyncActive(
 	account accounts.Account,
 	authority string,
 	cname ComponentName,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceIsSyncActive, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceIsSyncActive)
 	_compiledDescs := []string{
@@ -2014,16 +2447,26 @@ func (p *ContentServiceProxy) IsSyncActive(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceIsSyncActive)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceIsSyncActive, TransactionIContentServiceIsSyncActive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceIsSyncActive, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceIsSyncActive, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceIsSyncActive)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2042,10 +2485,13 @@ func (p *ContentServiceProxy) GetSyncStatus(
 	account accounts.Account,
 	authority string,
 	cname ComponentName,
-) (SyncStatusInfo, error) {
-	var _result SyncStatusInfo
+) (_result SyncStatusInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetSyncStatus)
 	_compiledDescs := []string{
@@ -2083,16 +2529,26 @@ func (p *ContentServiceProxy) GetSyncStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetSyncStatus, TransactionIContentServiceGetSyncStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncStatus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2116,11 +2572,14 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 	account accounts.Account,
 	authority string,
 	cname ComponentName,
-) (SyncStatusInfo, error) {
-	var _result SyncStatusInfo
+) (_result SyncStatusInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetSyncStatusAsUser)
 	_compiledDescs := []string{
@@ -2162,16 +2621,26 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncStatusAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetSyncStatusAsUser, TransactionIContentServiceGetSyncStatusAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncStatusAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2195,10 +2664,13 @@ func (p *ContentServiceProxy) IsSyncPending(
 	account accounts.Account,
 	authority string,
 	cname ComponentName,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceIsSyncPending, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceIsSyncPending)
 	_compiledDescs := []string{
@@ -2236,16 +2708,26 @@ func (p *ContentServiceProxy) IsSyncPending(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceIsSyncPending)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceIsSyncPending, TransactionIContentServiceIsSyncPending)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceIsSyncPending, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceIsSyncPending, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceIsSyncPending)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2264,11 +2746,14 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 	account accounts.Account,
 	authority string,
 	cname ComponentName,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceIsSyncPendingAsUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceIsSyncPendingAsUser)
 	_compiledDescs := []string{
@@ -2310,16 +2795,26 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceIsSyncPendingAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceIsSyncPendingAsUser, TransactionIContentServiceIsSyncPendingAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceIsSyncPendingAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceIsSyncPendingAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceIsSyncPendingAsUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2337,13 +2832,17 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 	ctx context.Context,
 	mask int32,
 	callback ISyncStatusObserver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceAddStatusChangeListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceAddStatusChangeListener)
 	_compiledDescs := []string{
@@ -2369,16 +2868,26 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceAddStatusChangeListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceAddStatusChangeListener, TransactionIContentServiceAddStatusChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceAddStatusChangeListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceAddStatusChangeListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceAddStatusChangeListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2395,13 +2904,17 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 func (p *ContentServiceProxy) RemoveStatusChangeListener(
 	ctx context.Context,
 	callback ISyncStatusObserver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRemoveStatusChangeListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceRemoveStatusChangeListener)
 	_compiledDescs := []string{
@@ -2423,16 +2936,26 @@ func (p *ContentServiceProxy) RemoveStatusChangeListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceRemoveStatusChangeListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceRemoveStatusChangeListener, TransactionIContentServiceRemoveStatusChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceRemoveStatusChangeListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRemoveStatusChangeListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceRemoveStatusChangeListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2451,10 +2974,18 @@ func (p *ContentServiceProxy) PutCache(
 	packageName string,
 	key net.Uri,
 	value os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServicePutCache, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServicePutCache)
 	_compiledDescs := []string{
@@ -2496,16 +3027,31 @@ func (p *ContentServiceProxy) PutCache(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServicePutCache)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServicePutCache, TransactionIContentServicePutCache)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServicePutCache, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServicePutCache, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServicePutCache)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2518,11 +3064,18 @@ func (p *ContentServiceProxy) GetCache(
 	ctx context.Context,
 	packageName string,
 	key net.Uri,
-) (os.Bundle, error) {
-	var _result os.Bundle
+) (_result os.Bundle, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetCache, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetCache)
 	_compiledDescs := []string{
@@ -2554,16 +3107,31 @@ func (p *ContentServiceProxy) GetCache(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetCache)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetCache, TransactionIContentServiceGetCache)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetCache, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetCache, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceGetCache)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2584,21 +3152,35 @@ func (p *ContentServiceProxy) GetCache(
 
 func (p *ContentServiceProxy) ResetTodayStats(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceResetTodayStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceResetTodayStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceResetTodayStats, TransactionIContentServiceResetTodayStats)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceResetTodayStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceResetTodayStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceResetTodayStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2612,9 +3194,13 @@ func (p *ContentServiceProxy) OnDbCorruption(
 	tag string,
 	message string,
 	stacktrace string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceOnDbCorruption, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceOnDbCorruption)
 	_compiledDescs := []string{
@@ -2640,16 +3226,26 @@ func (p *ContentServiceProxy) OnDbCorruption(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceOnDbCorruption)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceOnDbCorruption, TransactionIContentServiceOnDbCorruption)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceOnDbCorruption, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceOnDbCorruption, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIContentService+"."+MethodIContentServiceOnDbCorruption)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2870,11 +3466,22 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		_err = s.Impl.RequestSync(ctx, _arg_account, _arg_authority, _arg_extras)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContentServiceSync:
 		var _arg_request SyncRequest
@@ -3224,11 +3831,22 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		_err = s.Impl.AddPeriodicSync(ctx, _arg_account, _arg_providerName, _arg_extras, _arg_pollFrequency)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContentServiceRemovePeriodicSync:
 		var _arg_account accounts.Account
@@ -3261,11 +3879,22 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		_err = s.Impl.RemovePeriodicSync(ctx, _arg_account, _arg_providerName, _arg_extras)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContentServiceGetIsSyncable:
 		var _arg_account accounts.Account
@@ -3866,11 +4495,22 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		_err = s.Impl.PutCache(ctx, _arg_packageName, _arg_key, _arg_value)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContentServiceGetCache:
 		_arg_packageName, _err := _data.ReadString16()
@@ -3894,8 +4534,18 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetCache(ctx, _arg_packageName, _arg_key)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -3903,6 +4553,7 @@ func (s *ContentServiceStub) OnTransaction(
 		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContentServiceResetTodayStats:
 		_err := s.Impl.ResetTodayStats(ctx)

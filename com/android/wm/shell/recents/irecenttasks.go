@@ -60,13 +60,17 @@ var _ IRecentTasks = (*RecentTasksProxy)(nil)
 func (p *RecentTasksProxy) RegisterRecentTasksListener(
 	ctx context.Context,
 	listener IRecentTasksListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksRegisterRecentTasksListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecentTasks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentTasks, MethodIRecentTasksRegisterRecentTasksListener)
 	_compiledDescs := []string{
@@ -88,25 +92,37 @@ func (p *RecentTasksProxy) RegisterRecentTasksListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentTasks, MethodIRecentTasksRegisterRecentTasksListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentTasks, MethodIRecentTasksRegisterRecentTasksListener, TransactionIRecentTasksRegisterRecentTasksListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentTasks, MethodIRecentTasksRegisterRecentTasksListener, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksRegisterRecentTasksListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RecentTasksProxy) UnregisterRecentTasksListener(
 	ctx context.Context,
 	listener IRecentTasksListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksUnregisterRecentTasksListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecentTasks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentTasks, MethodIRecentTasksUnregisterRecentTasksListener)
 	_compiledDescs := []string{
@@ -128,12 +144,20 @@ func (p *RecentTasksProxy) UnregisterRecentTasksListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentTasks, MethodIRecentTasksUnregisterRecentTasksListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentTasks, MethodIRecentTasksUnregisterRecentTasksListener, TransactionIRecentTasksUnregisterRecentTasksListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentTasks, MethodIRecentTasksUnregisterRecentTasksListener, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksUnregisterRecentTasksListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -141,11 +165,14 @@ func (p *RecentTasksProxy) GetRecentTasks(
 	ctx context.Context,
 	maxNum int32,
 	flags int32,
-) ([]util.GroupedRecentTaskInfo, error) {
-	var _result []util.GroupedRecentTaskInfo
+) (_result []util.GroupedRecentTaskInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecentTasks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentTasks, MethodIRecentTasksGetRecentTasks)
 	_compiledDescs := []string{
@@ -171,16 +198,26 @@ func (p *RecentTasksProxy) GetRecentTasks(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentTasks, MethodIRecentTasksGetRecentTasks)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentTasks, MethodIRecentTasksGetRecentTasks, TransactionIRecentTasksGetRecentTasks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentTasks, MethodIRecentTasksGetRecentTasks, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -205,10 +242,13 @@ func (p *RecentTasksProxy) GetRecentTasks(
 func (p *RecentTasksProxy) GetRunningTasks(
 	ctx context.Context,
 	maxNum int32,
-) ([]app.ActivityManagerRunningTaskInfo, error) {
-	var _result []app.ActivityManagerRunningTaskInfo
+) (_result []app.ActivityManagerRunningTaskInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecentTasks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentTasks, MethodIRecentTasksGetRunningTasks)
 	_compiledDescs := []string{
@@ -226,16 +266,26 @@ func (p *RecentTasksProxy) GetRunningTasks(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentTasks, MethodIRecentTasksGetRunningTasks)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentTasks, MethodIRecentTasksGetRunningTasks, TransactionIRecentTasksGetRunningTasks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentTasks, MethodIRecentTasksGetRunningTasks, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -274,13 +324,17 @@ func (p *RecentTasksProxy) StartRecentsTransition(
 	options os.Bundle,
 	appThread app.IApplicationThread,
 	listener view.IRecentsAnimationRunner,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksStartRecentsTransition, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecentTasks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentTasks, MethodIRecentTasksStartRecentsTransition)
 	_compiledDescs := []string{
@@ -340,12 +394,20 @@ func (p *RecentTasksProxy) StartRecentsTransition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentTasks, MethodIRecentTasksStartRecentsTransition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentTasks, MethodIRecentTasksStartRecentsTransition, TransactionIRecentTasksStartRecentsTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentTasks, MethodIRecentTasksStartRecentsTransition, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksStartRecentsTransition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

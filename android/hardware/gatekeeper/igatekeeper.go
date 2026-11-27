@@ -59,21 +59,35 @@ var _ IGatekeeper = (*GatekeeperProxy)(nil)
 
 func (p *GatekeeperProxy) DeleteAllUsers(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteAllUsers, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGatekeeper)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGatekeeper, MethodIGatekeeperDeleteAllUsers)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperDeleteAllUsers, TransactionIGatekeeperDeleteAllUsers)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGatekeeper, MethodIGatekeeperDeleteAllUsers, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteAllUsers, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteAllUsers)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -85,9 +99,13 @@ func (p *GatekeeperProxy) DeleteAllUsers(
 func (p *GatekeeperProxy) DeleteUser(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGatekeeper)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGatekeeper, MethodIGatekeeperDeleteUser)
 	_compiledDescs := []string{
@@ -105,16 +123,26 @@ func (p *GatekeeperProxy) DeleteUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGatekeeper, MethodIGatekeeperDeleteUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperDeleteUser, TransactionIGatekeeperDeleteUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGatekeeper, MethodIGatekeeperDeleteUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -129,10 +157,13 @@ func (p *GatekeeperProxy) Enroll(
 	currentPasswordHandle []byte,
 	currentPassword []byte,
 	desiredPassword []byte,
-) (GatekeeperEnrollResponse, error) {
-	var _result GatekeeperEnrollResponse
+) (_result GatekeeperEnrollResponse, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGatekeeper)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGatekeeper, MethodIGatekeeperEnroll)
 	_compiledDescs := []string{
@@ -143,9 +174,21 @@ func (p *GatekeeperProxy) Enroll(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
-		_data.WriteByteArray(currentPasswordHandle)
-		_data.WriteByteArray(currentPassword)
-		_data.WriteByteArray(desiredPassword)
+		if currentPasswordHandle == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(currentPasswordHandle)
+		}
+		if currentPassword == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(currentPassword)
+		}
+		if desiredPassword == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(desiredPassword)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -153,25 +196,47 @@ func (p *GatekeeperProxy) Enroll(
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
-				_data.WriteByteArray(currentPasswordHandle)
+				if currentPasswordHandle == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(currentPasswordHandle)
+				}
 			case 2:
-				_data.WriteByteArray(currentPassword)
+				if currentPassword == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(currentPassword)
+				}
 			case 3:
-				_data.WriteByteArray(desiredPassword)
+				if desiredPassword == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(desiredPassword)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGatekeeper, MethodIGatekeeperEnroll)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperEnroll, TransactionIGatekeeperEnroll)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGatekeeper, MethodIGatekeeperEnroll, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -196,10 +261,13 @@ func (p *GatekeeperProxy) Verify(
 	challenge int64,
 	enrolledPasswordHandle []byte,
 	providedPassword []byte,
-) (GatekeeperVerifyResponse, error) {
-	var _result GatekeeperVerifyResponse
+) (_result GatekeeperVerifyResponse, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGatekeeper)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGatekeeper, MethodIGatekeeperVerify)
 	_compiledDescs := []string{
@@ -211,8 +279,16 @@ func (p *GatekeeperProxy) Verify(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteInt64(challenge)
-		_data.WriteByteArray(enrolledPasswordHandle)
-		_data.WriteByteArray(providedPassword)
+		if enrolledPasswordHandle == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(enrolledPasswordHandle)
+		}
+		if providedPassword == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(providedPassword)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -222,23 +298,41 @@ func (p *GatekeeperProxy) Verify(
 			case 1:
 				_data.WriteInt64(challenge)
 			case 2:
-				_data.WriteByteArray(enrolledPasswordHandle)
+				if enrolledPasswordHandle == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(enrolledPasswordHandle)
+				}
 			case 3:
-				_data.WriteByteArray(providedPassword)
+				if providedPassword == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(providedPassword)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGatekeeper, MethodIGatekeeperVerify)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperVerify, TransactionIGatekeeperVerify)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGatekeeper, MethodIGatekeeperVerify, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGatekeeper+"."+MethodIGatekeeperVerify)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

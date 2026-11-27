@@ -594,14 +594,17 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_AddListener() *cobra
 
 			var flagPresenceServiceListenerHdl common.UceLong
 
-			result, err := svcProxy.AddListener(ctx, flagPresenceServiceHdl, flagPresenceServiceListener, flagPresenceServiceListenerHdl)
+			result, err := svcProxy.AddListener(ctx, flagPresenceServiceHdl, flagPresenceServiceListener, &flagPresenceServiceListenerHdl)
 			if err != nil {
 				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceService.AddListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":                     result,
+				"presenceServiceListenerHdl": flagPresenceServiceListenerHdl,
+			})
 			return nil
 		},
 	}

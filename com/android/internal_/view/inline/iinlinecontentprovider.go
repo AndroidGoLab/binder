@@ -51,13 +51,17 @@ func (p *InlineContentProviderProxy) ProvideContent(
 	width int32,
 	height int32,
 	callback IInlineContentCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentProvider+"."+MethodIInlineContentProviderProvideContent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInlineContentProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInlineContentProvider, MethodIInlineContentProviderProvideContent)
 	_compiledDescs := []string{
@@ -87,44 +91,76 @@ func (p *InlineContentProviderProxy) ProvideContent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineContentProvider, MethodIInlineContentProviderProvideContent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineContentProvider, MethodIInlineContentProviderProvideContent, TransactionIInlineContentProviderProvideContent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineContentProvider, MethodIInlineContentProviderProvideContent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentProvider+"."+MethodIInlineContentProviderProvideContent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InlineContentProviderProxy) RequestSurfacePackage(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentProvider+"."+MethodIInlineContentProviderRequestSurfacePackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInlineContentProvider)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineContentProvider, MethodIInlineContentProviderRequestSurfacePackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineContentProvider, MethodIInlineContentProviderRequestSurfacePackage, TransactionIInlineContentProviderRequestSurfacePackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineContentProvider, MethodIInlineContentProviderRequestSurfacePackage, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentProvider+"."+MethodIInlineContentProviderRequestSurfacePackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InlineContentProviderProxy) OnSurfacePackageReleased(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentProvider+"."+MethodIInlineContentProviderOnSurfacePackageReleased, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInlineContentProvider)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineContentProvider, MethodIInlineContentProviderOnSurfacePackageReleased)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineContentProvider, MethodIInlineContentProviderOnSurfacePackageReleased, TransactionIInlineContentProviderOnSurfacePackageReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineContentProvider, MethodIInlineContentProviderOnSurfacePackageReleased, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineContentProvider+"."+MethodIInlineContentProviderOnSurfacePackageReleased, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

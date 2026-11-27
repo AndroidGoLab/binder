@@ -58,9 +58,13 @@ var _ IDetectorSessionVisualQueryDetectionCallback = (*DetectorSessionVisualQuer
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionGained(
 	ctx context.Context,
 	attentionResult VisualQueryAttentionResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionGained, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDetectorSessionVisualQueryDetectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionGained)
 	_compiledDescs := []string{
@@ -84,21 +88,33 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionGained(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionGained)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionGained, TransactionIDetectorSessionVisualQueryDetectionCallbackOnAttentionGained)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionGained, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionGained, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionLost(
 	ctx context.Context,
 	interactionIntention int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionLost, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDetectorSessionVisualQueryDetectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionLost)
 	_compiledDescs := []string{
@@ -116,21 +132,33 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionLost(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionLost)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionLost, TransactionIDetectorSessionVisualQueryDetectionCallbackOnAttentionLost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionLost, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionLost, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryDetected(
 	ctx context.Context,
 	partialQuery string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryDetected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDetectorSessionVisualQueryDetectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryDetected)
 	_compiledDescs := []string{
@@ -148,21 +176,33 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryDetected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryDetected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryDetected, TransactionIDetectorSessionVisualQueryDetectionCallbackOnQueryDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryDetected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryDetected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnResultDetected(
 	ctx context.Context,
 	partialResult VisualQueryDetectedResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnResultDetected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDetectorSessionVisualQueryDetectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnResultDetected)
 	_compiledDescs := []string{
@@ -186,44 +226,76 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnResultDetected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnResultDetected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnResultDetected, TransactionIDetectorSessionVisualQueryDetectionCallbackOnResultDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnResultDetected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnResultDetected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryFinished(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryFinished, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDetectorSessionVisualQueryDetectionCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryFinished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryFinished, TransactionIDetectorSessionVisualQueryDetectionCallbackOnQueryFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryFinished, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryFinished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryRejected(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryRejected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDetectorSessionVisualQueryDetectionCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryRejected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryRejected, TransactionIDetectorSessionVisualQueryDetectionCallbackOnQueryRejected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback, MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryRejected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryRejected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

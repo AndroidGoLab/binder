@@ -74,9 +74,13 @@ func (p *FingerprintServiceReceiverProxy) OnEnrollResult(
 	ctx context.Context,
 	fp Fingerprint,
 	remaining int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnEnrollResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnEnrollResult)
 	_compiledDescs := []string{
@@ -104,12 +108,20 @@ func (p *FingerprintServiceReceiverProxy) OnEnrollResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnEnrollResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnEnrollResult, TransactionIFingerprintServiceReceiverOnEnrollResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnEnrollResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnEnrollResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -117,9 +129,13 @@ func (p *FingerprintServiceReceiverProxy) OnAcquired(
 	ctx context.Context,
 	acquiredInfo int32,
 	vendorCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAcquired, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAcquired)
 	_compiledDescs := []string{
@@ -141,12 +157,20 @@ func (p *FingerprintServiceReceiverProxy) OnAcquired(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAcquired)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAcquired, TransactionIFingerprintServiceReceiverOnAcquired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAcquired, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAcquired, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -154,10 +178,14 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationSucceeded(
 	ctx context.Context,
 	fp Fingerprint,
 	isStrongBiometric bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAuthenticationSucceeded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationSucceeded)
 	_compiledDescs := []string{
@@ -189,12 +217,20 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationSucceeded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationSucceeded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationSucceeded, TransactionIFingerprintServiceReceiverOnAuthenticationSucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationSucceeded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAuthenticationSucceeded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -202,10 +238,14 @@ func (p *FingerprintServiceReceiverProxy) OnFingerprintDetected(
 	ctx context.Context,
 	sensorId int32,
 	isStrongBiometric bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnFingerprintDetected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnFingerprintDetected)
 	_compiledDescs := []string{
@@ -231,28 +271,48 @@ func (p *FingerprintServiceReceiverProxy) OnFingerprintDetected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnFingerprintDetected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnFingerprintDetected, TransactionIFingerprintServiceReceiverOnFingerprintDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnFingerprintDetected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnFingerprintDetected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *FingerprintServiceReceiverProxy) OnAuthenticationFailed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAuthenticationFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationFailed, TransactionIFingerprintServiceReceiverOnAuthenticationFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAuthenticationFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -260,9 +320,13 @@ func (p *FingerprintServiceReceiverProxy) OnError(
 	ctx context.Context,
 	error_ int32,
 	vendorCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnError)
 	_compiledDescs := []string{
@@ -284,12 +348,20 @@ func (p *FingerprintServiceReceiverProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnError, TransactionIFingerprintServiceReceiverOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -297,9 +369,13 @@ func (p *FingerprintServiceReceiverProxy) OnRemoved(
 	ctx context.Context,
 	fp Fingerprint,
 	remaining int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnRemoved)
 	_compiledDescs := []string{
@@ -327,12 +403,20 @@ func (p *FingerprintServiceReceiverProxy) OnRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnRemoved, TransactionIFingerprintServiceReceiverOnRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -340,10 +424,14 @@ func (p *FingerprintServiceReceiverProxy) OnChallengeGenerated(
 	ctx context.Context,
 	sensorId int32,
 	challenge int64,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnChallengeGenerated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnChallengeGenerated)
 	_compiledDescs := []string{
@@ -369,21 +457,33 @@ func (p *FingerprintServiceReceiverProxy) OnChallengeGenerated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnChallengeGenerated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnChallengeGenerated, TransactionIFingerprintServiceReceiverOnChallengeGenerated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnChallengeGenerated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnChallengeGenerated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerDown(
 	ctx context.Context,
 	sensorId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerDown, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerDown)
 	_compiledDescs := []string{
@@ -401,21 +501,33 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerDown(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerDown)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerDown, TransactionIFingerprintServiceReceiverOnUdfpsPointerDown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerDown, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerDown, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerUp(
 	ctx context.Context,
 	sensorId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerUp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerUp)
 	_compiledDescs := []string{
@@ -433,28 +545,48 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerUp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerUp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerUp, TransactionIFingerprintServiceReceiverOnUdfpsPointerUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerUp, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerUp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *FingerprintServiceReceiverProxy) OnUdfpsOverlayShown(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsOverlayShown, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsOverlayShown)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsOverlayShown, TransactionIFingerprintServiceReceiverOnUdfpsOverlayShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsOverlayShown, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsOverlayShown, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

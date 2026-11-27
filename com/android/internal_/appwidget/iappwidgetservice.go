@@ -144,15 +144,18 @@ func (p *AppWidgetServiceProxy) StartListening(
 	host IAppWidgetHost,
 	hostId int32,
 	appWidgetIds []int32,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStartListening, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceStartListening)
 	_compiledDescs := []string{
@@ -167,9 +170,7 @@ func (p *AppWidgetServiceProxy) StartListening(
 		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(hostId)
-		if appWidgetIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(appWidgetIds)))
 			for _, _item := range appWidgetIds {
 				_data.WriteInt32(_item)
@@ -188,9 +189,7 @@ func (p *AppWidgetServiceProxy) StartListening(
 			case 2:
 				_data.WriteInt32(hostId)
 			case 3:
-				if appWidgetIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(appWidgetIds)))
 					for _, _item := range appWidgetIds {
 						_data.WriteInt32(_item)
@@ -200,16 +199,26 @@ func (p *AppWidgetServiceProxy) StartListening(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceStartListening)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceStartListening, TransactionIAppWidgetServiceStartListening)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceStartListening, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStartListening, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStartListening)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -236,10 +245,14 @@ func (p *AppWidgetServiceProxy) StartListening(
 func (p *AppWidgetServiceProxy) StopListening(
 	ctx context.Context,
 	hostId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStopListening, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceStopListening)
 	_compiledDescs := []string{
@@ -261,16 +274,26 @@ func (p *AppWidgetServiceProxy) StopListening(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceStopListening)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceStopListening, TransactionIAppWidgetServiceStopListening)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceStopListening, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStopListening, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceStopListening)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -282,11 +305,14 @@ func (p *AppWidgetServiceProxy) StopListening(
 func (p *AppWidgetServiceProxy) AllocateAppWidgetId(
 	ctx context.Context,
 	hostId int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceAllocateAppWidgetId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceAllocateAppWidgetId)
 	_compiledDescs := []string{
@@ -308,16 +334,26 @@ func (p *AppWidgetServiceProxy) AllocateAppWidgetId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceAllocateAppWidgetId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceAllocateAppWidgetId, TransactionIAppWidgetServiceAllocateAppWidgetId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceAllocateAppWidgetId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceAllocateAppWidgetId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceAllocateAppWidgetId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -334,10 +370,14 @@ func (p *AppWidgetServiceProxy) AllocateAppWidgetId(
 func (p *AppWidgetServiceProxy) DeleteAppWidgetId(
 	ctx context.Context,
 	appWidgetId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceDeleteAppWidgetId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteAppWidgetId)
 	_compiledDescs := []string{
@@ -359,16 +399,26 @@ func (p *AppWidgetServiceProxy) DeleteAppWidgetId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteAppWidgetId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteAppWidgetId, TransactionIAppWidgetServiceDeleteAppWidgetId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteAppWidgetId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceDeleteAppWidgetId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceDeleteAppWidgetId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -381,9 +431,13 @@ func (p *AppWidgetServiceProxy) DeleteHost(
 	ctx context.Context,
 	packageName string,
 	hostId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceDeleteHost, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteHost)
 	_compiledDescs := []string{
@@ -405,16 +459,26 @@ func (p *AppWidgetServiceProxy) DeleteHost(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteHost)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteHost, TransactionIAppWidgetServiceDeleteHost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteHost, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceDeleteHost, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceDeleteHost)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -425,21 +489,35 @@ func (p *AppWidgetServiceProxy) DeleteHost(
 
 func (p *AppWidgetServiceProxy) DeleteAllHosts(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceDeleteAllHosts, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteAllHosts)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteAllHosts, TransactionIAppWidgetServiceDeleteAllHosts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteAllHosts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceDeleteAllHosts, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceDeleteAllHosts)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -451,11 +529,14 @@ func (p *AppWidgetServiceProxy) DeleteAllHosts(
 func (p *AppWidgetServiceProxy) GetAppWidgetViews(
 	ctx context.Context,
 	appWidgetId int32,
-) (widget.RemoteViews, error) {
-	var _result widget.RemoteViews
+) (_result widget.RemoteViews, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetViews, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetViews)
 	_compiledDescs := []string{
@@ -477,16 +558,26 @@ func (p *AppWidgetServiceProxy) GetAppWidgetViews(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetViews)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetViews, TransactionIAppWidgetServiceGetAppWidgetViews)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetViews, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetViews, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetViews)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -508,11 +599,14 @@ func (p *AppWidgetServiceProxy) GetAppWidgetViews(
 func (p *AppWidgetServiceProxy) GetAppWidgetIdsForHost(
 	ctx context.Context,
 	hostId int32,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIdsForHost, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetIdsForHost)
 	_compiledDescs := []string{
@@ -534,16 +628,26 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIdsForHost(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetIdsForHost)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetIdsForHost, TransactionIAppWidgetServiceGetAppWidgetIdsForHost)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetIdsForHost, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIdsForHost, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIdsForHost)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -573,10 +677,14 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIdsForHost(
 func (p *AppWidgetServiceProxy) SetAppWidgetHidden(
 	ctx context.Context,
 	hostId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceSetAppWidgetHidden, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceSetAppWidgetHidden)
 	_compiledDescs := []string{
@@ -598,16 +706,26 @@ func (p *AppWidgetServiceProxy) SetAppWidgetHidden(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceSetAppWidgetHidden)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceSetAppWidgetHidden, TransactionIAppWidgetServiceSetAppWidgetHidden)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceSetAppWidgetHidden, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceSetAppWidgetHidden, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceSetAppWidgetHidden)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -620,15 +738,18 @@ func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 	ctx context.Context,
 	appWidgetId int32,
 	intentFlags int32,
-) (content.IntentSender, error) {
-	var _result content.IntentSender
+) (_result content.IntentSender, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender)
 	_compiledDescs := []string{
@@ -654,16 +775,26 @@ func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender, TransactionIAppWidgetServiceCreateAppWidgetConfigIntentSender)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -691,10 +822,14 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetIds(
 	ctx context.Context,
 	appWidgetIds []int32,
 	views widget.RemoteViews,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetIds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetIds)
 	_compiledDescs := []string{
@@ -704,9 +839,7 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetIds(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
-		if appWidgetIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(appWidgetIds)))
 			for _, _item := range appWidgetIds {
 				_data.WriteInt32(_item)
@@ -723,9 +856,7 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetIds(
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
-				if appWidgetIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(appWidgetIds)))
 					for _, _item := range appWidgetIds {
 						_data.WriteInt32(_item)
@@ -740,16 +871,26 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetIds(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetIds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetIds, TransactionIAppWidgetServiceUpdateAppWidgetIds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetIds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetIds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetIds)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -762,10 +903,18 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetOptions(
 	ctx context.Context,
 	appWidgetId int32,
 	extras os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetOptions, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetOptions)
 	_compiledDescs := []string{
@@ -797,16 +946,31 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetOptions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetOptions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetOptions, TransactionIAppWidgetServiceUpdateAppWidgetOptions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetOptions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetOptions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetOptions)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -818,11 +982,18 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetOptions(
 func (p *AppWidgetServiceProxy) GetAppWidgetOptions(
 	ctx context.Context,
 	appWidgetId int32,
-) (os.Bundle, error) {
-	var _result os.Bundle
+) (_result os.Bundle, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetOptions, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetOptions)
 	_compiledDescs := []string{
@@ -844,16 +1015,31 @@ func (p *AppWidgetServiceProxy) GetAppWidgetOptions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetOptions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetOptions, TransactionIAppWidgetServiceGetAppWidgetOptions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetOptions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetOptions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetOptions)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -876,10 +1062,14 @@ func (p *AppWidgetServiceProxy) PartiallyUpdateAppWidgetIds(
 	ctx context.Context,
 	appWidgetIds []int32,
 	views widget.RemoteViews,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServicePartiallyUpdateAppWidgetIds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServicePartiallyUpdateAppWidgetIds)
 	_compiledDescs := []string{
@@ -889,9 +1079,7 @@ func (p *AppWidgetServiceProxy) PartiallyUpdateAppWidgetIds(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
-		if appWidgetIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(appWidgetIds)))
 			for _, _item := range appWidgetIds {
 				_data.WriteInt32(_item)
@@ -908,9 +1096,7 @@ func (p *AppWidgetServiceProxy) PartiallyUpdateAppWidgetIds(
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
-				if appWidgetIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(appWidgetIds)))
 					for _, _item := range appWidgetIds {
 						_data.WriteInt32(_item)
@@ -925,16 +1111,26 @@ func (p *AppWidgetServiceProxy) PartiallyUpdateAppWidgetIds(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServicePartiallyUpdateAppWidgetIds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServicePartiallyUpdateAppWidgetIds, TransactionIAppWidgetServicePartiallyUpdateAppWidgetIds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServicePartiallyUpdateAppWidgetIds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServicePartiallyUpdateAppWidgetIds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServicePartiallyUpdateAppWidgetIds)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -947,9 +1143,13 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProvider(
 	ctx context.Context,
 	provider content.ComponentName,
 	views widget.RemoteViews,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetProvider, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetProvider)
 	_compiledDescs := []string{
@@ -983,16 +1183,26 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProvider(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetProvider)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetProvider, TransactionIAppWidgetServiceUpdateAppWidgetProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetProvider, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetProvider, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetProvider)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1005,9 +1215,13 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProviderInfo(
 	ctx context.Context,
 	provider content.ComponentName,
 	metadataKey string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetProviderInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetProviderInfo)
 	_compiledDescs := []string{
@@ -1035,16 +1249,26 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProviderInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetProviderInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetProviderInfo, TransactionIAppWidgetServiceUpdateAppWidgetProviderInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetProviderInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetProviderInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceUpdateAppWidgetProviderInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1058,9 +1282,13 @@ func (p *AppWidgetServiceProxy) NotifyAppWidgetViewDataChanged(
 	packageName string,
 	appWidgetIds []int32,
 	viewId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceNotifyAppWidgetViewDataChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceNotifyAppWidgetViewDataChanged)
 	_compiledDescs := []string{
@@ -1070,9 +1298,7 @@ func (p *AppWidgetServiceProxy) NotifyAppWidgetViewDataChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if appWidgetIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(appWidgetIds)))
 			for _, _item := range appWidgetIds {
 				_data.WriteInt32(_item)
@@ -1086,9 +1312,7 @@ func (p *AppWidgetServiceProxy) NotifyAppWidgetViewDataChanged(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if appWidgetIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(appWidgetIds)))
 					for _, _item := range appWidgetIds {
 						_data.WriteInt32(_item)
@@ -1100,16 +1324,26 @@ func (p *AppWidgetServiceProxy) NotifyAppWidgetViewDataChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceNotifyAppWidgetViewDataChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceNotifyAppWidgetViewDataChanged, TransactionIAppWidgetServiceNotifyAppWidgetViewDataChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceNotifyAppWidgetViewDataChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceNotifyAppWidgetViewDataChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceNotifyAppWidgetViewDataChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1123,10 +1357,13 @@ func (p *AppWidgetServiceProxy) GetInstalledProvidersForProfile(
 	categoryFilter int32,
 	profileId int32,
 	packageName string,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetInstalledProvidersForProfile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetInstalledProvidersForProfile)
 	_compiledDescs := []string{
@@ -1152,16 +1389,26 @@ func (p *AppWidgetServiceProxy) GetInstalledProvidersForProfile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetInstalledProvidersForProfile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetInstalledProvidersForProfile, TransactionIAppWidgetServiceGetInstalledProvidersForProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceGetInstalledProvidersForProfile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetInstalledProvidersForProfile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetInstalledProvidersForProfile)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1183,11 +1430,14 @@ func (p *AppWidgetServiceProxy) GetInstalledProvidersForProfile(
 func (p *AppWidgetServiceProxy) GetAppWidgetInfo(
 	ctx context.Context,
 	appWidgetId int32,
-) (androidAppwidget.AppWidgetProviderInfo, error) {
-	var _result androidAppwidget.AppWidgetProviderInfo
+) (_result androidAppwidget.AppWidgetProviderInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetInfo)
 	_compiledDescs := []string{
@@ -1209,16 +1459,26 @@ func (p *AppWidgetServiceProxy) GetAppWidgetInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetInfo, TransactionIAppWidgetServiceGetAppWidgetInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1240,11 +1500,14 @@ func (p *AppWidgetServiceProxy) GetAppWidgetInfo(
 func (p *AppWidgetServiceProxy) HasBindAppWidgetPermission(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceHasBindAppWidgetPermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceHasBindAppWidgetPermission)
 	_compiledDescs := []string{
@@ -1266,16 +1529,26 @@ func (p *AppWidgetServiceProxy) HasBindAppWidgetPermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceHasBindAppWidgetPermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceHasBindAppWidgetPermission, TransactionIAppWidgetServiceHasBindAppWidgetPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceHasBindAppWidgetPermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceHasBindAppWidgetPermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceHasBindAppWidgetPermission)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1293,10 +1566,14 @@ func (p *AppWidgetServiceProxy) SetBindAppWidgetPermission(
 	ctx context.Context,
 	packageName string,
 	permission bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceSetBindAppWidgetPermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceSetBindAppWidgetPermission)
 	_compiledDescs := []string{
@@ -1322,16 +1599,26 @@ func (p *AppWidgetServiceProxy) SetBindAppWidgetPermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceSetBindAppWidgetPermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceSetBindAppWidgetPermission, TransactionIAppWidgetServiceSetBindAppWidgetPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceSetBindAppWidgetPermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceSetBindAppWidgetPermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceSetBindAppWidgetPermission)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1346,11 +1633,18 @@ func (p *AppWidgetServiceProxy) BindAppWidgetId(
 	providerProfileId int32,
 	providerComponent content.ComponentName,
 	options os.Bundle,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceBindAppWidgetId, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceBindAppWidgetId)
 	_compiledDescs := []string{
@@ -1396,16 +1690,31 @@ func (p *AppWidgetServiceProxy) BindAppWidgetId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceBindAppWidgetId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceBindAppWidgetId, TransactionIAppWidgetServiceBindAppWidgetId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceBindAppWidgetId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceBindAppWidgetId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceBindAppWidgetId)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1427,15 +1736,18 @@ func (p *AppWidgetServiceProxy) BindRemoteViewsService(
 	token binder.IBinder,
 	connection app.IServiceConnection,
 	flags int64,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceBindRemoteViewsService, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceBindRemoteViewsService)
 	_compiledDescs := []string{
@@ -1495,16 +1807,26 @@ func (p *AppWidgetServiceProxy) BindRemoteViewsService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceBindRemoteViewsService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceBindRemoteViewsService, TransactionIAppWidgetServiceBindRemoteViewsService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceBindRemoteViewsService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceBindRemoteViewsService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceBindRemoteViewsService)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1526,18 +1848,20 @@ func (p *AppWidgetServiceProxy) BindRemoteViewsService(
 func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 	ctx context.Context,
 	componentNames []content.ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceNotifyProviderInheritance, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceNotifyProviderInheritance)
 	_compiledDescs := []string{
 		"[Landroid/content/ComponentName;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if componentNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(componentNames)))
 			for _, _item := range componentNames {
 				_data.WriteInt32(1)
@@ -1551,9 +1875,7 @@ func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if componentNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(componentNames)))
 					for _, _item := range componentNames {
 						_data.WriteInt32(1)
@@ -1566,16 +1888,26 @@ func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceNotifyProviderInheritance)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceNotifyProviderInheritance, TransactionIAppWidgetServiceNotifyProviderInheritance)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceNotifyProviderInheritance, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceNotifyProviderInheritance, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceNotifyProviderInheritance)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1587,10 +1919,13 @@ func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 	ctx context.Context,
 	providerComponent content.ComponentName,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetIds)
 	_compiledDescs := []string{
@@ -1614,16 +1949,26 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetIds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetIds, TransactionIAppWidgetServiceGetAppWidgetIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetIds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetAppWidgetIds)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1653,11 +1998,14 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 func (p *AppWidgetServiceProxy) IsBoundWidgetPackage(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceIsBoundWidgetPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceIsBoundWidgetPackage)
 	_compiledDescs := []string{
@@ -1679,16 +2027,26 @@ func (p *AppWidgetServiceProxy) IsBoundWidgetPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceIsBoundWidgetPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceIsBoundWidgetPackage, TransactionIAppWidgetServiceIsBoundWidgetPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceIsBoundWidgetPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceIsBoundWidgetPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceIsBoundWidgetPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1708,14 +2066,17 @@ func (p *AppWidgetServiceProxy) RequestPinAppWidget(
 	providerComponent content.ComponentName,
 	extras os.Bundle,
 	resultIntent content.IntentSender,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceRequestPinAppWidget, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceRequestPinAppWidget)
 	_compiledDescs := []string{
@@ -1763,16 +2124,26 @@ func (p *AppWidgetServiceProxy) RequestPinAppWidget(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceRequestPinAppWidget)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceRequestPinAppWidget, TransactionIAppWidgetServiceRequestPinAppWidget)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceRequestPinAppWidget, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceRequestPinAppWidget, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceRequestPinAppWidget)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1793,22 +2164,35 @@ func (p *AppWidgetServiceProxy) RequestPinAppWidget(
 
 func (p *AppWidgetServiceProxy) IsRequestPinAppWidgetSupported(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceIsRequestPinAppWidgetSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceIsRequestPinAppWidgetSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceIsRequestPinAppWidgetSupported, TransactionIAppWidgetServiceIsRequestPinAppWidgetSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceIsRequestPinAppWidgetSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceIsRequestPinAppWidgetSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceIsRequestPinAppWidgetSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1825,10 +2209,14 @@ func (p *AppWidgetServiceProxy) IsRequestPinAppWidgetSupported(
 func (p *AppWidgetServiceProxy) NoteAppWidgetTapped(
 	ctx context.Context,
 	appWidgetId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceNoteAppWidgetTapped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceNoteAppWidgetTapped)
 	_compiledDescs := []string{
@@ -1850,12 +2238,20 @@ func (p *AppWidgetServiceProxy) NoteAppWidgetTapped(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceNoteAppWidgetTapped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceNoteAppWidgetTapped, TransactionIAppWidgetServiceNoteAppWidgetTapped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceNoteAppWidgetTapped, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceNoteAppWidgetTapped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1864,9 +2260,13 @@ func (p *AppWidgetServiceProxy) SetWidgetPreview(
 	providerComponent content.ComponentName,
 	widgetCategories int32,
 	preview widget.RemoteViews,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceSetWidgetPreview, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceSetWidgetPreview)
 	_compiledDescs := []string{
@@ -1904,16 +2304,26 @@ func (p *AppWidgetServiceProxy) SetWidgetPreview(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceSetWidgetPreview)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceSetWidgetPreview, TransactionIAppWidgetServiceSetWidgetPreview)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceSetWidgetPreview, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceSetWidgetPreview, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceSetWidgetPreview)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1927,11 +2337,14 @@ func (p *AppWidgetServiceProxy) GetWidgetPreview(
 	providerComponent content.ComponentName,
 	profileId int32,
 	widgetCategory int32,
-) (widget.RemoteViews, error) {
-	var _result widget.RemoteViews
+) (_result widget.RemoteViews, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetWidgetPreview, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetWidgetPreview)
 	_compiledDescs := []string{
@@ -1967,16 +2380,26 @@ func (p *AppWidgetServiceProxy) GetWidgetPreview(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetWidgetPreview)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetWidgetPreview, TransactionIAppWidgetServiceGetWidgetPreview)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceGetWidgetPreview, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetWidgetPreview, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceGetWidgetPreview)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1999,9 +2422,13 @@ func (p *AppWidgetServiceProxy) RemoveWidgetPreview(
 	ctx context.Context,
 	providerComponent content.ComponentName,
 	widgetCategories int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceRemoveWidgetPreview, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceRemoveWidgetPreview)
 	_compiledDescs := []string{
@@ -2029,16 +2456,26 @@ func (p *AppWidgetServiceProxy) RemoveWidgetPreview(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceRemoveWidgetPreview)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceRemoveWidgetPreview, TransactionIAppWidgetServiceRemoveWidgetPreview)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceRemoveWidgetPreview, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceRemoveWidgetPreview, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppWidgetService+"."+MethodIAppWidgetServiceRemoveWidgetPreview)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2365,11 +2802,22 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		_err = s.Impl.UpdateAppWidgetOptions(ctx, _arg_appWidgetId, _arg_extras)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServiceGetAppWidgetOptions:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -2381,8 +2829,18 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetAppWidgetOptions(ctx, _arg_appWidgetId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -2390,6 +2848,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServicePartiallyUpdateAppWidgetIds:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -2648,12 +3107,23 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.BindAppWidgetId(ctx, _arg_appWidgetId, _arg_providerProfileId, _arg_providerComponent, _arg_options)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServiceBindRemoteViewsService:
 		if _, _err := _data.ReadString16(); _err != nil {

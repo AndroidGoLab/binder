@@ -47,18 +47,20 @@ var _ ISpellCheckerSessionListener = (*SpellCheckerSessionListenerProxy)(nil)
 func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 	ctx context.Context,
 	results []viewTextservice.SuggestionsInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpellCheckerSessionListener+"."+MethodISpellCheckerSessionListenerOnGetSuggestions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpellCheckerSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSuggestions)
 	_compiledDescs := []string{
 		"[Landroid/view/textservice/SuggestionsInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if results == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(results)))
 			for _, _item := range results {
 				_data.WriteInt32(1)
@@ -72,9 +74,7 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if results == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(results)))
 					for _, _item := range results {
 						_data.WriteInt32(1)
@@ -87,30 +87,40 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSuggestions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSuggestions, TransactionISpellCheckerSessionListenerOnGetSuggestions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSuggestions, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpellCheckerSessionListener+"."+MethodISpellCheckerSessionListenerOnGetSuggestions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SpellCheckerSessionListenerProxy) OnGetSentenceSuggestions(
 	ctx context.Context,
 	result []viewTextservice.SentenceSuggestionsInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpellCheckerSessionListener+"."+MethodISpellCheckerSessionListenerOnGetSentenceSuggestions, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpellCheckerSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSentenceSuggestions)
 	_compiledDescs := []string{
 		"[Landroid/view/textservice/SentenceSuggestionsInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if result == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(result)))
 			for _, _item := range result {
 				_data.WriteInt32(1)
@@ -124,9 +134,7 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSentenceSuggestions(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if result == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(result)))
 					for _, _item := range result {
 						_data.WriteInt32(1)
@@ -139,12 +147,20 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSentenceSuggestions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSentenceSuggestions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSentenceSuggestions, TransactionISpellCheckerSessionListenerOnGetSentenceSuggestions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSentenceSuggestions, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpellCheckerSessionListener+"."+MethodISpellCheckerSessionListenerOnGetSentenceSuggestions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

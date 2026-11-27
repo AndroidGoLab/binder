@@ -58,9 +58,13 @@ func (p *ShellTransitionsProxy) RegisterRemote(
 	ctx context.Context,
 	filter window.TransitionFilter,
 	remoteTransition window.RemoteTransition,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsRegisterRemote, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShellTransitions)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShellTransitions, MethodIShellTransitionsRegisterRemote)
 	_compiledDescs := []string{
@@ -94,21 +98,33 @@ func (p *ShellTransitionsProxy) RegisterRemote(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShellTransitions, MethodIShellTransitionsRegisterRemote)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShellTransitions, MethodIShellTransitionsRegisterRemote, TransactionIShellTransitionsRegisterRemote)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShellTransitions, MethodIShellTransitionsRegisterRemote, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsRegisterRemote, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ShellTransitionsProxy) UnregisterRemote(
 	ctx context.Context,
 	remoteTransition window.RemoteTransition,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsUnregisterRemote, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShellTransitions)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShellTransitions, MethodIShellTransitionsUnregisterRemote)
 	_compiledDescs := []string{
@@ -132,37 +148,58 @@ func (p *ShellTransitionsProxy) UnregisterRemote(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShellTransitions, MethodIShellTransitionsUnregisterRemote)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShellTransitions, MethodIShellTransitionsUnregisterRemote, TransactionIShellTransitionsUnregisterRemote)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShellTransitions, MethodIShellTransitionsUnregisterRemote, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsUnregisterRemote, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ShellTransitionsProxy) GetShellApplyToken(
 	ctx context.Context,
-) (binder.IBinder, error) {
-	var _result binder.IBinder
+) (_result binder.IBinder, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsGetShellApplyToken, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIShellTransitions)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShellTransitions, MethodIShellTransitionsGetShellApplyToken)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShellTransitions, MethodIShellTransitionsGetShellApplyToken, TransactionIShellTransitionsGetShellApplyToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShellTransitions, MethodIShellTransitionsGetShellApplyToken, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsGetShellApplyToken, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShellTransitions+"."+MethodIShellTransitionsGetShellApplyToken)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -185,13 +222,17 @@ func (p *ShellTransitionsProxy) GetShellApplyToken(
 func (p *ShellTransitionsProxy) SetHomeTransitionListener(
 	ctx context.Context,
 	listener IHomeTransitionListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsSetHomeTransitionListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIShellTransitions)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShellTransitions, MethodIShellTransitionsSetHomeTransitionListener)
 	_compiledDescs := []string{
@@ -213,33 +254,54 @@ func (p *ShellTransitionsProxy) SetHomeTransitionListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShellTransitions, MethodIShellTransitionsSetHomeTransitionListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShellTransitions, MethodIShellTransitionsSetHomeTransitionListener, TransactionIShellTransitionsSetHomeTransitionListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShellTransitions, MethodIShellTransitionsSetHomeTransitionListener, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsSetHomeTransitionListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ShellTransitionsProxy) GetHomeTaskOverlayContainer(
 	ctx context.Context,
-) (view.SurfaceControl, error) {
-	var _result view.SurfaceControl
+) (_result view.SurfaceControl, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsGetHomeTaskOverlayContainer, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIShellTransitions)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShellTransitions, MethodIShellTransitionsGetHomeTaskOverlayContainer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShellTransitions, MethodIShellTransitionsGetHomeTaskOverlayContainer, TransactionIShellTransitionsGetHomeTaskOverlayContainer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShellTransitions, MethodIShellTransitionsGetHomeTaskOverlayContainer, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsGetHomeTaskOverlayContainer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIShellTransitions+"."+MethodIShellTransitionsGetHomeTaskOverlayContainer)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

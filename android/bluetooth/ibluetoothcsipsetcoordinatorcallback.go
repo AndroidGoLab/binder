@@ -44,9 +44,13 @@ func (p *BluetoothCsipSetCoordinatorCallbackProxy) OnCsisSetMemberAvailable(
 	ctx context.Context,
 	device BluetoothDevice,
 	groupId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinatorCallback+"."+MethodIBluetoothCsipSetCoordinatorCallbackOnCsisSetMemberAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothCsipSetCoordinatorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothCsipSetCoordinatorCallback, MethodIBluetoothCsipSetCoordinatorCallbackOnCsisSetMemberAvailable)
 	_compiledDescs := []string{
@@ -74,12 +78,20 @@ func (p *BluetoothCsipSetCoordinatorCallbackProxy) OnCsisSetMemberAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothCsipSetCoordinatorCallback, MethodIBluetoothCsipSetCoordinatorCallbackOnCsisSetMemberAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothCsipSetCoordinatorCallback, MethodIBluetoothCsipSetCoordinatorCallbackOnCsisSetMemberAvailable, TransactionIBluetoothCsipSetCoordinatorCallbackOnCsisSetMemberAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothCsipSetCoordinatorCallback, MethodIBluetoothCsipSetCoordinatorCallbackOnCsisSetMemberAvailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothCsipSetCoordinatorCallback+"."+MethodIBluetoothCsipSetCoordinatorCallbackOnCsisSetMemberAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

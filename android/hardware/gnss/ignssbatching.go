@@ -62,13 +62,17 @@ var _ IGnssBatching = (*GnssBatchingProxy)(nil)
 func (p *GnssBatchingProxy) Init(
 	ctx context.Context,
 	callback IGnssBatchingCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingInit, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssBatching, MethodIGnssBatchingInit)
 	_compiledDescs := []string{
@@ -90,16 +94,26 @@ func (p *GnssBatchingProxy) Init(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssBatching, MethodIGnssBatchingInit)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingInit, TransactionIGnssBatchingInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingInit, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingInit, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssBatching+"."+MethodIGnssBatchingInit)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -115,22 +129,35 @@ func (p *GnssBatchingProxy) Init(
 
 func (p *GnssBatchingProxy) GetBatchSize(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingGetBatchSize, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssBatching, MethodIGnssBatchingGetBatchSize)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingGetBatchSize, TransactionIGnssBatchingGetBatchSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingGetBatchSize, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingGetBatchSize, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssBatching+"."+MethodIGnssBatchingGetBatchSize)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -147,9 +174,13 @@ func (p *GnssBatchingProxy) GetBatchSize(
 func (p *GnssBatchingProxy) Start(
 	ctx context.Context,
 	options IGnssBatchingOptions,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingStart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssBatching, MethodIGnssBatchingStart)
 	_compiledDescs := []string{
@@ -173,16 +204,26 @@ func (p *GnssBatchingProxy) Start(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssBatching, MethodIGnssBatchingStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingStart, TransactionIGnssBatchingStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingStart, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssBatching+"."+MethodIGnssBatchingStart)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -193,21 +234,35 @@ func (p *GnssBatchingProxy) Start(
 
 func (p *GnssBatchingProxy) Flush(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingFlush, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssBatching, MethodIGnssBatchingFlush)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingFlush, TransactionIGnssBatchingFlush)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingFlush, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingFlush, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssBatching+"."+MethodIGnssBatchingFlush)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -218,21 +273,35 @@ func (p *GnssBatchingProxy) Flush(
 
 func (p *GnssBatchingProxy) Stop(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingStop, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssBatching, MethodIGnssBatchingStop)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingStop, TransactionIGnssBatchingStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingStop, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingStop, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssBatching+"."+MethodIGnssBatchingStop)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -243,21 +312,35 @@ func (p *GnssBatchingProxy) Stop(
 
 func (p *GnssBatchingProxy) Cleanup(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingCleanup, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssBatching, MethodIGnssBatchingCleanup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingCleanup, TransactionIGnssBatchingCleanup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingCleanup, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingCleanup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssBatching+"."+MethodIGnssBatchingCleanup)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

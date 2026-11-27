@@ -46,9 +46,13 @@ var _ IOptionsResponseCallback = (*OptionsResponseCallbackProxy)(nil)
 func (p *OptionsResponseCallbackProxy) OnCommandError(
 	ctx context.Context,
 	code int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsResponseCallback+"."+MethodIOptionsResponseCallbackOnCommandError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsResponseCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsResponseCallback, MethodIOptionsResponseCallbackOnCommandError)
 	_compiledDescs := []string{
@@ -66,12 +70,20 @@ func (p *OptionsResponseCallbackProxy) OnCommandError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsResponseCallback, MethodIOptionsResponseCallbackOnCommandError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsResponseCallback, MethodIOptionsResponseCallbackOnCommandError, TransactionIOptionsResponseCallbackOnCommandError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsResponseCallback, MethodIOptionsResponseCallbackOnCommandError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsResponseCallback+"."+MethodIOptionsResponseCallbackOnCommandError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -80,9 +92,13 @@ func (p *OptionsResponseCallbackProxy) OnNetworkResponse(
 	code int32,
 	reason string,
 	theirCaps []string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsResponseCallback+"."+MethodIOptionsResponseCallbackOnNetworkResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsResponseCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsResponseCallback, MethodIOptionsResponseCallbackOnNetworkResponse)
 	_compiledDescs := []string{
@@ -93,9 +109,7 @@ func (p *OptionsResponseCallbackProxy) OnNetworkResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteString16(reason)
-		if theirCaps == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(theirCaps)))
 			for _, _item := range theirCaps {
 				_data.WriteString16(_item)
@@ -110,9 +124,7 @@ func (p *OptionsResponseCallbackProxy) OnNetworkResponse(
 			case 1:
 				_data.WriteString16(reason)
 			case 2:
-				if theirCaps == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(theirCaps)))
 					for _, _item := range theirCaps {
 						_data.WriteString16(_item)
@@ -122,12 +134,20 @@ func (p *OptionsResponseCallbackProxy) OnNetworkResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsResponseCallback, MethodIOptionsResponseCallbackOnNetworkResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsResponseCallback, MethodIOptionsResponseCallbackOnNetworkResponse, TransactionIOptionsResponseCallbackOnNetworkResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsResponseCallback, MethodIOptionsResponseCallbackOnNetworkResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsResponseCallback+"."+MethodIOptionsResponseCallbackOnNetworkResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

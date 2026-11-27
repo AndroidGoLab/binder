@@ -49,26 +49,39 @@ var _ IComposer = (*ComposerProxy)(nil)
 
 func (p *ComposerProxy) CreateClient(
 	ctx context.Context,
-) (IComposerClient, error) {
-	var _result IComposerClient
+) (_result IComposerClient, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposer+"."+MethodIComposerCreateClient, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIComposer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComposer, MethodIComposerCreateClient)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposer, MethodIComposerCreateClient, TransactionIComposerCreateClient)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposer, MethodIComposerCreateClient, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposer+"."+MethodIComposerCreateClient, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposer+"."+MethodIComposerCreateClient)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -92,22 +105,35 @@ func (p *ComposerProxy) CreateClient(
 
 func (p *ComposerProxy) GetCapabilities(
 	ctx context.Context,
-) ([]Capability, error) {
-	var _result []Capability
+) (_result []Capability, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposer+"."+MethodIComposerGetCapabilities, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIComposer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIComposer, MethodIComposerGetCapabilities)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposer, MethodIComposerGetCapabilities, TransactionIComposerGetCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposer, MethodIComposerGetCapabilities, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposer+"."+MethodIComposerGetCapabilities, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIComposer+"."+MethodIComposerGetCapabilities)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

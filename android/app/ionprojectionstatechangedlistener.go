@@ -44,9 +44,13 @@ func (p *OnProjectionStateChangedListenerProxy) OnProjectionStateChanged(
 	ctx context.Context,
 	activeProjectionTypes int32,
 	projectingPackages []string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnProjectionStateChangedListener+"."+MethodIOnProjectionStateChangedListenerOnProjectionStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOnProjectionStateChangedListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnProjectionStateChangedListener, MethodIOnProjectionStateChangedListenerOnProjectionStateChanged)
 	_compiledDescs := []string{
@@ -55,9 +59,7 @@ func (p *OnProjectionStateChangedListenerProxy) OnProjectionStateChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(activeProjectionTypes)
-		if projectingPackages == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(projectingPackages)))
 			for _, _item := range projectingPackages {
 				_data.WriteString16(_item)
@@ -70,9 +72,7 @@ func (p *OnProjectionStateChangedListenerProxy) OnProjectionStateChanged(
 			case 0:
 				_data.WriteInt32(activeProjectionTypes)
 			case 1:
-				if projectingPackages == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(projectingPackages)))
 					for _, _item := range projectingPackages {
 						_data.WriteString16(_item)
@@ -82,12 +82,20 @@ func (p *OnProjectionStateChangedListenerProxy) OnProjectionStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnProjectionStateChangedListener, MethodIOnProjectionStateChangedListenerOnProjectionStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnProjectionStateChangedListener, MethodIOnProjectionStateChangedListenerOnProjectionStateChanged, TransactionIOnProjectionStateChangedListenerOnProjectionStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnProjectionStateChangedListener, MethodIOnProjectionStateChangedListenerOnProjectionStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnProjectionStateChangedListener+"."+MethodIOnProjectionStateChangedListenerOnProjectionStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

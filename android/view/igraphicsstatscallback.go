@@ -42,17 +42,29 @@ var _ IGraphicsStatsCallback = (*GraphicsStatsCallbackProxy)(nil)
 
 func (p *GraphicsStatsCallbackProxy) OnRotateGraphicsStatsBuffer(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicsStatsCallback+"."+MethodIGraphicsStatsCallbackOnRotateGraphicsStatsBuffer, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicsStatsCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicsStatsCallback, MethodIGraphicsStatsCallbackOnRotateGraphicsStatsBuffer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicsStatsCallback, MethodIGraphicsStatsCallbackOnRotateGraphicsStatsBuffer, TransactionIGraphicsStatsCallbackOnRotateGraphicsStatsBuffer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicsStatsCallback, MethodIGraphicsStatsCallbackOnRotateGraphicsStatsBuffer, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicsStatsCallback+"."+MethodIGraphicsStatsCallbackOnRotateGraphicsStatsBuffer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

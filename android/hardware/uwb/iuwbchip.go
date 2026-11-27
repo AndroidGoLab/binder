@@ -60,22 +60,35 @@ var _ IUwbChip = (*UwbChipProxy)(nil)
 
 func (p *UwbChipProxy) GetName(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipGetName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUwbChip, MethodIUwbChipGetName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipGetName, TransactionIUwbChipGetName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipGetName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipGetName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUwbChip+"."+MethodIUwbChipGetName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -92,13 +105,17 @@ func (p *UwbChipProxy) GetName(
 func (p *UwbChipProxy) Open(
 	ctx context.Context,
 	clientCallback IUwbClientCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipOpen, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUwbChip, MethodIUwbChipOpen)
 	_compiledDescs := []string{
@@ -120,16 +137,26 @@ func (p *UwbChipProxy) Open(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUwbChip, MethodIUwbChipOpen)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipOpen, TransactionIUwbChipOpen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipOpen, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipOpen, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUwbChip+"."+MethodIUwbChipOpen)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -145,21 +172,35 @@ func (p *UwbChipProxy) Open(
 
 func (p *UwbChipProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUwbChip, MethodIUwbChipClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipClose, TransactionIUwbChipClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipClose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUwbChip+"."+MethodIUwbChipClose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -170,21 +211,35 @@ func (p *UwbChipProxy) Close(
 
 func (p *UwbChipProxy) CoreInit(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipCoreInit, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUwbChip, MethodIUwbChipCoreInit)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipCoreInit, TransactionIUwbChipCoreInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipCoreInit, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipCoreInit, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUwbChip+"."+MethodIUwbChipCoreInit)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -196,9 +251,13 @@ func (p *UwbChipProxy) CoreInit(
 func (p *UwbChipProxy) SessionInit(
 	ctx context.Context,
 	sessionId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipSessionInit, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUwbChip, MethodIUwbChipSessionInit)
 	_compiledDescs := []string{
@@ -216,16 +275,26 @@ func (p *UwbChipProxy) SessionInit(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUwbChip, MethodIUwbChipSessionInit)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipSessionInit, TransactionIUwbChipSessionInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipSessionInit, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipSessionInit, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUwbChip+"."+MethodIUwbChipSessionInit)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -236,22 +305,35 @@ func (p *UwbChipProxy) SessionInit(
 
 func (p *UwbChipProxy) GetSupportedAndroidUciVersion(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipGetSupportedAndroidUciVersion, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUwbChip, MethodIUwbChipGetSupportedAndroidUciVersion)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipGetSupportedAndroidUciVersion, TransactionIUwbChipGetSupportedAndroidUciVersion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipGetSupportedAndroidUciVersion, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipGetSupportedAndroidUciVersion, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUwbChip+"."+MethodIUwbChipGetSupportedAndroidUciVersion)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -268,37 +350,58 @@ func (p *UwbChipProxy) GetSupportedAndroidUciVersion(
 func (p *UwbChipProxy) SendUciMessage(
 	ctx context.Context,
 	data []byte,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipSendUciMessage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUwbChip, MethodIUwbChipSendUciMessage)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(data)
+		if data == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(data)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(data)
+				if data == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(data)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUwbChip, MethodIUwbChipSendUciMessage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipSendUciMessage, TransactionIUwbChipSendUciMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipSendUciMessage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipSendUciMessage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUwbChip+"."+MethodIUwbChipSendUciMessage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

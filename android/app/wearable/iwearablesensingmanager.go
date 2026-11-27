@@ -65,13 +65,17 @@ func (p *WearableSensingManagerProxy) ProvideConnection(
 	ctx context.Context,
 	parcelFileDescriptor int32,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideConnection, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideConnection)
 	_compiledDescs := []string{
@@ -99,16 +103,26 @@ func (p *WearableSensingManagerProxy) ProvideConnection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideConnection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideConnection, TransactionIWearableSensingManagerProvideConnection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideConnection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideConnection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideConnection)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -126,13 +140,17 @@ func (p *WearableSensingManagerProxy) ProvideDataStream(
 	ctx context.Context,
 	parcelFileDescriptor int32,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideDataStream, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideDataStream)
 	_compiledDescs := []string{
@@ -160,16 +178,26 @@ func (p *WearableSensingManagerProxy) ProvideDataStream(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideDataStream)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideDataStream, TransactionIWearableSensingManagerProvideDataStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideDataStream, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideDataStream, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideDataStream)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -188,13 +216,17 @@ func (p *WearableSensingManagerProxy) ProvideData(
 	data os.PersistableBundle,
 	sharedMemory os.SharedMemory,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideData, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideData)
 	_compiledDescs := []string{
@@ -238,16 +270,26 @@ func (p *WearableSensingManagerProxy) ProvideData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideData, TransactionIWearableSensingManagerProvideData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideData)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -266,13 +308,17 @@ func (p *WearableSensingManagerProxy) RegisterDataRequestObserver(
 	dataType int32,
 	dataRequestPendingIntent app.PendingIntent,
 	statusCallback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerRegisterDataRequestObserver, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerRegisterDataRequestObserver)
 	_compiledDescs := []string{
@@ -310,16 +356,26 @@ func (p *WearableSensingManagerProxy) RegisterDataRequestObserver(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerRegisterDataRequestObserver)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingManager, MethodIWearableSensingManagerRegisterDataRequestObserver, TransactionIWearableSensingManagerRegisterDataRequestObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingManager, MethodIWearableSensingManagerRegisterDataRequestObserver, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerRegisterDataRequestObserver, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerRegisterDataRequestObserver)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -338,13 +394,17 @@ func (p *WearableSensingManagerProxy) UnregisterDataRequestObserver(
 	dataType int32,
 	dataRequestPendingIntent app.PendingIntent,
 	statusCallback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerUnregisterDataRequestObserver, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerUnregisterDataRequestObserver)
 	_compiledDescs := []string{
@@ -382,16 +442,26 @@ func (p *WearableSensingManagerProxy) UnregisterDataRequestObserver(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerUnregisterDataRequestObserver)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingManager, MethodIWearableSensingManagerUnregisterDataRequestObserver, TransactionIWearableSensingManagerUnregisterDataRequestObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingManager, MethodIWearableSensingManagerUnregisterDataRequestObserver, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerUnregisterDataRequestObserver, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerUnregisterDataRequestObserver)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -409,13 +479,17 @@ func (p *WearableSensingManagerProxy) StartHotwordRecognition(
 	ctx context.Context,
 	targetVisComponentName content.ComponentName,
 	statusCallback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStartHotwordRecognition, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerStartHotwordRecognition)
 	_compiledDescs := []string{
@@ -449,16 +523,26 @@ func (p *WearableSensingManagerProxy) StartHotwordRecognition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerStartHotwordRecognition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingManager, MethodIWearableSensingManagerStartHotwordRecognition, TransactionIWearableSensingManagerStartHotwordRecognition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingManager, MethodIWearableSensingManagerStartHotwordRecognition, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStartHotwordRecognition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStartHotwordRecognition)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -475,13 +559,17 @@ func (p *WearableSensingManagerProxy) StartHotwordRecognition(
 func (p *WearableSensingManagerProxy) StopHotwordRecognition(
 	ctx context.Context,
 	statusCallback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStopHotwordRecognition, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerStopHotwordRecognition)
 	_compiledDescs := []string{
@@ -505,16 +593,26 @@ func (p *WearableSensingManagerProxy) StopHotwordRecognition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerStopHotwordRecognition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingManager, MethodIWearableSensingManagerStopHotwordRecognition, TransactionIWearableSensingManagerStopHotwordRecognition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingManager, MethodIWearableSensingManagerStopHotwordRecognition, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStopHotwordRecognition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStopHotwordRecognition)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

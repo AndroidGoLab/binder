@@ -46,9 +46,13 @@ var _ IBluetoothConnectionCallback = (*BluetoothConnectionCallbackProxy)(nil)
 func (p *BluetoothConnectionCallbackProxy) OnDeviceConnected(
 	ctx context.Context,
 	device BluetoothDevice,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceConnected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothConnectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceConnected)
 	_compiledDescs := []string{
@@ -72,12 +76,20 @@ func (p *BluetoothConnectionCallbackProxy) OnDeviceConnected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceConnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceConnected, TransactionIBluetoothConnectionCallbackOnDeviceConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceConnected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceConnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -85,9 +97,13 @@ func (p *BluetoothConnectionCallbackProxy) OnDeviceDisconnected(
 	ctx context.Context,
 	device BluetoothDevice,
 	hciReason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceDisconnected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothConnectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceDisconnected)
 	_compiledDescs := []string{
@@ -115,12 +131,20 @@ func (p *BluetoothConnectionCallbackProxy) OnDeviceDisconnected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceDisconnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceDisconnected, TransactionIBluetoothConnectionCallbackOnDeviceDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceDisconnected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceDisconnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

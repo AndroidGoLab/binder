@@ -53,9 +53,13 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
 	message string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallSessionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnError)
 	_compiledDescs := []string{
@@ -77,12 +81,20 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnError, TransactionIMbmsGroupCallSessionCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -90,9 +102,13 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnAvailableSaisUpdated(
 	ctx context.Context,
 	currentSai []any,
 	availableSais []any,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallSessionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated)
 	_compiledDescs := []string{
@@ -100,14 +116,10 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnAvailableSaisUpdated(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if currentSai == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(currentSai)))
 		}
-		if availableSais == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(availableSais)))
 		}
 	} else {
@@ -115,27 +127,31 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnAvailableSaisUpdated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if currentSai == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(currentSai)))
 				}
 			case 1:
-				if availableSais == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(availableSais)))
 				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated, TransactionIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -143,9 +159,13 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnServiceInterfaceAvailable(
 	ctx context.Context,
 	interfaceName string,
 	index int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallSessionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable)
 	_compiledDescs := []string{
@@ -167,28 +187,48 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnServiceInterfaceAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable, TransactionIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MbmsGroupCallSessionCallbackProxy) OnMiddlewareReady(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallSessionCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady, TransactionIMbmsGroupCallSessionCallbackOnMiddlewareReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

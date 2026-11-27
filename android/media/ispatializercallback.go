@@ -46,9 +46,13 @@ var _ ISpatializerCallback = (*SpatializerCallbackProxy)(nil)
 func (p *SpatializerCallbackProxy) DispatchSpatializerEnabledChanged(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerCallback+"."+MethodISpatializerCallbackDispatchSpatializerEnabledChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializerCallback, MethodISpatializerCallbackDispatchSpatializerEnabledChanged)
 	_compiledDescs := []string{
@@ -66,21 +70,33 @@ func (p *SpatializerCallbackProxy) DispatchSpatializerEnabledChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializerCallback, MethodISpatializerCallbackDispatchSpatializerEnabledChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializerCallback, MethodISpatializerCallbackDispatchSpatializerEnabledChanged, TransactionISpatializerCallbackDispatchSpatializerEnabledChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializerCallback, MethodISpatializerCallbackDispatchSpatializerEnabledChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerCallback+"."+MethodISpatializerCallbackDispatchSpatializerEnabledChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SpatializerCallbackProxy) DispatchSpatializerAvailableChanged(
 	ctx context.Context,
 	available bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerCallback+"."+MethodISpatializerCallbackDispatchSpatializerAvailableChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializerCallback, MethodISpatializerCallbackDispatchSpatializerAvailableChanged)
 	_compiledDescs := []string{
@@ -98,12 +114,20 @@ func (p *SpatializerCallbackProxy) DispatchSpatializerAvailableChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializerCallback, MethodISpatializerCallbackDispatchSpatializerAvailableChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializerCallback, MethodISpatializerCallbackDispatchSpatializerAvailableChanged, TransactionISpatializerCallbackDispatchSpatializerAvailableChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializerCallback, MethodISpatializerCallbackDispatchSpatializerAvailableChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerCallback+"."+MethodISpatializerCallbackDispatchSpatializerAvailableChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

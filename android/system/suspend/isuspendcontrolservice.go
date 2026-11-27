@@ -46,14 +46,17 @@ var _ ISuspendControlService = (*SuspendControlServiceProxy)(nil)
 func (p *SuspendControlServiceProxy) RegisterCallback(
 	ctx context.Context,
 	callback ISuspendCallback,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlService+"."+MethodISuspendControlServiceRegisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISuspendControlService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISuspendControlService, MethodISuspendControlServiceRegisterCallback)
 	_compiledDescs := []string{
@@ -75,16 +78,26 @@ func (p *SuspendControlServiceProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlService, MethodISuspendControlServiceRegisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuspendControlService, MethodISuspendControlServiceRegisterCallback, TransactionISuspendControlServiceRegisterCallback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlService, MethodISuspendControlServiceRegisterCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlService+"."+MethodISuspendControlServiceRegisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuspendControlService+"."+MethodISuspendControlServiceRegisterCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -107,14 +120,17 @@ func (p *SuspendControlServiceProxy) RegisterWakelockCallback(
 	ctx context.Context,
 	callback IWakelockCallback,
 	name string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlService+"."+MethodISuspendControlServiceRegisterWakelockCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISuspendControlService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISuspendControlService, MethodISuspendControlServiceRegisterWakelockCallback)
 	_compiledDescs := []string{
@@ -140,16 +156,26 @@ func (p *SuspendControlServiceProxy) RegisterWakelockCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlService, MethodISuspendControlServiceRegisterWakelockCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuspendControlService, MethodISuspendControlServiceRegisterWakelockCallback, TransactionISuspendControlServiceRegisterWakelockCallback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlService, MethodISuspendControlServiceRegisterWakelockCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlService+"."+MethodISuspendControlServiceRegisterWakelockCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuspendControlService+"."+MethodISuspendControlServiceRegisterWakelockCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

@@ -68,22 +68,35 @@ var _ ISystemConfig = (*SystemConfigProxy)(nil)
 
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, TransactionISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -112,22 +125,35 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApps(
 	ctx context.Context,
-) (map[any]any, error) {
-	var _result map[any]any
+) (_result map[any]any, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, TransactionISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -159,22 +185,35 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries(
 	ctx context.Context,
-) (map[any]any, error) {
-	var _result map[any]any
+) (_result map[any]any, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, TransactionISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -207,10 +246,13 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 func (p *SystemConfigProxy) GetSystemPermissionUids(
 	ctx context.Context,
 	permissionName string,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemConfig, MethodISystemConfigGetSystemPermissionUids)
 	_compiledDescs := []string{
@@ -228,16 +270,26 @@ func (p *SystemConfigProxy) GetSystemPermissionUids(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetSystemPermissionUids)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetSystemPermissionUids, TransactionISystemConfigGetSystemPermissionUids)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetSystemPermissionUids, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -267,10 +319,13 @@ func (p *SystemConfigProxy) GetSystemPermissionUids(
 func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 	ctx context.Context,
 	packageName string,
-) ([]types.ComponentName, error) {
-	var _result []types.ComponentName
+) (_result []types.ComponentName, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemConfig, MethodISystemConfigGetEnabledComponentOverrides)
 	_compiledDescs := []string{
@@ -288,16 +343,26 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetEnabledComponentOverrides)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetEnabledComponentOverrides, TransactionISystemConfigGetEnabledComponentOverrides)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetEnabledComponentOverrides, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -331,22 +396,35 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 
 func (p *SystemConfigProxy) GetDefaultVrComponents(
 	ctx context.Context,
-) ([]types.ComponentName, error) {
-	var _result []types.ComponentName
+) (_result []types.ComponentName, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetDefaultVrComponents)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetDefaultVrComponents, TransactionISystemConfigGetDefaultVrComponents)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetDefaultVrComponents, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -380,22 +458,35 @@ func (p *SystemConfigProxy) GetDefaultVrComponents(
 
 func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetPreventUserDisablePackages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetPreventUserDisablePackages, TransactionISystemConfigGetPreventUserDisablePackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetPreventUserDisablePackages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -424,22 +515,35 @@ func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 
 func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 	ctx context.Context,
-) ([]pmTypes.SignedPackageParcel, error) {
-	var _result []pmTypes.SignedPackageParcel
+) (_result []pmTypes.SignedPackageParcel, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedPackages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedPackages, TransactionISystemConfigGetEnhancedConfirmationTrustedPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedPackages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -473,22 +577,35 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 
 func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedInstallers(
 	ctx context.Context,
-) ([]pmTypes.SignedPackageParcel, error) {
-	var _result []pmTypes.SignedPackageParcel
+) (_result []pmTypes.SignedPackageParcel, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedInstallers)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, TransactionISystemConfigGetEnhancedConfirmationTrustedInstallers)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

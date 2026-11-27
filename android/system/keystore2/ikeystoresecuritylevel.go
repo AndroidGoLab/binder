@@ -65,14 +65,17 @@ func (p *KeystoreSecurityLevelProxy) CreateOperation(
 	key KeyDescriptor,
 	operationParameters []keymint.KeyParameter,
 	forced bool,
-) (CreateOperationResponse, error) {
-	var _result CreateOperationResponse
+) (_result CreateOperationResponse, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelCreateOperation, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeystoreSecurityLevel)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelCreateOperation)
 	_compiledDescs := []string{
@@ -85,9 +88,7 @@ func (p *KeystoreSecurityLevelProxy) CreateOperation(
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		if operationParameters == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(operationParameters)))
 			for _, _item := range operationParameters {
 				_data.WriteInt32(1)
@@ -107,9 +108,7 @@ func (p *KeystoreSecurityLevelProxy) CreateOperation(
 					return _result, _err
 				}
 			case 1:
-				if operationParameters == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(operationParameters)))
 					for _, _item := range operationParameters {
 						_data.WriteInt32(1)
@@ -124,16 +123,26 @@ func (p *KeystoreSecurityLevelProxy) CreateOperation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelCreateOperation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelCreateOperation, TransactionIKeystoreSecurityLevelCreateOperation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelCreateOperation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelCreateOperation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelCreateOperation)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -164,10 +173,13 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 	params []keymint.KeyParameter,
 	flags int32,
 	entropy []byte,
-) (KeyMetadata, error) {
-	var _result KeyMetadata
+) (_result KeyMetadata, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelGenerateKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreSecurityLevel)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelGenerateKey)
 	_compiledDescs := []string{
@@ -190,9 +202,7 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 		} else {
 			_data.WriteInt32(-1)
 		}
-		if params == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(params)))
 			for _, _item := range params {
 				_data.WriteInt32(1)
@@ -202,7 +212,11 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 			}
 		}
 		_data.WriteInt32(flags)
-		_data.WriteByteArray(entropy)
+		if entropy == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(entropy)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -222,9 +236,7 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 					_data.WriteInt32(-1)
 				}
 			case 2:
-				if params == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(params)))
 					for _, _item := range params {
 						_data.WriteInt32(1)
@@ -236,21 +248,35 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 			case 3:
 				_data.WriteInt32(flags)
 			case 4:
-				_data.WriteByteArray(entropy)
+				if entropy == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(entropy)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelGenerateKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelGenerateKey, TransactionIKeystoreSecurityLevelGenerateKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelGenerateKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelGenerateKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelGenerateKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -276,10 +302,13 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 	params []keymint.KeyParameter,
 	flags int32,
 	keyData []byte,
-) (KeyMetadata, error) {
-	var _result KeyMetadata
+) (_result KeyMetadata, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreSecurityLevel)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportKey)
 	_compiledDescs := []string{
@@ -302,9 +331,7 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 		} else {
 			_data.WriteInt32(-1)
 		}
-		if params == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(params)))
 			for _, _item := range params {
 				_data.WriteInt32(1)
@@ -314,7 +341,11 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 			}
 		}
 		_data.WriteInt32(flags)
-		_data.WriteByteArray(keyData)
+		if keyData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(keyData)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -334,9 +365,7 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 					_data.WriteInt32(-1)
 				}
 			case 2:
-				if params == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(params)))
 					for _, _item := range params {
 						_data.WriteInt32(1)
@@ -348,21 +377,35 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 			case 3:
 				_data.WriteInt32(flags)
 			case 4:
-				_data.WriteByteArray(keyData)
+				if keyData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(keyData)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportKey, TransactionIKeystoreSecurityLevelImportKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -388,10 +431,13 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 	maskingKey []byte,
 	params []keymint.KeyParameter,
 	authenticators []AuthenticatorSpec,
-) (KeyMetadata, error) {
-	var _result KeyMetadata
+) (_result KeyMetadata, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportWrappedKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreSecurityLevel)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportWrappedKey)
 	_compiledDescs := []string{
@@ -411,9 +457,7 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 			return _result, _err
 		}
 		_data.WriteByteArray(maskingKey)
-		if params == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(params)))
 			for _, _item := range params {
 				_data.WriteInt32(1)
@@ -422,9 +466,7 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 				}
 			}
 		}
-		if authenticators == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(authenticators)))
 			for _, _item := range authenticators {
 				_data.WriteInt32(1)
@@ -450,9 +492,7 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 			case 2:
 				_data.WriteByteArray(maskingKey)
 			case 3:
-				if params == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(params)))
 					for _, _item := range params {
 						_data.WriteInt32(1)
@@ -462,9 +502,7 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 					}
 				}
 			case 4:
-				if authenticators == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(authenticators)))
 					for _, _item := range authenticators {
 						_data.WriteInt32(1)
@@ -477,16 +515,26 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportWrappedKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportWrappedKey, TransactionIKeystoreSecurityLevelImportWrappedKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportWrappedKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportWrappedKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportWrappedKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -508,10 +556,13 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 func (p *KeystoreSecurityLevelProxy) ConvertStorageKeyToEphemeral(
 	ctx context.Context,
 	storageKey KeyDescriptor,
-) (EphemeralStorageKeyResponse, error) {
-	var _result EphemeralStorageKeyResponse
+) (_result EphemeralStorageKeyResponse, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreSecurityLevel)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral)
 	_compiledDescs := []string{
@@ -535,16 +586,26 @@ func (p *KeystoreSecurityLevelProxy) ConvertStorageKeyToEphemeral(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, TransactionIKeystoreSecurityLevelConvertStorageKeyToEphemeral)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -566,9 +627,13 @@ func (p *KeystoreSecurityLevelProxy) ConvertStorageKeyToEphemeral(
 func (p *KeystoreSecurityLevelProxy) DeleteKey(
 	ctx context.Context,
 	key KeyDescriptor,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelDeleteKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreSecurityLevel)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelDeleteKey)
 	_compiledDescs := []string{
@@ -592,16 +657,26 @@ func (p *KeystoreSecurityLevelProxy) DeleteKey(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelDeleteKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelDeleteKey, TransactionIKeystoreSecurityLevelDeleteKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelDeleteKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelDeleteKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelDeleteKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

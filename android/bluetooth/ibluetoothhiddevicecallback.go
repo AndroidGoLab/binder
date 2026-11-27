@@ -62,9 +62,13 @@ func (p *BluetoothHidDeviceCallbackProxy) OnAppStatusChanged(
 	ctx context.Context,
 	device BluetoothDevice,
 	registered bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnAppStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHidDeviceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnAppStatusChanged)
 	_compiledDescs := []string{
@@ -92,16 +96,26 @@ func (p *BluetoothHidDeviceCallbackProxy) OnAppStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnAppStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnAppStatusChanged, TransactionIBluetoothHidDeviceCallbackOnAppStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnAppStatusChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnAppStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnAppStatusChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -114,9 +128,13 @@ func (p *BluetoothHidDeviceCallbackProxy) OnConnectionStateChanged(
 	ctx context.Context,
 	device BluetoothDevice,
 	state int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnConnectionStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHidDeviceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnConnectionStateChanged)
 	_compiledDescs := []string{
@@ -144,16 +162,26 @@ func (p *BluetoothHidDeviceCallbackProxy) OnConnectionStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnConnectionStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnConnectionStateChanged, TransactionIBluetoothHidDeviceCallbackOnConnectionStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnConnectionStateChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnConnectionStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnConnectionStateChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -168,9 +196,13 @@ func (p *BluetoothHidDeviceCallbackProxy) OnGetReport(
 	type_ byte,
 	id byte,
 	bufferSize int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnGetReport, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHidDeviceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnGetReport)
 	_compiledDescs := []string{
@@ -206,16 +238,26 @@ func (p *BluetoothHidDeviceCallbackProxy) OnGetReport(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnGetReport)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnGetReport, TransactionIBluetoothHidDeviceCallbackOnGetReport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnGetReport, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnGetReport, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnGetReport)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -230,9 +272,13 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetReport(
 	type_ byte,
 	id byte,
 	data []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnSetReport, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHidDeviceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnSetReport)
 	_compiledDescs := []string{
@@ -248,7 +294,11 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetReport(
 		}
 		_data.WritePaddedByte(type_)
 		_data.WritePaddedByte(id)
-		_data.WriteByteArray(data)
+		if data == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(data)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -263,21 +313,35 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetReport(
 			case 2:
 				_data.WritePaddedByte(id)
 			case 3:
-				_data.WriteByteArray(data)
+				if data == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(data)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnSetReport)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnSetReport, TransactionIBluetoothHidDeviceCallbackOnSetReport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnSetReport, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnSetReport, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnSetReport)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -290,9 +354,13 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetProtocol(
 	ctx context.Context,
 	device BluetoothDevice,
 	protocol byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnSetProtocol, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHidDeviceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnSetProtocol)
 	_compiledDescs := []string{
@@ -320,16 +388,26 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetProtocol(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnSetProtocol)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnSetProtocol, TransactionIBluetoothHidDeviceCallbackOnSetProtocol)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnSetProtocol, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnSetProtocol, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnSetProtocol)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -343,9 +421,13 @@ func (p *BluetoothHidDeviceCallbackProxy) OnInterruptData(
 	device BluetoothDevice,
 	reportId byte,
 	data []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnInterruptData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHidDeviceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnInterruptData)
 	_compiledDescs := []string{
@@ -359,7 +441,11 @@ func (p *BluetoothHidDeviceCallbackProxy) OnInterruptData(
 			return _err
 		}
 		_data.WritePaddedByte(reportId)
-		_data.WriteByteArray(data)
+		if data == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(data)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -372,21 +458,35 @@ func (p *BluetoothHidDeviceCallbackProxy) OnInterruptData(
 			case 1:
 				_data.WritePaddedByte(reportId)
 			case 2:
-				_data.WriteByteArray(data)
+				if data == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(data)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnInterruptData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnInterruptData, TransactionIBluetoothHidDeviceCallbackOnInterruptData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnInterruptData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnInterruptData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnInterruptData)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -398,9 +498,13 @@ func (p *BluetoothHidDeviceCallbackProxy) OnInterruptData(
 func (p *BluetoothHidDeviceCallbackProxy) OnVirtualCableUnplug(
 	ctx context.Context,
 	device BluetoothDevice,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnVirtualCableUnplug, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHidDeviceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnVirtualCableUnplug)
 	_compiledDescs := []string{
@@ -424,16 +528,26 @@ func (p *BluetoothHidDeviceCallbackProxy) OnVirtualCableUnplug(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnVirtualCableUnplug)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnVirtualCableUnplug, TransactionIBluetoothHidDeviceCallbackOnVirtualCableUnplug)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidDeviceCallback, MethodIBluetoothHidDeviceCallbackOnVirtualCableUnplug, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnVirtualCableUnplug, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnVirtualCableUnplug)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

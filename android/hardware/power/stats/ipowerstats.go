@@ -57,22 +57,35 @@ var _ IPowerStats = (*PowerStatsProxy)(nil)
 
 func (p *PowerStatsProxy) GetPowerEntityInfo(
 	ctx context.Context,
-) ([]PowerEntity, error) {
-	var _result []PowerEntity
+) (_result []PowerEntity, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPowerStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerStats, MethodIPowerStatsGetPowerEntityInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetPowerEntityInfo, TransactionIPowerStatsGetPowerEntityInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsGetPowerEntityInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -107,19 +120,20 @@ func (p *PowerStatsProxy) GetPowerEntityInfo(
 func (p *PowerStatsProxy) GetStateResidency(
 	ctx context.Context,
 	powerEntityIds []int32,
-) ([]StateResidencyResult, error) {
-	var _result []StateResidencyResult
+) (_result []StateResidencyResult, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPowerStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerStats, MethodIPowerStatsGetStateResidency)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if powerEntityIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(powerEntityIds)))
 			for _, _item := range powerEntityIds {
 				_data.WriteInt32(_item)
@@ -130,9 +144,7 @@ func (p *PowerStatsProxy) GetStateResidency(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if powerEntityIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(powerEntityIds)))
 					for _, _item := range powerEntityIds {
 						_data.WriteInt32(_item)
@@ -142,16 +154,26 @@ func (p *PowerStatsProxy) GetStateResidency(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerStats, MethodIPowerStatsGetStateResidency)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetStateResidency, TransactionIPowerStatsGetStateResidency)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsGetStateResidency, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -185,22 +207,35 @@ func (p *PowerStatsProxy) GetStateResidency(
 
 func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 	ctx context.Context,
-) ([]EnergyConsumer, error) {
-	var _result []EnergyConsumer
+) (_result []EnergyConsumer, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPowerStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumerInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumerInfo, TransactionIPowerStatsGetEnergyConsumerInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumerInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -235,19 +270,20 @@ func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 func (p *PowerStatsProxy) GetEnergyConsumed(
 	ctx context.Context,
 	energyConsumerIds []int32,
-) ([]EnergyConsumerResult, error) {
-	var _result []EnergyConsumerResult
+) (_result []EnergyConsumerResult, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPowerStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumed)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if energyConsumerIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(energyConsumerIds)))
 			for _, _item := range energyConsumerIds {
 				_data.WriteInt32(_item)
@@ -258,9 +294,7 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if energyConsumerIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(energyConsumerIds)))
 					for _, _item := range energyConsumerIds {
 						_data.WriteInt32(_item)
@@ -270,16 +304,26 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumed, TransactionIPowerStatsGetEnergyConsumed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -313,22 +357,35 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 
 func (p *PowerStatsProxy) GetEnergyMeterInfo(
 	ctx context.Context,
-) ([]Channel, error) {
-	var _result []Channel
+) (_result []Channel, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPowerStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerStats, MethodIPowerStatsGetEnergyMeterInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyMeterInfo, TransactionIPowerStatsGetEnergyMeterInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsGetEnergyMeterInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -363,19 +420,20 @@ func (p *PowerStatsProxy) GetEnergyMeterInfo(
 func (p *PowerStatsProxy) ReadEnergyMeter(
 	ctx context.Context,
 	channelIds []int32,
-) ([]EnergyMeasurement, error) {
-	var _result []EnergyMeasurement
+) (_result []EnergyMeasurement, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPowerStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerStats, MethodIPowerStatsReadEnergyMeter)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if channelIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(channelIds)))
 			for _, _item := range channelIds {
 				_data.WriteInt32(_item)
@@ -386,9 +444,7 @@ func (p *PowerStatsProxy) ReadEnergyMeter(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if channelIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(channelIds)))
 					for _, _item := range channelIds {
 						_data.WriteInt32(_item)
@@ -398,16 +454,26 @@ func (p *PowerStatsProxy) ReadEnergyMeter(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerStats, MethodIPowerStatsReadEnergyMeter)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsReadEnergyMeter, TransactionIPowerStatsReadEnergyMeter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsReadEnergyMeter, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

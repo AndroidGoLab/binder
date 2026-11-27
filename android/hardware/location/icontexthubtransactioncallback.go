@@ -47,9 +47,13 @@ func (p *ContextHubTransactionCallbackProxy) OnQueryResponse(
 	ctx context.Context,
 	result int32,
 	nanoappList []NanoAppState,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubTransactionCallback+"."+MethodIContextHubTransactionCallbackOnQueryResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubTransactionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnQueryResponse)
 	_compiledDescs := []string{
@@ -58,9 +62,7 @@ func (p *ContextHubTransactionCallbackProxy) OnQueryResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
-		if nanoappList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(nanoappList)))
 			for _, _item := range nanoappList {
 				_data.WriteInt32(1)
@@ -76,9 +78,7 @@ func (p *ContextHubTransactionCallbackProxy) OnQueryResponse(
 			case 0:
 				_data.WriteInt32(result)
 			case 1:
-				if nanoappList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(nanoappList)))
 					for _, _item := range nanoappList {
 						_data.WriteInt32(1)
@@ -91,21 +91,33 @@ func (p *ContextHubTransactionCallbackProxy) OnQueryResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnQueryResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnQueryResponse, TransactionIContextHubTransactionCallbackOnQueryResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnQueryResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubTransactionCallback+"."+MethodIContextHubTransactionCallbackOnQueryResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContextHubTransactionCallbackProxy) OnTransactionComplete(
 	ctx context.Context,
 	result int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubTransactionCallback+"."+MethodIContextHubTransactionCallbackOnTransactionComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubTransactionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnTransactionComplete)
 	_compiledDescs := []string{
@@ -123,12 +135,20 @@ func (p *ContextHubTransactionCallbackProxy) OnTransactionComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnTransactionComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnTransactionComplete, TransactionIContextHubTransactionCallbackOnTransactionComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnTransactionComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubTransactionCallback+"."+MethodIContextHubTransactionCallbackOnTransactionComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

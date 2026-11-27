@@ -144,9 +144,13 @@ var _ IPackageInstallerSession = (*PackageInstallerSessionProxy)(nil)
 func (p *PackageInstallerSessionProxy) SetClientProgress(
 	ctx context.Context,
 	progress float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetClientProgress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetClientProgress)
 	_compiledDescs := []string{
@@ -164,16 +168,26 @@ func (p *PackageInstallerSessionProxy) SetClientProgress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetClientProgress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetClientProgress, TransactionIPackageInstallerSessionSetClientProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetClientProgress, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetClientProgress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetClientProgress)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -185,9 +199,13 @@ func (p *PackageInstallerSessionProxy) SetClientProgress(
 func (p *PackageInstallerSessionProxy) AddClientProgress(
 	ctx context.Context,
 	progress float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddClientProgress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddClientProgress)
 	_compiledDescs := []string{
@@ -205,16 +223,26 @@ func (p *PackageInstallerSessionProxy) AddClientProgress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddClientProgress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddClientProgress, TransactionIPackageInstallerSessionAddClientProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddClientProgress, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddClientProgress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddClientProgress)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -225,22 +253,35 @@ func (p *PackageInstallerSessionProxy) AddClientProgress(
 
 func (p *PackageInstallerSessionProxy) GetNames(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetNames)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetNames, TransactionIPackageInstallerSessionGetNames)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetNames, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -272,10 +313,13 @@ func (p *PackageInstallerSessionProxy) OpenWrite(
 	name string,
 	offsetBytes int64,
 	lengthBytes int64,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWrite)
 	_compiledDescs := []string{
@@ -301,16 +345,26 @@ func (p *PackageInstallerSessionProxy) OpenWrite(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWrite)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWrite, TransactionIPackageInstallerSessionOpenWrite)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWrite, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -327,10 +381,13 @@ func (p *PackageInstallerSessionProxy) OpenWrite(
 func (p *PackageInstallerSessionProxy) OpenRead(
 	ctx context.Context,
 	name string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenRead)
 	_compiledDescs := []string{
@@ -348,16 +405,26 @@ func (p *PackageInstallerSessionProxy) OpenRead(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenRead)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenRead, TransactionIPackageInstallerSessionOpenRead)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenRead, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -377,9 +444,13 @@ func (p *PackageInstallerSessionProxy) Write(
 	offsetBytes int64,
 	lengthBytes int64,
 	fd int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionWrite, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionWrite)
 	_compiledDescs := []string{
@@ -409,16 +480,26 @@ func (p *PackageInstallerSessionProxy) Write(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionWrite)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionWrite, TransactionIPackageInstallerSessionWrite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionWrite, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionWrite, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionWrite)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -430,9 +511,13 @@ func (p *PackageInstallerSessionProxy) Write(
 func (p *PackageInstallerSessionProxy) StageViaHardLink(
 	ctx context.Context,
 	target string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionStageViaHardLink, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionStageViaHardLink)
 	_compiledDescs := []string{
@@ -450,16 +535,26 @@ func (p *PackageInstallerSessionProxy) StageViaHardLink(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionStageViaHardLink)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionStageViaHardLink, TransactionIPackageInstallerSessionStageViaHardLink)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionStageViaHardLink, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionStageViaHardLink, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionStageViaHardLink)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -473,9 +568,13 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 	name string,
 	checksums []Checksum,
 	signature []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetChecksums, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetChecksums)
 	_compiledDescs := []string{
@@ -485,9 +584,7 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
-		if checksums == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(checksums)))
 			for _, _item := range checksums {
 				_data.WriteInt32(1)
@@ -496,7 +593,11 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 				}
 			}
 		}
-		_data.WriteByteArray(signature)
+		if signature == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(signature)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -504,9 +605,7 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 			case 0:
 				_data.WriteString16(name)
 			case 1:
-				if checksums == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(checksums)))
 					for _, _item := range checksums {
 						_data.WriteInt32(1)
@@ -516,21 +615,35 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 					}
 				}
 			case 2:
-				_data.WriteByteArray(signature)
+				if signature == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(signature)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetChecksums)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetChecksums, TransactionIPackageInstallerSessionSetChecksums)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetChecksums, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetChecksums, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetChecksums)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -546,13 +659,17 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 	required int32,
 	trustedInstallers []any,
 	onChecksumsReadyListener IOnChecksumsReadyListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestChecksums, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestChecksums)
 	_compiledDescs := []string{
@@ -566,9 +683,7 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 		_data.WriteString16(name)
 		_data.WriteInt32(optional)
 		_data.WriteInt32(required)
-		if trustedInstallers == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(trustedInstallers)))
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(onChecksumsReadyListener), p.Remote.Transport()); _err != nil {
@@ -585,9 +700,7 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 			case 2:
 				_data.WriteInt32(required)
 			case 3:
-				if trustedInstallers == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(trustedInstallers)))
 				}
 			case 4:
@@ -598,16 +711,26 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestChecksums)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestChecksums, TransactionIPackageInstallerSessionRequestChecksums)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestChecksums, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestChecksums, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestChecksums)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -624,9 +747,13 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 func (p *PackageInstallerSessionProxy) RemoveSplit(
 	ctx context.Context,
 	splitName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveSplit, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveSplit)
 	_compiledDescs := []string{
@@ -644,16 +771,26 @@ func (p *PackageInstallerSessionProxy) RemoveSplit(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveSplit)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveSplit, TransactionIPackageInstallerSessionRemoveSplit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveSplit, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveSplit, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveSplit)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -664,21 +801,35 @@ func (p *PackageInstallerSessionProxy) RemoveSplit(
 
 func (p *PackageInstallerSessionProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionClose, TransactionIPackageInstallerSessionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionClose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionClose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -691,13 +842,17 @@ func (p *PackageInstallerSessionProxy) Commit(
 	ctx context.Context,
 	statusReceiver content.IntentSender,
 	forTransferred bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionCommit, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionCommit)
 	_compiledDescs := []string{
@@ -725,16 +880,26 @@ func (p *PackageInstallerSessionProxy) Commit(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionCommit)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionCommit, TransactionIPackageInstallerSessionCommit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionCommit, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionCommit, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionCommit)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -751,9 +916,13 @@ func (p *PackageInstallerSessionProxy) Commit(
 func (p *PackageInstallerSessionProxy) Transfer(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionTransfer, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionTransfer)
 	_compiledDescs := []string{
@@ -771,16 +940,26 @@ func (p *PackageInstallerSessionProxy) Transfer(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionTransfer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionTransfer, TransactionIPackageInstallerSessionTransfer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionTransfer, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionTransfer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionTransfer)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -791,21 +970,35 @@ func (p *PackageInstallerSessionProxy) Transfer(
 
 func (p *PackageInstallerSessionProxy) Abandon(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAbandon, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAbandon)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAbandon, TransactionIPackageInstallerSessionAbandon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAbandon, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAbandon, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAbandon)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -816,21 +1009,35 @@ func (p *PackageInstallerSessionProxy) Abandon(
 
 func (p *PackageInstallerSessionProxy) Seal(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSeal, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSeal)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSeal, TransactionIPackageInstallerSessionSeal)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSeal, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSeal, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSeal)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -841,22 +1048,35 @@ func (p *PackageInstallerSessionProxy) Seal(
 
 func (p *PackageInstallerSessionProxy) FetchPackageNames(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionFetchPackageNames)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionFetchPackageNames, TransactionIPackageInstallerSessionFetchPackageNames)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionFetchPackageNames, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -885,22 +1105,35 @@ func (p *PackageInstallerSessionProxy) FetchPackageNames(
 
 func (p *PackageInstallerSessionProxy) GetDataLoaderParams(
 	ctx context.Context,
-) (DataLoaderParamsParcel, error) {
-	var _result DataLoaderParamsParcel
+) (_result DataLoaderParamsParcel, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetDataLoaderParams)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetDataLoaderParams, TransactionIPackageInstallerSessionGetDataLoaderParams)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetDataLoaderParams, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -926,9 +1159,13 @@ func (p *PackageInstallerSessionProxy) AddFile(
 	lengthBytes int64,
 	metadata []byte,
 	signature []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddFile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddFile)
 	_compiledDescs := []string{
@@ -942,8 +1179,16 @@ func (p *PackageInstallerSessionProxy) AddFile(
 		_data.WriteInt32(location)
 		_data.WriteString16(name)
 		_data.WriteInt64(lengthBytes)
-		_data.WriteByteArray(metadata)
-		_data.WriteByteArray(signature)
+		if metadata == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(metadata)
+		}
+		if signature == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(signature)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -955,23 +1200,41 @@ func (p *PackageInstallerSessionProxy) AddFile(
 			case 2:
 				_data.WriteInt64(lengthBytes)
 			case 3:
-				_data.WriteByteArray(metadata)
+				if metadata == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(metadata)
+				}
 			case 4:
-				_data.WriteByteArray(signature)
+				if signature == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(signature)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddFile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddFile, TransactionIPackageInstallerSessionAddFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddFile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddFile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddFile)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -984,9 +1247,13 @@ func (p *PackageInstallerSessionProxy) RemoveFile(
 	ctx context.Context,
 	location int32,
 	name string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveFile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveFile)
 	_compiledDescs := []string{
@@ -1008,16 +1275,26 @@ func (p *PackageInstallerSessionProxy) RemoveFile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveFile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveFile, TransactionIPackageInstallerSessionRemoveFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveFile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveFile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveFile)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1028,22 +1305,35 @@ func (p *PackageInstallerSessionProxy) RemoveFile(
 
 func (p *PackageInstallerSessionProxy) IsMultiPackage(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsMultiPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsMultiPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsMultiPackage, TransactionIPackageInstallerSessionIsMultiPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsMultiPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsMultiPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsMultiPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1059,22 +1349,35 @@ func (p *PackageInstallerSessionProxy) IsMultiPackage(
 
 func (p *PackageInstallerSessionProxy) GetChildSessionIds(
 	ctx context.Context,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetChildSessionIds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetChildSessionIds, TransactionIPackageInstallerSessionGetChildSessionIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetChildSessionIds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1104,9 +1407,13 @@ func (p *PackageInstallerSessionProxy) GetChildSessionIds(
 func (p *PackageInstallerSessionProxy) AddChildSessionId(
 	ctx context.Context,
 	sessionId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddChildSessionId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddChildSessionId)
 	_compiledDescs := []string{
@@ -1124,16 +1431,26 @@ func (p *PackageInstallerSessionProxy) AddChildSessionId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddChildSessionId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddChildSessionId, TransactionIPackageInstallerSessionAddChildSessionId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddChildSessionId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddChildSessionId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddChildSessionId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1145,9 +1462,13 @@ func (p *PackageInstallerSessionProxy) AddChildSessionId(
 func (p *PackageInstallerSessionProxy) RemoveChildSessionId(
 	ctx context.Context,
 	sessionId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveChildSessionId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveChildSessionId)
 	_compiledDescs := []string{
@@ -1165,16 +1486,26 @@ func (p *PackageInstallerSessionProxy) RemoveChildSessionId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveChildSessionId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveChildSessionId, TransactionIPackageInstallerSessionRemoveChildSessionId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveChildSessionId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveChildSessionId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveChildSessionId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1185,22 +1516,35 @@ func (p *PackageInstallerSessionProxy) RemoveChildSessionId(
 
 func (p *PackageInstallerSessionProxy) GetParentSessionId(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetParentSessionId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetParentSessionId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetParentSessionId, TransactionIPackageInstallerSessionGetParentSessionId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetParentSessionId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetParentSessionId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetParentSessionId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1216,22 +1560,35 @@ func (p *PackageInstallerSessionProxy) GetParentSessionId(
 
 func (p *PackageInstallerSessionProxy) IsStaged(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsStaged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsStaged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsStaged, TransactionIPackageInstallerSessionIsStaged)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsStaged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsStaged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsStaged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1247,22 +1604,35 @@ func (p *PackageInstallerSessionProxy) IsStaged(
 
 func (p *PackageInstallerSessionProxy) GetInstallFlags(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetInstallFlags, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetInstallFlags)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetInstallFlags, TransactionIPackageInstallerSessionGetInstallFlags)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetInstallFlags, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetInstallFlags, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetInstallFlags)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1280,13 +1650,17 @@ func (p *PackageInstallerSessionProxy) RequestUserPreapproval(
 	ctx context.Context,
 	details PackageInstallerPreapprovalDetails,
 	statusReceiver content.IntentSender,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestUserPreapproval, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestUserPreapproval)
 	_compiledDescs := []string{
@@ -1320,16 +1694,26 @@ func (p *PackageInstallerSessionProxy) RequestUserPreapproval(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestUserPreapproval)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestUserPreapproval, TransactionIPackageInstallerSessionRequestUserPreapproval)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestUserPreapproval, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestUserPreapproval, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestUserPreapproval)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1345,22 +1729,35 @@ func (p *PackageInstallerSessionProxy) RequestUserPreapproval(
 
 func (p *PackageInstallerSessionProxy) IsApplicationEnabledSettingPersistent(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent, TransactionIPackageInstallerSessionIsApplicationEnabledSettingPersistent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1376,22 +1773,35 @@ func (p *PackageInstallerSessionProxy) IsApplicationEnabledSettingPersistent(
 
 func (p *PackageInstallerSessionProxy) IsRequestUpdateOwnership(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsRequestUpdateOwnership, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsRequestUpdateOwnership)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsRequestUpdateOwnership, TransactionIPackageInstallerSessionIsRequestUpdateOwnership)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsRequestUpdateOwnership, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsRequestUpdateOwnership, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsRequestUpdateOwnership)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1407,22 +1817,35 @@ func (p *PackageInstallerSessionProxy) IsRequestUpdateOwnership(
 
 func (p *PackageInstallerSessionProxy) GetAppMetadataFd(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetAppMetadataFd)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetAppMetadataFd, TransactionIPackageInstallerSessionGetAppMetadataFd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetAppMetadataFd, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1438,22 +1861,35 @@ func (p *PackageInstallerSessionProxy) GetAppMetadataFd(
 
 func (p *PackageInstallerSessionProxy) OpenWriteAppMetadata(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWriteAppMetadata)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWriteAppMetadata, TransactionIPackageInstallerSessionOpenWriteAppMetadata)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWriteAppMetadata, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1469,21 +1905,35 @@ func (p *PackageInstallerSessionProxy) OpenWriteAppMetadata(
 
 func (p *PackageInstallerSessionProxy) RemoveAppMetadata(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveAppMetadata, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveAppMetadata)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveAppMetadata, TransactionIPackageInstallerSessionRemoveAppMetadata)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveAppMetadata, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveAppMetadata, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveAppMetadata)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1495,9 +1945,13 @@ func (p *PackageInstallerSessionProxy) RemoveAppMetadata(
 func (p *PackageInstallerSessionProxy) SetPreVerifiedDomains(
 	ctx context.Context,
 	preVerifiedDomains domain.DomainSet,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetPreVerifiedDomains, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetPreVerifiedDomains)
 	_compiledDescs := []string{
@@ -1521,16 +1975,26 @@ func (p *PackageInstallerSessionProxy) SetPreVerifiedDomains(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetPreVerifiedDomains)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetPreVerifiedDomains, TransactionIPackageInstallerSessionSetPreVerifiedDomains)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetPreVerifiedDomains, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetPreVerifiedDomains, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetPreVerifiedDomains)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1541,22 +2005,35 @@ func (p *PackageInstallerSessionProxy) SetPreVerifiedDomains(
 
 func (p *PackageInstallerSessionProxy) GetPreVerifiedDomains(
 	ctx context.Context,
-) (domain.DomainSet, error) {
-	var _result domain.DomainSet
+) (_result domain.DomainSet, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetPreVerifiedDomains)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetPreVerifiedDomains, TransactionIPackageInstallerSessionGetPreVerifiedDomains)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetPreVerifiedDomains, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

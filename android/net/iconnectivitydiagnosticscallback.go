@@ -49,9 +49,13 @@ var _ IConnectivityDiagnosticsCallback = (*ConnectivityDiagnosticsCallbackProxy)
 func (p *ConnectivityDiagnosticsCallbackProxy) OnConnectivityReportAvailable(
 	ctx context.Context,
 	report ConnectivityDiagnosticsManagerConnectivityReport,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConnectivityDiagnosticsCallback+"."+MethodIConnectivityDiagnosticsCallbackOnConnectivityReportAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityDiagnosticsCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnConnectivityReportAvailable)
 	_compiledDescs := []string{
@@ -75,21 +79,33 @@ func (p *ConnectivityDiagnosticsCallbackProxy) OnConnectivityReportAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnConnectivityReportAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnConnectivityReportAvailable, TransactionIConnectivityDiagnosticsCallbackOnConnectivityReportAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnConnectivityReportAvailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConnectivityDiagnosticsCallback+"."+MethodIConnectivityDiagnosticsCallbackOnConnectivityReportAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ConnectivityDiagnosticsCallbackProxy) OnDataStallSuspected(
 	ctx context.Context,
 	report ConnectivityDiagnosticsManagerDataStallReport,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConnectivityDiagnosticsCallback+"."+MethodIConnectivityDiagnosticsCallbackOnDataStallSuspected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityDiagnosticsCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnDataStallSuspected)
 	_compiledDescs := []string{
@@ -113,12 +129,20 @@ func (p *ConnectivityDiagnosticsCallbackProxy) OnDataStallSuspected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnDataStallSuspected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnDataStallSuspected, TransactionIConnectivityDiagnosticsCallbackOnDataStallSuspected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnDataStallSuspected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConnectivityDiagnosticsCallback+"."+MethodIConnectivityDiagnosticsCallbackOnDataStallSuspected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -126,9 +150,13 @@ func (p *ConnectivityDiagnosticsCallbackProxy) OnNetworkConnectivityReported(
 	ctx context.Context,
 	n Network,
 	hasConnectivity bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConnectivityDiagnosticsCallback+"."+MethodIConnectivityDiagnosticsCallbackOnNetworkConnectivityReported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityDiagnosticsCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnNetworkConnectivityReported)
 	_compiledDescs := []string{
@@ -156,12 +184,20 @@ func (p *ConnectivityDiagnosticsCallbackProxy) OnNetworkConnectivityReported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnNetworkConnectivityReported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnNetworkConnectivityReported, TransactionIConnectivityDiagnosticsCallbackOnNetworkConnectivityReported)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnNetworkConnectivityReported, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConnectivityDiagnosticsCallback+"."+MethodIConnectivityDiagnosticsCallbackOnNetworkConnectivityReported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

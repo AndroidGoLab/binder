@@ -95,9 +95,13 @@ func (p *InputMethodPrivilegedOperationsProxy) SetImeWindowStatusAsync(
 	ctx context.Context,
 	vis int32,
 	backDisposition int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetImeWindowStatusAsync, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetImeWindowStatusAsync)
 	_compiledDescs := []string{
@@ -119,25 +123,37 @@ func (p *InputMethodPrivilegedOperationsProxy) SetImeWindowStatusAsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetImeWindowStatusAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetImeWindowStatusAsync, TransactionIInputMethodPrivilegedOperationsSetImeWindowStatusAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetImeWindowStatusAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetImeWindowStatusAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputMethodPrivilegedOperationsProxy) ReportStartInputAsync(
 	ctx context.Context,
 	startInputToken binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsReportStartInputAsync, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsReportStartInputAsync)
 	_compiledDescs := []string{
@@ -159,12 +175,20 @@ func (p *InputMethodPrivilegedOperationsProxy) ReportStartInputAsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsReportStartInputAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsReportStartInputAsync, TransactionIInputMethodPrivilegedOperationsReportStartInputAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsReportStartInputAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsReportStartInputAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -173,9 +197,13 @@ func (p *InputMethodPrivilegedOperationsProxy) CreateInputContentUriToken(
 	contentUri net.Uri,
 	packageName string,
 	future infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsCreateInputContentUriToken, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsCreateInputContentUriToken)
 	_compiledDescs := []string{
@@ -213,21 +241,33 @@ func (p *InputMethodPrivilegedOperationsProxy) CreateInputContentUriToken(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsCreateInputContentUriToken)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsCreateInputContentUriToken, TransactionIInputMethodPrivilegedOperationsCreateInputContentUriToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsCreateInputContentUriToken, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsCreateInputContentUriToken, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputMethodPrivilegedOperationsProxy) ReportFullscreenModeAsync(
 	ctx context.Context,
 	fullscreen bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsReportFullscreenModeAsync, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsReportFullscreenModeAsync)
 	_compiledDescs := []string{
@@ -245,12 +285,20 @@ func (p *InputMethodPrivilegedOperationsProxy) ReportFullscreenModeAsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsReportFullscreenModeAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsReportFullscreenModeAsync, TransactionIInputMethodPrivilegedOperationsReportFullscreenModeAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsReportFullscreenModeAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsReportFullscreenModeAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -258,9 +306,13 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethod(
 	ctx context.Context,
 	id string,
 	future infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetInputMethod, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetInputMethod)
 	_compiledDescs := []string{
@@ -288,12 +340,20 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethod(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetInputMethod)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetInputMethod, TransactionIInputMethodPrivilegedOperationsSetInputMethod)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetInputMethod, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetInputMethod, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -302,13 +362,17 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethodAndSubtype(
 	id string,
 	subtype viewInputmethod.InputMethodSubtype,
 	future infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetInputMethodAndSubtype, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetInputMethodAndSubtype)
 	_compiledDescs := []string{
@@ -346,12 +410,20 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethodAndSubtype(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetInputMethodAndSubtype)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetInputMethodAndSubtype, TransactionIInputMethodPrivilegedOperationsSetInputMethodAndSubtype)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetInputMethodAndSubtype, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetInputMethodAndSubtype, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -361,9 +433,13 @@ func (p *InputMethodPrivilegedOperationsProxy) HideMySoftInput(
 	flags int32,
 	reason int32,
 	future infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsHideMySoftInput, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsHideMySoftInput)
 	_compiledDescs := []string{
@@ -405,12 +481,20 @@ func (p *InputMethodPrivilegedOperationsProxy) HideMySoftInput(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsHideMySoftInput)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsHideMySoftInput, TransactionIInputMethodPrivilegedOperationsHideMySoftInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsHideMySoftInput, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsHideMySoftInput, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -420,9 +504,13 @@ func (p *InputMethodPrivilegedOperationsProxy) ShowMySoftInput(
 	flags int32,
 	reason int32,
 	future infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsShowMySoftInput, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsShowMySoftInput)
 	_compiledDescs := []string{
@@ -464,12 +552,20 @@ func (p *InputMethodPrivilegedOperationsProxy) ShowMySoftInput(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsShowMySoftInput)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsShowMySoftInput, TransactionIInputMethodPrivilegedOperationsShowMySoftInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsShowMySoftInput, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsShowMySoftInput, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -477,9 +573,13 @@ func (p *InputMethodPrivilegedOperationsProxy) UpdateStatusIconAsync(
 	ctx context.Context,
 	packageName string,
 	iconId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsUpdateStatusIconAsync, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsUpdateStatusIconAsync)
 	_compiledDescs := []string{
@@ -501,21 +601,33 @@ func (p *InputMethodPrivilegedOperationsProxy) UpdateStatusIconAsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsUpdateStatusIconAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsUpdateStatusIconAsync, TransactionIInputMethodPrivilegedOperationsUpdateStatusIconAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsUpdateStatusIconAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsUpdateStatusIconAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputMethodPrivilegedOperationsProxy) SwitchToPreviousInputMethod(
 	ctx context.Context,
 	future infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod)
 	_compiledDescs := []string{
@@ -539,12 +651,20 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToPreviousInputMethod(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod, TransactionIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -552,9 +672,13 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToNextInputMethod(
 	ctx context.Context,
 	onlyCurrentIme bool,
 	future infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchToNextInputMethod, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchToNextInputMethod)
 	_compiledDescs := []string{
@@ -582,21 +706,33 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToNextInputMethod(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchToNextInputMethod)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchToNextInputMethod, TransactionIInputMethodPrivilegedOperationsSwitchToNextInputMethod)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchToNextInputMethod, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchToNextInputMethod, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputMethodPrivilegedOperationsProxy) ShouldOfferSwitchingToNextInputMethod(
 	ctx context.Context,
 	future infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsShouldOfferSwitchingToNextInputMethod, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsShouldOfferSwitchingToNextInputMethod)
 	_compiledDescs := []string{
@@ -620,28 +756,48 @@ func (p *InputMethodPrivilegedOperationsProxy) ShouldOfferSwitchingToNextInputMe
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsShouldOfferSwitchingToNextInputMethod)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsShouldOfferSwitchingToNextInputMethod, TransactionIInputMethodPrivilegedOperationsShouldOfferSwitchingToNextInputMethod)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsShouldOfferSwitchingToNextInputMethod, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsShouldOfferSwitchingToNextInputMethod, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputMethodPrivilegedOperationsProxy) NotifyUserActionAsync(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsNotifyUserActionAsync, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsNotifyUserActionAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsNotifyUserActionAsync, TransactionIInputMethodPrivilegedOperationsNotifyUserActionAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsNotifyUserActionAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsNotifyUserActionAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -650,13 +806,17 @@ func (p *InputMethodPrivilegedOperationsProxy) ApplyImeVisibilityAsync(
 	showOrHideInputToken binder.IBinder,
 	setVisible bool,
 	statsToken viewInputmethod.ImeTrackerToken,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsApplyImeVisibilityAsync, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsApplyImeVisibilityAsync)
 	_compiledDescs := []string{
@@ -692,12 +852,20 @@ func (p *InputMethodPrivilegedOperationsProxy) ApplyImeVisibilityAsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsApplyImeVisibilityAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsApplyImeVisibilityAsync, TransactionIInputMethodPrivilegedOperationsApplyImeVisibilityAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsApplyImeVisibilityAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsApplyImeVisibilityAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -705,9 +873,13 @@ func (p *InputMethodPrivilegedOperationsProxy) OnStylusHandwritingReady(
 	ctx context.Context,
 	requestId int32,
 	pid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsOnStylusHandwritingReady, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsOnStylusHandwritingReady)
 	_compiledDescs := []string{
@@ -729,21 +901,33 @@ func (p *InputMethodPrivilegedOperationsProxy) OnStylusHandwritingReady(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsOnStylusHandwritingReady)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsOnStylusHandwritingReady, TransactionIInputMethodPrivilegedOperationsOnStylusHandwritingReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsOnStylusHandwritingReady, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsOnStylusHandwritingReady, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputMethodPrivilegedOperationsProxy) ResetStylusHandwriting(
 	ctx context.Context,
 	requestId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsResetStylusHandwriting, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsResetStylusHandwriting)
 	_compiledDescs := []string{
@@ -761,21 +945,33 @@ func (p *InputMethodPrivilegedOperationsProxy) ResetStylusHandwriting(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsResetStylusHandwriting)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsResetStylusHandwriting, TransactionIInputMethodPrivilegedOperationsResetStylusHandwriting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsResetStylusHandwriting, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsResetStylusHandwriting, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputMethodPrivilegedOperationsProxy) SwitchKeyboardLayoutAsync(
 	ctx context.Context,
 	direction int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync)
 	_compiledDescs := []string{
@@ -793,12 +989,20 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchKeyboardLayoutAsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync, TransactionIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

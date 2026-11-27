@@ -79,13 +79,17 @@ func (p *SandboxedDetectionServiceProxy) DetectFromDspSource(
 	audioFormat media.AudioFormat,
 	timeoutMillis int64,
 	callback IDspHotwordDetectionCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectFromDspSource, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectFromDspSource)
 	_compiledDescs := []string{
@@ -131,12 +135,20 @@ func (p *SandboxedDetectionServiceProxy) DetectFromDspSource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectFromDspSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectFromDspSource, TransactionISandboxedDetectionServiceDetectFromDspSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectFromDspSource, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectFromDspSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -147,13 +159,17 @@ func (p *SandboxedDetectionServiceProxy) DetectFromMicrophoneSource(
 	audioFormat media.AudioFormat,
 	options os.PersistableBundle,
 	callback IDspHotwordDetectionCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectFromMicrophoneSource, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectFromMicrophoneSource)
 	_compiledDescs := []string{
@@ -203,25 +219,37 @@ func (p *SandboxedDetectionServiceProxy) DetectFromMicrophoneSource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectFromMicrophoneSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectFromMicrophoneSource, TransactionISandboxedDetectionServiceDetectFromMicrophoneSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectFromMicrophoneSource, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectFromMicrophoneSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SandboxedDetectionServiceProxy) DetectWithVisualSignals(
 	ctx context.Context,
 	callback IDetectorSessionVisualQueryDetectionCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectWithVisualSignals, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectWithVisualSignals)
 	_compiledDescs := []string{
@@ -243,12 +271,20 @@ func (p *SandboxedDetectionServiceProxy) DetectWithVisualSignals(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectWithVisualSignals)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectWithVisualSignals, TransactionISandboxedDetectionServiceDetectWithVisualSignals)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectWithVisualSignals, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectWithVisualSignals, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -257,13 +293,17 @@ func (p *SandboxedDetectionServiceProxy) UpdateState(
 	options os.PersistableBundle,
 	sharedMemory os.SharedMemory,
 	callback os.IRemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateState, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateState)
 	_compiledDescs := []string{
@@ -305,25 +345,37 @@ func (p *SandboxedDetectionServiceProxy) UpdateState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateState, TransactionISandboxedDetectionServiceUpdateState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateState, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SandboxedDetectionServiceProxy) UpdateAudioFlinger(
 	ctx context.Context,
 	audioFlinger binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateAudioFlinger, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateAudioFlinger)
 	_compiledDescs := []string{
@@ -345,12 +397,20 @@ func (p *SandboxedDetectionServiceProxy) UpdateAudioFlinger(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateAudioFlinger)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateAudioFlinger, TransactionISandboxedDetectionServiceUpdateAudioFlinger)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateAudioFlinger, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateAudioFlinger, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -358,13 +418,17 @@ func (p *SandboxedDetectionServiceProxy) UpdateContentCaptureManager(
 	ctx context.Context,
 	contentCaptureManager contentcapture.IContentCaptureManager,
 	options content.ContentCaptureOptions,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateContentCaptureManager, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateContentCaptureManager)
 	_compiledDescs := []string{
@@ -396,25 +460,37 @@ func (p *SandboxedDetectionServiceProxy) UpdateContentCaptureManager(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateContentCaptureManager)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateContentCaptureManager, TransactionISandboxedDetectionServiceUpdateContentCaptureManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateContentCaptureManager, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateContentCaptureManager, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SandboxedDetectionServiceProxy) UpdateRecognitionServiceManager(
 	ctx context.Context,
 	recognitionServiceManager speech.IRecognitionServiceManager,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateRecognitionServiceManager, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateRecognitionServiceManager)
 	_compiledDescs := []string{
@@ -436,25 +512,37 @@ func (p *SandboxedDetectionServiceProxy) UpdateRecognitionServiceManager(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateRecognitionServiceManager)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateRecognitionServiceManager, TransactionISandboxedDetectionServiceUpdateRecognitionServiceManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateRecognitionServiceManager, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateRecognitionServiceManager, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SandboxedDetectionServiceProxy) Ping(
 	ctx context.Context,
 	callback os.IRemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServicePing, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServicePing)
 	_compiledDescs := []string{
@@ -476,41 +564,65 @@ func (p *SandboxedDetectionServiceProxy) Ping(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServicePing)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServicePing, TransactionISandboxedDetectionServicePing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServicePing, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServicePing, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SandboxedDetectionServiceProxy) StopDetection(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceStopDetection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceStopDetection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceStopDetection, TransactionISandboxedDetectionServiceStopDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceStopDetection, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceStopDetection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SandboxedDetectionServiceProxy) RegisterRemoteStorageService(
 	ctx context.Context,
 	detectorSessionStorageService IDetectorSessionStorageService,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceRegisterRemoteStorageService, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceRegisterRemoteStorageService)
 	_compiledDescs := []string{
@@ -532,12 +644,20 @@ func (p *SandboxedDetectionServiceProxy) RegisterRemoteStorageService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceRegisterRemoteStorageService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceRegisterRemoteStorageService, TransactionISandboxedDetectionServiceRegisterRemoteStorageService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceRegisterRemoteStorageService, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceRegisterRemoteStorageService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

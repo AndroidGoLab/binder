@@ -217,10 +217,13 @@ var _ IDisplayManager = (*DisplayManagerProxy)(nil)
 func (p *DisplayManagerProxy) GetDisplayInfo(
 	ctx context.Context,
 	displayId int32,
-) (view.DisplayInfo, error) {
-	var _result view.DisplayInfo
+) (_result view.DisplayInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayInfo)
 	_compiledDescs := []string{
@@ -238,16 +241,26 @@ func (p *DisplayManagerProxy) GetDisplayInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayInfo, TransactionIDisplayManagerGetDisplayInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -269,10 +282,13 @@ func (p *DisplayManagerProxy) GetDisplayInfo(
 func (p *DisplayManagerProxy) GetDisplayIds(
 	ctx context.Context,
 	includeDisabled bool,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayIds)
 	_compiledDescs := []string{
@@ -290,16 +306,26 @@ func (p *DisplayManagerProxy) GetDisplayIds(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayIds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayIds, TransactionIDisplayManagerGetDisplayIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayIds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -330,10 +356,13 @@ func (p *DisplayManagerProxy) IsUidPresentOnDisplay(
 	ctx context.Context,
 	uid int32,
 	displayId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerIsUidPresentOnDisplay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerIsUidPresentOnDisplay)
 	_compiledDescs := []string{
@@ -355,16 +384,26 @@ func (p *DisplayManagerProxy) IsUidPresentOnDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerIsUidPresentOnDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerIsUidPresentOnDisplay, TransactionIDisplayManagerIsUidPresentOnDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerIsUidPresentOnDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerIsUidPresentOnDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerIsUidPresentOnDisplay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -381,13 +420,17 @@ func (p *DisplayManagerProxy) IsUidPresentOnDisplay(
 func (p *DisplayManagerProxy) RegisterCallback(
 	ctx context.Context,
 	callback IDisplayManagerCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRegisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerRegisterCallback)
 	_compiledDescs := []string{
@@ -409,16 +452,26 @@ func (p *DisplayManagerProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerRegisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerRegisterCallback, TransactionIDisplayManagerRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerRegisterCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRegisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerRegisterCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -436,13 +489,17 @@ func (p *DisplayManagerProxy) RegisterCallbackWithEventMask(
 	ctx context.Context,
 	callback IDisplayManagerCallback,
 	eventsMask int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRegisterCallbackWithEventMask, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerRegisterCallbackWithEventMask)
 	_compiledDescs := []string{
@@ -468,16 +525,26 @@ func (p *DisplayManagerProxy) RegisterCallbackWithEventMask(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerRegisterCallbackWithEventMask)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerRegisterCallbackWithEventMask, TransactionIDisplayManagerRegisterCallbackWithEventMask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerRegisterCallbackWithEventMask, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRegisterCallbackWithEventMask, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerRegisterCallbackWithEventMask)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -493,21 +560,35 @@ func (p *DisplayManagerProxy) RegisterCallbackWithEventMask(
 
 func (p *DisplayManagerProxy) StartWifiDisplayScan(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerStartWifiDisplayScan, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerStartWifiDisplayScan)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerStartWifiDisplayScan, TransactionIDisplayManagerStartWifiDisplayScan)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerStartWifiDisplayScan, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerStartWifiDisplayScan, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerStartWifiDisplayScan)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -518,21 +599,35 @@ func (p *DisplayManagerProxy) StartWifiDisplayScan(
 
 func (p *DisplayManagerProxy) StopWifiDisplayScan(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerStopWifiDisplayScan, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerStopWifiDisplayScan)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerStopWifiDisplayScan, TransactionIDisplayManagerStopWifiDisplayScan)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerStopWifiDisplayScan, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerStopWifiDisplayScan, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerStopWifiDisplayScan)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -544,9 +639,13 @@ func (p *DisplayManagerProxy) StopWifiDisplayScan(
 func (p *DisplayManagerProxy) ConnectWifiDisplay(
 	ctx context.Context,
 	address string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerConnectWifiDisplay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerConnectWifiDisplay)
 	_compiledDescs := []string{
@@ -564,16 +663,26 @@ func (p *DisplayManagerProxy) ConnectWifiDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerConnectWifiDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerConnectWifiDisplay, TransactionIDisplayManagerConnectWifiDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerConnectWifiDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerConnectWifiDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerConnectWifiDisplay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -584,21 +693,35 @@ func (p *DisplayManagerProxy) ConnectWifiDisplay(
 
 func (p *DisplayManagerProxy) DisconnectWifiDisplay(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerDisconnectWifiDisplay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerDisconnectWifiDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerDisconnectWifiDisplay, TransactionIDisplayManagerDisconnectWifiDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerDisconnectWifiDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerDisconnectWifiDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerDisconnectWifiDisplay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -611,9 +734,13 @@ func (p *DisplayManagerProxy) RenameWifiDisplay(
 	ctx context.Context,
 	address string,
 	alias string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRenameWifiDisplay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerRenameWifiDisplay)
 	_compiledDescs := []string{
@@ -635,16 +762,26 @@ func (p *DisplayManagerProxy) RenameWifiDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerRenameWifiDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerRenameWifiDisplay, TransactionIDisplayManagerRenameWifiDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerRenameWifiDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRenameWifiDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerRenameWifiDisplay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -656,9 +793,13 @@ func (p *DisplayManagerProxy) RenameWifiDisplay(
 func (p *DisplayManagerProxy) ForgetWifiDisplay(
 	ctx context.Context,
 	address string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerForgetWifiDisplay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerForgetWifiDisplay)
 	_compiledDescs := []string{
@@ -676,16 +817,26 @@ func (p *DisplayManagerProxy) ForgetWifiDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerForgetWifiDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerForgetWifiDisplay, TransactionIDisplayManagerForgetWifiDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerForgetWifiDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerForgetWifiDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerForgetWifiDisplay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -696,21 +847,35 @@ func (p *DisplayManagerProxy) ForgetWifiDisplay(
 
 func (p *DisplayManagerProxy) PauseWifiDisplay(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerPauseWifiDisplay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerPauseWifiDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerPauseWifiDisplay, TransactionIDisplayManagerPauseWifiDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerPauseWifiDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerPauseWifiDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerPauseWifiDisplay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -721,21 +886,35 @@ func (p *DisplayManagerProxy) PauseWifiDisplay(
 
 func (p *DisplayManagerProxy) ResumeWifiDisplay(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerResumeWifiDisplay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerResumeWifiDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerResumeWifiDisplay, TransactionIDisplayManagerResumeWifiDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerResumeWifiDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerResumeWifiDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerResumeWifiDisplay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -746,22 +925,35 @@ func (p *DisplayManagerProxy) ResumeWifiDisplay(
 
 func (p *DisplayManagerProxy) GetWifiDisplayStatus(
 	ctx context.Context,
-) (WifiDisplayStatus, error) {
-	var _result WifiDisplayStatus
+) (_result WifiDisplayStatus, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetWifiDisplayStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetWifiDisplayStatus, TransactionIDisplayManagerGetWifiDisplayStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetWifiDisplayStatus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -783,18 +975,20 @@ func (p *DisplayManagerProxy) GetWifiDisplayStatus(
 func (p *DisplayManagerProxy) SetUserDisabledHdrTypes(
 	ctx context.Context,
 	userDisabledTypes []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetUserDisabledHdrTypes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetUserDisabledHdrTypes)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if userDisabledTypes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(userDisabledTypes)))
 			for _, _item := range userDisabledTypes {
 				_data.WriteInt32(_item)
@@ -805,9 +999,7 @@ func (p *DisplayManagerProxy) SetUserDisabledHdrTypes(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if userDisabledTypes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(userDisabledTypes)))
 					for _, _item := range userDisabledTypes {
 						_data.WriteInt32(_item)
@@ -817,16 +1009,26 @@ func (p *DisplayManagerProxy) SetUserDisabledHdrTypes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetUserDisabledHdrTypes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetUserDisabledHdrTypes, TransactionIDisplayManagerSetUserDisabledHdrTypes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetUserDisabledHdrTypes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetUserDisabledHdrTypes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetUserDisabledHdrTypes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -838,9 +1040,13 @@ func (p *DisplayManagerProxy) SetUserDisabledHdrTypes(
 func (p *DisplayManagerProxy) SetAreUserDisabledHdrTypesAllowed(
 	ctx context.Context,
 	areUserDisabledHdrTypesAllowed bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetAreUserDisabledHdrTypesAllowed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetAreUserDisabledHdrTypesAllowed)
 	_compiledDescs := []string{
@@ -858,16 +1064,26 @@ func (p *DisplayManagerProxy) SetAreUserDisabledHdrTypesAllowed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetAreUserDisabledHdrTypesAllowed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetAreUserDisabledHdrTypesAllowed, TransactionIDisplayManagerSetAreUserDisabledHdrTypesAllowed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetAreUserDisabledHdrTypesAllowed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetAreUserDisabledHdrTypesAllowed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetAreUserDisabledHdrTypesAllowed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -878,22 +1094,35 @@ func (p *DisplayManagerProxy) SetAreUserDisabledHdrTypesAllowed(
 
 func (p *DisplayManagerProxy) AreUserDisabledHdrTypesAllowed(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerAreUserDisabledHdrTypesAllowed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerAreUserDisabledHdrTypesAllowed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerAreUserDisabledHdrTypesAllowed, TransactionIDisplayManagerAreUserDisabledHdrTypesAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerAreUserDisabledHdrTypesAllowed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerAreUserDisabledHdrTypesAllowed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerAreUserDisabledHdrTypesAllowed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -909,22 +1138,35 @@ func (p *DisplayManagerProxy) AreUserDisabledHdrTypesAllowed(
 
 func (p *DisplayManagerProxy) GetUserDisabledHdrTypes(
 	ctx context.Context,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetUserDisabledHdrTypes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetUserDisabledHdrTypes, TransactionIDisplayManagerGetUserDisabledHdrTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetUserDisabledHdrTypes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -955,9 +1197,13 @@ func (p *DisplayManagerProxy) OverrideHdrTypes(
 	ctx context.Context,
 	displayId int32,
 	modes []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerOverrideHdrTypes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerOverrideHdrTypes)
 	_compiledDescs := []string{
@@ -966,9 +1212,7 @@ func (p *DisplayManagerProxy) OverrideHdrTypes(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
-		if modes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(modes)))
 			for _, _item := range modes {
 				_data.WriteInt32(_item)
@@ -981,9 +1225,7 @@ func (p *DisplayManagerProxy) OverrideHdrTypes(
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
-				if modes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(modes)))
 					for _, _item := range modes {
 						_data.WriteInt32(_item)
@@ -993,16 +1235,26 @@ func (p *DisplayManagerProxy) OverrideHdrTypes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerOverrideHdrTypes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerOverrideHdrTypes, TransactionIDisplayManagerOverrideHdrTypes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerOverrideHdrTypes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerOverrideHdrTypes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerOverrideHdrTypes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1015,9 +1267,13 @@ func (p *DisplayManagerProxy) RequestColorMode(
 	ctx context.Context,
 	displayId int32,
 	colorMode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRequestColorMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerRequestColorMode)
 	_compiledDescs := []string{
@@ -1039,16 +1295,26 @@ func (p *DisplayManagerProxy) RequestColorMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerRequestColorMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerRequestColorMode, TransactionIDisplayManagerRequestColorMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerRequestColorMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRequestColorMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerRequestColorMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1063,14 +1329,17 @@ func (p *DisplayManagerProxy) CreateVirtualDisplay(
 	callback IVirtualDisplayCallback,
 	projectionToken projection.IMediaProjection,
 	packageName string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerCreateVirtualDisplay, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerCreateVirtualDisplay)
 	_compiledDescs := []string{
@@ -1114,16 +1383,26 @@ func (p *DisplayManagerProxy) CreateVirtualDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerCreateVirtualDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerCreateVirtualDisplay, TransactionIDisplayManagerCreateVirtualDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerCreateVirtualDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerCreateVirtualDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerCreateVirtualDisplay)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1148,13 +1427,17 @@ func (p *DisplayManagerProxy) ResizeVirtualDisplay(
 	width int32,
 	height int32,
 	densityDpi int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerResizeVirtualDisplay, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerResizeVirtualDisplay)
 	_compiledDescs := []string{
@@ -1188,16 +1471,26 @@ func (p *DisplayManagerProxy) ResizeVirtualDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerResizeVirtualDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerResizeVirtualDisplay, TransactionIDisplayManagerResizeVirtualDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerResizeVirtualDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerResizeVirtualDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerResizeVirtualDisplay)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1215,13 +1508,17 @@ func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 	ctx context.Context,
 	token IVirtualDisplayCallback,
 	surface view.Surface,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetVirtualDisplaySurface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetVirtualDisplaySurface)
 	_compiledDescs := []string{
@@ -1253,16 +1550,26 @@ func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetVirtualDisplaySurface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetVirtualDisplaySurface, TransactionIDisplayManagerSetVirtualDisplaySurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetVirtualDisplaySurface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetVirtualDisplaySurface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetVirtualDisplaySurface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1279,13 +1586,17 @@ func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 func (p *DisplayManagerProxy) ReleaseVirtualDisplay(
 	ctx context.Context,
 	token IVirtualDisplayCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerReleaseVirtualDisplay, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerReleaseVirtualDisplay)
 	_compiledDescs := []string{
@@ -1307,16 +1618,26 @@ func (p *DisplayManagerProxy) ReleaseVirtualDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerReleaseVirtualDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerReleaseVirtualDisplay, TransactionIDisplayManagerReleaseVirtualDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerReleaseVirtualDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerReleaseVirtualDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerReleaseVirtualDisplay)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1334,13 +1655,17 @@ func (p *DisplayManagerProxy) SetVirtualDisplayState(
 	ctx context.Context,
 	token IVirtualDisplayCallback,
 	isOn bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetVirtualDisplayState, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetVirtualDisplayState)
 	_compiledDescs := []string{
@@ -1366,16 +1691,26 @@ func (p *DisplayManagerProxy) SetVirtualDisplayState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetVirtualDisplayState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetVirtualDisplayState, TransactionIDisplayManagerSetVirtualDisplayState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetVirtualDisplayState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetVirtualDisplayState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetVirtualDisplayState)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1391,22 +1726,35 @@ func (p *DisplayManagerProxy) SetVirtualDisplayState(
 
 func (p *DisplayManagerProxy) GetStableDisplaySize(
 	ctx context.Context,
-) (graphics.Point, error) {
-	var _result graphics.Point
+) (_result graphics.Point, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetStableDisplaySize)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetStableDisplaySize, TransactionIDisplayManagerGetStableDisplaySize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetStableDisplaySize, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1427,11 +1775,14 @@ func (p *DisplayManagerProxy) GetStableDisplaySize(
 
 func (p *DisplayManagerProxy) GetBrightnessEvents(
 	ctx context.Context,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessEvents)
 	_compiledDescs := []string{
@@ -1449,16 +1800,26 @@ func (p *DisplayManagerProxy) GetBrightnessEvents(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessEvents)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessEvents, TransactionIDisplayManagerGetBrightnessEvents)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessEvents, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1479,22 +1840,35 @@ func (p *DisplayManagerProxy) GetBrightnessEvents(
 
 func (p *DisplayManagerProxy) GetAmbientBrightnessStats(
 	ctx context.Context,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetAmbientBrightnessStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetAmbientBrightnessStats, TransactionIDisplayManagerGetAmbientBrightnessStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetAmbientBrightnessStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1517,10 +1891,14 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForUser(
 	ctx context.Context,
 	c BrightnessConfiguration,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightnessConfigurationForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetBrightnessConfigurationForUser)
 	_compiledDescs := []string{
@@ -1552,16 +1930,26 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetBrightnessConfigurationForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetBrightnessConfigurationForUser, TransactionIDisplayManagerSetBrightnessConfigurationForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetBrightnessConfigurationForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightnessConfigurationForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightnessConfigurationForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1575,10 +1963,14 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 	c BrightnessConfiguration,
 	uniqueDisplayId string,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightnessConfigurationForDisplay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetBrightnessConfigurationForDisplay)
 	_compiledDescs := []string{
@@ -1614,16 +2006,26 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetBrightnessConfigurationForDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetBrightnessConfigurationForDisplay, TransactionIDisplayManagerSetBrightnessConfigurationForDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetBrightnessConfigurationForDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightnessConfigurationForDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightnessConfigurationForDisplay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1635,11 +2037,14 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 	ctx context.Context,
 	uniqueDisplayId string,
-) (BrightnessConfiguration, error) {
-	var _result BrightnessConfiguration
+) (_result BrightnessConfiguration, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessConfigurationForDisplay)
 	_compiledDescs := []string{
@@ -1661,16 +2066,26 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessConfigurationForDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessConfigurationForDisplay, TransactionIDisplayManagerGetBrightnessConfigurationForDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessConfigurationForDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1691,11 +2106,14 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 
 func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 	ctx context.Context,
-) (BrightnessConfiguration, error) {
-	var _result BrightnessConfiguration
+) (_result BrightnessConfiguration, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessConfigurationForUser)
 	_compiledDescs := []string{
@@ -1713,16 +2131,26 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessConfigurationForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessConfigurationForUser, TransactionIDisplayManagerGetBrightnessConfigurationForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessConfigurationForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1743,22 +2171,35 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 
 func (p *DisplayManagerProxy) GetDefaultBrightnessConfiguration(
 	ctx context.Context,
-) (BrightnessConfiguration, error) {
-	var _result BrightnessConfiguration
+) (_result BrightnessConfiguration, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetDefaultBrightnessConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetDefaultBrightnessConfiguration, TransactionIDisplayManagerGetDefaultBrightnessConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetDefaultBrightnessConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1780,10 +2221,13 @@ func (p *DisplayManagerProxy) GetDefaultBrightnessConfiguration(
 func (p *DisplayManagerProxy) IsMinimalPostProcessingRequested(
 	ctx context.Context,
 	displayId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerIsMinimalPostProcessingRequested, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerIsMinimalPostProcessingRequested)
 	_compiledDescs := []string{
@@ -1801,16 +2245,26 @@ func (p *DisplayManagerProxy) IsMinimalPostProcessingRequested(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerIsMinimalPostProcessingRequested)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerIsMinimalPostProcessingRequested, TransactionIDisplayManagerIsMinimalPostProcessingRequested)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerIsMinimalPostProcessingRequested, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerIsMinimalPostProcessingRequested, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerIsMinimalPostProcessingRequested)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1828,9 +2282,13 @@ func (p *DisplayManagerProxy) SetTemporaryBrightness(
 	ctx context.Context,
 	displayId int32,
 	brightness float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetTemporaryBrightness, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetTemporaryBrightness)
 	_compiledDescs := []string{
@@ -1852,16 +2310,26 @@ func (p *DisplayManagerProxy) SetTemporaryBrightness(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetTemporaryBrightness)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetTemporaryBrightness, TransactionIDisplayManagerSetTemporaryBrightness)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetTemporaryBrightness, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetTemporaryBrightness, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetTemporaryBrightness)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1874,9 +2342,13 @@ func (p *DisplayManagerProxy) SetBrightness(
 	ctx context.Context,
 	displayId int32,
 	brightness float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightness, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetBrightness)
 	_compiledDescs := []string{
@@ -1898,16 +2370,26 @@ func (p *DisplayManagerProxy) SetBrightness(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetBrightness)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetBrightness, TransactionIDisplayManagerSetBrightness)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetBrightness, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightness, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightness)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1919,10 +2401,13 @@ func (p *DisplayManagerProxy) SetBrightness(
 func (p *DisplayManagerProxy) GetBrightness(
 	ctx context.Context,
 	displayId int32,
-) (float32, error) {
-	var _result float32
+) (_result float32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightness, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightness)
 	_compiledDescs := []string{
@@ -1940,16 +2425,26 @@ func (p *DisplayManagerProxy) GetBrightness(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightness)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightness, TransactionIDisplayManagerGetBrightness)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetBrightness, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightness, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightness)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1966,9 +2461,13 @@ func (p *DisplayManagerProxy) GetBrightness(
 func (p *DisplayManagerProxy) SetTemporaryAutoBrightnessAdjustment(
 	ctx context.Context,
 	adjustment float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetTemporaryAutoBrightnessAdjustment, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetTemporaryAutoBrightnessAdjustment)
 	_compiledDescs := []string{
@@ -1986,16 +2485,26 @@ func (p *DisplayManagerProxy) SetTemporaryAutoBrightnessAdjustment(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetTemporaryAutoBrightnessAdjustment)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetTemporaryAutoBrightnessAdjustment, TransactionIDisplayManagerSetTemporaryAutoBrightnessAdjustment)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetTemporaryAutoBrightnessAdjustment, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetTemporaryAutoBrightnessAdjustment, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetTemporaryAutoBrightnessAdjustment)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2006,22 +2515,35 @@ func (p *DisplayManagerProxy) SetTemporaryAutoBrightnessAdjustment(
 
 func (p *DisplayManagerProxy) GetMinimumBrightnessCurve(
 	ctx context.Context,
-) (Curve, error) {
-	var _result Curve
+) (_result Curve, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetMinimumBrightnessCurve)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetMinimumBrightnessCurve, TransactionIDisplayManagerGetMinimumBrightnessCurve)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetMinimumBrightnessCurve, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2043,10 +2565,13 @@ func (p *DisplayManagerProxy) GetMinimumBrightnessCurve(
 func (p *DisplayManagerProxy) GetBrightnessInfo(
 	ctx context.Context,
 	displayId int32,
-) (BrightnessInfo, error) {
-	var _result BrightnessInfo
+) (_result BrightnessInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessInfo)
 	_compiledDescs := []string{
@@ -2064,16 +2589,26 @@ func (p *DisplayManagerProxy) GetBrightnessInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessInfo, TransactionIDisplayManagerGetBrightnessInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2094,22 +2629,35 @@ func (p *DisplayManagerProxy) GetBrightnessInfo(
 
 func (p *DisplayManagerProxy) GetPreferredWideGamutColorSpaceId(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetPreferredWideGamutColorSpaceId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetPreferredWideGamutColorSpaceId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetPreferredWideGamutColorSpaceId, TransactionIDisplayManagerGetPreferredWideGamutColorSpaceId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetPreferredWideGamutColorSpaceId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetPreferredWideGamutColorSpaceId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetPreferredWideGamutColorSpaceId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2127,9 +2675,13 @@ func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
 	mode *view.DisplayMode,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetUserPreferredDisplayMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetUserPreferredDisplayMode)
 	_compiledDescs := []string{
@@ -2165,16 +2717,26 @@ func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetUserPreferredDisplayMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetUserPreferredDisplayMode, TransactionIDisplayManagerSetUserPreferredDisplayMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetUserPreferredDisplayMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetUserPreferredDisplayMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetUserPreferredDisplayMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2186,10 +2748,13 @@ func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
-) (*view.DisplayMode, error) {
-	var _result *view.DisplayMode
+) (_result *view.DisplayMode, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetUserPreferredDisplayMode)
 	_compiledDescs := []string{
@@ -2207,16 +2772,26 @@ func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetUserPreferredDisplayMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetUserPreferredDisplayMode, TransactionIDisplayManagerGetUserPreferredDisplayMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetUserPreferredDisplayMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2240,10 +2815,13 @@ func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
-) (*view.DisplayMode, error) {
-	var _result *view.DisplayMode
+) (_result *view.DisplayMode, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetSystemPreferredDisplayMode)
 	_compiledDescs := []string{
@@ -2261,16 +2839,26 @@ func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetSystemPreferredDisplayMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetSystemPreferredDisplayMode, TransactionIDisplayManagerGetSystemPreferredDisplayMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetSystemPreferredDisplayMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2294,9 +2882,13 @@ func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 func (p *DisplayManagerProxy) SetHdrConversionMode(
 	ctx context.Context,
 	hdrConversionMode HdrConversionMode,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetHdrConversionMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetHdrConversionMode)
 	_compiledDescs := []string{
@@ -2320,16 +2912,26 @@ func (p *DisplayManagerProxy) SetHdrConversionMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetHdrConversionMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetHdrConversionMode, TransactionIDisplayManagerSetHdrConversionMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetHdrConversionMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetHdrConversionMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetHdrConversionMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2340,22 +2942,35 @@ func (p *DisplayManagerProxy) SetHdrConversionMode(
 
 func (p *DisplayManagerProxy) GetHdrConversionModeSetting(
 	ctx context.Context,
-) (HdrConversionMode, error) {
-	var _result HdrConversionMode
+) (_result HdrConversionMode, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetHdrConversionModeSetting)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetHdrConversionModeSetting, TransactionIDisplayManagerGetHdrConversionModeSetting)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetHdrConversionModeSetting, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2376,22 +2991,35 @@ func (p *DisplayManagerProxy) GetHdrConversionModeSetting(
 
 func (p *DisplayManagerProxy) GetHdrConversionMode(
 	ctx context.Context,
-) (HdrConversionMode, error) {
-	var _result HdrConversionMode
+) (_result HdrConversionMode, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetHdrConversionMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetHdrConversionMode, TransactionIDisplayManagerGetHdrConversionMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetHdrConversionMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2412,22 +3040,35 @@ func (p *DisplayManagerProxy) GetHdrConversionMode(
 
 func (p *DisplayManagerProxy) GetSupportedHdrOutputTypes(
 	ctx context.Context,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetSupportedHdrOutputTypes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetSupportedHdrOutputTypes, TransactionIDisplayManagerGetSupportedHdrOutputTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetSupportedHdrOutputTypes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2457,9 +3098,13 @@ func (p *DisplayManagerProxy) GetSupportedHdrOutputTypes(
 func (p *DisplayManagerProxy) SetShouldAlwaysRespectAppRequestedMode(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetShouldAlwaysRespectAppRequestedMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetShouldAlwaysRespectAppRequestedMode)
 	_compiledDescs := []string{
@@ -2477,16 +3122,26 @@ func (p *DisplayManagerProxy) SetShouldAlwaysRespectAppRequestedMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetShouldAlwaysRespectAppRequestedMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetShouldAlwaysRespectAppRequestedMode, TransactionIDisplayManagerSetShouldAlwaysRespectAppRequestedMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetShouldAlwaysRespectAppRequestedMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetShouldAlwaysRespectAppRequestedMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetShouldAlwaysRespectAppRequestedMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2497,22 +3152,35 @@ func (p *DisplayManagerProxy) SetShouldAlwaysRespectAppRequestedMode(
 
 func (p *DisplayManagerProxy) ShouldAlwaysRespectAppRequestedMode(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerShouldAlwaysRespectAppRequestedMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerShouldAlwaysRespectAppRequestedMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerShouldAlwaysRespectAppRequestedMode, TransactionIDisplayManagerShouldAlwaysRespectAppRequestedMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerShouldAlwaysRespectAppRequestedMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerShouldAlwaysRespectAppRequestedMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerShouldAlwaysRespectAppRequestedMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2529,9 +3197,13 @@ func (p *DisplayManagerProxy) ShouldAlwaysRespectAppRequestedMode(
 func (p *DisplayManagerProxy) SetRefreshRateSwitchingType(
 	ctx context.Context,
 	newValue int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetRefreshRateSwitchingType, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetRefreshRateSwitchingType)
 	_compiledDescs := []string{
@@ -2549,16 +3221,26 @@ func (p *DisplayManagerProxy) SetRefreshRateSwitchingType(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetRefreshRateSwitchingType)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetRefreshRateSwitchingType, TransactionIDisplayManagerSetRefreshRateSwitchingType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetRefreshRateSwitchingType, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetRefreshRateSwitchingType, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetRefreshRateSwitchingType)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2569,22 +3251,35 @@ func (p *DisplayManagerProxy) SetRefreshRateSwitchingType(
 
 func (p *DisplayManagerProxy) GetRefreshRateSwitchingType(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetRefreshRateSwitchingType, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetRefreshRateSwitchingType)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetRefreshRateSwitchingType, TransactionIDisplayManagerGetRefreshRateSwitchingType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetRefreshRateSwitchingType, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetRefreshRateSwitchingType, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetRefreshRateSwitchingType)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2601,10 +3296,13 @@ func (p *DisplayManagerProxy) GetRefreshRateSwitchingType(
 func (p *DisplayManagerProxy) GetDisplayDecorationSupport(
 	ctx context.Context,
 	displayId int32,
-) (common.DisplayDecorationSupport, error) {
-	var _result common.DisplayDecorationSupport
+) (_result common.DisplayDecorationSupport, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayDecorationSupport)
 	_compiledDescs := []string{
@@ -2622,16 +3320,26 @@ func (p *DisplayManagerProxy) GetDisplayDecorationSupport(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayDecorationSupport)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayDecorationSupport, TransactionIDisplayManagerGetDisplayDecorationSupport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayDecorationSupport, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2654,13 +3362,17 @@ func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 	ctx context.Context,
 	token binder.IBinder,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetDisplayIdToMirror, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetDisplayIdToMirror)
 	_compiledDescs := []string{
@@ -2686,16 +3398,26 @@ func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetDisplayIdToMirror)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetDisplayIdToMirror, TransactionIDisplayManagerSetDisplayIdToMirror)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetDisplayIdToMirror, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetDisplayIdToMirror, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetDisplayIdToMirror)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2711,22 +3433,35 @@ func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 
 func (p *DisplayManagerProxy) GetOverlaySupport(
 	ctx context.Context,
-) (hardware.OverlayProperties, error) {
-	var _result hardware.OverlayProperties
+) (_result hardware.OverlayProperties, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetOverlaySupport)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetOverlaySupport, TransactionIDisplayManagerGetOverlaySupport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetOverlaySupport, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2748,9 +3483,13 @@ func (p *DisplayManagerProxy) GetOverlaySupport(
 func (p *DisplayManagerProxy) EnableConnectedDisplay(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerEnableConnectedDisplay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerEnableConnectedDisplay)
 	_compiledDescs := []string{
@@ -2768,16 +3507,26 @@ func (p *DisplayManagerProxy) EnableConnectedDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerEnableConnectedDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerEnableConnectedDisplay, TransactionIDisplayManagerEnableConnectedDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerEnableConnectedDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerEnableConnectedDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerEnableConnectedDisplay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2789,9 +3538,13 @@ func (p *DisplayManagerProxy) EnableConnectedDisplay(
 func (p *DisplayManagerProxy) DisableConnectedDisplay(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerDisableConnectedDisplay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerDisableConnectedDisplay)
 	_compiledDescs := []string{
@@ -2809,16 +3562,26 @@ func (p *DisplayManagerProxy) DisableConnectedDisplay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerDisableConnectedDisplay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerDisableConnectedDisplay, TransactionIDisplayManagerDisableConnectedDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerDisableConnectedDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerDisableConnectedDisplay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayManager+"."+MethodIDisplayManagerDisableConnectedDisplay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

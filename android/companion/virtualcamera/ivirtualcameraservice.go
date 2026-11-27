@@ -50,14 +50,17 @@ func (p *VirtualCameraServiceProxy) RegisterCamera(
 	ctx context.Context,
 	token binder.IBinder,
 	configuration VirtualCameraConfiguration,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceRegisterCamera, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVirtualCameraService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualCameraService, MethodIVirtualCameraServiceRegisterCamera)
 	_compiledDescs := []string{
@@ -89,16 +92,26 @@ func (p *VirtualCameraServiceProxy) RegisterCamera(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualCameraService, MethodIVirtualCameraServiceRegisterCamera)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualCameraService, MethodIVirtualCameraServiceRegisterCamera, TransactionIVirtualCameraServiceRegisterCamera)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualCameraService, MethodIVirtualCameraServiceRegisterCamera, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceRegisterCamera, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceRegisterCamera)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -120,13 +133,17 @@ func (p *VirtualCameraServiceProxy) RegisterCamera(
 func (p *VirtualCameraServiceProxy) UnregisterCamera(
 	ctx context.Context,
 	token binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceUnregisterCamera, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVirtualCameraService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualCameraService, MethodIVirtualCameraServiceUnregisterCamera)
 	_compiledDescs := []string{
@@ -148,16 +165,26 @@ func (p *VirtualCameraServiceProxy) UnregisterCamera(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualCameraService, MethodIVirtualCameraServiceUnregisterCamera)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualCameraService, MethodIVirtualCameraServiceUnregisterCamera, TransactionIVirtualCameraServiceUnregisterCamera)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualCameraService, MethodIVirtualCameraServiceUnregisterCamera, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceUnregisterCamera, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceUnregisterCamera)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -174,14 +201,17 @@ func (p *VirtualCameraServiceProxy) UnregisterCamera(
 func (p *VirtualCameraServiceProxy) GetCameraId(
 	ctx context.Context,
 	token binder.IBinder,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceGetCameraId, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVirtualCameraService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualCameraService, MethodIVirtualCameraServiceGetCameraId)
 	_compiledDescs := []string{
@@ -203,16 +233,26 @@ func (p *VirtualCameraServiceProxy) GetCameraId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualCameraService, MethodIVirtualCameraServiceGetCameraId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualCameraService, MethodIVirtualCameraServiceGetCameraId, TransactionIVirtualCameraServiceGetCameraId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualCameraService, MethodIVirtualCameraServiceGetCameraId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceGetCameraId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceGetCameraId)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

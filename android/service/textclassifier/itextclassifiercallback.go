@@ -47,9 +47,17 @@ var _ ITextClassifierCallback = (*TextClassifierCallbackProxy)(nil)
 func (p *TextClassifierCallbackProxy) OnSuccess(
 	ctx context.Context,
 	result os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierCallback+"."+MethodITextClassifierCallbackOnSuccess, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITextClassifierCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierCallback, MethodITextClassifierCallbackOnSuccess)
 	_compiledDescs := []string{
@@ -73,28 +81,48 @@ func (p *TextClassifierCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierCallback, MethodITextClassifierCallbackOnSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierCallback, MethodITextClassifierCallbackOnSuccess, TransactionITextClassifierCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierCallback, MethodITextClassifierCallbackOnSuccess, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierCallback+"."+MethodITextClassifierCallbackOnSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TextClassifierCallbackProxy) OnFailure(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierCallback+"."+MethodITextClassifierCallbackOnFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextClassifierCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierCallback, MethodITextClassifierCallbackOnFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierCallback, MethodITextClassifierCallbackOnFailure, TransactionITextClassifierCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierCallback, MethodITextClassifierCallbackOnFailure, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextClassifierCallback+"."+MethodITextClassifierCallbackOnFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

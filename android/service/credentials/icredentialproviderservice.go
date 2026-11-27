@@ -50,13 +50,17 @@ func (p *CredentialProviderServiceProxy) OnBeginGetCredential(
 	ctx context.Context,
 	request BeginGetCredentialRequest,
 	callback IBeginGetCredentialCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginGetCredential, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICredentialProviderService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginGetCredential)
 	_compiledDescs := []string{
@@ -88,12 +92,20 @@ func (p *CredentialProviderServiceProxy) OnBeginGetCredential(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginGetCredential)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginGetCredential, TransactionICredentialProviderServiceOnBeginGetCredential)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginGetCredential, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginGetCredential, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -101,13 +113,17 @@ func (p *CredentialProviderServiceProxy) OnBeginCreateCredential(
 	ctx context.Context,
 	request BeginCreateCredentialRequest,
 	callback IBeginCreateCredentialCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginCreateCredential, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICredentialProviderService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginCreateCredential)
 	_compiledDescs := []string{
@@ -139,12 +155,20 @@ func (p *CredentialProviderServiceProxy) OnBeginCreateCredential(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginCreateCredential)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginCreateCredential, TransactionICredentialProviderServiceOnBeginCreateCredential)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginCreateCredential, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginCreateCredential, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -152,13 +176,17 @@ func (p *CredentialProviderServiceProxy) OnClearCredentialState(
 	ctx context.Context,
 	request ClearCredentialStateRequest,
 	callback IClearCredentialStateCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnClearCredentialState, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICredentialProviderService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnClearCredentialState)
 	_compiledDescs := []string{
@@ -190,12 +218,20 @@ func (p *CredentialProviderServiceProxy) OnClearCredentialState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnClearCredentialState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnClearCredentialState, TransactionICredentialProviderServiceOnClearCredentialState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialProviderService, MethodICredentialProviderServiceOnClearCredentialState, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnClearCredentialState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -43,18 +43,20 @@ var _ IInputDevicesChangedListener = (*InputDevicesChangedListenerProxy)(nil)
 func (p *InputDevicesChangedListenerProxy) OnInputDevicesChanged(
 	ctx context.Context,
 	deviceIdAndGeneration []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputDevicesChangedListener+"."+MethodIInputDevicesChangedListenerOnInputDevicesChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputDevicesChangedListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputDevicesChangedListener, MethodIInputDevicesChangedListenerOnInputDevicesChanged)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if deviceIdAndGeneration == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(deviceIdAndGeneration)))
 			for _, _item := range deviceIdAndGeneration {
 				_data.WriteInt32(_item)
@@ -65,9 +67,7 @@ func (p *InputDevicesChangedListenerProxy) OnInputDevicesChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if deviceIdAndGeneration == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(deviceIdAndGeneration)))
 					for _, _item := range deviceIdAndGeneration {
 						_data.WriteInt32(_item)
@@ -77,12 +77,20 @@ func (p *InputDevicesChangedListenerProxy) OnInputDevicesChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputDevicesChangedListener, MethodIInputDevicesChangedListenerOnInputDevicesChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputDevicesChangedListener, MethodIInputDevicesChangedListenerOnInputDevicesChanged, TransactionIInputDevicesChangedListenerOnInputDevicesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputDevicesChangedListener, MethodIInputDevicesChangedListenerOnInputDevicesChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputDevicesChangedListener+"."+MethodIInputDevicesChangedListenerOnInputDevicesChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

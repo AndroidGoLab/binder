@@ -59,9 +59,13 @@ func (p *BluetoothLeAudioCallbackProxy) OnCodecConfigChanged(
 	ctx context.Context,
 	groupId int32,
 	status BluetoothLeAudioCodecStatus,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnCodecConfigChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeAudioCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnCodecConfigChanged)
 	_compiledDescs := []string{
@@ -89,12 +93,20 @@ func (p *BluetoothLeAudioCallbackProxy) OnCodecConfigChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnCodecConfigChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnCodecConfigChanged, TransactionIBluetoothLeAudioCallbackOnCodecConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnCodecConfigChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnCodecConfigChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -102,9 +114,13 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeAdded(
 	ctx context.Context,
 	device BluetoothDevice,
 	groupId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupNodeAdded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeAudioCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupNodeAdded)
 	_compiledDescs := []string{
@@ -132,12 +148,20 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeAdded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupNodeAdded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupNodeAdded, TransactionIBluetoothLeAudioCallbackOnGroupNodeAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupNodeAdded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupNodeAdded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -145,9 +169,13 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeRemoved(
 	ctx context.Context,
 	device BluetoothDevice,
 	groupId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupNodeRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeAudioCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupNodeRemoved)
 	_compiledDescs := []string{
@@ -175,12 +203,20 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupNodeRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupNodeRemoved, TransactionIBluetoothLeAudioCallbackOnGroupNodeRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupNodeRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupNodeRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -188,9 +224,13 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupStatusChanged(
 	ctx context.Context,
 	groupId int32,
 	groupStatus int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeAudioCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupStatusChanged)
 	_compiledDescs := []string{
@@ -212,12 +252,20 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupStatusChanged, TransactionIBluetoothLeAudioCallbackOnGroupStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupStatusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -225,9 +273,13 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupStreamStatusChanged(
 	ctx context.Context,
 	groupId int32,
 	groupStreamStatus int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupStreamStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeAudioCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupStreamStatusChanged)
 	_compiledDescs := []string{
@@ -249,21 +301,33 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupStreamStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupStreamStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupStreamStatusChanged, TransactionIBluetoothLeAudioCallbackOnGroupStreamStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupStreamStatusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupStreamStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BluetoothLeAudioCallbackProxy) OnBroadcastToUnicastFallbackGroupChanged(
 	ctx context.Context,
 	groupId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnBroadcastToUnicastFallbackGroupChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeAudioCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnBroadcastToUnicastFallbackGroupChanged)
 	_compiledDescs := []string{
@@ -281,12 +345,20 @@ func (p *BluetoothLeAudioCallbackProxy) OnBroadcastToUnicastFallbackGroupChanged
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnBroadcastToUnicastFallbackGroupChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnBroadcastToUnicastFallbackGroupChanged, TransactionIBluetoothLeAudioCallbackOnBroadcastToUnicastFallbackGroupChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnBroadcastToUnicastFallbackGroupChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnBroadcastToUnicastFallbackGroupChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

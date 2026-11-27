@@ -71,10 +71,13 @@ var _ IRecoverySystem = (*RecoverySystemProxy)(nil)
 func (p *RecoverySystemProxy) AllocateSpaceForUpdate(
 	ctx context.Context,
 	packageFilePath string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemAllocateSpaceForUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemAllocateSpaceForUpdate)
 	_compiledDescs := []string{
@@ -92,16 +95,26 @@ func (p *RecoverySystemProxy) AllocateSpaceForUpdate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemAllocateSpaceForUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemAllocateSpaceForUpdate, TransactionIRecoverySystemAllocateSpaceForUpdate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemAllocateSpaceForUpdate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemAllocateSpaceForUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecoverySystem+"."+MethodIRecoverySystemAllocateSpaceForUpdate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -119,14 +132,17 @@ func (p *RecoverySystemProxy) Uncrypt(
 	ctx context.Context,
 	packageFile string,
 	listener IRecoverySystemProgressListener,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemUncrypt, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemUncrypt)
 	_compiledDescs := []string{
@@ -152,16 +168,26 @@ func (p *RecoverySystemProxy) Uncrypt(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemUncrypt)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemUncrypt, TransactionIRecoverySystemUncrypt)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemUncrypt, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemUncrypt, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecoverySystem+"."+MethodIRecoverySystemUncrypt)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -183,10 +209,13 @@ func (p *RecoverySystemProxy) Uncrypt(
 func (p *RecoverySystemProxy) SetupBcb(
 	ctx context.Context,
 	command string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemSetupBcb, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemSetupBcb)
 	_compiledDescs := []string{
@@ -204,16 +233,26 @@ func (p *RecoverySystemProxy) SetupBcb(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemSetupBcb)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemSetupBcb, TransactionIRecoverySystemSetupBcb)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemSetupBcb, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemSetupBcb, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecoverySystem+"."+MethodIRecoverySystemSetupBcb)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -229,22 +268,35 @@ func (p *RecoverySystemProxy) SetupBcb(
 
 func (p *RecoverySystemProxy) ClearBcb(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearBcb, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemClearBcb)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemClearBcb, TransactionIRecoverySystemClearBcb)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemClearBcb, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearBcb, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearBcb)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -261,9 +313,13 @@ func (p *RecoverySystemProxy) ClearBcb(
 func (p *RecoverySystemProxy) RebootRecoveryWithCommand(
 	ctx context.Context,
 	command string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootRecoveryWithCommand, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootRecoveryWithCommand)
 	_compiledDescs := []string{
@@ -281,16 +337,26 @@ func (p *RecoverySystemProxy) RebootRecoveryWithCommand(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootRecoveryWithCommand)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemRebootRecoveryWithCommand, TransactionIRecoverySystemRebootRecoveryWithCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemRebootRecoveryWithCommand, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootRecoveryWithCommand, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootRecoveryWithCommand)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -303,14 +369,17 @@ func (p *RecoverySystemProxy) RequestLskf(
 	ctx context.Context,
 	packageName string,
 	sender types.IntentSender,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRequestLskf, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRequestLskf)
 	_compiledDescs := []string{
@@ -338,16 +407,26 @@ func (p *RecoverySystemProxy) RequestLskf(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRequestLskf)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemRequestLskf, TransactionIRecoverySystemRequestLskf)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemRequestLskf, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRequestLskf, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRequestLskf)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -369,10 +448,13 @@ func (p *RecoverySystemProxy) RequestLskf(
 func (p *RecoverySystemProxy) ClearLskf(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearLskf, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemClearLskf)
 	_compiledDescs := []string{
@@ -390,16 +472,26 @@ func (p *RecoverySystemProxy) ClearLskf(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemClearLskf)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemClearLskf, TransactionIRecoverySystemClearLskf)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemClearLskf, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearLskf, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearLskf)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -416,10 +508,13 @@ func (p *RecoverySystemProxy) ClearLskf(
 func (p *RecoverySystemProxy) IsLskfCaptured(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemIsLskfCaptured, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemIsLskfCaptured)
 	_compiledDescs := []string{
@@ -437,16 +532,26 @@ func (p *RecoverySystemProxy) IsLskfCaptured(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemIsLskfCaptured)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemIsLskfCaptured, TransactionIRecoverySystemIsLskfCaptured)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemIsLskfCaptured, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemIsLskfCaptured, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecoverySystem+"."+MethodIRecoverySystemIsLskfCaptured)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -464,10 +569,13 @@ func (p *RecoverySystemProxy) RebootWithLskfAssumeSlotSwitch(
 	ctx context.Context,
 	packageName string,
 	reason string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch)
 	_compiledDescs := []string{
@@ -489,16 +597,26 @@ func (p *RecoverySystemProxy) RebootWithLskfAssumeSlotSwitch(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch, TransactionIRecoverySystemRebootWithLskfAssumeSlotSwitch)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -517,10 +635,13 @@ func (p *RecoverySystemProxy) RebootWithLskf(
 	packageName string,
 	reason string,
 	slotSwitch bool,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskf, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskf)
 	_compiledDescs := []string{
@@ -546,16 +667,26 @@ func (p *RecoverySystemProxy) RebootWithLskf(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskf)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskf, TransactionIRecoverySystemRebootWithLskf)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskf, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskf, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskf)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

@@ -50,14 +50,17 @@ func (p *DrmFactoryProxy) CreateDrmPlugin(
 	ctx context.Context,
 	uuid Uuid,
 	appPackageName string,
-) (IDrmPlugin, error) {
-	var _result IDrmPlugin
+) (_result IDrmPlugin, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateDrmPlugin, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDrmFactory)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmFactory, MethodIDrmFactoryCreateDrmPlugin)
 	_compiledDescs := []string{
@@ -85,16 +88,26 @@ func (p *DrmFactoryProxy) CreateDrmPlugin(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDrmFactory, MethodIDrmFactoryCreateDrmPlugin)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmFactory, MethodIDrmFactoryCreateDrmPlugin, TransactionIDrmFactoryCreateDrmPlugin)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmFactory, MethodIDrmFactoryCreateDrmPlugin, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateDrmPlugin, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateDrmPlugin)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -120,14 +133,17 @@ func (p *DrmFactoryProxy) CreateCryptoPlugin(
 	ctx context.Context,
 	uuid Uuid,
 	initData []byte,
-) (ICryptoPlugin, error) {
-	var _result ICryptoPlugin
+) (_result ICryptoPlugin, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateCryptoPlugin, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDrmFactory)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmFactory, MethodIDrmFactoryCreateCryptoPlugin)
 	_compiledDescs := []string{
@@ -139,7 +155,11 @@ func (p *DrmFactoryProxy) CreateCryptoPlugin(
 		if _err := uuid.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		_data.WriteByteArray(initData)
+		if initData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(initData)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -150,21 +170,35 @@ func (p *DrmFactoryProxy) CreateCryptoPlugin(
 					return _result, _err
 				}
 			case 1:
-				_data.WriteByteArray(initData)
+				if initData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(initData)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDrmFactory, MethodIDrmFactoryCreateCryptoPlugin)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmFactory, MethodIDrmFactoryCreateCryptoPlugin, TransactionIDrmFactoryCreateCryptoPlugin)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmFactory, MethodIDrmFactoryCreateCryptoPlugin, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateCryptoPlugin, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateCryptoPlugin)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -188,22 +222,35 @@ func (p *DrmFactoryProxy) CreateCryptoPlugin(
 
 func (p *DrmFactoryProxy) GetSupportedCryptoSchemes(
 	ctx context.Context,
-) (CryptoSchemes, error) {
-	var _result CryptoSchemes
+) (_result CryptoSchemes, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmFactory+"."+MethodIDrmFactoryGetSupportedCryptoSchemes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDrmFactory)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDrmFactory, MethodIDrmFactoryGetSupportedCryptoSchemes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmFactory, MethodIDrmFactoryGetSupportedCryptoSchemes, TransactionIDrmFactoryGetSupportedCryptoSchemes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmFactory, MethodIDrmFactoryGetSupportedCryptoSchemes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmFactory+"."+MethodIDrmFactoryGetSupportedCryptoSchemes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDrmFactory+"."+MethodIDrmFactoryGetSupportedCryptoSchemes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

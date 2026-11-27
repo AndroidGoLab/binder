@@ -76,15 +76,18 @@ var _ IBiometricAuthenticator = (*BiometricAuthenticatorProxy)(nil)
 func (p *BiometricAuthenticatorProxy) CreateTestSession(
 	ctx context.Context,
 	callback ITestSessionCallback,
-) (ITestSession, error) {
-	var _result ITestSession
+) (_result ITestSession, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorCreateTestSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorCreateTestSession)
 	_compiledDescs := []string{
@@ -110,16 +113,26 @@ func (p *BiometricAuthenticatorProxy) CreateTestSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorCreateTestSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorCreateTestSession, TransactionIBiometricAuthenticatorCreateTestSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorCreateTestSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorCreateTestSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorCreateTestSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -143,11 +156,14 @@ func (p *BiometricAuthenticatorProxy) CreateTestSession(
 
 func (p *BiometricAuthenticatorProxy) GetSensorProperties(
 	ctx context.Context,
-) (SensorPropertiesInternal, error) {
-	var _result SensorPropertiesInternal
+) (_result SensorPropertiesInternal, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetSensorProperties, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetSensorProperties)
 	_compiledDescs := []string{
@@ -165,16 +181,26 @@ func (p *BiometricAuthenticatorProxy) GetSensorProperties(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetSensorProperties)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetSensorProperties, TransactionIBiometricAuthenticatorGetSensorProperties)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetSensorProperties, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetSensorProperties, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetSensorProperties)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -196,10 +222,13 @@ func (p *BiometricAuthenticatorProxy) GetSensorProperties(
 func (p *BiometricAuthenticatorProxy) DumpSensorServiceStateProto(
 	ctx context.Context,
 	clearSchedulerBuffer bool,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorDumpSensorServiceStateProto, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorDumpSensorServiceStateProto)
 	_compiledDescs := []string{
@@ -217,16 +246,26 @@ func (p *BiometricAuthenticatorProxy) DumpSensorServiceStateProto(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorDumpSensorServiceStateProto)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorDumpSensorServiceStateProto, TransactionIBiometricAuthenticatorDumpSensorServiceStateProto)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorDumpSensorServiceStateProto, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorDumpSensorServiceStateProto, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorDumpSensorServiceStateProto)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -250,14 +289,18 @@ func (p *BiometricAuthenticatorProxy) PrepareForAuthentication(
 	cookie int32,
 	allowBackgroundAuthentication bool,
 	isForLegacyFingerprintManager bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorPrepareForAuthentication, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorPrepareForAuthentication)
 	_compiledDescs := []string{
@@ -319,16 +362,26 @@ func (p *BiometricAuthenticatorProxy) PrepareForAuthentication(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorPrepareForAuthentication)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorPrepareForAuthentication, TransactionIBiometricAuthenticatorPrepareForAuthentication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorPrepareForAuthentication, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorPrepareForAuthentication, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorPrepareForAuthentication)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -345,9 +398,13 @@ func (p *BiometricAuthenticatorProxy) PrepareForAuthentication(
 func (p *BiometricAuthenticatorProxy) StartPreparedClient(
 	ctx context.Context,
 	cookie int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorStartPreparedClient, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorStartPreparedClient)
 	_compiledDescs := []string{
@@ -365,16 +422,26 @@ func (p *BiometricAuthenticatorProxy) StartPreparedClient(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorStartPreparedClient)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorStartPreparedClient, TransactionIBiometricAuthenticatorStartPreparedClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorStartPreparedClient, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorStartPreparedClient, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorStartPreparedClient)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -387,14 +454,18 @@ func (p *BiometricAuthenticatorProxy) CancelAuthenticationFromService(
 	ctx context.Context,
 	token binder.IBinder,
 	requestId int64,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorCancelAuthenticationFromService, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorCancelAuthenticationFromService)
 	_compiledDescs := []string{
@@ -424,16 +495,26 @@ func (p *BiometricAuthenticatorProxy) CancelAuthenticationFromService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorCancelAuthenticationFromService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorCancelAuthenticationFromService, TransactionIBiometricAuthenticatorCancelAuthenticationFromService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorCancelAuthenticationFromService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorCancelAuthenticationFromService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorCancelAuthenticationFromService)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -449,11 +530,14 @@ func (p *BiometricAuthenticatorProxy) CancelAuthenticationFromService(
 
 func (p *BiometricAuthenticatorProxy) IsHardwareDetected(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorIsHardwareDetected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorIsHardwareDetected)
 	_compiledDescs := []string{
@@ -471,16 +555,26 @@ func (p *BiometricAuthenticatorProxy) IsHardwareDetected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorIsHardwareDetected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorIsHardwareDetected, TransactionIBiometricAuthenticatorIsHardwareDetected)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorIsHardwareDetected, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorIsHardwareDetected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorIsHardwareDetected)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -496,11 +590,14 @@ func (p *BiometricAuthenticatorProxy) IsHardwareDetected(
 
 func (p *BiometricAuthenticatorProxy) HasEnrolledTemplates(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorHasEnrolledTemplates, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorHasEnrolledTemplates)
 	_compiledDescs := []string{
@@ -522,16 +619,26 @@ func (p *BiometricAuthenticatorProxy) HasEnrolledTemplates(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorHasEnrolledTemplates)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorHasEnrolledTemplates, TransactionIBiometricAuthenticatorHasEnrolledTemplates)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorHasEnrolledTemplates, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorHasEnrolledTemplates, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorHasEnrolledTemplates)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -547,11 +654,14 @@ func (p *BiometricAuthenticatorProxy) HasEnrolledTemplates(
 
 func (p *BiometricAuthenticatorProxy) GetLockoutModeForUser(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetLockoutModeForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetLockoutModeForUser)
 	_compiledDescs := []string{
@@ -569,16 +679,26 @@ func (p *BiometricAuthenticatorProxy) GetLockoutModeForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetLockoutModeForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetLockoutModeForUser, TransactionIBiometricAuthenticatorGetLockoutModeForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetLockoutModeForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetLockoutModeForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetLockoutModeForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -595,14 +715,18 @@ func (p *BiometricAuthenticatorProxy) GetLockoutModeForUser(
 func (p *BiometricAuthenticatorProxy) InvalidateAuthenticatorId(
 	ctx context.Context,
 	callback IInvalidationCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorInvalidateAuthenticatorId, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorInvalidateAuthenticatorId)
 	_compiledDescs := []string{
@@ -628,16 +752,26 @@ func (p *BiometricAuthenticatorProxy) InvalidateAuthenticatorId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorInvalidateAuthenticatorId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorInvalidateAuthenticatorId, TransactionIBiometricAuthenticatorInvalidateAuthenticatorId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorInvalidateAuthenticatorId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorInvalidateAuthenticatorId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorInvalidateAuthenticatorId)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -653,11 +787,14 @@ func (p *BiometricAuthenticatorProxy) InvalidateAuthenticatorId(
 
 func (p *BiometricAuthenticatorProxy) GetAuthenticatorId(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetAuthenticatorId, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetAuthenticatorId)
 	_compiledDescs := []string{
@@ -675,16 +812,26 @@ func (p *BiometricAuthenticatorProxy) GetAuthenticatorId(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetAuthenticatorId)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetAuthenticatorId, TransactionIBiometricAuthenticatorGetAuthenticatorId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetAuthenticatorId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetAuthenticatorId, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetAuthenticatorId)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -702,14 +849,18 @@ func (p *BiometricAuthenticatorProxy) ResetLockout(
 	ctx context.Context,
 	token binder.IBinder,
 	hardwareAuthToken []byte,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorResetLockout, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorResetLockout)
 	_compiledDescs := []string{
@@ -724,7 +875,11 @@ func (p *BiometricAuthenticatorProxy) ResetLockout(
 		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(_identity.UserID)
-		_data.WriteByteArray(hardwareAuthToken)
+		if hardwareAuthToken == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(hardwareAuthToken)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -738,21 +893,35 @@ func (p *BiometricAuthenticatorProxy) ResetLockout(
 			case 2:
 				_data.WriteInt32(_identity.UserID)
 			case 3:
-				_data.WriteByteArray(hardwareAuthToken)
+				if hardwareAuthToken == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(hardwareAuthToken)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorResetLockout)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorResetLockout, TransactionIBiometricAuthenticatorResetLockout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorResetLockout, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorResetLockout, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorResetLockout)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

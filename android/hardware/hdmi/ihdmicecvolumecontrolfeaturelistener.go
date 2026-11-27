@@ -43,9 +43,13 @@ var _ IHdmiCecVolumeControlFeatureListener = (*HdmiCecVolumeControlFeatureListen
 func (p *HdmiCecVolumeControlFeatureListenerProxy) OnHdmiCecVolumeControlFeature(
 	ctx context.Context,
 	hdmiCecVolumeControl int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCecVolumeControlFeatureListener+"."+MethodIHdmiCecVolumeControlFeatureListenerOnHdmiCecVolumeControlFeature, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCecVolumeControlFeatureListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiCecVolumeControlFeatureListener, MethodIHdmiCecVolumeControlFeatureListenerOnHdmiCecVolumeControlFeature)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *HdmiCecVolumeControlFeatureListenerProxy) OnHdmiCecVolumeControlFeature
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiCecVolumeControlFeatureListener, MethodIHdmiCecVolumeControlFeatureListenerOnHdmiCecVolumeControlFeature)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiCecVolumeControlFeatureListener, MethodIHdmiCecVolumeControlFeatureListenerOnHdmiCecVolumeControlFeature, TransactionIHdmiCecVolumeControlFeatureListenerOnHdmiCecVolumeControlFeature)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCecVolumeControlFeatureListener, MethodIHdmiCecVolumeControlFeatureListenerOnHdmiCecVolumeControlFeature, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCecVolumeControlFeatureListener+"."+MethodIHdmiCecVolumeControlFeatureListenerOnHdmiCecVolumeControlFeature, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

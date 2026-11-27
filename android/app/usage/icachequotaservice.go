@@ -45,13 +45,17 @@ func (p *CacheQuotaServiceProxy) ComputeCacheQuotaHints(
 	ctx context.Context,
 	callback os.RemoteCallback,
 	requests []CacheQuotaHint,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICacheQuotaService+"."+MethodICacheQuotaServiceComputeCacheQuotaHints, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICacheQuotaService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICacheQuotaService, MethodICacheQuotaServiceComputeCacheQuotaHints)
 	_compiledDescs := []string{
@@ -63,9 +67,7 @@ func (p *CacheQuotaServiceProxy) ComputeCacheQuotaHints(
 		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if requests == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(requests)))
 			for _, _item := range requests {
 				_data.WriteInt32(1)
@@ -84,9 +86,7 @@ func (p *CacheQuotaServiceProxy) ComputeCacheQuotaHints(
 					return _err
 				}
 			case 1:
-				if requests == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(requests)))
 					for _, _item := range requests {
 						_data.WriteInt32(1)
@@ -99,12 +99,20 @@ func (p *CacheQuotaServiceProxy) ComputeCacheQuotaHints(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICacheQuotaService, MethodICacheQuotaServiceComputeCacheQuotaHints)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICacheQuotaService, MethodICacheQuotaServiceComputeCacheQuotaHints, TransactionICacheQuotaServiceComputeCacheQuotaHints)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICacheQuotaService, MethodICacheQuotaServiceComputeCacheQuotaHints, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICacheQuotaService+"."+MethodICacheQuotaServiceComputeCacheQuotaHints, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

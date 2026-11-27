@@ -82,13 +82,17 @@ func (p *WearableSensingServiceProxy) ProvideSecureConnection(
 	ctx context.Context,
 	parcelFileDescriptor int32,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideSecureConnection, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideSecureConnection)
 	_compiledDescs := []string{
@@ -116,12 +120,20 @@ func (p *WearableSensingServiceProxy) ProvideSecureConnection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideSecureConnection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideSecureConnection, TransactionIWearableSensingServiceProvideSecureConnection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideSecureConnection, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideSecureConnection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -129,13 +141,17 @@ func (p *WearableSensingServiceProxy) ProvideDataStream(
 	ctx context.Context,
 	parcelFileDescriptor int32,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideDataStream, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideDataStream)
 	_compiledDescs := []string{
@@ -163,12 +179,20 @@ func (p *WearableSensingServiceProxy) ProvideDataStream(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideDataStream)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideDataStream, TransactionIWearableSensingServiceProvideDataStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideDataStream, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideDataStream, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -177,13 +201,17 @@ func (p *WearableSensingServiceProxy) ProvideData(
 	data os.PersistableBundle,
 	sharedMemory os.SharedMemory,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideData, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideData)
 	_compiledDescs := []string{
@@ -227,12 +255,20 @@ func (p *WearableSensingServiceProxy) ProvideData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideData, TransactionIWearableSensingServiceProvideData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideData, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -243,13 +279,17 @@ func (p *WearableSensingServiceProxy) RegisterDataRequestObserver(
 	dataRequestObserverId int32,
 	packageName string,
 	statusCallback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceRegisterDataRequestObserver, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceRegisterDataRequestObserver)
 	_compiledDescs := []string{
@@ -295,12 +335,20 @@ func (p *WearableSensingServiceProxy) RegisterDataRequestObserver(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceRegisterDataRequestObserver)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceRegisterDataRequestObserver, TransactionIWearableSensingServiceRegisterDataRequestObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceRegisterDataRequestObserver, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceRegisterDataRequestObserver, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -310,13 +358,17 @@ func (p *WearableSensingServiceProxy) UnregisterDataRequestObserver(
 	dataRequestObserverId int32,
 	packageName string,
 	statusCallback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceUnregisterDataRequestObserver, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceUnregisterDataRequestObserver)
 	_compiledDescs := []string{
@@ -352,12 +404,20 @@ func (p *WearableSensingServiceProxy) UnregisterDataRequestObserver(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceUnregisterDataRequestObserver)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceUnregisterDataRequestObserver, TransactionIWearableSensingServiceUnregisterDataRequestObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceUnregisterDataRequestObserver, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceUnregisterDataRequestObserver, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -365,13 +425,17 @@ func (p *WearableSensingServiceProxy) StartHotwordRecognition(
 	ctx context.Context,
 	wearableHotwordCallback os.RemoteCallback,
 	statusCallback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStartHotwordRecognition, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceStartHotwordRecognition)
 	_compiledDescs := []string{
@@ -405,25 +469,37 @@ func (p *WearableSensingServiceProxy) StartHotwordRecognition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceStartHotwordRecognition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceStartHotwordRecognition, TransactionIWearableSensingServiceStartHotwordRecognition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceStartHotwordRecognition, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStartHotwordRecognition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WearableSensingServiceProxy) StopHotwordRecognition(
 	ctx context.Context,
 	statusCallback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopHotwordRecognition, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceStopHotwordRecognition)
 	_compiledDescs := []string{
@@ -447,44 +523,76 @@ func (p *WearableSensingServiceProxy) StopHotwordRecognition(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceStopHotwordRecognition)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceStopHotwordRecognition, TransactionIWearableSensingServiceStopHotwordRecognition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceStopHotwordRecognition, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopHotwordRecognition, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WearableSensingServiceProxy) OnValidatedByHotwordDetectionService(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceOnValidatedByHotwordDetectionService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceOnValidatedByHotwordDetectionService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceOnValidatedByHotwordDetectionService, TransactionIWearableSensingServiceOnValidatedByHotwordDetectionService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceOnValidatedByHotwordDetectionService, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceOnValidatedByHotwordDetectionService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WearableSensingServiceProxy) StopActiveHotwordAudio(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopActiveHotwordAudio, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceStopActiveHotwordAudio)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceStopActiveHotwordAudio, TransactionIWearableSensingServiceStopActiveHotwordAudio)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceStopActiveHotwordAudio, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopActiveHotwordAudio, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -494,13 +602,17 @@ func (p *WearableSensingServiceProxy) StartDetection(
 	packageName string,
 	detectionResultCallback os.RemoteCallback,
 	statusCallback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStartDetection, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceStartDetection)
 	_compiledDescs := []string{
@@ -548,21 +660,33 @@ func (p *WearableSensingServiceProxy) StartDetection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceStartDetection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceStartDetection, TransactionIWearableSensingServiceStartDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceStartDetection, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStartDetection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WearableSensingServiceProxy) StopDetection(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopDetection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceStopDetection)
 	_compiledDescs := []string{
@@ -580,12 +704,20 @@ func (p *WearableSensingServiceProxy) StopDetection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceStopDetection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceStopDetection, TransactionIWearableSensingServiceStopDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceStopDetection, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopDetection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -594,13 +726,17 @@ func (p *WearableSensingServiceProxy) QueryServiceStatus(
 	eventTypes []int32,
 	packageName string,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceQueryServiceStatus, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceQueryServiceStatus)
 	_compiledDescs := []string{
@@ -609,9 +745,7 @@ func (p *WearableSensingServiceProxy) QueryServiceStatus(
 		"Landroid/os/RemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if eventTypes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(eventTypes)))
 			for _, _item := range eventTypes {
 				_data.WriteInt32(_item)
@@ -627,9 +761,7 @@ func (p *WearableSensingServiceProxy) QueryServiceStatus(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if eventTypes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(eventTypes)))
 					for _, _item := range eventTypes {
 						_data.WriteInt32(_item)
@@ -646,28 +778,48 @@ func (p *WearableSensingServiceProxy) QueryServiceStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceQueryServiceStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceQueryServiceStatus, TransactionIWearableSensingServiceQueryServiceStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceQueryServiceStatus, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceQueryServiceStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WearableSensingServiceProxy) KillProcess(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceKillProcess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceKillProcess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceKillProcess, TransactionIWearableSensingServiceKillProcess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceKillProcess, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceKillProcess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

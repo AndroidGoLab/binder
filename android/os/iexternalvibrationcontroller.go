@@ -45,22 +45,35 @@ var _ IExternalVibrationController = (*ExternalVibrationControllerProxy)(nil)
 
 func (p *ExternalVibrationControllerProxy) Mute(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalVibrationController+"."+MethodIExternalVibrationControllerMute, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIExternalVibrationController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalVibrationController, MethodIExternalVibrationControllerMute)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExternalVibrationController, MethodIExternalVibrationControllerMute, TransactionIExternalVibrationControllerMute)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalVibrationController, MethodIExternalVibrationControllerMute, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalVibrationController+"."+MethodIExternalVibrationControllerMute, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIExternalVibrationController+"."+MethodIExternalVibrationControllerMute)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -76,22 +89,35 @@ func (p *ExternalVibrationControllerProxy) Mute(
 
 func (p *ExternalVibrationControllerProxy) Unmute(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalVibrationController+"."+MethodIExternalVibrationControllerUnmute, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIExternalVibrationController)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalVibrationController, MethodIExternalVibrationControllerUnmute)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExternalVibrationController, MethodIExternalVibrationControllerUnmute, TransactionIExternalVibrationControllerUnmute)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalVibrationController, MethodIExternalVibrationControllerUnmute, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalVibrationController+"."+MethodIExternalVibrationControllerUnmute, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIExternalVibrationController+"."+MethodIExternalVibrationControllerUnmute)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

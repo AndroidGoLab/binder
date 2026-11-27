@@ -47,13 +47,17 @@ func (p *GeocodeProviderProxy) ForwardGeocode(
 	ctx context.Context,
 	request ForwardGeocodeRequest,
 	callback IGeocodeCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeocodeProvider+"."+MethodIGeocodeProviderForwardGeocode, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGeocodeProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeocodeProvider, MethodIGeocodeProviderForwardGeocode)
 	_compiledDescs := []string{
@@ -85,12 +89,20 @@ func (p *GeocodeProviderProxy) ForwardGeocode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeocodeProvider, MethodIGeocodeProviderForwardGeocode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGeocodeProvider, MethodIGeocodeProviderForwardGeocode, TransactionIGeocodeProviderForwardGeocode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGeocodeProvider, MethodIGeocodeProviderForwardGeocode, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeocodeProvider+"."+MethodIGeocodeProviderForwardGeocode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -98,13 +110,17 @@ func (p *GeocodeProviderProxy) ReverseGeocode(
 	ctx context.Context,
 	request ReverseGeocodeRequest,
 	callback IGeocodeCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeocodeProvider+"."+MethodIGeocodeProviderReverseGeocode, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGeocodeProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeocodeProvider, MethodIGeocodeProviderReverseGeocode)
 	_compiledDescs := []string{
@@ -136,12 +152,20 @@ func (p *GeocodeProviderProxy) ReverseGeocode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeocodeProvider, MethodIGeocodeProviderReverseGeocode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGeocodeProvider, MethodIGeocodeProviderReverseGeocode, TransactionIGeocodeProviderReverseGeocode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGeocodeProvider, MethodIGeocodeProviderReverseGeocode, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeocodeProvider+"."+MethodIGeocodeProviderReverseGeocode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

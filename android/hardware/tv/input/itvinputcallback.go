@@ -46,9 +46,13 @@ var _ ITvInputCallback = (*TvInputCallbackProxy)(nil)
 func (p *TvInputCallbackProxy) Notify(
 	ctx context.Context,
 	event TvInputEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputCallback+"."+MethodITvInputCallbackNotify, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputCallback, MethodITvInputCallbackNotify)
 	_compiledDescs := []string{
@@ -72,16 +76,26 @@ func (p *TvInputCallbackProxy) Notify(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputCallback, MethodITvInputCallbackNotify)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputCallback, MethodITvInputCallbackNotify, TransactionITvInputCallbackNotify)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputCallback, MethodITvInputCallbackNotify, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputCallback+"."+MethodITvInputCallbackNotify, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInputCallback+"."+MethodITvInputCallbackNotify)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -93,9 +107,13 @@ func (p *TvInputCallbackProxy) Notify(
 func (p *TvInputCallbackProxy) NotifyTvMessageEvent(
 	ctx context.Context,
 	event TvMessageEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputCallback+"."+MethodITvInputCallbackNotifyTvMessageEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputCallback, MethodITvInputCallbackNotifyTvMessageEvent)
 	_compiledDescs := []string{
@@ -119,16 +137,26 @@ func (p *TvInputCallbackProxy) NotifyTvMessageEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputCallback, MethodITvInputCallbackNotifyTvMessageEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputCallback, MethodITvInputCallbackNotifyTvMessageEvent, TransactionITvInputCallbackNotifyTvMessageEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputCallback, MethodITvInputCallbackNotifyTvMessageEvent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputCallback+"."+MethodITvInputCallbackNotifyTvMessageEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInputCallback+"."+MethodITvInputCallbackNotifyTvMessageEvent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

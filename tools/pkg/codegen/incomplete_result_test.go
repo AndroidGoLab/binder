@@ -94,7 +94,7 @@ func TestWireSentinelProvenance(t *testing.T) {
 	ctx := t.Context()
 	r := &modeTransport{}
 	proxy := NewModeProxy(binder.NewProxyBinder(r,binder.CallerIdentity{},1))
-	if _, err := proxy.Get(ctx, &Mode{}, nil); !errors.Is(err, parcel.ErrIncompleteCodec) || errors.Is(err, parcel.ErrIncompleteResult) || r.calls != 0 {
+	if _, err := proxy.Get(ctx, &Mode{}, new(*Mode)); !errors.Is(err, parcel.ErrIncompleteCodec) || errors.Is(err, parcel.ErrIncompleteResult) || r.calls != 0 {
 		t.Fatalf("input error/calls = %v/%d",err,r.calls)
 	}
 	for _, tc := range []struct{ ret,out int32; result bool }{{1,0,true},{0,1,false}} {
@@ -102,7 +102,7 @@ func TestWireSentinelProvenance(t *testing.T) {
 		binder.WriteStatus(r.reply,nil)
 		r.reply.WriteInt32(tc.ret)
 		r.reply.WriteInt32(tc.out)
-		if _, err := proxy.Get(ctx,nil,nil); !errors.Is(err, parcel.ErrIncompleteCodec) || errors.Is(err, parcel.ErrIncompleteResult)!=tc.result {
+		if _, err := proxy.Get(ctx,nil,new(*Mode)); !errors.Is(err, parcel.ErrIncompleteCodec) || errors.Is(err, parcel.ErrIncompleteResult)!=tc.result {
 			t.Fatalf("return marker %d, out marker %d: %v",tc.ret,tc.out,err)
 		}
 	}

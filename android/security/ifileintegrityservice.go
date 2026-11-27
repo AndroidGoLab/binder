@@ -52,22 +52,35 @@ var _ IFileIntegrityService = (*FileIntegrityServiceProxy)(nil)
 
 func (p *FileIntegrityServiceProxy) IsApkVeritySupported(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceIsApkVeritySupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFileIntegrityService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceIsApkVeritySupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceIsApkVeritySupported, TransactionIFileIntegrityServiceIsApkVeritySupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFileIntegrityService, MethodIFileIntegrityServiceIsApkVeritySupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceIsApkVeritySupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceIsApkVeritySupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -85,10 +98,13 @@ func (p *FileIntegrityServiceProxy) IsAppSourceCertificateTrusted(
 	ctx context.Context,
 	certificateBytes []byte,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceIsAppSourceCertificateTrusted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIFileIntegrityService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceIsAppSourceCertificateTrusted)
 	_compiledDescs := []string{
@@ -96,30 +112,48 @@ func (p *FileIntegrityServiceProxy) IsAppSourceCertificateTrusted(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(certificateBytes)
+		if certificateBytes == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(certificateBytes)
+		}
 		_data.WriteString16(packageName)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(certificateBytes)
+				if certificateBytes == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(certificateBytes)
+				}
 			case 1:
 				_data.WriteString16(packageName)
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceIsAppSourceCertificateTrusted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceIsAppSourceCertificateTrusted, TransactionIFileIntegrityServiceIsAppSourceCertificateTrusted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFileIntegrityService, MethodIFileIntegrityServiceIsAppSourceCertificateTrusted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceIsAppSourceCertificateTrusted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceIsAppSourceCertificateTrusted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -136,14 +170,17 @@ func (p *FileIntegrityServiceProxy) IsAppSourceCertificateTrusted(
 func (p *FileIntegrityServiceProxy) CreateAuthToken(
 	ctx context.Context,
 	authFd int32,
-) (os.IInstalldIFsveritySetupAuthToken, error) {
-	var _result os.IInstalldIFsveritySetupAuthToken
+) (_result os.IInstalldIFsveritySetupAuthToken, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIFileIntegrityService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceCreateAuthToken)
 	_compiledDescs := []string{
@@ -161,16 +198,26 @@ func (p *FileIntegrityServiceProxy) CreateAuthToken(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceCreateAuthToken)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceCreateAuthToken, TransactionIFileIntegrityServiceCreateAuthToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFileIntegrityService, MethodIFileIntegrityServiceCreateAuthToken, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -197,14 +244,17 @@ func (p *FileIntegrityServiceProxy) SetupFsverity(
 	authToken os.IInstalldIFsveritySetupAuthToken,
 	filePath string,
 	packageName string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceSetupFsverity, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIFileIntegrityService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceSetupFsverity)
 	_compiledDescs := []string{
@@ -234,16 +284,26 @@ func (p *FileIntegrityServiceProxy) SetupFsverity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceSetupFsverity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceSetupFsverity, TransactionIFileIntegrityServiceSetupFsverity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFileIntegrityService, MethodIFileIntegrityServiceSetupFsverity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceSetupFsverity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceSetupFsverity)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

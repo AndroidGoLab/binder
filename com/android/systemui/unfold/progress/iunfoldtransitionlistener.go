@@ -48,26 +48,42 @@ var _ IUnfoldTransitionListener = (*UnfoldTransitionListenerProxy)(nil)
 
 func (p *UnfoldTransitionListenerProxy) OnTransitionStarted(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUnfoldTransitionListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionStarted, TransactionIUnfoldTransitionListenerOnTransitionStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *UnfoldTransitionListenerProxy) OnTransitionProgress(
 	ctx context.Context,
 	progress float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionProgress, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUnfoldTransitionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionProgress)
 	_compiledDescs := []string{
@@ -85,28 +101,48 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionProgress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionProgress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionProgress, TransactionIUnfoldTransitionListenerOnTransitionProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionProgress, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionProgress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *UnfoldTransitionListenerProxy) OnTransitionFinished(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionFinished, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUnfoldTransitionListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionFinished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionFinished, TransactionIUnfoldTransitionListenerOnTransitionFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionFinished, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionFinished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

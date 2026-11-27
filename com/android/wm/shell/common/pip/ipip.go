@@ -73,10 +73,13 @@ func (p *PipProxy) StartSwipePipToHome(
 	pictureInPictureParams app.PictureInPictureParams,
 	launcherRotation int32,
 	hotseatKeepClearArea graphics.Rect,
-) (graphics.Rect, error) {
-	var _result graphics.Rect
+) (_result graphics.Rect, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipStartSwipePipToHome, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPip)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPip, MethodIPipStartSwipePipToHome)
 	_compiledDescs := []string{
@@ -134,16 +137,26 @@ func (p *PipProxy) StartSwipePipToHome(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipStartSwipePipToHome)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPip, MethodIPipStartSwipePipToHome, TransactionIPipStartSwipePipToHome)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipStartSwipePipToHome, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipStartSwipePipToHome, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPip+"."+MethodIPipStartSwipePipToHome)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -170,9 +183,13 @@ func (p *PipProxy) StopSwipePipToHome(
 	overlay view.SurfaceControl,
 	appBounds graphics.Rect,
 	sourceRectHint graphics.Rect,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipStopSwipePipToHome, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPip)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPip, MethodIPipStopSwipePipToHome)
 	_compiledDescs := []string{
@@ -240,12 +257,20 @@ func (p *PipProxy) StopSwipePipToHome(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipStopSwipePipToHome)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPip, MethodIPipStopSwipePipToHome, TransactionIPipStopSwipePipToHome)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipStopSwipePipToHome, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipStopSwipePipToHome, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -253,9 +278,13 @@ func (p *PipProxy) AbortSwipePipToHome(
 	ctx context.Context,
 	taskId int32,
 	componentName content.ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipAbortSwipePipToHome, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPip)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPip, MethodIPipAbortSwipePipToHome)
 	_compiledDescs := []string{
@@ -283,25 +312,37 @@ func (p *PipProxy) AbortSwipePipToHome(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipAbortSwipePipToHome)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPip, MethodIPipAbortSwipePipToHome, TransactionIPipAbortSwipePipToHome)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipAbortSwipePipToHome, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipAbortSwipePipToHome, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PipProxy) SetPipAnimationListener(
 	ctx context.Context,
 	listener IPipAnimationListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetPipAnimationListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPip)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPip, MethodIPipSetPipAnimationListener)
 	_compiledDescs := []string{
@@ -323,12 +364,20 @@ func (p *PipProxy) SetPipAnimationListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipSetPipAnimationListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPip, MethodIPipSetPipAnimationListener, TransactionIPipSetPipAnimationListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipSetPipAnimationListener, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetPipAnimationListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -336,9 +385,13 @@ func (p *PipProxy) SetShelfHeight(
 	ctx context.Context,
 	visible bool,
 	shelfHeight int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetShelfHeight, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPip)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPip, MethodIPipSetShelfHeight)
 	_compiledDescs := []string{
@@ -360,28 +413,48 @@ func (p *PipProxy) SetShelfHeight(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipSetShelfHeight)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPip, MethodIPipSetShelfHeight, TransactionIPipSetShelfHeight)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipSetShelfHeight, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetShelfHeight, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PipProxy) SetPipAnimationTypeToAlpha(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetPipAnimationTypeToAlpha, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPip)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipSetPipAnimationTypeToAlpha)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPip, MethodIPipSetPipAnimationTypeToAlpha, TransactionIPipSetPipAnimationTypeToAlpha)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipSetPipAnimationTypeToAlpha, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetPipAnimationTypeToAlpha, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -389,9 +462,13 @@ func (p *PipProxy) SetLauncherKeepClearAreaHeight(
 	ctx context.Context,
 	visible bool,
 	height int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetLauncherKeepClearAreaHeight, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPip)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPip, MethodIPipSetLauncherKeepClearAreaHeight)
 	_compiledDescs := []string{
@@ -413,21 +490,33 @@ func (p *PipProxy) SetLauncherKeepClearAreaHeight(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipSetLauncherKeepClearAreaHeight)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPip, MethodIPipSetLauncherKeepClearAreaHeight, TransactionIPipSetLauncherKeepClearAreaHeight)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipSetLauncherKeepClearAreaHeight, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetLauncherKeepClearAreaHeight, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PipProxy) SetLauncherAppIconSize(
 	ctx context.Context,
 	iconSizePx int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetLauncherAppIconSize, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPip)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPip, MethodIPipSetLauncherAppIconSize)
 	_compiledDescs := []string{
@@ -445,12 +534,20 @@ func (p *PipProxy) SetLauncherAppIconSize(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipSetLauncherAppIconSize)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPip, MethodIPipSetLauncherAppIconSize, TransactionIPipSetLauncherAppIconSize)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipSetLauncherAppIconSize, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetLauncherAppIconSize, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

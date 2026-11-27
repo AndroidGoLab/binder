@@ -55,32 +55,52 @@ var _ IRcsConfigCallback = (*RcsConfigCallbackProxy)(nil)
 func (p *RcsConfigCallbackProxy) OnConfigurationChanged(
 	ctx context.Context,
 	config []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRcsConfigCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationChanged)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(config)
+		if config == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(config)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(config)
+				if config == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(config)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationChanged, TransactionIRcsConfigCallbackOnConfigurationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -88,9 +108,13 @@ func (p *RcsConfigCallbackProxy) OnAutoConfigurationErrorReceived(
 	ctx context.Context,
 	errorCode int32,
 	errorString string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRcsConfigCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived)
 	_compiledDescs := []string{
@@ -112,76 +136,128 @@ func (p *RcsConfigCallbackProxy) OnAutoConfigurationErrorReceived(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived, TransactionIRcsConfigCallbackOnAutoConfigurationErrorReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RcsConfigCallbackProxy) OnConfigurationReset(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationReset, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRcsConfigCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationReset)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationReset, TransactionIRcsConfigCallbackOnConfigurationReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationReset, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationReset, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RcsConfigCallbackProxy) OnRemoved(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRcsConfigCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnRemoved, TransactionIRcsConfigCallbackOnRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RcsConfigCallbackProxy) OnPreProvisioningReceived(
 	ctx context.Context,
 	config []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnPreProvisioningReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRcsConfigCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnPreProvisioningReceived)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(config)
+		if config == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(config)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(config)
+				if config == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(config)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnPreProvisioningReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnPreProvisioningReceived, TransactionIRcsConfigCallbackOnPreProvisioningReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnPreProvisioningReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnPreProvisioningReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

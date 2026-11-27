@@ -47,9 +47,13 @@ func (p *BufferProxy) CopyFrom(
 	ctx context.Context,
 	src Memory,
 	dimensions []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBuffer+"."+MethodIBufferCopyFrom, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBuffer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBuffer, MethodIBufferCopyFrom)
 	_compiledDescs := []string{
@@ -61,9 +65,7 @@ func (p *BufferProxy) CopyFrom(
 		if _err := src.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if dimensions == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(dimensions)))
 			for _, _item := range dimensions {
 				_data.WriteInt32(_item)
@@ -79,9 +81,7 @@ func (p *BufferProxy) CopyFrom(
 					return _err
 				}
 			case 1:
-				if dimensions == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(dimensions)))
 					for _, _item := range dimensions {
 						_data.WriteInt32(_item)
@@ -91,16 +91,26 @@ func (p *BufferProxy) CopyFrom(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBuffer, MethodIBufferCopyFrom)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBuffer, MethodIBufferCopyFrom, TransactionIBufferCopyFrom)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBuffer, MethodIBufferCopyFrom, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBuffer+"."+MethodIBufferCopyFrom, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBuffer+"."+MethodIBufferCopyFrom)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -112,9 +122,13 @@ func (p *BufferProxy) CopyFrom(
 func (p *BufferProxy) CopyTo(
 	ctx context.Context,
 	dst Memory,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBuffer+"."+MethodIBufferCopyTo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBuffer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBuffer, MethodIBufferCopyTo)
 	_compiledDescs := []string{
@@ -138,16 +152,26 @@ func (p *BufferProxy) CopyTo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBuffer, MethodIBufferCopyTo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBuffer, MethodIBufferCopyTo, TransactionIBufferCopyTo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBuffer, MethodIBufferCopyTo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBuffer+"."+MethodIBufferCopyTo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBuffer+"."+MethodIBufferCopyTo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

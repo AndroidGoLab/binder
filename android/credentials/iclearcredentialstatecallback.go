@@ -45,17 +45,29 @@ var _ IClearCredentialStateCallback = (*ClearCredentialStateCallbackProxy)(nil)
 
 func (p *ClearCredentialStateCallbackProxy) OnSuccess(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClearCredentialStateCallback+"."+MethodIClearCredentialStateCallbackOnSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIClearCredentialStateCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClearCredentialStateCallback, MethodIClearCredentialStateCallbackOnSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClearCredentialStateCallback, MethodIClearCredentialStateCallbackOnSuccess, TransactionIClearCredentialStateCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClearCredentialStateCallback, MethodIClearCredentialStateCallbackOnSuccess, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClearCredentialStateCallback+"."+MethodIClearCredentialStateCallbackOnSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -63,9 +75,13 @@ func (p *ClearCredentialStateCallbackProxy) OnError(
 	ctx context.Context,
 	errorType string,
 	message string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClearCredentialStateCallback+"."+MethodIClearCredentialStateCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIClearCredentialStateCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClearCredentialStateCallback, MethodIClearCredentialStateCallbackOnError)
 	_compiledDescs := []string{
@@ -87,12 +103,20 @@ func (p *ClearCredentialStateCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClearCredentialStateCallback, MethodIClearCredentialStateCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClearCredentialStateCallback, MethodIClearCredentialStateCallbackOnError, TransactionIClearCredentialStateCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClearCredentialStateCallback, MethodIClearCredentialStateCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClearCredentialStateCallback+"."+MethodIClearCredentialStateCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

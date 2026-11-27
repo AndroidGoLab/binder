@@ -51,22 +51,35 @@ var _ IAuthGraphKeyExchange = (*AuthGraphKeyExchangeProxy)(nil)
 
 func (p *AuthGraphKeyExchangeProxy) Create(
 	ctx context.Context,
-) (SessionInitiationInfo, error) {
-	var _result SessionInitiationInfo
+) (_result SessionInitiationInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeCreate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAuthGraphKeyExchange)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeCreate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeCreate, TransactionIAuthGraphKeyExchangeCreate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeCreate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeCreate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeCreate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -91,10 +104,13 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 	peerId Identity,
 	peerNonce []byte,
 	peerVersion int32,
-) (KeInitResult, error) {
-	var _result KeInitResult
+) (_result KeInitResult, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeInit, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAuthGraphKeyExchange)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeInit)
 	_compiledDescs := []string{
@@ -112,7 +128,11 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 		if _err := peerId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		_data.WriteByteArray(peerNonce)
+		if peerNonce == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(peerNonce)
+		}
 		_data.WriteInt32(peerVersion)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -129,23 +149,37 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 					return _result, _err
 				}
 			case 2:
-				_data.WriteByteArray(peerNonce)
+				if peerNonce == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(peerNonce)
+				}
 			case 3:
 				_data.WriteInt32(peerVersion)
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeInit)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeInit, TransactionIAuthGraphKeyExchangeInit)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeInit, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeInit, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeInit)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -172,10 +206,13 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 	peerNonce []byte,
 	peerVersion int32,
 	ownKey Key,
-) (SessionInfo, error) {
-	var _result SessionInfo
+) (_result SessionInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeFinish, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAuthGraphKeyExchange)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeFinish)
 	_compiledDescs := []string{
@@ -199,7 +236,11 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 		if _err := peerSignature.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		_data.WriteByteArray(peerNonce)
+		if peerNonce == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(peerNonce)
+		}
 		_data.WriteInt32(peerVersion)
 		_data.WriteInt32(1)
 		if _err := ownKey.MarshalParcel(ctx, _data); _err != nil {
@@ -225,7 +266,11 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 					return _result, _err
 				}
 			case 3:
-				_data.WriteByteArray(peerNonce)
+				if peerNonce == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(peerNonce)
+				}
 			case 4:
 				_data.WriteInt32(peerVersion)
 			case 5:
@@ -237,16 +282,26 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeFinish)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeFinish, TransactionIAuthGraphKeyExchangeFinish)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeFinish, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeFinish, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeFinish)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -269,10 +324,13 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 	ctx context.Context,
 	peerSignature SessionIdSignature,
 	sharedKeys []Arc,
-) ([]Arc, error) {
-	var _result []Arc
+) (_result []Arc, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeAuthenticationComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAuthGraphKeyExchange)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeAuthenticationComplete)
 	_compiledDescs := []string{
@@ -284,9 +342,7 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 		if _err := peerSignature.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		if sharedKeys == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(sharedKeys)))
 			for _, _item := range sharedKeys {
 				_data.WriteInt32(1)
@@ -305,9 +361,7 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 					return _result, _err
 				}
 			case 1:
-				if sharedKeys == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(sharedKeys)))
 					for _, _item := range sharedKeys {
 						_data.WriteInt32(1)
@@ -320,16 +374,26 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeAuthenticationComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeAuthenticationComplete, TransactionIAuthGraphKeyExchangeAuthenticationComplete)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeAuthenticationComplete, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeAuthenticationComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeAuthenticationComplete)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

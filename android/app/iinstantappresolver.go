@@ -50,13 +50,17 @@ func (p *InstantAppResolverProxy) GetInstantAppResolveInfoList(
 	request types.InstantAppRequestInfo,
 	sequence int32,
 	callback os.IRemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstantAppResolver+"."+MethodIInstantAppResolverGetInstantAppResolveInfoList, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInstantAppResolver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInstantAppResolver, MethodIInstantAppResolverGetInstantAppResolveInfoList)
 	_compiledDescs := []string{
@@ -92,12 +96,20 @@ func (p *InstantAppResolverProxy) GetInstantAppResolveInfoList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstantAppResolver, MethodIInstantAppResolverGetInstantAppResolveInfoList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstantAppResolver, MethodIInstantAppResolverGetInstantAppResolveInfoList, TransactionIInstantAppResolverGetInstantAppResolveInfoList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstantAppResolver, MethodIInstantAppResolverGetInstantAppResolveInfoList, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstantAppResolver+"."+MethodIInstantAppResolverGetInstantAppResolveInfoList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -105,13 +117,17 @@ func (p *InstantAppResolverProxy) GetInstantAppIntentFilterList(
 	ctx context.Context,
 	request types.InstantAppRequestInfo,
 	callback os.IRemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstantAppResolver+"."+MethodIInstantAppResolverGetInstantAppIntentFilterList, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInstantAppResolver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInstantAppResolver, MethodIInstantAppResolverGetInstantAppIntentFilterList)
 	_compiledDescs := []string{
@@ -143,12 +159,20 @@ func (p *InstantAppResolverProxy) GetInstantAppIntentFilterList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstantAppResolver, MethodIInstantAppResolverGetInstantAppIntentFilterList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstantAppResolver, MethodIInstantAppResolverGetInstantAppIntentFilterList, TransactionIInstantAppResolverGetInstantAppIntentFilterList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstantAppResolver, MethodIInstantAppResolverGetInstantAppIntentFilterList, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInstantAppResolver+"."+MethodIInstantAppResolverGetInstantAppIntentFilterList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

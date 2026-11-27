@@ -43,18 +43,20 @@ var _ IGnssAntennaInfoCallback = (*GnssAntennaInfoCallbackProxy)(nil)
 func (p *GnssAntennaInfoCallbackProxy) GnssAntennaInfoCb(
 	ctx context.Context,
 	gnssAntennaInfos []IGnssAntennaInfoCallbackGnssAntennaInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssAntennaInfoCallback+"."+MethodIGnssAntennaInfoCallbackGnssAntennaInfoCb, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssAntennaInfoCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssAntennaInfoCallback, MethodIGnssAntennaInfoCallbackGnssAntennaInfoCb)
 	_compiledDescs := []string{
 		"[Landroid/hardware/gnss/IGnssAntennaInfoCallback$GnssAntennaInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if gnssAntennaInfos == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(gnssAntennaInfos)))
 			for _, _item := range gnssAntennaInfos {
 				_data.WriteInt32(1)
@@ -68,9 +70,7 @@ func (p *GnssAntennaInfoCallbackProxy) GnssAntennaInfoCb(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if gnssAntennaInfos == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(gnssAntennaInfos)))
 					for _, _item := range gnssAntennaInfos {
 						_data.WriteInt32(1)
@@ -83,16 +83,26 @@ func (p *GnssAntennaInfoCallbackProxy) GnssAntennaInfoCb(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssAntennaInfoCallback, MethodIGnssAntennaInfoCallbackGnssAntennaInfoCb)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssAntennaInfoCallback, MethodIGnssAntennaInfoCallbackGnssAntennaInfoCb, TransactionIGnssAntennaInfoCallbackGnssAntennaInfoCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssAntennaInfoCallback, MethodIGnssAntennaInfoCallbackGnssAntennaInfoCb, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssAntennaInfoCallback+"."+MethodIGnssAntennaInfoCallbackGnssAntennaInfoCb, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssAntennaInfoCallback+"."+MethodIGnssAntennaInfoCallbackGnssAntennaInfoCb)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

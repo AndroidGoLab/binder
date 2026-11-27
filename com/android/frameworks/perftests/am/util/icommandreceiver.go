@@ -49,9 +49,17 @@ func (p *CommandReceiverProxy) SendCommand(
 	targetPackage string,
 	flags int32,
 	bundle os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICommandReceiver+"."+MethodICommandReceiverSendCommand, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICommandReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICommandReceiver, MethodICommandReceiverSendCommand)
 	_compiledDescs := []string{
@@ -95,12 +103,20 @@ func (p *CommandReceiverProxy) SendCommand(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICommandReceiver, MethodICommandReceiverSendCommand)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICommandReceiver, MethodICommandReceiverSendCommand, TransactionICommandReceiverSendCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICommandReceiver, MethodICommandReceiverSendCommand, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICommandReceiver+"."+MethodICommandReceiverSendCommand, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

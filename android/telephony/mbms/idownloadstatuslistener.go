@@ -45,9 +45,13 @@ func (p *DownloadStatusListenerProxy) OnStatusUpdated(
 	request DownloadRequest,
 	fileInfo FileInfo,
 	status int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDownloadStatusListener+"."+MethodIDownloadStatusListenerOnStatusUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDownloadStatusListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDownloadStatusListener, MethodIDownloadStatusListenerOnStatusUpdated)
 	_compiledDescs := []string{
@@ -85,16 +89,26 @@ func (p *DownloadStatusListenerProxy) OnStatusUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDownloadStatusListener, MethodIDownloadStatusListenerOnStatusUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDownloadStatusListener, MethodIDownloadStatusListenerOnStatusUpdated, TransactionIDownloadStatusListenerOnStatusUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDownloadStatusListener, MethodIDownloadStatusListenerOnStatusUpdated, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDownloadStatusListener+"."+MethodIDownloadStatusListenerOnStatusUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDownloadStatusListener+"."+MethodIDownloadStatusListenerOnStatusUpdated)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -86,10 +86,14 @@ var _ ITrustManager = (*TrustManagerProxy)(nil)
 func (p *TrustManagerProxy) ReportUnlockAttempt(
 	ctx context.Context,
 	successful bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUnlockAttempt, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustManager, MethodITrustManagerReportUnlockAttempt)
 	_compiledDescs := []string{
@@ -111,16 +115,26 @@ func (p *TrustManagerProxy) ReportUnlockAttempt(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerReportUnlockAttempt)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerReportUnlockAttempt, TransactionITrustManagerReportUnlockAttempt)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerReportUnlockAttempt, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUnlockAttempt, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITrustManager+"."+MethodITrustManagerReportUnlockAttempt)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -132,10 +146,14 @@ func (p *TrustManagerProxy) ReportUnlockAttempt(
 func (p *TrustManagerProxy) ReportUserRequestedUnlock(
 	ctx context.Context,
 	dismissKeyguard bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUserRequestedUnlock, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustManager, MethodITrustManagerReportUserRequestedUnlock)
 	_compiledDescs := []string{
@@ -157,16 +175,26 @@ func (p *TrustManagerProxy) ReportUserRequestedUnlock(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerReportUserRequestedUnlock)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerReportUserRequestedUnlock, TransactionITrustManagerReportUserRequestedUnlock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerReportUserRequestedUnlock, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUserRequestedUnlock, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITrustManager+"."+MethodITrustManagerReportUserRequestedUnlock)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -177,10 +205,14 @@ func (p *TrustManagerProxy) ReportUserRequestedUnlock(
 
 func (p *TrustManagerProxy) ReportUserMayRequestUnlock(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUserMayRequestUnlock, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustManager, MethodITrustManagerReportUserMayRequestUnlock)
 	_compiledDescs := []string{
@@ -198,16 +230,26 @@ func (p *TrustManagerProxy) ReportUserMayRequestUnlock(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerReportUserMayRequestUnlock)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerReportUserMayRequestUnlock, TransactionITrustManagerReportUserMayRequestUnlock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerReportUserMayRequestUnlock, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUserMayRequestUnlock, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITrustManager+"."+MethodITrustManagerReportUserMayRequestUnlock)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -219,10 +261,14 @@ func (p *TrustManagerProxy) ReportUserMayRequestUnlock(
 func (p *TrustManagerProxy) ReportUnlockLockout(
 	ctx context.Context,
 	timeoutMs int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUnlockLockout, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustManager, MethodITrustManagerReportUnlockLockout)
 	_compiledDescs := []string{
@@ -244,16 +290,26 @@ func (p *TrustManagerProxy) ReportUnlockLockout(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerReportUnlockLockout)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerReportUnlockLockout, TransactionITrustManagerReportUnlockLockout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerReportUnlockLockout, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUnlockLockout, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITrustManager+"."+MethodITrustManagerReportUnlockLockout)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -264,10 +320,14 @@ func (p *TrustManagerProxy) ReportUnlockLockout(
 
 func (p *TrustManagerProxy) ReportEnabledTrustAgentsChanged(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportEnabledTrustAgentsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustManager, MethodITrustManagerReportEnabledTrustAgentsChanged)
 	_compiledDescs := []string{
@@ -285,16 +345,26 @@ func (p *TrustManagerProxy) ReportEnabledTrustAgentsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerReportEnabledTrustAgentsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerReportEnabledTrustAgentsChanged, TransactionITrustManagerReportEnabledTrustAgentsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerReportEnabledTrustAgentsChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportEnabledTrustAgentsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITrustManager+"."+MethodITrustManagerReportEnabledTrustAgentsChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -306,13 +376,17 @@ func (p *TrustManagerProxy) ReportEnabledTrustAgentsChanged(
 func (p *TrustManagerProxy) RegisterTrustListener(
 	ctx context.Context,
 	trustListener ITrustListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerRegisterTrustListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustManager, MethodITrustManagerRegisterTrustListener)
 	_compiledDescs := []string{
@@ -334,16 +408,26 @@ func (p *TrustManagerProxy) RegisterTrustListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerRegisterTrustListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerRegisterTrustListener, TransactionITrustManagerRegisterTrustListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerRegisterTrustListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerRegisterTrustListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITrustManager+"."+MethodITrustManagerRegisterTrustListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -360,13 +444,17 @@ func (p *TrustManagerProxy) RegisterTrustListener(
 func (p *TrustManagerProxy) UnregisterTrustListener(
 	ctx context.Context,
 	trustListener ITrustListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerUnregisterTrustListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustManager, MethodITrustManagerUnregisterTrustListener)
 	_compiledDescs := []string{
@@ -388,16 +476,26 @@ func (p *TrustManagerProxy) UnregisterTrustListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerUnregisterTrustListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerUnregisterTrustListener, TransactionITrustManagerUnregisterTrustListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerUnregisterTrustListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerUnregisterTrustListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITrustManager+"."+MethodITrustManagerUnregisterTrustListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -413,21 +511,35 @@ func (p *TrustManagerProxy) UnregisterTrustListener(
 
 func (p *TrustManagerProxy) ReportKeyguardShowingChanged(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportKeyguardShowingChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerReportKeyguardShowingChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerReportKeyguardShowingChanged, TransactionITrustManagerReportKeyguardShowingChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerReportKeyguardShowingChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportKeyguardShowingChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITrustManager+"."+MethodITrustManagerReportKeyguardShowingChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -439,10 +551,14 @@ func (p *TrustManagerProxy) ReportKeyguardShowingChanged(
 func (p *TrustManagerProxy) SetDeviceLockedForUser(
 	ctx context.Context,
 	locked bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerSetDeviceLockedForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustManager, MethodITrustManagerSetDeviceLockedForUser)
 	_compiledDescs := []string{
@@ -464,16 +580,26 @@ func (p *TrustManagerProxy) SetDeviceLockedForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerSetDeviceLockedForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerSetDeviceLockedForUser, TransactionITrustManagerSetDeviceLockedForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerSetDeviceLockedForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerSetDeviceLockedForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITrustManager+"."+MethodITrustManagerSetDeviceLockedForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -485,11 +611,14 @@ func (p *TrustManagerProxy) SetDeviceLockedForUser(
 func (p *TrustManagerProxy) IsDeviceLocked(
 	ctx context.Context,
 	deviceId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsDeviceLocked, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustManager, MethodITrustManagerIsDeviceLocked)
 	_compiledDescs := []string{
@@ -511,16 +640,26 @@ func (p *TrustManagerProxy) IsDeviceLocked(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerIsDeviceLocked)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerIsDeviceLocked, TransactionITrustManagerIsDeviceLocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerIsDeviceLocked, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsDeviceLocked, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITrustManager+"."+MethodITrustManagerIsDeviceLocked)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -537,11 +676,14 @@ func (p *TrustManagerProxy) IsDeviceLocked(
 func (p *TrustManagerProxy) IsDeviceSecure(
 	ctx context.Context,
 	deviceId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsDeviceSecure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustManager, MethodITrustManagerIsDeviceSecure)
 	_compiledDescs := []string{
@@ -563,16 +705,26 @@ func (p *TrustManagerProxy) IsDeviceSecure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerIsDeviceSecure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerIsDeviceSecure, TransactionITrustManagerIsDeviceSecure)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerIsDeviceSecure, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsDeviceSecure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITrustManager+"."+MethodITrustManagerIsDeviceSecure)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -588,11 +740,14 @@ func (p *TrustManagerProxy) IsDeviceSecure(
 
 func (p *TrustManagerProxy) IsTrustUsuallyManaged(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsTrustUsuallyManaged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustManager, MethodITrustManagerIsTrustUsuallyManaged)
 	_compiledDescs := []string{
@@ -610,16 +765,26 @@ func (p *TrustManagerProxy) IsTrustUsuallyManaged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerIsTrustUsuallyManaged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerIsTrustUsuallyManaged, TransactionITrustManagerIsTrustUsuallyManaged)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerIsTrustUsuallyManaged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsTrustUsuallyManaged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITrustManager+"."+MethodITrustManagerIsTrustUsuallyManaged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -636,10 +801,14 @@ func (p *TrustManagerProxy) IsTrustUsuallyManaged(
 func (p *TrustManagerProxy) UnlockedByBiometricForUser(
 	ctx context.Context,
 	source biometrics.BiometricSourceType,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerUnlockedByBiometricForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustManager, MethodITrustManagerUnlockedByBiometricForUser)
 	_compiledDescs := []string{
@@ -667,16 +836,26 @@ func (p *TrustManagerProxy) UnlockedByBiometricForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerUnlockedByBiometricForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerUnlockedByBiometricForUser, TransactionITrustManagerUnlockedByBiometricForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerUnlockedByBiometricForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerUnlockedByBiometricForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITrustManager+"."+MethodITrustManagerUnlockedByBiometricForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -689,9 +868,13 @@ func (p *TrustManagerProxy) ClearAllBiometricRecognized(
 	ctx context.Context,
 	target biometrics.BiometricSourceType,
 	unlockedUser int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerClearAllBiometricRecognized, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustManager, MethodITrustManagerClearAllBiometricRecognized)
 	_compiledDescs := []string{
@@ -719,16 +902,26 @@ func (p *TrustManagerProxy) ClearAllBiometricRecognized(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerClearAllBiometricRecognized)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerClearAllBiometricRecognized, TransactionITrustManagerClearAllBiometricRecognized)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerClearAllBiometricRecognized, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerClearAllBiometricRecognized, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITrustManager+"."+MethodITrustManagerClearAllBiometricRecognized)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -739,11 +932,14 @@ func (p *TrustManagerProxy) ClearAllBiometricRecognized(
 
 func (p *TrustManagerProxy) IsActiveUnlockRunning(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsActiveUnlockRunning, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustManager, MethodITrustManagerIsActiveUnlockRunning)
 	_compiledDescs := []string{
@@ -761,16 +957,26 @@ func (p *TrustManagerProxy) IsActiveUnlockRunning(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerIsActiveUnlockRunning)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerIsActiveUnlockRunning, TransactionITrustManagerIsActiveUnlockRunning)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerIsActiveUnlockRunning, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsActiveUnlockRunning, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITrustManager+"."+MethodITrustManagerIsActiveUnlockRunning)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

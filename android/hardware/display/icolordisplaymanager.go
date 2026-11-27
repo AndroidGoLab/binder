@@ -114,22 +114,35 @@ var _ IColorDisplayManager = (*ColorDisplayManagerProxy)(nil)
 
 func (p *ColorDisplayManagerProxy) IsDeviceColorManaged(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDeviceColorManaged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDeviceColorManaged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDeviceColorManaged, TransactionIColorDisplayManagerIsDeviceColorManaged)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDeviceColorManaged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDeviceColorManaged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDeviceColorManaged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -146,10 +159,13 @@ func (p *ColorDisplayManagerProxy) IsDeviceColorManaged(
 func (p *ColorDisplayManagerProxy) SetSaturationLevel(
 	ctx context.Context,
 	saturationLevel int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetSaturationLevel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetSaturationLevel)
 	_compiledDescs := []string{
@@ -167,16 +183,26 @@ func (p *ColorDisplayManagerProxy) SetSaturationLevel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetSaturationLevel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetSaturationLevel, TransactionIColorDisplayManagerSetSaturationLevel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetSaturationLevel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetSaturationLevel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetSaturationLevel)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -194,10 +220,13 @@ func (p *ColorDisplayManagerProxy) SetAppSaturationLevel(
 	ctx context.Context,
 	packageName string,
 	saturationLevel int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetAppSaturationLevel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetAppSaturationLevel)
 	_compiledDescs := []string{
@@ -219,16 +248,26 @@ func (p *ColorDisplayManagerProxy) SetAppSaturationLevel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetAppSaturationLevel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetAppSaturationLevel, TransactionIColorDisplayManagerSetAppSaturationLevel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetAppSaturationLevel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetAppSaturationLevel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetAppSaturationLevel)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -244,22 +283,35 @@ func (p *ColorDisplayManagerProxy) SetAppSaturationLevel(
 
 func (p *ColorDisplayManagerProxy) IsSaturationActivated(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsSaturationActivated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsSaturationActivated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsSaturationActivated, TransactionIColorDisplayManagerIsSaturationActivated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsSaturationActivated, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsSaturationActivated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsSaturationActivated)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -275,22 +327,35 @@ func (p *ColorDisplayManagerProxy) IsSaturationActivated(
 
 func (p *ColorDisplayManagerProxy) GetTransformCapabilities(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetTransformCapabilities, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetTransformCapabilities)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetTransformCapabilities, TransactionIColorDisplayManagerGetTransformCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetTransformCapabilities, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetTransformCapabilities, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetTransformCapabilities)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -306,22 +371,35 @@ func (p *ColorDisplayManagerProxy) GetTransformCapabilities(
 
 func (p *ColorDisplayManagerProxy) IsNightDisplayActivated(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsNightDisplayActivated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsNightDisplayActivated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsNightDisplayActivated, TransactionIColorDisplayManagerIsNightDisplayActivated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsNightDisplayActivated, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsNightDisplayActivated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsNightDisplayActivated)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -338,10 +416,13 @@ func (p *ColorDisplayManagerProxy) IsNightDisplayActivated(
 func (p *ColorDisplayManagerProxy) SetNightDisplayActivated(
 	ctx context.Context,
 	activated bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayActivated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayActivated)
 	_compiledDescs := []string{
@@ -359,16 +440,26 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayActivated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayActivated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayActivated, TransactionIColorDisplayManagerSetNightDisplayActivated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayActivated, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayActivated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayActivated)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -384,22 +475,35 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayActivated(
 
 func (p *ColorDisplayManagerProxy) GetNightDisplayColorTemperature(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayColorTemperature, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayColorTemperature)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayColorTemperature, TransactionIColorDisplayManagerGetNightDisplayColorTemperature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayColorTemperature, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayColorTemperature, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayColorTemperature)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -416,10 +520,13 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayColorTemperature(
 func (p *ColorDisplayManagerProxy) SetNightDisplayColorTemperature(
 	ctx context.Context,
 	temperature int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayColorTemperature, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayColorTemperature)
 	_compiledDescs := []string{
@@ -437,16 +544,26 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayColorTemperature(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayColorTemperature)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayColorTemperature, TransactionIColorDisplayManagerSetNightDisplayColorTemperature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayColorTemperature, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayColorTemperature, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayColorTemperature)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -462,22 +579,35 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayColorTemperature(
 
 func (p *ColorDisplayManagerProxy) GetNightDisplayAutoMode(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoMode, TransactionIColorDisplayManagerGetNightDisplayAutoMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -493,22 +623,35 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoMode(
 
 func (p *ColorDisplayManagerProxy) GetNightDisplayAutoModeRaw(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoModeRaw, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoModeRaw)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoModeRaw, TransactionIColorDisplayManagerGetNightDisplayAutoModeRaw)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoModeRaw, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoModeRaw, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoModeRaw)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -525,10 +668,13 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoModeRaw(
 func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 	ctx context.Context,
 	autoMode int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayAutoMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayAutoMode)
 	_compiledDescs := []string{
@@ -546,16 +692,26 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayAutoMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayAutoMode, TransactionIColorDisplayManagerSetNightDisplayAutoMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayAutoMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayAutoMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayAutoMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -571,22 +727,35 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 
 func (p *ColorDisplayManagerProxy) GetNightDisplayCustomStartTime(
 	ctx context.Context,
-) (Time, error) {
-	var _result Time
+) (_result Time, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomStartTime)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomStartTime, TransactionIColorDisplayManagerGetNightDisplayCustomStartTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomStartTime, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -608,10 +777,13 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomStartTime(
 func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 	ctx context.Context,
 	time Time,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomStartTime, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomStartTime)
 	_compiledDescs := []string{
@@ -635,16 +807,26 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomStartTime)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomStartTime, TransactionIColorDisplayManagerSetNightDisplayCustomStartTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomStartTime, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomStartTime, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomStartTime)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -660,22 +842,35 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 
 func (p *ColorDisplayManagerProxy) GetNightDisplayCustomEndTime(
 	ctx context.Context,
-) (Time, error) {
-	var _result Time
+) (_result Time, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomEndTime)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomEndTime, TransactionIColorDisplayManagerGetNightDisplayCustomEndTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomEndTime, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -697,10 +892,13 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomEndTime(
 func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 	ctx context.Context,
 	time Time,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomEndTime, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomEndTime)
 	_compiledDescs := []string{
@@ -724,16 +922,26 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomEndTime)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomEndTime, TransactionIColorDisplayManagerSetNightDisplayCustomEndTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomEndTime, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomEndTime, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomEndTime)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -749,22 +957,35 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 
 func (p *ColorDisplayManagerProxy) GetColorMode(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetColorMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetColorMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetColorMode, TransactionIColorDisplayManagerGetColorMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetColorMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetColorMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetColorMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -781,9 +1002,13 @@ func (p *ColorDisplayManagerProxy) GetColorMode(
 func (p *ColorDisplayManagerProxy) SetColorMode(
 	ctx context.Context,
 	colorMode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetColorMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetColorMode)
 	_compiledDescs := []string{
@@ -801,16 +1026,26 @@ func (p *ColorDisplayManagerProxy) SetColorMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetColorMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetColorMode, TransactionIColorDisplayManagerSetColorMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetColorMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetColorMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetColorMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -821,22 +1056,35 @@ func (p *ColorDisplayManagerProxy) SetColorMode(
 
 func (p *ColorDisplayManagerProxy) IsDisplayWhiteBalanceEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled, TransactionIColorDisplayManagerIsDisplayWhiteBalanceEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -853,10 +1101,13 @@ func (p *ColorDisplayManagerProxy) IsDisplayWhiteBalanceEnabled(
 func (p *ColorDisplayManagerProxy) SetDisplayWhiteBalanceEnabled(
 	ctx context.Context,
 	enabled bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled)
 	_compiledDescs := []string{
@@ -874,16 +1125,26 @@ func (p *ColorDisplayManagerProxy) SetDisplayWhiteBalanceEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled, TransactionIColorDisplayManagerSetDisplayWhiteBalanceEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -899,22 +1160,35 @@ func (p *ColorDisplayManagerProxy) SetDisplayWhiteBalanceEnabled(
 
 func (p *ColorDisplayManagerProxy) IsReduceBrightColorsActivated(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsReduceBrightColorsActivated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsReduceBrightColorsActivated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsReduceBrightColorsActivated, TransactionIColorDisplayManagerIsReduceBrightColorsActivated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsReduceBrightColorsActivated, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsReduceBrightColorsActivated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsReduceBrightColorsActivated)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -931,10 +1205,13 @@ func (p *ColorDisplayManagerProxy) IsReduceBrightColorsActivated(
 func (p *ColorDisplayManagerProxy) SetReduceBrightColorsActivated(
 	ctx context.Context,
 	activated bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsActivated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsActivated)
 	_compiledDescs := []string{
@@ -952,16 +1229,26 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsActivated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsActivated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsActivated, TransactionIColorDisplayManagerSetReduceBrightColorsActivated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsActivated, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsActivated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsActivated)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -977,22 +1264,35 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsActivated(
 
 func (p *ColorDisplayManagerProxy) GetReduceBrightColorsStrength(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsStrength, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsStrength)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsStrength, TransactionIColorDisplayManagerGetReduceBrightColorsStrength)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsStrength, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsStrength, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsStrength)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1009,10 +1309,13 @@ func (p *ColorDisplayManagerProxy) GetReduceBrightColorsStrength(
 func (p *ColorDisplayManagerProxy) SetReduceBrightColorsStrength(
 	ctx context.Context,
 	strength int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsStrength, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsStrength)
 	_compiledDescs := []string{
@@ -1030,16 +1333,26 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsStrength(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsStrength)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsStrength, TransactionIColorDisplayManagerSetReduceBrightColorsStrength)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsStrength, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsStrength, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsStrength)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1055,22 +1368,35 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsStrength(
 
 func (p *ColorDisplayManagerProxy) GetReduceBrightColorsOffsetFactor(
 	ctx context.Context,
-) (float32, error) {
-	var _result float32
+) (_result float32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor, TransactionIColorDisplayManagerGetReduceBrightColorsOffsetFactor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

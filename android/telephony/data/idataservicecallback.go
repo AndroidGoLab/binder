@@ -71,9 +71,13 @@ func (p *DataServiceCallbackProxy) OnSetupDataCallComplete(
 	ctx context.Context,
 	result int32,
 	dataCallResponse DataCallResponse,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnSetupDataCallComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnSetupDataCallComplete)
 	_compiledDescs := []string{
@@ -101,21 +105,33 @@ func (p *DataServiceCallbackProxy) OnSetupDataCallComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnSetupDataCallComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnSetupDataCallComplete, TransactionIDataServiceCallbackOnSetupDataCallComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnSetupDataCallComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnSetupDataCallComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DataServiceCallbackProxy) OnDeactivateDataCallComplete(
 	ctx context.Context,
 	result int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnDeactivateDataCallComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnDeactivateDataCallComplete)
 	_compiledDescs := []string{
@@ -133,21 +149,33 @@ func (p *DataServiceCallbackProxy) OnDeactivateDataCallComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnDeactivateDataCallComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnDeactivateDataCallComplete, TransactionIDataServiceCallbackOnDeactivateDataCallComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnDeactivateDataCallComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnDeactivateDataCallComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DataServiceCallbackProxy) OnSetInitialAttachApnComplete(
 	ctx context.Context,
 	result int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnSetInitialAttachApnComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnSetInitialAttachApnComplete)
 	_compiledDescs := []string{
@@ -165,21 +193,33 @@ func (p *DataServiceCallbackProxy) OnSetInitialAttachApnComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnSetInitialAttachApnComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnSetInitialAttachApnComplete, TransactionIDataServiceCallbackOnSetInitialAttachApnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnSetInitialAttachApnComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnSetInitialAttachApnComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DataServiceCallbackProxy) OnSetDataProfileComplete(
 	ctx context.Context,
 	result int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnSetDataProfileComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnSetDataProfileComplete)
 	_compiledDescs := []string{
@@ -197,12 +237,20 @@ func (p *DataServiceCallbackProxy) OnSetDataProfileComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnSetDataProfileComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnSetDataProfileComplete, TransactionIDataServiceCallbackOnSetDataProfileComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnSetDataProfileComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnSetDataProfileComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -210,9 +258,13 @@ func (p *DataServiceCallbackProxy) OnRequestDataCallListComplete(
 	ctx context.Context,
 	result int32,
 	dataCallList []DataCallResponse,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnRequestDataCallListComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnRequestDataCallListComplete)
 	_compiledDescs := []string{
@@ -221,9 +273,7 @@ func (p *DataServiceCallbackProxy) OnRequestDataCallListComplete(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
-		if dataCallList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(dataCallList)))
 			for _, _item := range dataCallList {
 				_data.WriteInt32(1)
@@ -239,9 +289,7 @@ func (p *DataServiceCallbackProxy) OnRequestDataCallListComplete(
 			case 0:
 				_data.WriteInt32(result)
 			case 1:
-				if dataCallList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(dataCallList)))
 					for _, _item := range dataCallList {
 						_data.WriteInt32(1)
@@ -254,30 +302,40 @@ func (p *DataServiceCallbackProxy) OnRequestDataCallListComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnRequestDataCallListComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnRequestDataCallListComplete, TransactionIDataServiceCallbackOnRequestDataCallListComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnRequestDataCallListComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnRequestDataCallListComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DataServiceCallbackProxy) OnDataCallListChanged(
 	ctx context.Context,
 	dataCallList []DataCallResponse,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnDataCallListChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnDataCallListChanged)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if dataCallList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(dataCallList)))
 			for _, _item := range dataCallList {
 				_data.WriteInt32(1)
@@ -291,9 +349,7 @@ func (p *DataServiceCallbackProxy) OnDataCallListChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if dataCallList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(dataCallList)))
 					for _, _item := range dataCallList {
 						_data.WriteInt32(1)
@@ -306,21 +362,33 @@ func (p *DataServiceCallbackProxy) OnDataCallListChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnDataCallListChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnDataCallListChanged, TransactionIDataServiceCallbackOnDataCallListChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnDataCallListChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnDataCallListChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DataServiceCallbackProxy) OnHandoverStarted(
 	ctx context.Context,
 	result int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnHandoverStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnHandoverStarted)
 	_compiledDescs := []string{
@@ -338,21 +406,33 @@ func (p *DataServiceCallbackProxy) OnHandoverStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnHandoverStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnHandoverStarted, TransactionIDataServiceCallbackOnHandoverStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnHandoverStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnHandoverStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DataServiceCallbackProxy) OnHandoverCancelled(
 	ctx context.Context,
 	result int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnHandoverCancelled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnHandoverCancelled)
 	_compiledDescs := []string{
@@ -370,21 +450,33 @@ func (p *DataServiceCallbackProxy) OnHandoverCancelled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnHandoverCancelled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnHandoverCancelled, TransactionIDataServiceCallbackOnHandoverCancelled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnHandoverCancelled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnHandoverCancelled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DataServiceCallbackProxy) OnApnUnthrottled(
 	ctx context.Context,
 	apn string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnApnUnthrottled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnApnUnthrottled)
 	_compiledDescs := []string{
@@ -402,21 +494,33 @@ func (p *DataServiceCallbackProxy) OnApnUnthrottled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnApnUnthrottled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnApnUnthrottled, TransactionIDataServiceCallbackOnApnUnthrottled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnApnUnthrottled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnApnUnthrottled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DataServiceCallbackProxy) OnDataProfileUnthrottled(
 	ctx context.Context,
 	dp DataProfile,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnDataProfileUnthrottled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDataServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnDataProfileUnthrottled)
 	_compiledDescs := []string{
@@ -440,12 +544,20 @@ func (p *DataServiceCallbackProxy) OnDataProfileUnthrottled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnDataProfileUnthrottled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnDataProfileUnthrottled, TransactionIDataServiceCallbackOnDataProfileUnthrottled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataServiceCallback, MethodIDataServiceCallbackOnDataProfileUnthrottled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnDataProfileUnthrottled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

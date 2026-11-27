@@ -52,14 +52,17 @@ var _ IApInterface = (*ApInterfaceProxy)(nil)
 func (p *ApInterfaceProxy) RegisterCallback(
 	ctx context.Context,
 	callback IApInterfaceEventCallback,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterface+"."+MethodIApInterfaceRegisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApInterface)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApInterface, MethodIApInterfaceRegisterCallback)
 	_compiledDescs := []string{
@@ -81,16 +84,26 @@ func (p *ApInterfaceProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApInterface, MethodIApInterfaceRegisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApInterface, MethodIApInterfaceRegisterCallback, TransactionIApInterfaceRegisterCallback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIApInterface, MethodIApInterfaceRegisterCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterface+"."+MethodIApInterfaceRegisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIApInterface+"."+MethodIApInterfaceRegisterCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -111,22 +124,35 @@ func (p *ApInterfaceProxy) RegisterCallback(
 
 func (p *ApInterfaceProxy) GetInterfaceName(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterface+"."+MethodIApInterfaceGetInterfaceName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIApInterface)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApInterface, MethodIApInterfaceGetInterfaceName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApInterface, MethodIApInterfaceGetInterfaceName, TransactionIApInterfaceGetInterfaceName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIApInterface, MethodIApInterfaceGetInterfaceName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterface+"."+MethodIApInterfaceGetInterfaceName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIApInterface+"."+MethodIApInterfaceGetInterfaceName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

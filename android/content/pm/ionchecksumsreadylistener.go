@@ -43,18 +43,20 @@ var _ IOnChecksumsReadyListener = (*OnChecksumsReadyListenerProxy)(nil)
 func (p *OnChecksumsReadyListenerProxy) OnChecksumsReady(
 	ctx context.Context,
 	checksums []ApkChecksum,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnChecksumsReadyListener+"."+MethodIOnChecksumsReadyListenerOnChecksumsReady, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOnChecksumsReadyListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnChecksumsReadyListener, MethodIOnChecksumsReadyListenerOnChecksumsReady)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if checksums == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(checksums)))
 			for _, _item := range checksums {
 				_data.WriteInt32(1)
@@ -68,9 +70,7 @@ func (p *OnChecksumsReadyListenerProxy) OnChecksumsReady(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if checksums == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(checksums)))
 					for _, _item := range checksums {
 						_data.WriteInt32(1)
@@ -83,12 +83,20 @@ func (p *OnChecksumsReadyListenerProxy) OnChecksumsReady(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnChecksumsReadyListener, MethodIOnChecksumsReadyListenerOnChecksumsReady)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnChecksumsReadyListener, MethodIOnChecksumsReadyListenerOnChecksumsReady, TransactionIOnChecksumsReadyListenerOnChecksumsReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnChecksumsReadyListener, MethodIOnChecksumsReadyListenerOnChecksumsReady, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnChecksumsReadyListener+"."+MethodIOnChecksumsReadyListenerOnChecksumsReady, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

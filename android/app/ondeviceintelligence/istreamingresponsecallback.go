@@ -50,9 +50,13 @@ var _ IStreamingResponseCallback = (*StreamingResponseCallbackProxy)(nil)
 func (p *StreamingResponseCallbackProxy) OnNewContent(
 	ctx context.Context,
 	result Content,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingResponseCallback+"."+MethodIStreamingResponseCallbackOnNewContent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamingResponseCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnNewContent)
 	_compiledDescs := []string{
@@ -76,16 +80,26 @@ func (p *StreamingResponseCallbackProxy) OnNewContent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnNewContent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnNewContent, TransactionIStreamingResponseCallbackOnNewContent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnNewContent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingResponseCallback+"."+MethodIStreamingResponseCallbackOnNewContent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamingResponseCallback+"."+MethodIStreamingResponseCallbackOnNewContent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -97,9 +111,13 @@ func (p *StreamingResponseCallbackProxy) OnNewContent(
 func (p *StreamingResponseCallbackProxy) OnSuccess(
 	ctx context.Context,
 	result Content,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingResponseCallback+"."+MethodIStreamingResponseCallbackOnSuccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamingResponseCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnSuccess)
 	_compiledDescs := []string{
@@ -123,16 +141,26 @@ func (p *StreamingResponseCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnSuccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnSuccess, TransactionIStreamingResponseCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnSuccess, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingResponseCallback+"."+MethodIStreamingResponseCallbackOnSuccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamingResponseCallback+"."+MethodIStreamingResponseCallbackOnSuccess)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -146,9 +174,13 @@ func (p *StreamingResponseCallbackProxy) OnFailure(
 	errorCode int32,
 	errorMessage string,
 	errorParams os.PersistableBundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingResponseCallback+"."+MethodIStreamingResponseCallbackOnFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamingResponseCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnFailure)
 	_compiledDescs := []string{
@@ -180,16 +212,26 @@ func (p *StreamingResponseCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnFailure, TransactionIStreamingResponseCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnFailure, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingResponseCallback+"."+MethodIStreamingResponseCallbackOnFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamingResponseCallback+"."+MethodIStreamingResponseCallbackOnFailure)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

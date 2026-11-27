@@ -59,13 +59,17 @@ var _ IPrintDocumentAdapter = (*PrintDocumentAdapterProxy)(nil)
 func (p *PrintDocumentAdapterProxy) SetObserver(
 	ctx context.Context,
 	observer IPrintDocumentAdapterObserver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterSetObserver, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintDocumentAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterSetObserver)
 	_compiledDescs := []string{
@@ -87,28 +91,48 @@ func (p *PrintDocumentAdapterProxy) SetObserver(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterSetObserver)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterSetObserver, TransactionIPrintDocumentAdapterSetObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterSetObserver, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterSetObserver, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PrintDocumentAdapterProxy) Start(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterStart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintDocumentAdapter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterStart, TransactionIPrintDocumentAdapterStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterStart, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -119,13 +143,17 @@ func (p *PrintDocumentAdapterProxy) Layout(
 	callback ILayoutResultCallback,
 	metadata os.Bundle,
 	sequence int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterLayout, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintDocumentAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterLayout)
 	_compiledDescs := []string{
@@ -181,12 +209,20 @@ func (p *PrintDocumentAdapterProxy) Layout(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterLayout)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterLayout, TransactionIPrintDocumentAdapterLayout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterLayout, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterLayout, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -196,13 +232,17 @@ func (p *PrintDocumentAdapterProxy) Write(
 	fd int32,
 	callback IWriteResultCallback,
 	sequence int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterWrite, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintDocumentAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterWrite)
 	_compiledDescs := []string{
@@ -212,9 +252,7 @@ func (p *PrintDocumentAdapterProxy) Write(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if pages == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(pages)))
 			for _, _item := range pages {
 				_data.WriteInt32(1)
@@ -233,9 +271,7 @@ func (p *PrintDocumentAdapterProxy) Write(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if pages == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(pages)))
 					for _, _item := range pages {
 						_data.WriteInt32(1)
@@ -256,37 +292,61 @@ func (p *PrintDocumentAdapterProxy) Write(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterWrite)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterWrite, TransactionIPrintDocumentAdapterWrite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterWrite, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterWrite, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PrintDocumentAdapterProxy) Finish(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterFinish, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintDocumentAdapter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterFinish)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterFinish, TransactionIPrintDocumentAdapterFinish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterFinish, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterFinish, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PrintDocumentAdapterProxy) Kill(
 	ctx context.Context,
 	reason string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterKill, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintDocumentAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterKill)
 	_compiledDescs := []string{
@@ -304,12 +364,20 @@ func (p *PrintDocumentAdapterProxy) Kill(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterKill)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterKill, TransactionIPrintDocumentAdapterKill)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterKill, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterKill, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

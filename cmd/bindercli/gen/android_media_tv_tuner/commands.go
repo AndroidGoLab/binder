@@ -2057,14 +2057,17 @@ func newCmdAndroidMediaTvTunerITunerFilter_GetAvSharedHandle() *cobra.Command {
 			svcProxy := tuner.NewTunerFilterProxy(svc)
 
 			var flagAvMemory common.NativeHandle
-			result, err := svcProxy.GetAvSharedHandle(ctx, flagAvMemory)
+			result, err := svcProxy.GetAvSharedHandle(ctx, &flagAvMemory)
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tuner.ITunerFilter.GetAvSharedHandle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":   result,
+				"avMemory": flagAvMemory,
+			})
 			return nil
 		},
 	}
@@ -4738,14 +4741,17 @@ func newCmdAndroidMediaTvTunerITunerService_GetFrontendIds() *cobra.Command {
 			svcProxy := tuner.NewTunerServiceProxy(svc)
 
 			var flagIds []int32
-			err = svcProxy.GetFrontendIds(ctx, flagIds)
+			err = svcProxy.GetFrontendIds(ctx, &flagIds)
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tuner.ITunerService.GetFrontendIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status": "ok",
+				"ids":    flagIds,
+			})
 			return nil
 		},
 	}

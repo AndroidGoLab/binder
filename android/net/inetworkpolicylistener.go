@@ -63,9 +63,13 @@ func (p *NetworkPolicyListenerProxy) OnUidRulesChanged(
 	ctx context.Context,
 	uid int32,
 	uidRules int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyListener+"."+MethodINetworkPolicyListenerOnUidRulesChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkPolicyListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnUidRulesChanged)
 	_compiledDescs := []string{
@@ -87,30 +91,40 @@ func (p *NetworkPolicyListenerProxy) OnUidRulesChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnUidRulesChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnUidRulesChanged, TransactionINetworkPolicyListenerOnUidRulesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnUidRulesChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyListener+"."+MethodINetworkPolicyListenerOnUidRulesChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NetworkPolicyListenerProxy) OnMeteredIfacesChanged(
 	ctx context.Context,
 	meteredIfaces []string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyListener+"."+MethodINetworkPolicyListenerOnMeteredIfacesChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkPolicyListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnMeteredIfacesChanged)
 	_compiledDescs := []string{
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if meteredIfaces == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(meteredIfaces)))
 			for _, _item := range meteredIfaces {
 				_data.WriteString16(_item)
@@ -121,9 +135,7 @@ func (p *NetworkPolicyListenerProxy) OnMeteredIfacesChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if meteredIfaces == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(meteredIfaces)))
 					for _, _item := range meteredIfaces {
 						_data.WriteString16(_item)
@@ -133,21 +145,33 @@ func (p *NetworkPolicyListenerProxy) OnMeteredIfacesChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnMeteredIfacesChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnMeteredIfacesChanged, TransactionINetworkPolicyListenerOnMeteredIfacesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnMeteredIfacesChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyListener+"."+MethodINetworkPolicyListenerOnMeteredIfacesChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *NetworkPolicyListenerProxy) OnRestrictBackgroundChanged(
 	ctx context.Context,
 	restrictBackground bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyListener+"."+MethodINetworkPolicyListenerOnRestrictBackgroundChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkPolicyListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnRestrictBackgroundChanged)
 	_compiledDescs := []string{
@@ -165,12 +189,20 @@ func (p *NetworkPolicyListenerProxy) OnRestrictBackgroundChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnRestrictBackgroundChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnRestrictBackgroundChanged, TransactionINetworkPolicyListenerOnRestrictBackgroundChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnRestrictBackgroundChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyListener+"."+MethodINetworkPolicyListenerOnRestrictBackgroundChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -178,9 +210,13 @@ func (p *NetworkPolicyListenerProxy) OnUidPoliciesChanged(
 	ctx context.Context,
 	uid int32,
 	uidPolicies int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyListener+"."+MethodINetworkPolicyListenerOnUidPoliciesChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkPolicyListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnUidPoliciesChanged)
 	_compiledDescs := []string{
@@ -202,12 +238,20 @@ func (p *NetworkPolicyListenerProxy) OnUidPoliciesChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnUidPoliciesChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnUidPoliciesChanged, TransactionINetworkPolicyListenerOnUidPoliciesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnUidPoliciesChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyListener+"."+MethodINetworkPolicyListenerOnUidPoliciesChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -217,9 +261,13 @@ func (p *NetworkPolicyListenerProxy) OnSubscriptionOverride(
 	overrideMask int32,
 	overrideValue int32,
 	networkTypes []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyListener+"."+MethodINetworkPolicyListenerOnSubscriptionOverride, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkPolicyListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnSubscriptionOverride)
 	_compiledDescs := []string{
@@ -232,9 +280,7 @@ func (p *NetworkPolicyListenerProxy) OnSubscriptionOverride(
 		_data.WriteInt32(subId)
 		_data.WriteInt32(overrideMask)
 		_data.WriteInt32(overrideValue)
-		if networkTypes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(networkTypes)))
 			for _, _item := range networkTypes {
 				_data.WriteInt32(_item)
@@ -251,9 +297,7 @@ func (p *NetworkPolicyListenerProxy) OnSubscriptionOverride(
 			case 2:
 				_data.WriteInt32(overrideValue)
 			case 3:
-				if networkTypes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(networkTypes)))
 					for _, _item := range networkTypes {
 						_data.WriteInt32(_item)
@@ -263,12 +307,20 @@ func (p *NetworkPolicyListenerProxy) OnSubscriptionOverride(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnSubscriptionOverride)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnSubscriptionOverride, TransactionINetworkPolicyListenerOnSubscriptionOverride)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnSubscriptionOverride, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyListener+"."+MethodINetworkPolicyListenerOnSubscriptionOverride, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -276,9 +328,13 @@ func (p *NetworkPolicyListenerProxy) OnSubscriptionPlansChanged(
 	ctx context.Context,
 	subId int32,
 	plans []telephony.SubscriptionPlan,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyListener+"."+MethodINetworkPolicyListenerOnSubscriptionPlansChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkPolicyListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnSubscriptionPlansChanged)
 	_compiledDescs := []string{
@@ -287,9 +343,7 @@ func (p *NetworkPolicyListenerProxy) OnSubscriptionPlansChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		if plans == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(plans)))
 			for _, _item := range plans {
 				_data.WriteInt32(1)
@@ -305,9 +359,7 @@ func (p *NetworkPolicyListenerProxy) OnSubscriptionPlansChanged(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				if plans == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(plans)))
 					for _, _item := range plans {
 						_data.WriteInt32(1)
@@ -320,12 +372,20 @@ func (p *NetworkPolicyListenerProxy) OnSubscriptionPlansChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnSubscriptionPlansChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnSubscriptionPlansChanged, TransactionINetworkPolicyListenerOnSubscriptionPlansChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnSubscriptionPlansChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyListener+"."+MethodINetworkPolicyListenerOnSubscriptionPlansChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -334,9 +394,13 @@ func (p *NetworkPolicyListenerProxy) OnBlockedReasonChanged(
 	uid int32,
 	oldBlockedReason int32,
 	newBlockedReason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyListener+"."+MethodINetworkPolicyListenerOnBlockedReasonChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorINetworkPolicyListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnBlockedReasonChanged)
 	_compiledDescs := []string{
@@ -362,12 +426,20 @@ func (p *NetworkPolicyListenerProxy) OnBlockedReasonChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnBlockedReasonChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnBlockedReasonChanged, TransactionINetworkPolicyListenerOnBlockedReasonChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnBlockedReasonChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkPolicyListener+"."+MethodINetworkPolicyListenerOnBlockedReasonChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

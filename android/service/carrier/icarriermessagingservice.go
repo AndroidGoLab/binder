@@ -63,13 +63,17 @@ func (p *CarrierMessagingServiceProxy) FilterSms(
 	destPort int32,
 	subId int32,
 	callback ICarrierMessagingCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceFilterSms, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceFilterSms)
 	_compiledDescs := []string{
@@ -113,12 +117,20 @@ func (p *CarrierMessagingServiceProxy) FilterSms(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceFilterSms)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceFilterSms, TransactionICarrierMessagingServiceFilterSms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingService, MethodICarrierMessagingServiceFilterSms, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceFilterSms, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -129,13 +141,17 @@ func (p *CarrierMessagingServiceProxy) SendTextSms(
 	destAddress string,
 	sendSmsFlag int32,
 	callback ICarrierMessagingCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendTextSms, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendTextSms)
 	_compiledDescs := []string{
@@ -173,12 +189,20 @@ func (p *CarrierMessagingServiceProxy) SendTextSms(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendTextSms)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendTextSms, TransactionICarrierMessagingServiceSendTextSms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendTextSms, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendTextSms, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -190,13 +214,17 @@ func (p *CarrierMessagingServiceProxy) SendDataSms(
 	destPort int32,
 	sendSmsFlag int32,
 	callback ICarrierMessagingCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendDataSms, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendDataSms)
 	_compiledDescs := []string{
@@ -208,7 +236,11 @@ func (p *CarrierMessagingServiceProxy) SendDataSms(
 		"Landroid/service/carrier/ICarrierMessagingCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(data)
+		if data == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(data)
+		}
 		_data.WriteInt32(subId)
 		_data.WriteString16(destAddress)
 		_data.WriteInt32(destPort)
@@ -221,7 +253,11 @@ func (p *CarrierMessagingServiceProxy) SendDataSms(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(data)
+				if data == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(data)
+				}
 			case 1:
 				_data.WriteInt32(subId)
 			case 2:
@@ -238,12 +274,20 @@ func (p *CarrierMessagingServiceProxy) SendDataSms(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendDataSms)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendDataSms, TransactionICarrierMessagingServiceSendDataSms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendDataSms, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendDataSms, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -254,13 +298,17 @@ func (p *CarrierMessagingServiceProxy) SendMultipartTextSms(
 	destAddress string,
 	sendSmsFlag int32,
 	callback ICarrierMessagingCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendMultipartTextSms, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendMultipartTextSms)
 	_compiledDescs := []string{
@@ -271,9 +319,7 @@ func (p *CarrierMessagingServiceProxy) SendMultipartTextSms(
 		"Landroid/service/carrier/ICarrierMessagingCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if parts == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(parts)))
 			for _, _item := range parts {
 				_data.WriteString16(_item)
@@ -290,9 +336,7 @@ func (p *CarrierMessagingServiceProxy) SendMultipartTextSms(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if parts == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(parts)))
 					for _, _item := range parts {
 						_data.WriteString16(_item)
@@ -312,12 +356,20 @@ func (p *CarrierMessagingServiceProxy) SendMultipartTextSms(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendMultipartTextSms)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendMultipartTextSms, TransactionICarrierMessagingServiceSendMultipartTextSms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendMultipartTextSms, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendMultipartTextSms, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -327,13 +379,17 @@ func (p *CarrierMessagingServiceProxy) SendMms(
 	subId int32,
 	location net.Uri,
 	callback ICarrierMessagingCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendMms, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendMms)
 	_compiledDescs := []string{
@@ -379,12 +435,20 @@ func (p *CarrierMessagingServiceProxy) SendMms(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendMms)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendMms, TransactionICarrierMessagingServiceSendMms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendMms, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendMms, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -394,13 +458,17 @@ func (p *CarrierMessagingServiceProxy) DownloadMms(
 	subId int32,
 	location net.Uri,
 	callback ICarrierMessagingCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceDownloadMms, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceDownloadMms)
 	_compiledDescs := []string{
@@ -446,12 +514,20 @@ func (p *CarrierMessagingServiceProxy) DownloadMms(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceDownloadMms)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceDownloadMms, TransactionICarrierMessagingServiceDownloadMms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingService, MethodICarrierMessagingServiceDownloadMms, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceDownloadMms, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

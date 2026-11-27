@@ -53,14 +53,17 @@ var _ ISecureStorage = (*SecureStorageProxy)(nil)
 func (p *SecureStorageProxy) StartSession(
 	ctx context.Context,
 	properties FileProperties,
-) (IStorageSession, error) {
-	var _result IStorageSession
+) (_result IStorageSession, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureStorage+"."+MethodISecureStorageStartSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISecureStorage)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISecureStorage, MethodISecureStorageStartSession)
 	_compiledDescs := []string{
@@ -84,16 +87,26 @@ func (p *SecureStorageProxy) StartSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureStorage, MethodISecureStorageStartSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureStorage, MethodISecureStorageStartSession, TransactionISecureStorageStartSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureStorage, MethodISecureStorageStartSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureStorage+"."+MethodISecureStorageStartSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISecureStorage+"."+MethodISecureStorageStartSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

@@ -180,10 +180,13 @@ var _ IAccountManager = (*AccountManagerProxy)(nil)
 func (p *AccountManagerProxy) GetPassword(
 	ctx context.Context,
 	account Account,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetPassword, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetPassword)
 	_compiledDescs := []string{
@@ -207,16 +210,26 @@ func (p *AccountManagerProxy) GetPassword(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetPassword)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetPassword, TransactionIAccountManagerGetPassword)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetPassword, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetPassword, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerGetPassword)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -234,10 +247,13 @@ func (p *AccountManagerProxy) GetUserData(
 	ctx context.Context,
 	account Account,
 	key string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetUserData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetUserData)
 	_compiledDescs := []string{
@@ -265,16 +281,26 @@ func (p *AccountManagerProxy) GetUserData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetUserData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetUserData, TransactionIAccountManagerGetUserData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetUserData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetUserData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerGetUserData)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -290,11 +316,14 @@ func (p *AccountManagerProxy) GetUserData(
 
 func (p *AccountManagerProxy) GetAuthenticatorTypes(
 	ctx context.Context,
-) ([]AuthenticatorDescription, error) {
-	var _result []AuthenticatorDescription
+) (_result []AuthenticatorDescription, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthenticatorTypes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthenticatorTypes)
 	_compiledDescs := []string{
@@ -312,16 +341,26 @@ func (p *AccountManagerProxy) GetAuthenticatorTypes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthenticatorTypes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAuthenticatorTypes, TransactionIAccountManagerGetAuthenticatorTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAuthenticatorTypes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthenticatorTypes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthenticatorTypes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -357,11 +396,14 @@ func (p *AccountManagerProxy) GetAccountsForPackage(
 	ctx context.Context,
 	packageName string,
 	uid int32,
-) ([]Account, error) {
-	var _result []Account
+) (_result []Account, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsForPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsForPackage)
 	_compiledDescs := []string{
@@ -387,16 +429,26 @@ func (p *AccountManagerProxy) GetAccountsForPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsForPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAccountsForPackage, TransactionIAccountManagerGetAccountsForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountsForPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsForPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsForPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -432,11 +484,14 @@ func (p *AccountManagerProxy) GetAccountsByTypeForPackage(
 	ctx context.Context,
 	type_ string,
 	packageName string,
-) ([]Account, error) {
-	var _result []Account
+) (_result []Account, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByTypeForPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsByTypeForPackage)
 	_compiledDescs := []string{
@@ -462,16 +517,26 @@ func (p *AccountManagerProxy) GetAccountsByTypeForPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsByTypeForPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAccountsByTypeForPackage, TransactionIAccountManagerGetAccountsByTypeForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountsByTypeForPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByTypeForPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByTypeForPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -506,11 +571,14 @@ func (p *AccountManagerProxy) GetAccountsByTypeForPackage(
 func (p *AccountManagerProxy) GetAccountsAsUser(
 	ctx context.Context,
 	accountType string,
-) ([]Account, error) {
-	var _result []Account
+) (_result []Account, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAsUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsAsUser)
 	_compiledDescs := []string{
@@ -536,16 +604,26 @@ func (p *AccountManagerProxy) GetAccountsAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAccountsAsUser, TransactionIAccountManagerGetAccountsAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountsAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAsUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -582,14 +660,18 @@ func (p *AccountManagerProxy) HasFeatures(
 	response IAccountManagerResponse,
 	account Account,
 	features []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerHasFeatures, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerHasFeatures)
 	_compiledDescs := []string{
@@ -607,9 +689,7 @@ func (p *AccountManagerProxy) HasFeatures(
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if features == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(features)))
 			for _, _item := range features {
 				_data.WriteString16(_item)
@@ -631,9 +711,7 @@ func (p *AccountManagerProxy) HasFeatures(
 					return _err
 				}
 			case 2:
-				if features == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(features)))
 					for _, _item := range features {
 						_data.WriteString16(_item)
@@ -647,16 +725,26 @@ func (p *AccountManagerProxy) HasFeatures(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerHasFeatures)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerHasFeatures, TransactionIAccountManagerHasFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerHasFeatures, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerHasFeatures, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerHasFeatures)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -675,14 +763,18 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 	response IAccountManagerResponse,
 	accountType string,
 	features []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountByTypeAndFeatures, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountByTypeAndFeatures)
 	_compiledDescs := []string{
@@ -696,9 +788,7 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 			return _err
 		}
 		_data.WriteString16(accountType)
-		if features == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(features)))
 			for _, _item := range features {
 				_data.WriteString16(_item)
@@ -716,9 +806,7 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 			case 1:
 				_data.WriteString16(accountType)
 			case 2:
-				if features == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(features)))
 					for _, _item := range features {
 						_data.WriteString16(_item)
@@ -730,16 +818,26 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountByTypeAndFeatures)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAccountByTypeAndFeatures, TransactionIAccountManagerGetAccountByTypeAndFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountByTypeAndFeatures, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountByTypeAndFeatures, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountByTypeAndFeatures)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -758,14 +856,18 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 	response IAccountManagerResponse,
 	accountType string,
 	features []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByFeatures, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsByFeatures)
 	_compiledDescs := []string{
@@ -779,9 +881,7 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 			return _err
 		}
 		_data.WriteString16(accountType)
-		if features == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(features)))
 			for _, _item := range features {
 				_data.WriteString16(_item)
@@ -799,9 +899,7 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 			case 1:
 				_data.WriteString16(accountType)
 			case 2:
-				if features == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(features)))
 					for _, _item := range features {
 						_data.WriteString16(_item)
@@ -813,16 +911,26 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsByFeatures)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAccountsByFeatures, TransactionIAccountManagerGetAccountsByFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountsByFeatures, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByFeatures, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByFeatures)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -841,11 +949,18 @@ func (p *AccountManagerProxy) AddAccountExplicitly(
 	account Account,
 	password string,
 	extras os.Bundle,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitly, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitly)
 	_compiledDescs := []string{
@@ -887,16 +1002,31 @@ func (p *AccountManagerProxy) AddAccountExplicitly(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitly)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitly, TransactionIAccountManagerAddAccountExplicitly)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitly, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitly, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitly)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -915,14 +1045,18 @@ func (p *AccountManagerProxy) RemoveAccountAsUser(
 	response IAccountManagerResponse,
 	account Account,
 	expectActivityLaunch bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountAsUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerRemoveAccountAsUser)
 	_compiledDescs := []string{
@@ -962,16 +1096,26 @@ func (p *AccountManagerProxy) RemoveAccountAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerRemoveAccountAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerRemoveAccountAsUser, TransactionIAccountManagerRemoveAccountAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerRemoveAccountAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountAsUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -988,10 +1132,13 @@ func (p *AccountManagerProxy) RemoveAccountAsUser(
 func (p *AccountManagerProxy) RemoveAccountExplicitly(
 	ctx context.Context,
 	account Account,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountExplicitly, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerRemoveAccountExplicitly)
 	_compiledDescs := []string{
@@ -1015,16 +1162,26 @@ func (p *AccountManagerProxy) RemoveAccountExplicitly(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerRemoveAccountExplicitly)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerRemoveAccountExplicitly, TransactionIAccountManagerRemoveAccountExplicitly)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerRemoveAccountExplicitly, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountExplicitly, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountExplicitly)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1044,13 +1201,17 @@ func (p *AccountManagerProxy) CopyAccountToUser(
 	account Account,
 	userFrom int32,
 	userTo int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerCopyAccountToUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerCopyAccountToUser)
 	_compiledDescs := []string{
@@ -1090,16 +1251,26 @@ func (p *AccountManagerProxy) CopyAccountToUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerCopyAccountToUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerCopyAccountToUser, TransactionIAccountManagerCopyAccountToUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerCopyAccountToUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerCopyAccountToUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerCopyAccountToUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1117,9 +1288,13 @@ func (p *AccountManagerProxy) InvalidateAuthToken(
 	ctx context.Context,
 	accountType string,
 	authToken string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerInvalidateAuthToken, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerInvalidateAuthToken)
 	_compiledDescs := []string{
@@ -1141,16 +1316,26 @@ func (p *AccountManagerProxy) InvalidateAuthToken(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerInvalidateAuthToken)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerInvalidateAuthToken, TransactionIAccountManagerInvalidateAuthToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerInvalidateAuthToken, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerInvalidateAuthToken, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerInvalidateAuthToken)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1163,10 +1348,13 @@ func (p *AccountManagerProxy) PeekAuthToken(
 	ctx context.Context,
 	account Account,
 	authTokenType string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerPeekAuthToken, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerPeekAuthToken)
 	_compiledDescs := []string{
@@ -1194,16 +1382,26 @@ func (p *AccountManagerProxy) PeekAuthToken(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerPeekAuthToken)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerPeekAuthToken, TransactionIAccountManagerPeekAuthToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerPeekAuthToken, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerPeekAuthToken, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerPeekAuthToken)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1222,9 +1420,13 @@ func (p *AccountManagerProxy) SetAuthToken(
 	account Account,
 	authTokenType string,
 	authToken string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerSetAuthToken, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerSetAuthToken)
 	_compiledDescs := []string{
@@ -1256,16 +1458,26 @@ func (p *AccountManagerProxy) SetAuthToken(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerSetAuthToken)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerSetAuthToken, TransactionIAccountManagerSetAuthToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerSetAuthToken, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerSetAuthToken, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerSetAuthToken)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1278,9 +1490,13 @@ func (p *AccountManagerProxy) SetPassword(
 	ctx context.Context,
 	account Account,
 	password string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerSetPassword, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerSetPassword)
 	_compiledDescs := []string{
@@ -1308,16 +1524,26 @@ func (p *AccountManagerProxy) SetPassword(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerSetPassword)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerSetPassword, TransactionIAccountManagerSetPassword)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerSetPassword, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerSetPassword, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerSetPassword)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1329,9 +1555,13 @@ func (p *AccountManagerProxy) SetPassword(
 func (p *AccountManagerProxy) ClearPassword(
 	ctx context.Context,
 	account Account,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerClearPassword, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerClearPassword)
 	_compiledDescs := []string{
@@ -1355,16 +1585,26 @@ func (p *AccountManagerProxy) ClearPassword(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerClearPassword)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerClearPassword, TransactionIAccountManagerClearPassword)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerClearPassword, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerClearPassword, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerClearPassword)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1378,9 +1618,13 @@ func (p *AccountManagerProxy) SetUserData(
 	account Account,
 	key string,
 	value string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerSetUserData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerSetUserData)
 	_compiledDescs := []string{
@@ -1412,16 +1656,26 @@ func (p *AccountManagerProxy) SetUserData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerSetUserData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerSetUserData, TransactionIAccountManagerSetUserData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerSetUserData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerSetUserData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerSetUserData)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1436,9 +1690,13 @@ func (p *AccountManagerProxy) UpdateAppPermission(
 	authTokenType string,
 	uid int32,
 	value bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerUpdateAppPermission, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerUpdateAppPermission)
 	_compiledDescs := []string{
@@ -1474,16 +1732,26 @@ func (p *AccountManagerProxy) UpdateAppPermission(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerUpdateAppPermission)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerUpdateAppPermission, TransactionIAccountManagerUpdateAppPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerUpdateAppPermission, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerUpdateAppPermission, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerUpdateAppPermission)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1500,13 +1768,17 @@ func (p *AccountManagerProxy) GetAuthToken(
 	notifyOnAuthFailure bool,
 	expectActivityLaunch bool,
 	options os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthToken, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthToken)
 	_compiledDescs := []string{
@@ -1560,16 +1832,26 @@ func (p *AccountManagerProxy) GetAuthToken(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthToken)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAuthToken, TransactionIAccountManagerGetAuthToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAuthToken, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthToken, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthToken)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1591,13 +1873,17 @@ func (p *AccountManagerProxy) AddAccount(
 	requiredFeatures []string,
 	expectActivityLaunch bool,
 	options os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAddAccount, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccount)
 	_compiledDescs := []string{
@@ -1614,9 +1900,7 @@ func (p *AccountManagerProxy) AddAccount(
 		}
 		_data.WriteString16(accountType)
 		_data.WriteString16(authTokenType)
-		if requiredFeatures == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(requiredFeatures)))
 			for _, _item := range requiredFeatures {
 				_data.WriteString16(_item)
@@ -1640,9 +1924,7 @@ func (p *AccountManagerProxy) AddAccount(
 			case 2:
 				_data.WriteString16(authTokenType)
 			case 3:
-				if requiredFeatures == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(requiredFeatures)))
 					for _, _item := range requiredFeatures {
 						_data.WriteString16(_item)
@@ -1659,16 +1941,26 @@ func (p *AccountManagerProxy) AddAccount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerAddAccount, TransactionIAccountManagerAddAccount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAddAccount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAddAccount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccount)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1690,14 +1982,18 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 	requiredFeatures []string,
 	expectActivityLaunch bool,
 	options os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountAsUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountAsUser)
 	_compiledDescs := []string{
@@ -1715,9 +2011,7 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 		}
 		_data.WriteString16(accountType)
 		_data.WriteString16(authTokenType)
-		if requiredFeatures == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(requiredFeatures)))
 			for _, _item := range requiredFeatures {
 				_data.WriteString16(_item)
@@ -1742,9 +2036,7 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 			case 2:
 				_data.WriteString16(authTokenType)
 			case 3:
-				if requiredFeatures == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(requiredFeatures)))
 					for _, _item := range requiredFeatures {
 						_data.WriteString16(_item)
@@ -1763,16 +2055,26 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerAddAccountAsUser, TransactionIAccountManagerAddAccountAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAddAccountAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountAsUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1793,13 +2095,17 @@ func (p *AccountManagerProxy) UpdateCredentials(
 	authTokenType string,
 	expectActivityLaunch bool,
 	options os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerUpdateCredentials, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerUpdateCredentials)
 	_compiledDescs := []string{
@@ -1849,16 +2155,26 @@ func (p *AccountManagerProxy) UpdateCredentials(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerUpdateCredentials)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerUpdateCredentials, TransactionIAccountManagerUpdateCredentials)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerUpdateCredentials, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerUpdateCredentials, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerUpdateCredentials)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1877,13 +2193,17 @@ func (p *AccountManagerProxy) EditProperties(
 	response IAccountManagerResponse,
 	accountType string,
 	expectActivityLaunch bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerEditProperties, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerEditProperties)
 	_compiledDescs := []string{
@@ -1913,16 +2233,26 @@ func (p *AccountManagerProxy) EditProperties(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerEditProperties)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerEditProperties, TransactionIAccountManagerEditProperties)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerEditProperties, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerEditProperties, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerEditProperties)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1942,14 +2272,18 @@ func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 	account Account,
 	options os.Bundle,
 	expectActivityLaunch bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerConfirmCredentialsAsUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerConfirmCredentialsAsUser)
 	_compiledDescs := []string{
@@ -1999,16 +2333,26 @@ func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerConfirmCredentialsAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerConfirmCredentialsAsUser, TransactionIAccountManagerConfirmCredentialsAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerConfirmCredentialsAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerConfirmCredentialsAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerConfirmCredentialsAsUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2025,10 +2369,13 @@ func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 func (p *AccountManagerProxy) AccountAuthenticated(
 	ctx context.Context,
 	account Account,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAccountAuthenticated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerAccountAuthenticated)
 	_compiledDescs := []string{
@@ -2052,16 +2399,26 @@ func (p *AccountManagerProxy) AccountAuthenticated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAccountAuthenticated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerAccountAuthenticated, TransactionIAccountManagerAccountAuthenticated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAccountAuthenticated, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAccountAuthenticated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerAccountAuthenticated)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2080,13 +2437,17 @@ func (p *AccountManagerProxy) GetAuthTokenLabel(
 	response IAccountManagerResponse,
 	accountType string,
 	authTokenType string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthTokenLabel, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthTokenLabel)
 	_compiledDescs := []string{
@@ -2116,16 +2477,26 @@ func (p *AccountManagerProxy) GetAuthTokenLabel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthTokenLabel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAuthTokenLabel, TransactionIAccountManagerGetAuthTokenLabel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAuthTokenLabel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthTokenLabel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthTokenLabel)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2142,10 +2513,14 @@ func (p *AccountManagerProxy) GetAuthTokenLabel(
 func (p *AccountManagerProxy) AddSharedAccountsFromParentUser(
 	ctx context.Context,
 	parentUserId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAddSharedAccountsFromParentUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerAddSharedAccountsFromParentUser)
 	_compiledDescs := []string{
@@ -2171,16 +2546,26 @@ func (p *AccountManagerProxy) AddSharedAccountsFromParentUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAddSharedAccountsFromParentUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerAddSharedAccountsFromParentUser, TransactionIAccountManagerAddSharedAccountsFromParentUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAddSharedAccountsFromParentUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAddSharedAccountsFromParentUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerAddSharedAccountsFromParentUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2194,13 +2579,17 @@ func (p *AccountManagerProxy) RenameAccount(
 	response IAccountManagerResponse,
 	accountToRename Account,
 	newName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerRenameAccount, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerRenameAccount)
 	_compiledDescs := []string{
@@ -2236,16 +2625,26 @@ func (p *AccountManagerProxy) RenameAccount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerRenameAccount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerRenameAccount, TransactionIAccountManagerRenameAccount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerRenameAccount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerRenameAccount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerRenameAccount)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2262,10 +2661,13 @@ func (p *AccountManagerProxy) RenameAccount(
 func (p *AccountManagerProxy) GetPreviousName(
 	ctx context.Context,
 	account Account,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetPreviousName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetPreviousName)
 	_compiledDescs := []string{
@@ -2289,16 +2691,26 @@ func (p *AccountManagerProxy) GetPreviousName(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetPreviousName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetPreviousName, TransactionIAccountManagerGetPreviousName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetPreviousName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetPreviousName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerGetPreviousName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2320,13 +2732,17 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 	requiredFeatures []string,
 	expectActivityLaunch bool,
 	options os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerStartAddAccountSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerStartAddAccountSession)
 	_compiledDescs := []string{
@@ -2343,9 +2759,7 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 		}
 		_data.WriteString16(accountType)
 		_data.WriteString16(authTokenType)
-		if requiredFeatures == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(requiredFeatures)))
 			for _, _item := range requiredFeatures {
 				_data.WriteString16(_item)
@@ -2369,9 +2783,7 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 			case 2:
 				_data.WriteString16(authTokenType)
 			case 3:
-				if requiredFeatures == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(requiredFeatures)))
 					for _, _item := range requiredFeatures {
 						_data.WriteString16(_item)
@@ -2388,16 +2800,26 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerStartAddAccountSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerStartAddAccountSession, TransactionIAccountManagerStartAddAccountSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerStartAddAccountSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerStartAddAccountSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerStartAddAccountSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2418,13 +2840,17 @@ func (p *AccountManagerProxy) StartUpdateCredentialsSession(
 	authTokenType string,
 	expectActivityLaunch bool,
 	options os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerStartUpdateCredentialsSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerStartUpdateCredentialsSession)
 	_compiledDescs := []string{
@@ -2474,16 +2900,26 @@ func (p *AccountManagerProxy) StartUpdateCredentialsSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerStartUpdateCredentialsSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerStartUpdateCredentialsSession, TransactionIAccountManagerStartUpdateCredentialsSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerStartUpdateCredentialsSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerStartUpdateCredentialsSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerStartUpdateCredentialsSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2503,14 +2939,18 @@ func (p *AccountManagerProxy) FinishSessionAsUser(
 	sessionBundle os.Bundle,
 	expectActivityLaunch bool,
 	appInfo os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerFinishSessionAsUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerFinishSessionAsUser)
 	_compiledDescs := []string{
@@ -2560,16 +3000,26 @@ func (p *AccountManagerProxy) FinishSessionAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerFinishSessionAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerFinishSessionAsUser, TransactionIAccountManagerFinishSessionAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerFinishSessionAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerFinishSessionAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerFinishSessionAsUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2586,10 +3036,13 @@ func (p *AccountManagerProxy) FinishSessionAsUser(
 func (p *AccountManagerProxy) SomeUserHasAccount(
 	ctx context.Context,
 	account Account,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerSomeUserHasAccount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerSomeUserHasAccount)
 	_compiledDescs := []string{
@@ -2613,16 +3066,26 @@ func (p *AccountManagerProxy) SomeUserHasAccount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerSomeUserHasAccount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerSomeUserHasAccount, TransactionIAccountManagerSomeUserHasAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerSomeUserHasAccount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerSomeUserHasAccount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerSomeUserHasAccount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2641,13 +3104,17 @@ func (p *AccountManagerProxy) IsCredentialsUpdateSuggested(
 	response IAccountManagerResponse,
 	account Account,
 	statusToken string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerIsCredentialsUpdateSuggested, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerIsCredentialsUpdateSuggested)
 	_compiledDescs := []string{
@@ -2683,16 +3150,26 @@ func (p *AccountManagerProxy) IsCredentialsUpdateSuggested(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerIsCredentialsUpdateSuggested)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerIsCredentialsUpdateSuggested, TransactionIAccountManagerIsCredentialsUpdateSuggested)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerIsCredentialsUpdateSuggested, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerIsCredentialsUpdateSuggested, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerIsCredentialsUpdateSuggested)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2709,10 +3186,13 @@ func (p *AccountManagerProxy) IsCredentialsUpdateSuggested(
 func (p *AccountManagerProxy) GetPackagesAndVisibilityForAccount(
 	ctx context.Context,
 	account Account,
-) (map[any]any, error) {
-	var _result map[any]any
+) (_result map[any]any, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetPackagesAndVisibilityForAccount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetPackagesAndVisibilityForAccount)
 	_compiledDescs := []string{
@@ -2736,16 +3216,26 @@ func (p *AccountManagerProxy) GetPackagesAndVisibilityForAccount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetPackagesAndVisibilityForAccount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetPackagesAndVisibilityForAccount, TransactionIAccountManagerGetPackagesAndVisibilityForAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetPackagesAndVisibilityForAccount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetPackagesAndVisibilityForAccount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerGetPackagesAndVisibilityForAccount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2781,11 +3271,18 @@ func (p *AccountManagerProxy) AddAccountExplicitlyWithVisibility(
 	password string,
 	extras os.Bundle,
 	visibility map[any]any,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitlyWithVisibility, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitlyWithVisibility)
 	_compiledDescs := []string{
@@ -2847,16 +3344,31 @@ func (p *AccountManagerProxy) AddAccountExplicitlyWithVisibility(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitlyWithVisibility)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitlyWithVisibility, TransactionIAccountManagerAddAccountExplicitlyWithVisibility)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitlyWithVisibility, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitlyWithVisibility, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitlyWithVisibility)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2875,10 +3387,13 @@ func (p *AccountManagerProxy) SetAccountVisibility(
 	a Account,
 	packageName string,
 	newVisibility int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerSetAccountVisibility, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerSetAccountVisibility)
 	_compiledDescs := []string{
@@ -2910,16 +3425,26 @@ func (p *AccountManagerProxy) SetAccountVisibility(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerSetAccountVisibility)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerSetAccountVisibility, TransactionIAccountManagerSetAccountVisibility)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerSetAccountVisibility, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerSetAccountVisibility, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerSetAccountVisibility)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2937,10 +3462,13 @@ func (p *AccountManagerProxy) GetAccountVisibility(
 	ctx context.Context,
 	a Account,
 	packageName string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountVisibility, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountVisibility)
 	_compiledDescs := []string{
@@ -2968,16 +3496,26 @@ func (p *AccountManagerProxy) GetAccountVisibility(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountVisibility)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAccountVisibility, TransactionIAccountManagerGetAccountVisibility)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountVisibility, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountVisibility, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountVisibility)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2995,10 +3533,13 @@ func (p *AccountManagerProxy) GetAccountsAndVisibilityForPackage(
 	ctx context.Context,
 	packageName string,
 	accountType string,
-) (map[any]any, error) {
-	var _result map[any]any
+) (_result map[any]any, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAndVisibilityForPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsAndVisibilityForPackage)
 	_compiledDescs := []string{
@@ -3020,16 +3561,26 @@ func (p *AccountManagerProxy) GetAccountsAndVisibilityForPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsAndVisibilityForPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAccountsAndVisibilityForPackage, TransactionIAccountManagerGetAccountsAndVisibilityForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountsAndVisibilityForPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAndVisibilityForPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAndVisibilityForPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3062,10 +3613,14 @@ func (p *AccountManagerProxy) GetAccountsAndVisibilityForPackage(
 func (p *AccountManagerProxy) RegisterAccountListener(
 	ctx context.Context,
 	accountTypes []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerRegisterAccountListener, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerRegisterAccountListener)
 	_compiledDescs := []string{
@@ -3073,9 +3628,7 @@ func (p *AccountManagerProxy) RegisterAccountListener(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if accountTypes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(accountTypes)))
 			for _, _item := range accountTypes {
 				_data.WriteString16(_item)
@@ -3087,9 +3640,7 @@ func (p *AccountManagerProxy) RegisterAccountListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if accountTypes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(accountTypes)))
 					for _, _item := range accountTypes {
 						_data.WriteString16(_item)
@@ -3101,16 +3652,26 @@ func (p *AccountManagerProxy) RegisterAccountListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerRegisterAccountListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerRegisterAccountListener, TransactionIAccountManagerRegisterAccountListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerRegisterAccountListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerRegisterAccountListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerRegisterAccountListener)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3122,10 +3683,14 @@ func (p *AccountManagerProxy) RegisterAccountListener(
 func (p *AccountManagerProxy) UnregisterAccountListener(
 	ctx context.Context,
 	accountTypes []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerUnregisterAccountListener, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerUnregisterAccountListener)
 	_compiledDescs := []string{
@@ -3133,9 +3698,7 @@ func (p *AccountManagerProxy) UnregisterAccountListener(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if accountTypes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(accountTypes)))
 			for _, _item := range accountTypes {
 				_data.WriteString16(_item)
@@ -3147,9 +3710,7 @@ func (p *AccountManagerProxy) UnregisterAccountListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if accountTypes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(accountTypes)))
 					for _, _item := range accountTypes {
 						_data.WriteString16(_item)
@@ -3161,16 +3722,26 @@ func (p *AccountManagerProxy) UnregisterAccountListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerUnregisterAccountListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerUnregisterAccountListener, TransactionIAccountManagerUnregisterAccountListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerUnregisterAccountListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerUnregisterAccountListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerUnregisterAccountListener)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3184,10 +3755,13 @@ func (p *AccountManagerProxy) HasAccountAccess(
 	account Account,
 	packageName string,
 	userHandle os.UserHandle,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerHasAccountAccess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerHasAccountAccess)
 	_compiledDescs := []string{
@@ -3225,16 +3799,26 @@ func (p *AccountManagerProxy) HasAccountAccess(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerHasAccountAccess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerHasAccountAccess, TransactionIAccountManagerHasAccountAccess)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerHasAccountAccess, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerHasAccountAccess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerHasAccountAccess)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3253,14 +3837,17 @@ func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 	account Account,
 	packageName string,
 	userHandle os.UserHandle,
-) (types.IntentSender, error) {
-	var _result types.IntentSender
+) (_result types.IntentSender, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser)
 	_compiledDescs := []string{
@@ -3298,16 +3885,26 @@ func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser, TransactionIAccountManagerCreateRequestAccountAccessIntentSenderAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3334,9 +3931,13 @@ func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 func (p *AccountManagerProxy) OnAccountAccessed(
 	ctx context.Context,
 	token string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerOnAccountAccessed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerOnAccountAccessed)
 	_compiledDescs := []string{
@@ -3354,16 +3955,26 @@ func (p *AccountManagerProxy) OnAccountAccessed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerOnAccountAccessed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerOnAccountAccessed, TransactionIAccountManagerOnAccountAccessed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerOnAccountAccessed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerOnAccountAccessed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAccountManager+"."+MethodIAccountManagerOnAccountAccessed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3771,12 +4382,23 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.AddAccountExplicitly(ctx, _arg_account, _arg_password, _arg_extras)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerRemoveAccountAsUser:
 		var _arg_response IAccountManagerResponse
@@ -4951,12 +5573,23 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.AddAccountExplicitlyWithVisibility(ctx, _arg_account, _arg_password, _arg_extras, _arg_visibility)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerSetAccountVisibility:
 		var _arg_a Account

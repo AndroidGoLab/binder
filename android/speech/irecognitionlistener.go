@@ -77,9 +77,17 @@ var _ IRecognitionListener = (*RecognitionListenerProxy)(nil)
 func (p *RecognitionListenerProxy) OnReadyForSpeech(
 	ctx context.Context,
 	params os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnReadyForSpeech, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnReadyForSpeech)
 	_compiledDescs := []string{
@@ -103,37 +111,61 @@ func (p *RecognitionListenerProxy) OnReadyForSpeech(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnReadyForSpeech)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnReadyForSpeech, TransactionIRecognitionListenerOnReadyForSpeech)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnReadyForSpeech, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnReadyForSpeech, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RecognitionListenerProxy) OnBeginningOfSpeech(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnBeginningOfSpeech, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnBeginningOfSpeech)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnBeginningOfSpeech, TransactionIRecognitionListenerOnBeginningOfSpeech)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnBeginningOfSpeech, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnBeginningOfSpeech, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RecognitionListenerProxy) OnRmsChanged(
 	ctx context.Context,
 	rmsdB float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnRmsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnRmsChanged)
 	_compiledDescs := []string{
@@ -151,69 +183,113 @@ func (p *RecognitionListenerProxy) OnRmsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnRmsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnRmsChanged, TransactionIRecognitionListenerOnRmsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnRmsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnRmsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RecognitionListenerProxy) OnBufferReceived(
 	ctx context.Context,
 	buffer []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnBufferReceived, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnBufferReceived)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(buffer)
+		if buffer == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(buffer)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(buffer)
+				if buffer == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(buffer)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnBufferReceived)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnBufferReceived, TransactionIRecognitionListenerOnBufferReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnBufferReceived, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnBufferReceived, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RecognitionListenerProxy) OnEndOfSpeech(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEndOfSpeech, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnEndOfSpeech)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnEndOfSpeech, TransactionIRecognitionListenerOnEndOfSpeech)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnEndOfSpeech, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEndOfSpeech, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RecognitionListenerProxy) OnError(
 	ctx context.Context,
 	error_ int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnError)
 	_compiledDescs := []string{
@@ -231,21 +307,37 @@ func (p *RecognitionListenerProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnError, TransactionIRecognitionListenerOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RecognitionListenerProxy) OnResults(
 	ctx context.Context,
 	results os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnResults, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnResults)
 	_compiledDescs := []string{
@@ -269,21 +361,37 @@ func (p *RecognitionListenerProxy) OnResults(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnResults)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnResults, TransactionIRecognitionListenerOnResults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnResults, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnResults, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RecognitionListenerProxy) OnPartialResults(
 	ctx context.Context,
 	results os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnPartialResults, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnPartialResults)
 	_compiledDescs := []string{
@@ -307,21 +415,37 @@ func (p *RecognitionListenerProxy) OnPartialResults(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnPartialResults)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnPartialResults, TransactionIRecognitionListenerOnPartialResults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnPartialResults, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnPartialResults, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RecognitionListenerProxy) OnSegmentResults(
 	ctx context.Context,
 	results os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnSegmentResults, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnSegmentResults)
 	_compiledDescs := []string{
@@ -345,37 +469,65 @@ func (p *RecognitionListenerProxy) OnSegmentResults(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnSegmentResults)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnSegmentResults, TransactionIRecognitionListenerOnSegmentResults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnSegmentResults, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnSegmentResults, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RecognitionListenerProxy) OnEndOfSegmentedSession(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEndOfSegmentedSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnEndOfSegmentedSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnEndOfSegmentedSession, TransactionIRecognitionListenerOnEndOfSegmentedSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnEndOfSegmentedSession, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEndOfSegmentedSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RecognitionListenerProxy) OnLanguageDetection(
 	ctx context.Context,
 	results os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnLanguageDetection, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnLanguageDetection)
 	_compiledDescs := []string{
@@ -399,12 +551,20 @@ func (p *RecognitionListenerProxy) OnLanguageDetection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnLanguageDetection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnLanguageDetection, TransactionIRecognitionListenerOnLanguageDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnLanguageDetection, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnLanguageDetection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -412,9 +572,17 @@ func (p *RecognitionListenerProxy) OnEvent(
 	ctx context.Context,
 	eventType int32,
 	params os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEvent, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnEvent)
 	_compiledDescs := []string{
@@ -442,12 +610,20 @@ func (p *RecognitionListenerProxy) OnEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnEvent, TransactionIRecognitionListenerOnEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -52,13 +52,17 @@ func (p *WwanSelectorCallbackProxy) OnRequestEmergencyNetworkScan(
 	scanType int32,
 	resetScan bool,
 	cb IWwanSelectorResultCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnRequestEmergencyNetworkScan, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWwanSelectorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnRequestEmergencyNetworkScan)
 	_compiledDescs := []string{
@@ -68,9 +72,7 @@ func (p *WwanSelectorCallbackProxy) OnRequestEmergencyNetworkScan(
 		"Lcom/android/internal/telephony/IWwanSelectorResultCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if preferredNetworks == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(preferredNetworks)))
 			for _, _item := range preferredNetworks {
 				_data.WriteInt32(_item)
@@ -86,9 +88,7 @@ func (p *WwanSelectorCallbackProxy) OnRequestEmergencyNetworkScan(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if preferredNetworks == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(preferredNetworks)))
 					for _, _item := range preferredNetworks {
 						_data.WriteInt32(_item)
@@ -106,12 +106,20 @@ func (p *WwanSelectorCallbackProxy) OnRequestEmergencyNetworkScan(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnRequestEmergencyNetworkScan)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnRequestEmergencyNetworkScan, TransactionIWwanSelectorCallbackOnRequestEmergencyNetworkScan)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnRequestEmergencyNetworkScan, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnRequestEmergencyNetworkScan, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -119,9 +127,13 @@ func (p *WwanSelectorCallbackProxy) OnDomainSelected(
 	ctx context.Context,
 	domain int32,
 	useEmergencyPdn bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnDomainSelected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWwanSelectorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnDomainSelected)
 	_compiledDescs := []string{
@@ -143,28 +155,48 @@ func (p *WwanSelectorCallbackProxy) OnDomainSelected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnDomainSelected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnDomainSelected, TransactionIWwanSelectorCallbackOnDomainSelected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnDomainSelected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnDomainSelected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *WwanSelectorCallbackProxy) OnCancel(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnCancel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWwanSelectorCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnCancel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnCancel, TransactionIWwanSelectorCallbackOnCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnCancel, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnCancel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

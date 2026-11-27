@@ -43,9 +43,13 @@ var _ IPersistentVrStateCallbacks = (*PersistentVrStateCallbacksProxy)(nil)
 func (p *PersistentVrStateCallbacksProxy) OnPersistentVrStateChanged(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentVrStateCallbacks+"."+MethodIPersistentVrStateCallbacksOnPersistentVrStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentVrStateCallbacks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPersistentVrStateCallbacks, MethodIPersistentVrStateCallbacksOnPersistentVrStateChanged)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *PersistentVrStateCallbacksProxy) OnPersistentVrStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentVrStateCallbacks, MethodIPersistentVrStateCallbacksOnPersistentVrStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentVrStateCallbacks, MethodIPersistentVrStateCallbacksOnPersistentVrStateChanged, TransactionIPersistentVrStateCallbacksOnPersistentVrStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentVrStateCallbacks, MethodIPersistentVrStateCallbacksOnPersistentVrStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentVrStateCallbacks+"."+MethodIPersistentVrStateCallbacksOnPersistentVrStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

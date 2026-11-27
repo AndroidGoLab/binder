@@ -228,10 +228,14 @@ var _ IBackupManager = (*BackupManagerProxy)(nil)
 func (p *BackupManagerProxy) DataChangedForUser(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerDataChangedForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerDataChangedForUser)
 	_compiledDescs := []string{
@@ -253,16 +257,26 @@ func (p *BackupManagerProxy) DataChangedForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerDataChangedForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerDataChangedForUser, TransactionIBackupManagerDataChangedForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerDataChangedForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerDataChangedForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerDataChangedForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -274,9 +288,13 @@ func (p *BackupManagerProxy) DataChangedForUser(
 func (p *BackupManagerProxy) DataChanged(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerDataChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerDataChanged)
 	_compiledDescs := []string{
@@ -294,16 +312,26 @@ func (p *BackupManagerProxy) DataChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerDataChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerDataChanged, TransactionIBackupManagerDataChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerDataChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerDataChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerDataChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -316,10 +344,14 @@ func (p *BackupManagerProxy) ClearBackupDataForUser(
 	ctx context.Context,
 	transportName string,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerClearBackupDataForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerClearBackupDataForUser)
 	_compiledDescs := []string{
@@ -345,16 +377,26 @@ func (p *BackupManagerProxy) ClearBackupDataForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerClearBackupDataForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerClearBackupDataForUser, TransactionIBackupManagerClearBackupDataForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerClearBackupDataForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerClearBackupDataForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerClearBackupDataForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -367,9 +409,13 @@ func (p *BackupManagerProxy) ClearBackupData(
 	ctx context.Context,
 	transportName string,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerClearBackupData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerClearBackupData)
 	_compiledDescs := []string{
@@ -391,16 +437,26 @@ func (p *BackupManagerProxy) ClearBackupData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerClearBackupData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerClearBackupData, TransactionIBackupManagerClearBackupData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerClearBackupData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerClearBackupData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerClearBackupData)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -413,14 +469,18 @@ func (p *BackupManagerProxy) InitializeTransportsForUser(
 	ctx context.Context,
 	transportNames []string,
 	observer IBackupObserver,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerInitializeTransportsForUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerInitializeTransportsForUser)
 	_compiledDescs := []string{
@@ -430,9 +490,7 @@ func (p *BackupManagerProxy) InitializeTransportsForUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		if transportNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(transportNames)))
 			for _, _item := range transportNames {
 				_data.WriteString16(_item)
@@ -448,9 +506,7 @@ func (p *BackupManagerProxy) InitializeTransportsForUser(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				if transportNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(transportNames)))
 					for _, _item := range transportNames {
 						_data.WriteString16(_item)
@@ -464,16 +520,26 @@ func (p *BackupManagerProxy) InitializeTransportsForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerInitializeTransportsForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerInitializeTransportsForUser, TransactionIBackupManagerInitializeTransportsForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerInitializeTransportsForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerInitializeTransportsForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerInitializeTransportsForUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -491,14 +557,18 @@ func (p *BackupManagerProxy) AgentConnectedForUser(
 	ctx context.Context,
 	packageName string,
 	agent binder.IBinder,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAgentConnectedForUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerAgentConnectedForUser)
 	_compiledDescs := []string{
@@ -528,16 +598,26 @@ func (p *BackupManagerProxy) AgentConnectedForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerAgentConnectedForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerAgentConnectedForUser, TransactionIBackupManagerAgentConnectedForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerAgentConnectedForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAgentConnectedForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerAgentConnectedForUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -555,13 +635,17 @@ func (p *BackupManagerProxy) AgentConnected(
 	ctx context.Context,
 	packageName string,
 	agent binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAgentConnected, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerAgentConnected)
 	_compiledDescs := []string{
@@ -587,16 +671,26 @@ func (p *BackupManagerProxy) AgentConnected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerAgentConnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerAgentConnected, TransactionIBackupManagerAgentConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerAgentConnected, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAgentConnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerAgentConnected)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -613,10 +707,14 @@ func (p *BackupManagerProxy) AgentConnected(
 func (p *BackupManagerProxy) AgentDisconnectedForUser(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAgentDisconnectedForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerAgentDisconnectedForUser)
 	_compiledDescs := []string{
@@ -638,16 +736,26 @@ func (p *BackupManagerProxy) AgentDisconnectedForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerAgentDisconnectedForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerAgentDisconnectedForUser, TransactionIBackupManagerAgentDisconnectedForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerAgentDisconnectedForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAgentDisconnectedForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerAgentDisconnectedForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -659,9 +767,13 @@ func (p *BackupManagerProxy) AgentDisconnectedForUser(
 func (p *BackupManagerProxy) AgentDisconnected(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAgentDisconnected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerAgentDisconnected)
 	_compiledDescs := []string{
@@ -679,16 +791,26 @@ func (p *BackupManagerProxy) AgentDisconnected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerAgentDisconnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerAgentDisconnected, TransactionIBackupManagerAgentDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerAgentDisconnected, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAgentDisconnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerAgentDisconnected)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -701,10 +823,14 @@ func (p *BackupManagerProxy) RestoreAtInstallForUser(
 	ctx context.Context,
 	packageName string,
 	token int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerRestoreAtInstallForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerRestoreAtInstallForUser)
 	_compiledDescs := []string{
@@ -730,16 +856,26 @@ func (p *BackupManagerProxy) RestoreAtInstallForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerRestoreAtInstallForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerRestoreAtInstallForUser, TransactionIBackupManagerRestoreAtInstallForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerRestoreAtInstallForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerRestoreAtInstallForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerRestoreAtInstallForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -752,9 +888,13 @@ func (p *BackupManagerProxy) RestoreAtInstall(
 	ctx context.Context,
 	packageName string,
 	token int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerRestoreAtInstall, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerRestoreAtInstall)
 	_compiledDescs := []string{
@@ -776,16 +916,26 @@ func (p *BackupManagerProxy) RestoreAtInstall(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerRestoreAtInstall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerRestoreAtInstall, TransactionIBackupManagerRestoreAtInstall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerRestoreAtInstall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerRestoreAtInstall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerRestoreAtInstall)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -797,10 +947,14 @@ func (p *BackupManagerProxy) RestoreAtInstall(
 func (p *BackupManagerProxy) SetBackupEnabledForUser(
 	ctx context.Context,
 	isEnabled bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupEnabledForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerSetBackupEnabledForUser)
 	_compiledDescs := []string{
@@ -822,16 +976,26 @@ func (p *BackupManagerProxy) SetBackupEnabledForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSetBackupEnabledForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSetBackupEnabledForUser, TransactionIBackupManagerSetBackupEnabledForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSetBackupEnabledForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupEnabledForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupEnabledForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -843,10 +1007,14 @@ func (p *BackupManagerProxy) SetBackupEnabledForUser(
 func (p *BackupManagerProxy) SetFrameworkSchedulingEnabledForUser(
 	ctx context.Context,
 	isEnabled bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetFrameworkSchedulingEnabledForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerSetFrameworkSchedulingEnabledForUser)
 	_compiledDescs := []string{
@@ -868,16 +1036,26 @@ func (p *BackupManagerProxy) SetFrameworkSchedulingEnabledForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSetFrameworkSchedulingEnabledForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSetFrameworkSchedulingEnabledForUser, TransactionIBackupManagerSetFrameworkSchedulingEnabledForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSetFrameworkSchedulingEnabledForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetFrameworkSchedulingEnabledForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerSetFrameworkSchedulingEnabledForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -889,9 +1067,13 @@ func (p *BackupManagerProxy) SetFrameworkSchedulingEnabledForUser(
 func (p *BackupManagerProxy) SetBackupEnabled(
 	ctx context.Context,
 	isEnabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerSetBackupEnabled)
 	_compiledDescs := []string{
@@ -909,16 +1091,26 @@ func (p *BackupManagerProxy) SetBackupEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSetBackupEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSetBackupEnabled, TransactionIBackupManagerSetBackupEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSetBackupEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -930,10 +1122,14 @@ func (p *BackupManagerProxy) SetBackupEnabled(
 func (p *BackupManagerProxy) SetAutoRestoreForUser(
 	ctx context.Context,
 	doAutoRestore bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetAutoRestoreForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerSetAutoRestoreForUser)
 	_compiledDescs := []string{
@@ -955,16 +1151,26 @@ func (p *BackupManagerProxy) SetAutoRestoreForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSetAutoRestoreForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSetAutoRestoreForUser, TransactionIBackupManagerSetAutoRestoreForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSetAutoRestoreForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetAutoRestoreForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerSetAutoRestoreForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -976,9 +1182,13 @@ func (p *BackupManagerProxy) SetAutoRestoreForUser(
 func (p *BackupManagerProxy) SetAutoRestore(
 	ctx context.Context,
 	doAutoRestore bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetAutoRestore, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerSetAutoRestore)
 	_compiledDescs := []string{
@@ -996,16 +1206,26 @@ func (p *BackupManagerProxy) SetAutoRestore(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSetAutoRestore)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSetAutoRestore, TransactionIBackupManagerSetAutoRestore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSetAutoRestore, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetAutoRestore, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerSetAutoRestore)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1016,11 +1236,14 @@ func (p *BackupManagerProxy) SetAutoRestore(
 
 func (p *BackupManagerProxy) IsBackupEnabledForUser(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupEnabledForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerIsBackupEnabledForUser)
 	_compiledDescs := []string{
@@ -1038,16 +1261,26 @@ func (p *BackupManagerProxy) IsBackupEnabledForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerIsBackupEnabledForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerIsBackupEnabledForUser, TransactionIBackupManagerIsBackupEnabledForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerIsBackupEnabledForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupEnabledForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupEnabledForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1063,22 +1296,35 @@ func (p *BackupManagerProxy) IsBackupEnabledForUser(
 
 func (p *BackupManagerProxy) IsBackupEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerIsBackupEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerIsBackupEnabled, TransactionIBackupManagerIsBackupEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerIsBackupEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1096,10 +1342,13 @@ func (p *BackupManagerProxy) SetBackupPassword(
 	ctx context.Context,
 	currentPw string,
 	newPw string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupPassword, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerSetBackupPassword)
 	_compiledDescs := []string{
@@ -1121,16 +1370,26 @@ func (p *BackupManagerProxy) SetBackupPassword(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSetBackupPassword)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSetBackupPassword, TransactionIBackupManagerSetBackupPassword)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSetBackupPassword, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupPassword, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupPassword)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1146,22 +1405,35 @@ func (p *BackupManagerProxy) SetBackupPassword(
 
 func (p *BackupManagerProxy) HasBackupPassword(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerHasBackupPassword, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerHasBackupPassword)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerHasBackupPassword, TransactionIBackupManagerHasBackupPassword)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerHasBackupPassword, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerHasBackupPassword, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerHasBackupPassword)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1177,10 +1449,14 @@ func (p *BackupManagerProxy) HasBackupPassword(
 
 func (p *BackupManagerProxy) BackupNowForUser(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerBackupNowForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerBackupNowForUser)
 	_compiledDescs := []string{
@@ -1198,16 +1474,26 @@ func (p *BackupManagerProxy) BackupNowForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerBackupNowForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerBackupNowForUser, TransactionIBackupManagerBackupNowForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerBackupNowForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerBackupNowForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerBackupNowForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1218,21 +1504,35 @@ func (p *BackupManagerProxy) BackupNowForUser(
 
 func (p *BackupManagerProxy) BackupNow(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerBackupNow, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerBackupNow)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerBackupNow, TransactionIBackupManagerBackupNow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerBackupNow, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerBackupNow, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerBackupNow)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1253,10 +1553,14 @@ func (p *BackupManagerProxy) AdbBackup(
 	doCompress bool,
 	doKeyValue bool,
 	packageNames []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAdbBackup, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerAdbBackup)
 	_compiledDescs := []string{
@@ -1283,9 +1587,7 @@ func (p *BackupManagerProxy) AdbBackup(
 		_data.WriteBool(allIncludesSystem)
 		_data.WriteBool(doCompress)
 		_data.WriteBool(doKeyValue)
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -1316,9 +1618,7 @@ func (p *BackupManagerProxy) AdbBackup(
 			case 9:
 				_data.WriteBool(doKeyValue)
 			case 10:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -1328,16 +1628,26 @@ func (p *BackupManagerProxy) AdbBackup(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerAdbBackup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerAdbBackup, TransactionIBackupManagerAdbBackup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerAdbBackup, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAdbBackup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerAdbBackup)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1349,10 +1659,14 @@ func (p *BackupManagerProxy) AdbBackup(
 func (p *BackupManagerProxy) FullTransportBackupForUser(
 	ctx context.Context,
 	packageNames []string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerFullTransportBackupForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerFullTransportBackupForUser)
 	_compiledDescs := []string{
@@ -1361,9 +1675,7 @@ func (p *BackupManagerProxy) FullTransportBackupForUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -1376,9 +1688,7 @@ func (p *BackupManagerProxy) FullTransportBackupForUser(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -1388,16 +1698,26 @@ func (p *BackupManagerProxy) FullTransportBackupForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerFullTransportBackupForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerFullTransportBackupForUser, TransactionIBackupManagerFullTransportBackupForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerFullTransportBackupForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerFullTransportBackupForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerFullTransportBackupForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1409,10 +1729,14 @@ func (p *BackupManagerProxy) FullTransportBackupForUser(
 func (p *BackupManagerProxy) AdbRestore(
 	ctx context.Context,
 	fd int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAdbRestore, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerAdbRestore)
 	_compiledDescs := []string{
@@ -1434,16 +1758,26 @@ func (p *BackupManagerProxy) AdbRestore(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerAdbRestore)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerAdbRestore, TransactionIBackupManagerAdbRestore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerAdbRestore, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAdbRestore, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerAdbRestore)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1459,14 +1793,18 @@ func (p *BackupManagerProxy) AcknowledgeFullBackupOrRestoreForUser(
 	curPassword string,
 	encryptionPassword string,
 	observer IFullBackupRestoreObserver,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAcknowledgeFullBackupOrRestoreForUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerAcknowledgeFullBackupOrRestoreForUser)
 	_compiledDescs := []string{
@@ -1508,16 +1846,26 @@ func (p *BackupManagerProxy) AcknowledgeFullBackupOrRestoreForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerAcknowledgeFullBackupOrRestoreForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerAcknowledgeFullBackupOrRestoreForUser, TransactionIBackupManagerAcknowledgeFullBackupOrRestoreForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerAcknowledgeFullBackupOrRestoreForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAcknowledgeFullBackupOrRestoreForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerAcknowledgeFullBackupOrRestoreForUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1538,13 +1886,17 @@ func (p *BackupManagerProxy) AcknowledgeFullBackupOrRestore(
 	curPassword string,
 	encryptionPassword string,
 	observer IFullBackupRestoreObserver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAcknowledgeFullBackupOrRestore, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerAcknowledgeFullBackupOrRestore)
 	_compiledDescs := []string{
@@ -1582,16 +1934,26 @@ func (p *BackupManagerProxy) AcknowledgeFullBackupOrRestore(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerAcknowledgeFullBackupOrRestore)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerAcknowledgeFullBackupOrRestore, TransactionIBackupManagerAcknowledgeFullBackupOrRestore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerAcknowledgeFullBackupOrRestore, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAcknowledgeFullBackupOrRestore, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerAcknowledgeFullBackupOrRestore)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1613,14 +1975,18 @@ func (p *BackupManagerProxy) UpdateTransportAttributesForUser(
 	currentDestinationString string,
 	dataManagementIntent content.Intent,
 	dataManagementLabel string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerUpdateTransportAttributesForUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerUpdateTransportAttributesForUser)
 	_compiledDescs := []string{
@@ -1680,16 +2046,26 @@ func (p *BackupManagerProxy) UpdateTransportAttributesForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerUpdateTransportAttributesForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerUpdateTransportAttributesForUser, TransactionIBackupManagerUpdateTransportAttributesForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerUpdateTransportAttributesForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerUpdateTransportAttributesForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerUpdateTransportAttributesForUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1705,11 +2081,14 @@ func (p *BackupManagerProxy) UpdateTransportAttributesForUser(
 
 func (p *BackupManagerProxy) GetCurrentTransportForUser(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransportForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransportForUser)
 	_compiledDescs := []string{
@@ -1727,16 +2106,26 @@ func (p *BackupManagerProxy) GetCurrentTransportForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransportForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransportForUser, TransactionIBackupManagerGetCurrentTransportForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransportForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransportForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransportForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1752,22 +2141,35 @@ func (p *BackupManagerProxy) GetCurrentTransportForUser(
 
 func (p *BackupManagerProxy) GetCurrentTransport(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransport, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransport)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransport, TransactionIBackupManagerGetCurrentTransport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransport, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransport, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransport)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1783,11 +2185,14 @@ func (p *BackupManagerProxy) GetCurrentTransport(
 
 func (p *BackupManagerProxy) GetCurrentTransportComponentForUser(
 	ctx context.Context,
-) (content.ComponentName, error) {
-	var _result content.ComponentName
+) (_result content.ComponentName, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransportComponentForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransportComponentForUser)
 	_compiledDescs := []string{
@@ -1805,16 +2210,26 @@ func (p *BackupManagerProxy) GetCurrentTransportComponentForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransportComponentForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransportComponentForUser, TransactionIBackupManagerGetCurrentTransportComponentForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransportComponentForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransportComponentForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransportComponentForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1835,11 +2250,14 @@ func (p *BackupManagerProxy) GetCurrentTransportComponentForUser(
 
 func (p *BackupManagerProxy) ListAllTransportsForUser(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransportsForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerListAllTransportsForUser)
 	_compiledDescs := []string{
@@ -1857,16 +2275,26 @@ func (p *BackupManagerProxy) ListAllTransportsForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerListAllTransportsForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerListAllTransportsForUser, TransactionIBackupManagerListAllTransportsForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerListAllTransportsForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransportsForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransportsForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1895,22 +2323,35 @@ func (p *BackupManagerProxy) ListAllTransportsForUser(
 
 func (p *BackupManagerProxy) ListAllTransports(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransports, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerListAllTransports)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerListAllTransports, TransactionIBackupManagerListAllTransports)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerListAllTransports, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransports, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransports)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1939,11 +2380,14 @@ func (p *BackupManagerProxy) ListAllTransports(
 
 func (p *BackupManagerProxy) ListAllTransportComponentsForUser(
 	ctx context.Context,
-) ([]content.ComponentName, error) {
-	var _result []content.ComponentName
+) (_result []content.ComponentName, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransportComponentsForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerListAllTransportComponentsForUser)
 	_compiledDescs := []string{
@@ -1961,16 +2405,26 @@ func (p *BackupManagerProxy) ListAllTransportComponentsForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerListAllTransportComponentsForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerListAllTransportComponentsForUser, TransactionIBackupManagerListAllTransportComponentsForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerListAllTransportComponentsForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransportComponentsForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransportComponentsForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2004,22 +2458,35 @@ func (p *BackupManagerProxy) ListAllTransportComponentsForUser(
 
 func (p *BackupManagerProxy) GetTransportWhitelist(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetTransportWhitelist, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetTransportWhitelist)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetTransportWhitelist, TransactionIBackupManagerGetTransportWhitelist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetTransportWhitelist, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetTransportWhitelist, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerGetTransportWhitelist)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2049,11 +2516,14 @@ func (p *BackupManagerProxy) GetTransportWhitelist(
 func (p *BackupManagerProxy) SelectBackupTransportForUser(
 	ctx context.Context,
 	transport string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSelectBackupTransportForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransportForUser)
 	_compiledDescs := []string{
@@ -2075,16 +2545,26 @@ func (p *BackupManagerProxy) SelectBackupTransportForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransportForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransportForUser, TransactionIBackupManagerSelectBackupTransportForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransportForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSelectBackupTransportForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerSelectBackupTransportForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2101,10 +2581,13 @@ func (p *BackupManagerProxy) SelectBackupTransportForUser(
 func (p *BackupManagerProxy) SelectBackupTransport(
 	ctx context.Context,
 	transport string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSelectBackupTransport, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransport)
 	_compiledDescs := []string{
@@ -2122,16 +2605,26 @@ func (p *BackupManagerProxy) SelectBackupTransport(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransport)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransport, TransactionIBackupManagerSelectBackupTransport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransport, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSelectBackupTransport, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerSelectBackupTransport)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2149,14 +2642,18 @@ func (p *BackupManagerProxy) SelectBackupTransportAsyncForUser(
 	ctx context.Context,
 	transport content.ComponentName,
 	listener ISelectBackupTransportCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSelectBackupTransportAsyncForUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransportAsyncForUser)
 	_compiledDescs := []string{
@@ -2192,16 +2689,26 @@ func (p *BackupManagerProxy) SelectBackupTransportAsyncForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransportAsyncForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransportAsyncForUser, TransactionIBackupManagerSelectBackupTransportAsyncForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransportAsyncForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSelectBackupTransportAsyncForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerSelectBackupTransportAsyncForUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2218,15 +2725,18 @@ func (p *BackupManagerProxy) SelectBackupTransportAsyncForUser(
 func (p *BackupManagerProxy) GetConfigurationIntentForUser(
 	ctx context.Context,
 	transport string,
-) (content.Intent, error) {
-	var _result content.Intent
+) (_result content.Intent, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetConfigurationIntentForUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerGetConfigurationIntentForUser)
 	_compiledDescs := []string{
@@ -2248,16 +2758,26 @@ func (p *BackupManagerProxy) GetConfigurationIntentForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetConfigurationIntentForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetConfigurationIntentForUser, TransactionIBackupManagerGetConfigurationIntentForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetConfigurationIntentForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetConfigurationIntentForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerGetConfigurationIntentForUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2284,14 +2804,17 @@ func (p *BackupManagerProxy) GetConfigurationIntentForUser(
 func (p *BackupManagerProxy) GetConfigurationIntent(
 	ctx context.Context,
 	transport string,
-) (content.Intent, error) {
-	var _result content.Intent
+) (_result content.Intent, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetConfigurationIntent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerGetConfigurationIntent)
 	_compiledDescs := []string{
@@ -2309,16 +2832,26 @@ func (p *BackupManagerProxy) GetConfigurationIntent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetConfigurationIntent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetConfigurationIntent, TransactionIBackupManagerGetConfigurationIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetConfigurationIntent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetConfigurationIntent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerGetConfigurationIntent)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2345,11 +2878,14 @@ func (p *BackupManagerProxy) GetConfigurationIntent(
 func (p *BackupManagerProxy) GetDestinationStringForUser(
 	ctx context.Context,
 	transport string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetDestinationStringForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerGetDestinationStringForUser)
 	_compiledDescs := []string{
@@ -2371,16 +2907,26 @@ func (p *BackupManagerProxy) GetDestinationStringForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetDestinationStringForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetDestinationStringForUser, TransactionIBackupManagerGetDestinationStringForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetDestinationStringForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetDestinationStringForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerGetDestinationStringForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2397,10 +2943,13 @@ func (p *BackupManagerProxy) GetDestinationStringForUser(
 func (p *BackupManagerProxy) GetDestinationString(
 	ctx context.Context,
 	transport string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetDestinationString, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerGetDestinationString)
 	_compiledDescs := []string{
@@ -2418,16 +2967,26 @@ func (p *BackupManagerProxy) GetDestinationString(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetDestinationString)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetDestinationString, TransactionIBackupManagerGetDestinationString)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetDestinationString, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetDestinationString, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerGetDestinationString)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2444,15 +3003,18 @@ func (p *BackupManagerProxy) GetDestinationString(
 func (p *BackupManagerProxy) GetDataManagementIntentForUser(
 	ctx context.Context,
 	transport string,
-) (content.Intent, error) {
-	var _result content.Intent
+) (_result content.Intent, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetDataManagementIntentForUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerGetDataManagementIntentForUser)
 	_compiledDescs := []string{
@@ -2474,16 +3036,26 @@ func (p *BackupManagerProxy) GetDataManagementIntentForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetDataManagementIntentForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetDataManagementIntentForUser, TransactionIBackupManagerGetDataManagementIntentForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetDataManagementIntentForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetDataManagementIntentForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerGetDataManagementIntentForUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2510,14 +3082,17 @@ func (p *BackupManagerProxy) GetDataManagementIntentForUser(
 func (p *BackupManagerProxy) GetDataManagementIntent(
 	ctx context.Context,
 	transport string,
-) (content.Intent, error) {
-	var _result content.Intent
+) (_result content.Intent, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetDataManagementIntent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerGetDataManagementIntent)
 	_compiledDescs := []string{
@@ -2535,16 +3110,26 @@ func (p *BackupManagerProxy) GetDataManagementIntent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetDataManagementIntent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetDataManagementIntent, TransactionIBackupManagerGetDataManagementIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetDataManagementIntent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetDataManagementIntent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerGetDataManagementIntent)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2571,15 +3156,18 @@ func (p *BackupManagerProxy) GetDataManagementIntent(
 func (p *BackupManagerProxy) GetDataManagementLabelForUser(
 	ctx context.Context,
 	transport string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetDataManagementLabelForUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerGetDataManagementLabelForUser)
 	_compiledDescs := []string{
@@ -2601,16 +3189,26 @@ func (p *BackupManagerProxy) GetDataManagementLabelForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetDataManagementLabelForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetDataManagementLabelForUser, TransactionIBackupManagerGetDataManagementLabelForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetDataManagementLabelForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetDataManagementLabelForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerGetDataManagementLabelForUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2633,15 +3231,18 @@ func (p *BackupManagerProxy) BeginRestoreSessionForUser(
 	ctx context.Context,
 	packageName string,
 	transportID string,
-) (IRestoreSession, error) {
-	var _result IRestoreSession
+) (_result IRestoreSession, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerBeginRestoreSessionForUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerBeginRestoreSessionForUser)
 	_compiledDescs := []string{
@@ -2667,16 +3268,26 @@ func (p *BackupManagerProxy) BeginRestoreSessionForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerBeginRestoreSessionForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerBeginRestoreSessionForUser, TransactionIBackupManagerBeginRestoreSessionForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerBeginRestoreSessionForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerBeginRestoreSessionForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerBeginRestoreSessionForUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2702,10 +3313,14 @@ func (p *BackupManagerProxy) OpCompleteForUser(
 	ctx context.Context,
 	token int32,
 	result int64,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerOpCompleteForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerOpCompleteForUser)
 	_compiledDescs := []string{
@@ -2731,16 +3346,26 @@ func (p *BackupManagerProxy) OpCompleteForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerOpCompleteForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerOpCompleteForUser, TransactionIBackupManagerOpCompleteForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerOpCompleteForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerOpCompleteForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerOpCompleteForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2753,9 +3378,13 @@ func (p *BackupManagerProxy) OpComplete(
 	ctx context.Context,
 	token int32,
 	result int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerOpComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerOpComplete)
 	_compiledDescs := []string{
@@ -2777,16 +3406,26 @@ func (p *BackupManagerProxy) OpComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerOpComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerOpComplete, TransactionIBackupManagerOpComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerOpComplete, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerOpComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerOpComplete)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2799,9 +3438,13 @@ func (p *BackupManagerProxy) SetBackupServiceActive(
 	ctx context.Context,
 	whichUser int32,
 	makeActive bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupServiceActive, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerSetBackupServiceActive)
 	_compiledDescs := []string{
@@ -2823,16 +3466,26 @@ func (p *BackupManagerProxy) SetBackupServiceActive(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSetBackupServiceActive)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSetBackupServiceActive, TransactionIBackupManagerSetBackupServiceActive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSetBackupServiceActive, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupServiceActive, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupServiceActive)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2844,10 +3497,13 @@ func (p *BackupManagerProxy) SetBackupServiceActive(
 func (p *BackupManagerProxy) IsBackupServiceActive(
 	ctx context.Context,
 	whichUser int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupServiceActive, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerIsBackupServiceActive)
 	_compiledDescs := []string{
@@ -2865,16 +3521,26 @@ func (p *BackupManagerProxy) IsBackupServiceActive(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerIsBackupServiceActive)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerIsBackupServiceActive, TransactionIBackupManagerIsBackupServiceActive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerIsBackupServiceActive, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupServiceActive, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupServiceActive)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2890,11 +3556,14 @@ func (p *BackupManagerProxy) IsBackupServiceActive(
 
 func (p *BackupManagerProxy) IsUserReadyForBackup(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerIsUserReadyForBackup, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerIsUserReadyForBackup)
 	_compiledDescs := []string{
@@ -2912,16 +3581,26 @@ func (p *BackupManagerProxy) IsUserReadyForBackup(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerIsUserReadyForBackup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerIsUserReadyForBackup, TransactionIBackupManagerIsUserReadyForBackup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerIsUserReadyForBackup, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerIsUserReadyForBackup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerIsUserReadyForBackup)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2938,11 +3617,14 @@ func (p *BackupManagerProxy) IsUserReadyForBackup(
 func (p *BackupManagerProxy) GetAvailableRestoreTokenForUser(
 	ctx context.Context,
 	packageName string,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetAvailableRestoreTokenForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerGetAvailableRestoreTokenForUser)
 	_compiledDescs := []string{
@@ -2964,16 +3646,26 @@ func (p *BackupManagerProxy) GetAvailableRestoreTokenForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetAvailableRestoreTokenForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetAvailableRestoreTokenForUser, TransactionIBackupManagerGetAvailableRestoreTokenForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetAvailableRestoreTokenForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetAvailableRestoreTokenForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerGetAvailableRestoreTokenForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2990,11 +3682,14 @@ func (p *BackupManagerProxy) GetAvailableRestoreTokenForUser(
 func (p *BackupManagerProxy) IsAppEligibleForBackupForUser(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerIsAppEligibleForBackupForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerIsAppEligibleForBackupForUser)
 	_compiledDescs := []string{
@@ -3016,16 +3711,26 @@ func (p *BackupManagerProxy) IsAppEligibleForBackupForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerIsAppEligibleForBackupForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerIsAppEligibleForBackupForUser, TransactionIBackupManagerIsAppEligibleForBackupForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerIsAppEligibleForBackupForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerIsAppEligibleForBackupForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerIsAppEligibleForBackupForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3042,11 +3747,14 @@ func (p *BackupManagerProxy) IsAppEligibleForBackupForUser(
 func (p *BackupManagerProxy) FilterAppsEligibleForBackupForUser(
 	ctx context.Context,
 	packages []string,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerFilterAppsEligibleForBackupForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerFilterAppsEligibleForBackupForUser)
 	_compiledDescs := []string{
@@ -3055,9 +3763,7 @@ func (p *BackupManagerProxy) FilterAppsEligibleForBackupForUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		if packages == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
@@ -3070,9 +3776,7 @@ func (p *BackupManagerProxy) FilterAppsEligibleForBackupForUser(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				if packages == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
@@ -3082,16 +3786,26 @@ func (p *BackupManagerProxy) FilterAppsEligibleForBackupForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerFilterAppsEligibleForBackupForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerFilterAppsEligibleForBackupForUser, TransactionIBackupManagerFilterAppsEligibleForBackupForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerFilterAppsEligibleForBackupForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerFilterAppsEligibleForBackupForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerFilterAppsEligibleForBackupForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3124,15 +3838,18 @@ func (p *BackupManagerProxy) RequestBackupForUser(
 	observer IBackupObserver,
 	monitor IBackupManagerMonitor,
 	flags int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerRequestBackupForUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerRequestBackupForUser)
 	_compiledDescs := []string{
@@ -3144,9 +3861,7 @@ func (p *BackupManagerProxy) RequestBackupForUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		if packages == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
@@ -3166,9 +3881,7 @@ func (p *BackupManagerProxy) RequestBackupForUser(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				if packages == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
@@ -3188,16 +3901,26 @@ func (p *BackupManagerProxy) RequestBackupForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerRequestBackupForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerRequestBackupForUser, TransactionIBackupManagerRequestBackupForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerRequestBackupForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerRequestBackupForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerRequestBackupForUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3222,14 +3945,17 @@ func (p *BackupManagerProxy) RequestBackup(
 	observer IBackupObserver,
 	monitor IBackupManagerMonitor,
 	flags int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerRequestBackup, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerRequestBackup)
 	_compiledDescs := []string{
@@ -3239,9 +3965,7 @@ func (p *BackupManagerProxy) RequestBackup(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if packages == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
@@ -3259,9 +3983,7 @@ func (p *BackupManagerProxy) RequestBackup(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if packages == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
@@ -3281,16 +4003,26 @@ func (p *BackupManagerProxy) RequestBackup(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerRequestBackup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerRequestBackup, TransactionIBackupManagerRequestBackup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerRequestBackup, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerRequestBackup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerRequestBackup)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -3311,10 +4043,14 @@ func (p *BackupManagerProxy) RequestBackup(
 
 func (p *BackupManagerProxy) CancelBackupsForUser(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerCancelBackupsForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerCancelBackupsForUser)
 	_compiledDescs := []string{
@@ -3332,16 +4068,26 @@ func (p *BackupManagerProxy) CancelBackupsForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerCancelBackupsForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerCancelBackupsForUser, TransactionIBackupManagerCancelBackupsForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerCancelBackupsForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerCancelBackupsForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerCancelBackupsForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3352,21 +4098,35 @@ func (p *BackupManagerProxy) CancelBackupsForUser(
 
 func (p *BackupManagerProxy) CancelBackups(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerCancelBackups, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerCancelBackups)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerCancelBackups, TransactionIBackupManagerCancelBackups)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerCancelBackups, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerCancelBackups, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerCancelBackups)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3378,10 +4138,13 @@ func (p *BackupManagerProxy) CancelBackups(
 func (p *BackupManagerProxy) GetUserForAncestralSerialNumber(
 	ctx context.Context,
 	ancestralSerialNumber int64,
-) (os.UserHandle, error) {
-	var _result os.UserHandle
+) (_result os.UserHandle, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetUserForAncestralSerialNumber, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerGetUserForAncestralSerialNumber)
 	_compiledDescs := []string{
@@ -3399,16 +4162,26 @@ func (p *BackupManagerProxy) GetUserForAncestralSerialNumber(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetUserForAncestralSerialNumber)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetUserForAncestralSerialNumber, TransactionIBackupManagerGetUserForAncestralSerialNumber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetUserForAncestralSerialNumber, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetUserForAncestralSerialNumber, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerGetUserForAncestralSerialNumber)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3430,9 +4203,13 @@ func (p *BackupManagerProxy) GetUserForAncestralSerialNumber(
 func (p *BackupManagerProxy) SetAncestralSerialNumber(
 	ctx context.Context,
 	ancestralSerialNumber int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetAncestralSerialNumber, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerSetAncestralSerialNumber)
 	_compiledDescs := []string{
@@ -3450,16 +4227,26 @@ func (p *BackupManagerProxy) SetAncestralSerialNumber(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSetAncestralSerialNumber)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSetAncestralSerialNumber, TransactionIBackupManagerSetAncestralSerialNumber)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSetAncestralSerialNumber, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetAncestralSerialNumber, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerSetAncestralSerialNumber)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3472,9 +4259,13 @@ func (p *BackupManagerProxy) ExcludeKeysFromRestore(
 	ctx context.Context,
 	packageName string,
 	keys []string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerExcludeKeysFromRestore, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerExcludeKeysFromRestore)
 	_compiledDescs := []string{
@@ -3483,9 +4274,7 @@ func (p *BackupManagerProxy) ExcludeKeysFromRestore(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if keys == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(keys)))
 			for _, _item := range keys {
 				_data.WriteString16(_item)
@@ -3498,9 +4287,7 @@ func (p *BackupManagerProxy) ExcludeKeysFromRestore(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if keys == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(keys)))
 					for _, _item := range keys {
 						_data.WriteString16(_item)
@@ -3510,16 +4297,26 @@ func (p *BackupManagerProxy) ExcludeKeysFromRestore(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerExcludeKeysFromRestore)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerExcludeKeysFromRestore, TransactionIBackupManagerExcludeKeysFromRestore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerExcludeKeysFromRestore, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerExcludeKeysFromRestore, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerExcludeKeysFromRestore)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3532,9 +4329,13 @@ func (p *BackupManagerProxy) ReportDelayedRestoreResult(
 	ctx context.Context,
 	packageName string,
 	results []BackupRestoreEventLoggerDataTypeResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerReportDelayedRestoreResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupManager, MethodIBackupManagerReportDelayedRestoreResult)
 	_compiledDescs := []string{
@@ -3543,9 +4344,7 @@ func (p *BackupManagerProxy) ReportDelayedRestoreResult(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if results == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(results)))
 			for _, _item := range results {
 				_data.WriteInt32(1)
@@ -3561,9 +4360,7 @@ func (p *BackupManagerProxy) ReportDelayedRestoreResult(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if results == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(results)))
 					for _, _item := range results {
 						_data.WriteInt32(1)
@@ -3576,16 +4373,26 @@ func (p *BackupManagerProxy) ReportDelayedRestoreResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerReportDelayedRestoreResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerReportDelayedRestoreResult, TransactionIBackupManagerReportDelayedRestoreResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerReportDelayedRestoreResult, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerReportDelayedRestoreResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBackupManager+"."+MethodIBackupManagerReportDelayedRestoreResult)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

@@ -46,18 +46,20 @@ var _ ISurfaceControlViewHostParent = (*SurfaceControlViewHostParentProxy)(nil)
 func (p *SurfaceControlViewHostParentProxy) UpdateParams(
 	ctx context.Context,
 	childAttrs []WindowManagerLayoutParams,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHostParent+"."+MethodISurfaceControlViewHostParentUpdateParams, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHostParent)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceControlViewHostParent, MethodISurfaceControlViewHostParentUpdateParams)
 	_compiledDescs := []string{
 		"[Landroid/view/WindowManager$LayoutParams;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if childAttrs == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(childAttrs)))
 			for _, _item := range childAttrs {
 				_data.WriteInt32(1)
@@ -71,9 +73,7 @@ func (p *SurfaceControlViewHostParentProxy) UpdateParams(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if childAttrs == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(childAttrs)))
 					for _, _item := range childAttrs {
 						_data.WriteInt32(1)
@@ -86,21 +86,33 @@ func (p *SurfaceControlViewHostParentProxy) UpdateParams(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHostParent, MethodISurfaceControlViewHostParentUpdateParams)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceControlViewHostParent, MethodISurfaceControlViewHostParentUpdateParams, TransactionISurfaceControlViewHostParentUpdateParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHostParent, MethodISurfaceControlViewHostParentUpdateParams, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHostParent+"."+MethodISurfaceControlViewHostParentUpdateParams, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SurfaceControlViewHostParentProxy) ForwardBackKeyToParent(
 	ctx context.Context,
 	keyEvent KeyEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHostParent+"."+MethodISurfaceControlViewHostParentForwardBackKeyToParent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHostParent)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceControlViewHostParent, MethodISurfaceControlViewHostParentForwardBackKeyToParent)
 	_compiledDescs := []string{
@@ -124,12 +136,20 @@ func (p *SurfaceControlViewHostParentProxy) ForwardBackKeyToParent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHostParent, MethodISurfaceControlViewHostParentForwardBackKeyToParent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceControlViewHostParent, MethodISurfaceControlViewHostParentForwardBackKeyToParent, TransactionISurfaceControlViewHostParentForwardBackKeyToParent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHostParent, MethodISurfaceControlViewHostParentForwardBackKeyToParent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHostParent+"."+MethodISurfaceControlViewHostParentForwardBackKeyToParent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

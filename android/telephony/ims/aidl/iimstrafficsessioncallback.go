@@ -46,26 +46,42 @@ var _ IImsTrafficSessionCallback = (*ImsTrafficSessionCallbackProxy)(nil)
 
 func (p *ImsTrafficSessionCallbackProxy) OnReady(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsTrafficSessionCallback+"."+MethodIImsTrafficSessionCallbackOnReady, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsTrafficSessionCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsTrafficSessionCallback, MethodIImsTrafficSessionCallbackOnReady)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsTrafficSessionCallback, MethodIImsTrafficSessionCallbackOnReady, TransactionIImsTrafficSessionCallbackOnReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsTrafficSessionCallback, MethodIImsTrafficSessionCallbackOnReady, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsTrafficSessionCallback+"."+MethodIImsTrafficSessionCallbackOnReady, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsTrafficSessionCallbackProxy) OnError(
 	ctx context.Context,
 	info feature.ConnectionFailureInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsTrafficSessionCallback+"."+MethodIImsTrafficSessionCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsTrafficSessionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsTrafficSessionCallback, MethodIImsTrafficSessionCallbackOnError)
 	_compiledDescs := []string{
@@ -89,12 +105,20 @@ func (p *ImsTrafficSessionCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsTrafficSessionCallback, MethodIImsTrafficSessionCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsTrafficSessionCallback, MethodIImsTrafficSessionCallbackOnError, TransactionIImsTrafficSessionCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsTrafficSessionCallback, MethodIImsTrafficSessionCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsTrafficSessionCallback+"."+MethodIImsTrafficSessionCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

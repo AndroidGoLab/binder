@@ -52,13 +52,17 @@ var _ ITransportSelectorCallback = (*TransportSelectorCallbackProxy)(nil)
 func (p *TransportSelectorCallbackProxy) OnCreated(
 	ctx context.Context,
 	selector IDomainSelector,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportSelectorCallback+"."+MethodITransportSelectorCallbackOnCreated, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITransportSelectorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnCreated)
 	_compiledDescs := []string{
@@ -80,21 +84,33 @@ func (p *TransportSelectorCallbackProxy) OnCreated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnCreated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnCreated, TransactionITransportSelectorCallbackOnCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnCreated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportSelectorCallback+"."+MethodITransportSelectorCallbackOnCreated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TransportSelectorCallbackProxy) OnWlanSelected(
 	ctx context.Context,
 	useEmergencyPdn bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportSelectorCallback+"."+MethodITransportSelectorCallbackOnWlanSelected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITransportSelectorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnWlanSelected)
 	_compiledDescs := []string{
@@ -112,25 +128,37 @@ func (p *TransportSelectorCallbackProxy) OnWlanSelected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnWlanSelected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnWlanSelected, TransactionITransportSelectorCallbackOnWlanSelected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnWlanSelected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportSelectorCallback+"."+MethodITransportSelectorCallbackOnWlanSelected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TransportSelectorCallbackProxy) OnWwanSelectedAsync(
 	ctx context.Context,
 	cb ITransportSelectorResultCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportSelectorCallback+"."+MethodITransportSelectorCallbackOnWwanSelectedAsync, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITransportSelectorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnWwanSelectedAsync)
 	_compiledDescs := []string{
@@ -152,21 +180,33 @@ func (p *TransportSelectorCallbackProxy) OnWwanSelectedAsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnWwanSelectedAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnWwanSelectedAsync, TransactionITransportSelectorCallbackOnWwanSelectedAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnWwanSelectedAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportSelectorCallback+"."+MethodITransportSelectorCallbackOnWwanSelectedAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TransportSelectorCallbackProxy) OnSelectionTerminated(
 	ctx context.Context,
 	cause int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportSelectorCallback+"."+MethodITransportSelectorCallbackOnSelectionTerminated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITransportSelectorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnSelectionTerminated)
 	_compiledDescs := []string{
@@ -184,12 +224,20 @@ func (p *TransportSelectorCallbackProxy) OnSelectionTerminated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnSelectionTerminated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnSelectionTerminated, TransactionITransportSelectorCallbackOnSelectionTerminated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnSelectionTerminated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportSelectorCallback+"."+MethodITransportSelectorCallbackOnSelectionTerminated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

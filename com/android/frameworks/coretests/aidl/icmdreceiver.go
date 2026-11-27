@@ -49,9 +49,13 @@ var _ ICmdReceiver = (*CmdReceiverProxy)(nil)
 func (p *CmdReceiverProxy) DoSomeWork(
 	ctx context.Context,
 	durationMs int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICmdReceiver+"."+MethodICmdReceiverDoSomeWork, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICmdReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICmdReceiver, MethodICmdReceiverDoSomeWork)
 	_compiledDescs := []string{
@@ -69,16 +73,26 @@ func (p *CmdReceiverProxy) DoSomeWork(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICmdReceiver, MethodICmdReceiverDoSomeWork)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICmdReceiver, MethodICmdReceiverDoSomeWork, TransactionICmdReceiverDoSomeWork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICmdReceiver, MethodICmdReceiverDoSomeWork, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICmdReceiver+"."+MethodICmdReceiverDoSomeWork, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICmdReceiver+"."+MethodICmdReceiverDoSomeWork)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -89,21 +103,35 @@ func (p *CmdReceiverProxy) DoSomeWork(
 
 func (p *CmdReceiverProxy) ShowApplicationOverlay(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICmdReceiver+"."+MethodICmdReceiverShowApplicationOverlay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICmdReceiver)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICmdReceiver, MethodICmdReceiverShowApplicationOverlay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICmdReceiver, MethodICmdReceiverShowApplicationOverlay, TransactionICmdReceiverShowApplicationOverlay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICmdReceiver, MethodICmdReceiverShowApplicationOverlay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICmdReceiver+"."+MethodICmdReceiverShowApplicationOverlay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICmdReceiver+"."+MethodICmdReceiverShowApplicationOverlay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -114,21 +142,35 @@ func (p *CmdReceiverProxy) ShowApplicationOverlay(
 
 func (p *CmdReceiverProxy) FinishHost(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICmdReceiver+"."+MethodICmdReceiverFinishHost, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICmdReceiver)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICmdReceiver, MethodICmdReceiverFinishHost)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICmdReceiver, MethodICmdReceiverFinishHost, TransactionICmdReceiverFinishHost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICmdReceiver, MethodICmdReceiverFinishHost, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICmdReceiver+"."+MethodICmdReceiverFinishHost, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICmdReceiver+"."+MethodICmdReceiverFinishHost)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

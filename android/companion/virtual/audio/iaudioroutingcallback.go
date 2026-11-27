@@ -43,18 +43,20 @@ var _ IAudioRoutingCallback = (*AudioRoutingCallbackProxy)(nil)
 func (p *AudioRoutingCallbackProxy) OnAppsNeedingAudioRoutingChanged(
 	ctx context.Context,
 	appUids []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioRoutingCallback+"."+MethodIAudioRoutingCallbackOnAppsNeedingAudioRoutingChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioRoutingCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioRoutingCallback, MethodIAudioRoutingCallbackOnAppsNeedingAudioRoutingChanged)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if appUids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(appUids)))
 			for _, _item := range appUids {
 				_data.WriteInt32(_item)
@@ -65,9 +67,7 @@ func (p *AudioRoutingCallbackProxy) OnAppsNeedingAudioRoutingChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if appUids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(appUids)))
 					for _, _item := range appUids {
 						_data.WriteInt32(_item)
@@ -77,12 +77,20 @@ func (p *AudioRoutingCallbackProxy) OnAppsNeedingAudioRoutingChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioRoutingCallback, MethodIAudioRoutingCallbackOnAppsNeedingAudioRoutingChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioRoutingCallback, MethodIAudioRoutingCallbackOnAppsNeedingAudioRoutingChanged, TransactionIAudioRoutingCallbackOnAppsNeedingAudioRoutingChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioRoutingCallback, MethodIAudioRoutingCallbackOnAppsNeedingAudioRoutingChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioRoutingCallback+"."+MethodIAudioRoutingCallbackOnAppsNeedingAudioRoutingChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

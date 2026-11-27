@@ -95,22 +95,35 @@ var _ IKeyMintDevice = (*KeyMintDeviceProxy)(nil)
 
 func (p *KeyMintDeviceProxy) GetHardwareInfo(
 	ctx context.Context,
-) (KeyMintHardwareInfo, error) {
-	var _result KeyMintHardwareInfo
+) (_result KeyMintHardwareInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetHardwareInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetHardwareInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetHardwareInfo, TransactionIKeyMintDeviceGetHardwareInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetHardwareInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetHardwareInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetHardwareInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -132,36 +145,58 @@ func (p *KeyMintDeviceProxy) GetHardwareInfo(
 func (p *KeyMintDeviceProxy) AddRngEntropy(
 	ctx context.Context,
 	data []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceAddRngEntropy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceAddRngEntropy)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(data)
+		if data == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(data)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(data)
+				if data == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(data)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceAddRngEntropy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceAddRngEntropy, TransactionIKeyMintDeviceAddRngEntropy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceAddRngEntropy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceAddRngEntropy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceAddRngEntropy)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -174,10 +209,13 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 	ctx context.Context,
 	keyParams []KeyParameter,
 	attestationKey *AttestationKey,
-) (KeyCreationResult, error) {
-	var _result KeyCreationResult
+) (_result KeyCreationResult, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGenerateKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGenerateKey)
 	_compiledDescs := []string{
@@ -185,9 +223,7 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 		"Landroid/hardware/security/keymint/AttestationKey;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if keyParams == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(keyParams)))
 			for _, _item := range keyParams {
 				_data.WriteInt32(1)
@@ -209,9 +245,7 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if keyParams == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(keyParams)))
 					for _, _item := range keyParams {
 						_data.WriteInt32(1)
@@ -233,16 +267,26 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGenerateKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGenerateKey, TransactionIKeyMintDeviceGenerateKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceGenerateKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGenerateKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGenerateKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -267,10 +311,13 @@ func (p *KeyMintDeviceProxy) ImportKey(
 	keyFormat KeyFormat,
 	keyData []byte,
 	attestationKey *AttestationKey,
-) (KeyCreationResult, error) {
-	var _result KeyCreationResult
+) (_result KeyCreationResult, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportKey)
 	_compiledDescs := []string{
@@ -280,9 +327,7 @@ func (p *KeyMintDeviceProxy) ImportKey(
 		"Landroid/hardware/security/keymint/AttestationKey;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if keyParams == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(keyParams)))
 			for _, _item := range keyParams {
 				_data.WriteInt32(1)
@@ -292,7 +337,11 @@ func (p *KeyMintDeviceProxy) ImportKey(
 			}
 		}
 		_data.WriteInt32(int32(keyFormat))
-		_data.WriteByteArray(keyData)
+		if keyData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(keyData)
+		}
 		if attestationKey != nil {
 			_data.WriteInt32(1)
 			if _err := (*attestationKey).MarshalParcel(ctx, _data); _err != nil {
@@ -306,9 +355,7 @@ func (p *KeyMintDeviceProxy) ImportKey(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if keyParams == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(keyParams)))
 					for _, _item := range keyParams {
 						_data.WriteInt32(1)
@@ -320,7 +367,11 @@ func (p *KeyMintDeviceProxy) ImportKey(
 			case 1:
 				_data.WriteInt32(int32(keyFormat))
 			case 2:
-				_data.WriteByteArray(keyData)
+				if keyData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(keyData)
+				}
 			case 3:
 				if attestationKey != nil {
 					_data.WriteInt32(1)
@@ -334,16 +385,26 @@ func (p *KeyMintDeviceProxy) ImportKey(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportKey, TransactionIKeyMintDeviceImportKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -370,10 +431,13 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 	unwrappingParams []KeyParameter,
 	passwordSid int64,
 	biometricSid int64,
-) (KeyCreationResult, error) {
-	var _result KeyCreationResult
+) (_result KeyCreationResult, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportWrappedKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportWrappedKey)
 	_compiledDescs := []string{
@@ -385,12 +449,22 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 		"J",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(wrappedKeyData)
-		_data.WriteByteArray(wrappingKeyBlob)
-		_data.WriteByteArray(maskingKey)
-		if unwrappingParams == nil {
-			_data.WriteInt32(-1)
+		if wrappedKeyData == nil {
+			_data.WriteInt32(0)
 		} else {
+			_data.WriteByteArray(wrappedKeyData)
+		}
+		if wrappingKeyBlob == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(wrappingKeyBlob)
+		}
+		if maskingKey == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(maskingKey)
+		}
+		{
 			_data.WriteInt32(int32(len(unwrappingParams)))
 			for _, _item := range unwrappingParams {
 				_data.WriteInt32(1)
@@ -406,15 +480,25 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(wrappedKeyData)
-			case 1:
-				_data.WriteByteArray(wrappingKeyBlob)
-			case 2:
-				_data.WriteByteArray(maskingKey)
-			case 3:
-				if unwrappingParams == nil {
-					_data.WriteInt32(-1)
+				if wrappedKeyData == nil {
+					_data.WriteInt32(0)
 				} else {
+					_data.WriteByteArray(wrappedKeyData)
+				}
+			case 1:
+				if wrappingKeyBlob == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(wrappingKeyBlob)
+				}
+			case 2:
+				if maskingKey == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(maskingKey)
+				}
+			case 3:
+				{
 					_data.WriteInt32(int32(len(unwrappingParams)))
 					for _, _item := range unwrappingParams {
 						_data.WriteInt32(1)
@@ -431,16 +515,26 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportWrappedKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportWrappedKey, TransactionIKeyMintDeviceImportWrappedKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportWrappedKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportWrappedKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportWrappedKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -463,10 +557,13 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 	ctx context.Context,
 	keyBlobToUpgrade []byte,
 	upgradeParams []KeyParameter,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceUpgradeKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceUpgradeKey)
 	_compiledDescs := []string{
@@ -474,10 +571,12 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 		"[Landroid/hardware/security/keymint/KeyParameter;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(keyBlobToUpgrade)
-		if upgradeParams == nil {
-			_data.WriteInt32(-1)
+		if keyBlobToUpgrade == nil {
+			_data.WriteInt32(0)
 		} else {
+			_data.WriteByteArray(keyBlobToUpgrade)
+		}
+		{
 			_data.WriteInt32(int32(len(upgradeParams)))
 			for _, _item := range upgradeParams {
 				_data.WriteInt32(1)
@@ -491,11 +590,13 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(keyBlobToUpgrade)
-			case 1:
-				if upgradeParams == nil {
-					_data.WriteInt32(-1)
+				if keyBlobToUpgrade == nil {
+					_data.WriteInt32(0)
 				} else {
+					_data.WriteByteArray(keyBlobToUpgrade)
+				}
+			case 1:
+				{
 					_data.WriteInt32(int32(len(upgradeParams)))
 					for _, _item := range upgradeParams {
 						_data.WriteInt32(1)
@@ -508,16 +609,26 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceUpgradeKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceUpgradeKey, TransactionIKeyMintDeviceUpgradeKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceUpgradeKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceUpgradeKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceUpgradeKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -534,36 +645,58 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 func (p *KeyMintDeviceProxy) DeleteKey(
 	ctx context.Context,
 	keyBlob []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteKey)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(keyBlob)
+		if keyBlob == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(keyBlob)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(keyBlob)
+				if keyBlob == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(keyBlob)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteKey, TransactionIKeyMintDeviceDeleteKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -574,21 +707,35 @@ func (p *KeyMintDeviceProxy) DeleteKey(
 
 func (p *KeyMintDeviceProxy) DeleteAllKeys(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteAllKeys, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteAllKeys)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteAllKeys, TransactionIKeyMintDeviceDeleteAllKeys)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteAllKeys, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteAllKeys, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteAllKeys)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -599,21 +746,35 @@ func (p *KeyMintDeviceProxy) DeleteAllKeys(
 
 func (p *KeyMintDeviceProxy) DestroyAttestationIds(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDestroyAttestationIds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDestroyAttestationIds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDestroyAttestationIds, TransactionIKeyMintDeviceDestroyAttestationIds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceDestroyAttestationIds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDestroyAttestationIds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDestroyAttestationIds)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -628,14 +789,17 @@ func (p *KeyMintDeviceProxy) Begin(
 	keyBlob []byte,
 	params []KeyParameter,
 	authToken *HardwareAuthToken,
-) (BeginResult, error) {
-	var _result BeginResult
+) (_result BeginResult, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceBegin, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceBegin)
 	_compiledDescs := []string{
@@ -646,10 +810,12 @@ func (p *KeyMintDeviceProxy) Begin(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(purpose))
-		_data.WriteByteArray(keyBlob)
-		if params == nil {
-			_data.WriteInt32(-1)
+		if keyBlob == nil {
+			_data.WriteInt32(0)
 		} else {
+			_data.WriteByteArray(keyBlob)
+		}
+		{
 			_data.WriteInt32(int32(len(params)))
 			for _, _item := range params {
 				_data.WriteInt32(1)
@@ -673,11 +839,13 @@ func (p *KeyMintDeviceProxy) Begin(
 			case 0:
 				_data.WriteInt32(int32(purpose))
 			case 1:
-				_data.WriteByteArray(keyBlob)
-			case 2:
-				if params == nil {
-					_data.WriteInt32(-1)
+				if keyBlob == nil {
+					_data.WriteInt32(0)
 				} else {
+					_data.WriteByteArray(keyBlob)
+				}
+			case 2:
+				{
 					_data.WriteInt32(int32(len(params)))
 					for _, _item := range params {
 						_data.WriteInt32(1)
@@ -699,16 +867,26 @@ func (p *KeyMintDeviceProxy) Begin(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceBegin)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceBegin, TransactionIKeyMintDeviceBegin)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceBegin, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceBegin, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceBegin)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -736,9 +914,13 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 	ctx context.Context,
 	passwordOnly bool,
 	timestampToken *secureclock.TimeStampToken,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeviceLocked, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeviceLocked)
 	_compiledDescs := []string{
@@ -774,16 +956,26 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeviceLocked)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeviceLocked, TransactionIKeyMintDeviceDeviceLocked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeviceLocked, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeviceLocked, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeviceLocked)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -794,21 +986,35 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 
 func (p *KeyMintDeviceProxy) EarlyBootEnded(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceEarlyBootEnded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceEarlyBootEnded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceEarlyBootEnded, TransactionIKeyMintDeviceEarlyBootEnded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceEarlyBootEnded, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceEarlyBootEnded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceEarlyBootEnded)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -820,37 +1026,58 @@ func (p *KeyMintDeviceProxy) EarlyBootEnded(
 func (p *KeyMintDeviceProxy) ConvertStorageKeyToEphemeral(
 	ctx context.Context,
 	storageKeyBlob []byte,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceConvertStorageKeyToEphemeral, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceConvertStorageKeyToEphemeral)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(storageKeyBlob)
+		if storageKeyBlob == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(storageKeyBlob)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(storageKeyBlob)
+				if storageKeyBlob == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(storageKeyBlob)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceConvertStorageKeyToEphemeral)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceConvertStorageKeyToEphemeral, TransactionIKeyMintDeviceConvertStorageKeyToEphemeral)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceConvertStorageKeyToEphemeral, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceConvertStorageKeyToEphemeral, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceConvertStorageKeyToEphemeral)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -869,10 +1096,13 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 	keyBlob []byte,
 	appId []byte,
 	appData []byte,
-) ([]KeyCharacteristics, error) {
-	var _result []KeyCharacteristics
+) (_result []KeyCharacteristics, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetKeyCharacteristics, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetKeyCharacteristics)
 	_compiledDescs := []string{
@@ -881,33 +1111,67 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(keyBlob)
-		_data.WriteByteArray(appId)
-		_data.WriteByteArray(appData)
+		if keyBlob == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(keyBlob)
+		}
+		if appId == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(appId)
+		}
+		if appData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(appData)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(keyBlob)
+				if keyBlob == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(keyBlob)
+				}
 			case 1:
-				_data.WriteByteArray(appId)
+				if appId == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(appId)
+				}
 			case 2:
-				_data.WriteByteArray(appData)
+				if appData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(appData)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetKeyCharacteristics)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetKeyCharacteristics, TransactionIKeyMintDeviceGetKeyCharacteristics)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetKeyCharacteristics, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetKeyCharacteristics, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetKeyCharacteristics)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -941,22 +1205,35 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 
 func (p *KeyMintDeviceProxy) GetRootOfTrustChallenge(
 	ctx context.Context,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrustChallenge, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrustChallenge)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrustChallenge, TransactionIKeyMintDeviceGetRootOfTrustChallenge)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrustChallenge, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrustChallenge, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrustChallenge)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -973,37 +1250,58 @@ func (p *KeyMintDeviceProxy) GetRootOfTrustChallenge(
 func (p *KeyMintDeviceProxy) GetRootOfTrust(
 	ctx context.Context,
 	challenge []byte,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrust, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrust)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(challenge)
+		if challenge == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(challenge)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(challenge)
+				if challenge == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(challenge)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrust)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrust, TransactionIKeyMintDeviceGetRootOfTrust)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrust, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrust, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrust)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1020,36 +1318,58 @@ func (p *KeyMintDeviceProxy) GetRootOfTrust(
 func (p *KeyMintDeviceProxy) SendRootOfTrust(
 	ctx context.Context,
 	rootOfTrust []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceSendRootOfTrust, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceSendRootOfTrust)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(rootOfTrust)
+		if rootOfTrust == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(rootOfTrust)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(rootOfTrust)
+				if rootOfTrust == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(rootOfTrust)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceSendRootOfTrust)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceSendRootOfTrust, TransactionIKeyMintDeviceSendRootOfTrust)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceSendRootOfTrust, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceSendRootOfTrust, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceSendRootOfTrust)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

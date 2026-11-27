@@ -49,9 +49,13 @@ var _ ICompanionDeviceService = (*CompanionDeviceServiceProxy)(nil)
 func (p *CompanionDeviceServiceProxy) OnDeviceAppeared(
 	ctx context.Context,
 	associationInfo AssociationInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceService+"."+MethodICompanionDeviceServiceOnDeviceAppeared, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICompanionDeviceService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDeviceAppeared)
 	_compiledDescs := []string{
@@ -75,21 +79,33 @@ func (p *CompanionDeviceServiceProxy) OnDeviceAppeared(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDeviceAppeared)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDeviceAppeared, TransactionICompanionDeviceServiceOnDeviceAppeared)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDeviceAppeared, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceService+"."+MethodICompanionDeviceServiceOnDeviceAppeared, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *CompanionDeviceServiceProxy) OnDeviceDisappeared(
 	ctx context.Context,
 	associationInfo AssociationInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceService+"."+MethodICompanionDeviceServiceOnDeviceDisappeared, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICompanionDeviceService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDeviceDisappeared)
 	_compiledDescs := []string{
@@ -113,21 +129,33 @@ func (p *CompanionDeviceServiceProxy) OnDeviceDisappeared(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDeviceDisappeared)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDeviceDisappeared, TransactionICompanionDeviceServiceOnDeviceDisappeared)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDeviceDisappeared, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceService+"."+MethodICompanionDeviceServiceOnDeviceDisappeared, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *CompanionDeviceServiceProxy) OnDevicePresenceEvent(
 	ctx context.Context,
 	event DevicePresenceEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceService+"."+MethodICompanionDeviceServiceOnDevicePresenceEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICompanionDeviceService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDevicePresenceEvent)
 	_compiledDescs := []string{
@@ -151,12 +179,20 @@ func (p *CompanionDeviceServiceProxy) OnDevicePresenceEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDevicePresenceEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDevicePresenceEvent, TransactionICompanionDeviceServiceOnDevicePresenceEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDevicePresenceEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceService+"."+MethodICompanionDeviceServiceOnDevicePresenceEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

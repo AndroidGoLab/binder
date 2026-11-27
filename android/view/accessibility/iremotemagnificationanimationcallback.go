@@ -43,9 +43,13 @@ var _ IRemoteMagnificationAnimationCallback = (*RemoteMagnificationAnimationCall
 func (p *RemoteMagnificationAnimationCallbackProxy) OnResult(
 	ctx context.Context,
 	success bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMagnificationAnimationCallback+"."+MethodIRemoteMagnificationAnimationCallbackOnResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteMagnificationAnimationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteMagnificationAnimationCallback, MethodIRemoteMagnificationAnimationCallbackOnResult)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *RemoteMagnificationAnimationCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMagnificationAnimationCallback, MethodIRemoteMagnificationAnimationCallbackOnResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteMagnificationAnimationCallback, MethodIRemoteMagnificationAnimationCallbackOnResult, TransactionIRemoteMagnificationAnimationCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMagnificationAnimationCallback, MethodIRemoteMagnificationAnimationCallbackOnResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMagnificationAnimationCallback+"."+MethodIRemoteMagnificationAnimationCallbackOnResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -45,33 +45,57 @@ var _ IOneHanded = (*OneHandedProxy)(nil)
 
 func (p *OneHandedProxy) StartOneHanded(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOneHanded+"."+MethodIOneHandedStartOneHanded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOneHanded)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOneHanded, MethodIOneHandedStartOneHanded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOneHanded, MethodIOneHandedStartOneHanded, TransactionIOneHandedStartOneHanded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOneHanded, MethodIOneHandedStartOneHanded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOneHanded+"."+MethodIOneHandedStartOneHanded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *OneHandedProxy) StopOneHanded(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOneHanded+"."+MethodIOneHandedStopOneHanded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOneHanded)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOneHanded, MethodIOneHandedStopOneHanded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOneHanded, MethodIOneHandedStopOneHanded, TransactionIOneHandedStopOneHanded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOneHanded, MethodIOneHandedStopOneHanded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOneHanded+"."+MethodIOneHandedStopOneHanded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

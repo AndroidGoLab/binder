@@ -340,9 +340,13 @@ func (p *BatteryStatsProxy) NoteStartSensor(
 	ctx context.Context,
 	uid int32,
 	sensor int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartSensor, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartSensor)
 	_compiledDescs := []string{
@@ -364,16 +368,26 @@ func (p *BatteryStatsProxy) NoteStartSensor(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartSensor)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartSensor, TransactionIBatteryStatsNoteStartSensor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartSensor, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartSensor, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartSensor)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -386,9 +400,13 @@ func (p *BatteryStatsProxy) NoteStopSensor(
 	ctx context.Context,
 	uid int32,
 	sensor int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopSensor, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopSensor)
 	_compiledDescs := []string{
@@ -410,16 +428,26 @@ func (p *BatteryStatsProxy) NoteStopSensor(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopSensor)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopSensor, TransactionIBatteryStatsNoteStopSensor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopSensor, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopSensor, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopSensor)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -431,9 +459,13 @@ func (p *BatteryStatsProxy) NoteStopSensor(
 func (p *BatteryStatsProxy) NoteStartVideo(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartVideo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartVideo)
 	_compiledDescs := []string{
@@ -451,16 +483,26 @@ func (p *BatteryStatsProxy) NoteStartVideo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartVideo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartVideo, TransactionIBatteryStatsNoteStartVideo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartVideo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartVideo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartVideo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -472,9 +514,13 @@ func (p *BatteryStatsProxy) NoteStartVideo(
 func (p *BatteryStatsProxy) NoteStopVideo(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopVideo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopVideo)
 	_compiledDescs := []string{
@@ -492,16 +538,26 @@ func (p *BatteryStatsProxy) NoteStopVideo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopVideo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopVideo, TransactionIBatteryStatsNoteStopVideo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopVideo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopVideo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopVideo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -513,9 +569,13 @@ func (p *BatteryStatsProxy) NoteStopVideo(
 func (p *BatteryStatsProxy) NoteStartAudio(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartAudio, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartAudio)
 	_compiledDescs := []string{
@@ -533,21 +593,33 @@ func (p *BatteryStatsProxy) NoteStartAudio(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartAudio)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartAudio, TransactionIBatteryStatsNoteStartAudio)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartAudio, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartAudio, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BatteryStatsProxy) NoteStopAudio(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopAudio, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopAudio)
 	_compiledDescs := []string{
@@ -565,32 +637,54 @@ func (p *BatteryStatsProxy) NoteStopAudio(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopAudio)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopAudio, TransactionIBatteryStatsNoteStopAudio)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopAudio, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopAudio, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BatteryStatsProxy) NoteResetVideo(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetVideo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetVideo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetVideo, TransactionIBatteryStatsNoteResetVideo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteResetVideo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetVideo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetVideo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -601,26 +695,42 @@ func (p *BatteryStatsProxy) NoteResetVideo(
 
 func (p *BatteryStatsProxy) NoteResetAudio(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetAudio, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetAudio)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetAudio, TransactionIBatteryStatsNoteResetAudio)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteResetAudio, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetAudio, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BatteryStatsProxy) NoteFlashlightOn(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOn)
 	_compiledDescs := []string{
@@ -638,16 +748,26 @@ func (p *BatteryStatsProxy) NoteFlashlightOn(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOn, TransactionIBatteryStatsNoteFlashlightOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOn, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOn)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -659,9 +779,13 @@ func (p *BatteryStatsProxy) NoteFlashlightOn(
 func (p *BatteryStatsProxy) NoteFlashlightOff(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOff, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOff)
 	_compiledDescs := []string{
@@ -679,16 +803,26 @@ func (p *BatteryStatsProxy) NoteFlashlightOff(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOff)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOff, TransactionIBatteryStatsNoteFlashlightOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOff, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOff, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOff)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -700,9 +834,13 @@ func (p *BatteryStatsProxy) NoteFlashlightOff(
 func (p *BatteryStatsProxy) NoteStartCamera(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartCamera, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartCamera)
 	_compiledDescs := []string{
@@ -720,16 +858,26 @@ func (p *BatteryStatsProxy) NoteStartCamera(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartCamera)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartCamera, TransactionIBatteryStatsNoteStartCamera)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartCamera, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartCamera, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartCamera)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -741,9 +889,13 @@ func (p *BatteryStatsProxy) NoteStartCamera(
 func (p *BatteryStatsProxy) NoteStopCamera(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopCamera, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopCamera)
 	_compiledDescs := []string{
@@ -761,16 +913,26 @@ func (p *BatteryStatsProxy) NoteStopCamera(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopCamera)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopCamera, TransactionIBatteryStatsNoteStopCamera)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopCamera, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopCamera, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopCamera)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -781,21 +943,35 @@ func (p *BatteryStatsProxy) NoteStopCamera(
 
 func (p *BatteryStatsProxy) NoteResetCamera(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetCamera, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetCamera)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetCamera, TransactionIBatteryStatsNoteResetCamera)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteResetCamera, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetCamera, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetCamera)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -806,21 +982,35 @@ func (p *BatteryStatsProxy) NoteResetCamera(
 
 func (p *BatteryStatsProxy) NoteResetFlashlight(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetFlashlight, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetFlashlight)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetFlashlight, TransactionIBatteryStatsNoteResetFlashlight)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteResetFlashlight, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetFlashlight, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetFlashlight)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -834,9 +1024,13 @@ func (p *BatteryStatsProxy) NoteWakeupSensorEvent(
 	elapsedNanos int64,
 	uid int32,
 	handle int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeupSensorEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeupSensorEvent)
 	_compiledDescs := []string{
@@ -862,16 +1056,26 @@ func (p *BatteryStatsProxy) NoteWakeupSensorEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeupSensorEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeupSensorEvent, TransactionIBatteryStatsNoteWakeupSensorEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeupSensorEvent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeupSensorEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeupSensorEvent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -883,19 +1087,20 @@ func (p *BatteryStatsProxy) NoteWakeupSensorEvent(
 func (p *BatteryStatsProxy) GetBatteryUsageStats(
 	ctx context.Context,
 	queries []os.BatteryUsageStatsQuery,
-) ([]os.BatteryUsageStats, error) {
-	var _result []os.BatteryUsageStats
+) (_result []os.BatteryUsageStats, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBatteryUsageStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetBatteryUsageStats)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if queries == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(queries)))
 			for _, _item := range queries {
 				_data.WriteInt32(1)
@@ -909,9 +1114,7 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if queries == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(queries)))
 					for _, _item := range queries {
 						_data.WriteInt32(1)
@@ -924,16 +1127,26 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetBatteryUsageStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetBatteryUsageStats, TransactionIBatteryStatsGetBatteryUsageStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetBatteryUsageStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBatteryUsageStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBatteryUsageStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -967,22 +1180,35 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 
 func (p *BatteryStatsProxy) IsCharging(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsIsCharging, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsIsCharging)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsIsCharging, TransactionIBatteryStatsIsCharging)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsIsCharging, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsIsCharging, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsIsCharging)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -998,22 +1224,35 @@ func (p *BatteryStatsProxy) IsCharging(
 
 func (p *BatteryStatsProxy) ComputeBatteryTimeRemaining(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryTimeRemaining, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryTimeRemaining)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryTimeRemaining, TransactionIBatteryStatsComputeBatteryTimeRemaining)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryTimeRemaining, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryTimeRemaining, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryTimeRemaining)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1029,22 +1268,35 @@ func (p *BatteryStatsProxy) ComputeBatteryTimeRemaining(
 
 func (p *BatteryStatsProxy) ComputeChargeTimeRemaining(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeChargeTimeRemaining, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsComputeChargeTimeRemaining)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsComputeChargeTimeRemaining, TransactionIBatteryStatsComputeChargeTimeRemaining)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsComputeChargeTimeRemaining, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeChargeTimeRemaining, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeChargeTimeRemaining)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1060,22 +1312,35 @@ func (p *BatteryStatsProxy) ComputeChargeTimeRemaining(
 
 func (p *BatteryStatsProxy) ComputeBatteryScreenOffRealtimeMs(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs, TransactionIBatteryStatsComputeBatteryScreenOffRealtimeMs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1091,22 +1356,35 @@ func (p *BatteryStatsProxy) ComputeBatteryScreenOffRealtimeMs(
 
 func (p *BatteryStatsProxy) GetScreenOffDischargeMah(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetScreenOffDischargeMah, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetScreenOffDischargeMah)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetScreenOffDischargeMah, TransactionIBatteryStatsGetScreenOffDischargeMah)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetScreenOffDischargeMah, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetScreenOffDischargeMah, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetScreenOffDischargeMah)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1125,9 +1403,13 @@ func (p *BatteryStatsProxy) NoteEvent(
 	code int32,
 	name string,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteEvent)
 	_compiledDescs := []string{
@@ -1153,16 +1435,26 @@ func (p *BatteryStatsProxy) NoteEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteEvent, TransactionIBatteryStatsNoteEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteEvent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteEvent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1175,9 +1467,13 @@ func (p *BatteryStatsProxy) NoteSyncStart(
 	ctx context.Context,
 	name string,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncStart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncStart)
 	_compiledDescs := []string{
@@ -1199,16 +1495,26 @@ func (p *BatteryStatsProxy) NoteSyncStart(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncStart, TransactionIBatteryStatsNoteSyncStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncStart, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncStart)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1221,9 +1527,13 @@ func (p *BatteryStatsProxy) NoteSyncFinish(
 	ctx context.Context,
 	name string,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncFinish, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncFinish)
 	_compiledDescs := []string{
@@ -1245,16 +1555,26 @@ func (p *BatteryStatsProxy) NoteSyncFinish(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncFinish)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncFinish, TransactionIBatteryStatsNoteSyncFinish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncFinish, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncFinish, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncFinish)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1267,9 +1587,13 @@ func (p *BatteryStatsProxy) NoteJobStart(
 	ctx context.Context,
 	name string,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobStart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteJobStart)
 	_compiledDescs := []string{
@@ -1291,16 +1615,26 @@ func (p *BatteryStatsProxy) NoteJobStart(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteJobStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteJobStart, TransactionIBatteryStatsNoteJobStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteJobStart, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobStart)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1314,9 +1648,13 @@ func (p *BatteryStatsProxy) NoteJobFinish(
 	name string,
 	uid int32,
 	stopReason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobFinish, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteJobFinish)
 	_compiledDescs := []string{
@@ -1342,16 +1680,26 @@ func (p *BatteryStatsProxy) NoteJobFinish(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteJobFinish)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteJobFinish, TransactionIBatteryStatsNoteJobFinish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteJobFinish, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobFinish, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobFinish)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1368,9 +1716,13 @@ func (p *BatteryStatsProxy) NoteStartWakelock(
 	historyName string,
 	type_ int32,
 	unimportantForLogging bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelock, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelock)
 	_compiledDescs := []string{
@@ -1408,16 +1760,26 @@ func (p *BatteryStatsProxy) NoteStartWakelock(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelock)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelock, TransactionIBatteryStatsNoteStartWakelock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelock, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelock, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelock)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1433,9 +1795,13 @@ func (p *BatteryStatsProxy) NoteStopWakelock(
 	name string,
 	historyName string,
 	type_ int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelock, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelock)
 	_compiledDescs := []string{
@@ -1469,16 +1835,26 @@ func (p *BatteryStatsProxy) NoteStopWakelock(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelock)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelock, TransactionIBatteryStatsNoteStopWakelock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelock, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelock, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelock)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1495,9 +1871,13 @@ func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 	historyName string,
 	type_ int32,
 	unimportantForLogging bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelockFromSource, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelockFromSource)
 	_compiledDescs := []string{
@@ -1541,16 +1921,26 @@ func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelockFromSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelockFromSource, TransactionIBatteryStatsNoteStartWakelockFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelockFromSource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelockFromSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelockFromSource)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1572,9 +1962,13 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 	newHistoryName string,
 	newType int32,
 	newUnimportantForLogging bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteChangeWakelockFromSource, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteChangeWakelockFromSource)
 	_compiledDescs := []string{
@@ -1644,16 +2038,26 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteChangeWakelockFromSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteChangeWakelockFromSource, TransactionIBatteryStatsNoteChangeWakelockFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteChangeWakelockFromSource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteChangeWakelockFromSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteChangeWakelockFromSource)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1669,9 +2073,13 @@ func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 	name string,
 	historyName string,
 	type_ int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelockFromSource, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelockFromSource)
 	_compiledDescs := []string{
@@ -1711,16 +2119,26 @@ func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelockFromSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelockFromSource, TransactionIBatteryStatsNoteStopWakelockFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelockFromSource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelockFromSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelockFromSource)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1734,9 +2152,13 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStart(
 	name string,
 	historyName string,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStart)
 	_compiledDescs := []string{
@@ -1762,16 +2184,26 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStart(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStart, TransactionIBatteryStatsNoteLongPartialWakelockStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStart, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStart)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1785,9 +2217,13 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 	name string,
 	historyName string,
 	workSource os.WorkSource,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStartFromSource, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStartFromSource)
 	_compiledDescs := []string{
@@ -1819,16 +2255,26 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStartFromSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStartFromSource, TransactionIBatteryStatsNoteLongPartialWakelockStartFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStartFromSource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStartFromSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStartFromSource)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1842,9 +2288,13 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinish(
 	name string,
 	historyName string,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinish, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinish)
 	_compiledDescs := []string{
@@ -1870,16 +2320,26 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinish(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinish)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinish, TransactionIBatteryStatsNoteLongPartialWakelockFinish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinish, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinish, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinish)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1893,9 +2353,13 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 	name string,
 	historyName string,
 	workSource os.WorkSource,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource)
 	_compiledDescs := []string{
@@ -1927,16 +2391,26 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource, TransactionIBatteryStatsNoteLongPartialWakelockFinishFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1949,9 +2423,13 @@ func (p *BatteryStatsProxy) NoteVibratorOn(
 	ctx context.Context,
 	uid int32,
 	durationMillis int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOn)
 	_compiledDescs := []string{
@@ -1973,16 +2451,26 @@ func (p *BatteryStatsProxy) NoteVibratorOn(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOn, TransactionIBatteryStatsNoteVibratorOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOn, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOn)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1994,9 +2482,13 @@ func (p *BatteryStatsProxy) NoteVibratorOn(
 func (p *BatteryStatsProxy) NoteVibratorOff(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOff, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOff)
 	_compiledDescs := []string{
@@ -2014,16 +2506,26 @@ func (p *BatteryStatsProxy) NoteVibratorOff(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOff)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOff, TransactionIBatteryStatsNoteVibratorOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOff, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOff, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOff)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2036,9 +2538,13 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 	ctx context.Context,
 	oldSource os.WorkSource,
 	newSource os.WorkSource,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsChanged)
 	_compiledDescs := []string{
@@ -2072,16 +2578,26 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsChanged, TransactionIBatteryStatsNoteGpsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2093,9 +2609,13 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 func (p *BatteryStatsProxy) NoteGpsSignalQuality(
 	ctx context.Context,
 	signalLevel int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsSignalQuality, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsSignalQuality)
 	_compiledDescs := []string{
@@ -2113,16 +2633,26 @@ func (p *BatteryStatsProxy) NoteGpsSignalQuality(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsSignalQuality)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsSignalQuality, TransactionIBatteryStatsNoteGpsSignalQuality)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsSignalQuality, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsSignalQuality, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsSignalQuality)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2134,9 +2664,13 @@ func (p *BatteryStatsProxy) NoteGpsSignalQuality(
 func (p *BatteryStatsProxy) NoteScreenState(
 	ctx context.Context,
 	state int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenState)
 	_compiledDescs := []string{
@@ -2154,16 +2688,26 @@ func (p *BatteryStatsProxy) NoteScreenState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenState, TransactionIBatteryStatsNoteScreenState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2175,9 +2719,13 @@ func (p *BatteryStatsProxy) NoteScreenState(
 func (p *BatteryStatsProxy) NoteScreenBrightness(
 	ctx context.Context,
 	brightness int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenBrightness, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenBrightness)
 	_compiledDescs := []string{
@@ -2195,16 +2743,26 @@ func (p *BatteryStatsProxy) NoteScreenBrightness(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenBrightness)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenBrightness, TransactionIBatteryStatsNoteScreenBrightness)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenBrightness, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenBrightness, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenBrightness)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2217,9 +2775,13 @@ func (p *BatteryStatsProxy) NoteUserActivity(
 	ctx context.Context,
 	uid int32,
 	event int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteUserActivity, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteUserActivity)
 	_compiledDescs := []string{
@@ -2241,16 +2803,26 @@ func (p *BatteryStatsProxy) NoteUserActivity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteUserActivity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteUserActivity, TransactionIBatteryStatsNoteUserActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteUserActivity, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteUserActivity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteUserActivity)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2263,9 +2835,13 @@ func (p *BatteryStatsProxy) NoteWakeUp(
 	ctx context.Context,
 	reason string,
 	reasonUid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeUp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeUp)
 	_compiledDescs := []string{
@@ -2287,16 +2863,26 @@ func (p *BatteryStatsProxy) NoteWakeUp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeUp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeUp, TransactionIBatteryStatsNoteWakeUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeUp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeUp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeUp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2308,9 +2894,13 @@ func (p *BatteryStatsProxy) NoteWakeUp(
 func (p *BatteryStatsProxy) NoteInteractive(
 	ctx context.Context,
 	interactive bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteInteractive, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteInteractive)
 	_compiledDescs := []string{
@@ -2328,16 +2918,26 @@ func (p *BatteryStatsProxy) NoteInteractive(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteInteractive)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteInteractive, TransactionIBatteryStatsNoteInteractive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteInteractive, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteInteractive, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteInteractive)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2350,9 +2950,13 @@ func (p *BatteryStatsProxy) NoteConnectivityChanged(
 	ctx context.Context,
 	type_ int32,
 	extra string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteConnectivityChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteConnectivityChanged)
 	_compiledDescs := []string{
@@ -2374,16 +2978,26 @@ func (p *BatteryStatsProxy) NoteConnectivityChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteConnectivityChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteConnectivityChanged, TransactionIBatteryStatsNoteConnectivityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteConnectivityChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteConnectivityChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteConnectivityChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2397,9 +3011,13 @@ func (p *BatteryStatsProxy) NoteMobileRadioPowerState(
 	powerState int32,
 	timestampNs int64,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteMobileRadioPowerState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteMobileRadioPowerState)
 	_compiledDescs := []string{
@@ -2425,16 +3043,26 @@ func (p *BatteryStatsProxy) NoteMobileRadioPowerState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteMobileRadioPowerState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteMobileRadioPowerState, TransactionIBatteryStatsNoteMobileRadioPowerState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteMobileRadioPowerState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteMobileRadioPowerState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteMobileRadioPowerState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2445,21 +3073,35 @@ func (p *BatteryStatsProxy) NoteMobileRadioPowerState(
 
 func (p *BatteryStatsProxy) NotePhoneOn(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOn, TransactionIBatteryStatsNotePhoneOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOn, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOn)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2470,21 +3112,35 @@ func (p *BatteryStatsProxy) NotePhoneOn(
 
 func (p *BatteryStatsProxy) NotePhoneOff(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOff, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOff)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOff, TransactionIBatteryStatsNotePhoneOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOff, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOff, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOff)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2496,9 +3152,13 @@ func (p *BatteryStatsProxy) NotePhoneOff(
 func (p *BatteryStatsProxy) NotePhoneSignalStrength(
 	ctx context.Context,
 	signalStrength telephony.SignalStrength,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneSignalStrength, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneSignalStrength)
 	_compiledDescs := []string{
@@ -2522,16 +3182,26 @@ func (p *BatteryStatsProxy) NotePhoneSignalStrength(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneSignalStrength)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneSignalStrength, TransactionIBatteryStatsNotePhoneSignalStrength)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneSignalStrength, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneSignalStrength, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneSignalStrength)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2547,9 +3217,13 @@ func (p *BatteryStatsProxy) NotePhoneDataConnectionState(
 	serviceType int32,
 	nrState int32,
 	nrFrequency int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneDataConnectionState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneDataConnectionState)
 	_compiledDescs := []string{
@@ -2583,16 +3257,26 @@ func (p *BatteryStatsProxy) NotePhoneDataConnectionState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneDataConnectionState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneDataConnectionState, TransactionIBatteryStatsNotePhoneDataConnectionState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneDataConnectionState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneDataConnectionState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneDataConnectionState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2604,9 +3288,13 @@ func (p *BatteryStatsProxy) NotePhoneDataConnectionState(
 func (p *BatteryStatsProxy) NotePhoneState(
 	ctx context.Context,
 	phoneState int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneState)
 	_compiledDescs := []string{
@@ -2624,16 +3312,26 @@ func (p *BatteryStatsProxy) NotePhoneState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneState, TransactionIBatteryStatsNotePhoneState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2644,21 +3342,35 @@ func (p *BatteryStatsProxy) NotePhoneState(
 
 func (p *BatteryStatsProxy) NoteWifiOn(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOn, TransactionIBatteryStatsNoteWifiOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOn, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOn)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2669,21 +3381,35 @@ func (p *BatteryStatsProxy) NoteWifiOn(
 
 func (p *BatteryStatsProxy) NoteWifiOff(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOff, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOff)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOff, TransactionIBatteryStatsNoteWifiOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOff, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOff, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOff)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2695,9 +3421,13 @@ func (p *BatteryStatsProxy) NoteWifiOff(
 func (p *BatteryStatsProxy) NoteWifiRunning(
 	ctx context.Context,
 	ws os.WorkSource,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunning, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunning)
 	_compiledDescs := []string{
@@ -2721,16 +3451,26 @@ func (p *BatteryStatsProxy) NoteWifiRunning(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunning)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunning, TransactionIBatteryStatsNoteWifiRunning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunning, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunning, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunning)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2743,9 +3483,13 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 	ctx context.Context,
 	oldWs os.WorkSource,
 	newWs os.WorkSource,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunningChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunningChanged)
 	_compiledDescs := []string{
@@ -2779,16 +3523,26 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunningChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunningChanged, TransactionIBatteryStatsNoteWifiRunningChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunningChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunningChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunningChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2800,9 +3554,13 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 func (p *BatteryStatsProxy) NoteWifiStopped(
 	ctx context.Context,
 	ws os.WorkSource,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiStopped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiStopped)
 	_compiledDescs := []string{
@@ -2826,16 +3584,26 @@ func (p *BatteryStatsProxy) NoteWifiStopped(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiStopped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiStopped, TransactionIBatteryStatsNoteWifiStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiStopped, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiStopped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiStopped)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2848,9 +3616,13 @@ func (p *BatteryStatsProxy) NoteWifiState(
 	ctx context.Context,
 	wifiState int32,
 	accessPoint string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiState)
 	_compiledDescs := []string{
@@ -2872,16 +3644,26 @@ func (p *BatteryStatsProxy) NoteWifiState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiState, TransactionIBatteryStatsNoteWifiState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2894,9 +3676,13 @@ func (p *BatteryStatsProxy) NoteWifiSupplicantStateChanged(
 	ctx context.Context,
 	supplState int32,
 	failedAuth bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiSupplicantStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiSupplicantStateChanged)
 	_compiledDescs := []string{
@@ -2918,16 +3704,26 @@ func (p *BatteryStatsProxy) NoteWifiSupplicantStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiSupplicantStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiSupplicantStateChanged, TransactionIBatteryStatsNoteWifiSupplicantStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiSupplicantStateChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiSupplicantStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiSupplicantStateChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2939,9 +3735,13 @@ func (p *BatteryStatsProxy) NoteWifiSupplicantStateChanged(
 func (p *BatteryStatsProxy) NoteWifiRssiChanged(
 	ctx context.Context,
 	newRssi int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRssiChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRssiChanged)
 	_compiledDescs := []string{
@@ -2959,16 +3759,26 @@ func (p *BatteryStatsProxy) NoteWifiRssiChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRssiChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRssiChanged, TransactionIBatteryStatsNoteWifiRssiChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRssiChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRssiChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRssiChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2980,9 +3790,13 @@ func (p *BatteryStatsProxy) NoteWifiRssiChanged(
 func (p *BatteryStatsProxy) NoteFullWifiLockAcquired(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquired, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquired)
 	_compiledDescs := []string{
@@ -3000,16 +3814,26 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquired(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquired)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquired, TransactionIBatteryStatsNoteFullWifiLockAcquired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquired, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquired, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquired)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3021,9 +3845,13 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquired(
 func (p *BatteryStatsProxy) NoteFullWifiLockReleased(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleased, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleased)
 	_compiledDescs := []string{
@@ -3041,16 +3869,26 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleased(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleased)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleased, TransactionIBatteryStatsNoteFullWifiLockReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleased, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleased, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleased)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3062,9 +3900,13 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleased(
 func (p *BatteryStatsProxy) NoteWifiScanStarted(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStarted)
 	_compiledDescs := []string{
@@ -3082,16 +3924,26 @@ func (p *BatteryStatsProxy) NoteWifiScanStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStarted, TransactionIBatteryStatsNoteWifiScanStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStarted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStarted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3103,9 +3955,13 @@ func (p *BatteryStatsProxy) NoteWifiScanStarted(
 func (p *BatteryStatsProxy) NoteWifiScanStopped(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStopped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStopped)
 	_compiledDescs := []string{
@@ -3123,16 +3979,26 @@ func (p *BatteryStatsProxy) NoteWifiScanStopped(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStopped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStopped, TransactionIBatteryStatsNoteWifiScanStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStopped, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStopped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStopped)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3144,9 +4010,13 @@ func (p *BatteryStatsProxy) NoteWifiScanStopped(
 func (p *BatteryStatsProxy) NoteWifiMulticastEnabled(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastEnabled)
 	_compiledDescs := []string{
@@ -3164,16 +4034,26 @@ func (p *BatteryStatsProxy) NoteWifiMulticastEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastEnabled, TransactionIBatteryStatsNoteWifiMulticastEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3185,9 +4065,13 @@ func (p *BatteryStatsProxy) NoteWifiMulticastEnabled(
 func (p *BatteryStatsProxy) NoteWifiMulticastDisabled(
 	ctx context.Context,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastDisabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastDisabled)
 	_compiledDescs := []string{
@@ -3205,16 +4089,26 @@ func (p *BatteryStatsProxy) NoteWifiMulticastDisabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastDisabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastDisabled, TransactionIBatteryStatsNoteWifiMulticastDisabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastDisabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastDisabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastDisabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3226,9 +4120,13 @@ func (p *BatteryStatsProxy) NoteWifiMulticastDisabled(
 func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource)
 	_compiledDescs := []string{
@@ -3252,16 +4150,26 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource, TransactionIBatteryStatsNoteFullWifiLockAcquiredFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3273,9 +4181,13 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleasedFromSource, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleasedFromSource)
 	_compiledDescs := []string{
@@ -3299,16 +4211,26 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleasedFromSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleasedFromSource, TransactionIBatteryStatsNoteFullWifiLockReleasedFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleasedFromSource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleasedFromSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleasedFromSource)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3320,9 +4242,13 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStartedFromSource, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStartedFromSource)
 	_compiledDescs := []string{
@@ -3346,16 +4272,26 @@ func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStartedFromSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStartedFromSource, TransactionIBatteryStatsNoteWifiScanStartedFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStartedFromSource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStartedFromSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStartedFromSource)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3367,9 +4303,13 @@ func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 func (p *BatteryStatsProxy) NoteWifiScanStoppedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStoppedFromSource, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStoppedFromSource)
 	_compiledDescs := []string{
@@ -3393,16 +4333,26 @@ func (p *BatteryStatsProxy) NoteWifiScanStoppedFromSource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStoppedFromSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStoppedFromSource, TransactionIBatteryStatsNoteWifiScanStoppedFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStoppedFromSource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStoppedFromSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStoppedFromSource)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3415,9 +4365,13 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
 	csph int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource)
 	_compiledDescs := []string{
@@ -3445,16 +4399,26 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource, TransactionIBatteryStatsNoteWifiBatchedScanStartedFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3466,9 +4430,13 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 func (p *BatteryStatsProxy) NoteWifiBatchedScanStoppedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource)
 	_compiledDescs := []string{
@@ -3492,16 +4460,26 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStoppedFromSource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource, TransactionIBatteryStatsNoteWifiBatchedScanStoppedFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3515,9 +4493,13 @@ func (p *BatteryStatsProxy) NoteWifiRadioPowerState(
 	powerState int32,
 	timestampNs int64,
 	uid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRadioPowerState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRadioPowerState)
 	_compiledDescs := []string{
@@ -3543,16 +4525,26 @@ func (p *BatteryStatsProxy) NoteWifiRadioPowerState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRadioPowerState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRadioPowerState, TransactionIBatteryStatsNoteWifiRadioPowerState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRadioPowerState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRadioPowerState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRadioPowerState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3565,9 +4557,13 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 	ctx context.Context,
 	iface string,
 	transportTypes []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkInterfaceForTransports, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkInterfaceForTransports)
 	_compiledDescs := []string{
@@ -3576,9 +4572,7 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
-		if transportTypes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(transportTypes)))
 			for _, _item := range transportTypes {
 				_data.WriteInt32(_item)
@@ -3591,9 +4585,7 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 			case 0:
 				_data.WriteString16(iface)
 			case 1:
-				if transportTypes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(transportTypes)))
 					for _, _item := range transportTypes {
 						_data.WriteInt32(_item)
@@ -3603,16 +4595,26 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkInterfaceForTransports)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkInterfaceForTransports, TransactionIBatteryStatsNoteNetworkInterfaceForTransports)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkInterfaceForTransports, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkInterfaceForTransports, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkInterfaceForTransports)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3623,21 +4625,35 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 
 func (p *BatteryStatsProxy) NoteNetworkStatsEnabled(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkStatsEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkStatsEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkStatsEnabled, TransactionIBatteryStatsNoteNetworkStatsEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkStatsEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkStatsEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkStatsEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3651,9 +4667,13 @@ func (p *BatteryStatsProxy) NoteDeviceIdleMode(
 	mode int32,
 	activeReason string,
 	activeUid int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteDeviceIdleMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteDeviceIdleMode)
 	_compiledDescs := []string{
@@ -3679,16 +4699,26 @@ func (p *BatteryStatsProxy) NoteDeviceIdleMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteDeviceIdleMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteDeviceIdleMode, TransactionIBatteryStatsNoteDeviceIdleMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteDeviceIdleMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteDeviceIdleMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteDeviceIdleMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3708,9 +4738,13 @@ func (p *BatteryStatsProxy) SetBatteryState(
 	chargeUAh int32,
 	chargeFullUAh int32,
 	chargeTimeToFullSeconds int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryState)
 	_compiledDescs := []string{
@@ -3760,16 +4794,26 @@ func (p *BatteryStatsProxy) SetBatteryState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryState, TransactionIBatteryStatsSetBatteryState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3780,22 +4824,35 @@ func (p *BatteryStatsProxy) SetBatteryState(
 
 func (p *BatteryStatsProxy) GetAwakeTimeBattery(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimeBattery, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimeBattery)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimeBattery, TransactionIBatteryStatsGetAwakeTimeBattery)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimeBattery, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimeBattery, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimeBattery)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3811,22 +4868,35 @@ func (p *BatteryStatsProxy) GetAwakeTimeBattery(
 
 func (p *BatteryStatsProxy) GetAwakeTimePlugged(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimePlugged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimePlugged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimePlugged, TransactionIBatteryStatsGetAwakeTimePlugged)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimePlugged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimePlugged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimePlugged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3844,9 +4914,13 @@ func (p *BatteryStatsProxy) NoteBleScanStarted(
 	ctx context.Context,
 	ws os.WorkSource,
 	isUnoptimized bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStarted)
 	_compiledDescs := []string{
@@ -3874,16 +4948,26 @@ func (p *BatteryStatsProxy) NoteBleScanStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStarted, TransactionIBatteryStatsNoteBleScanStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStarted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStarted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3896,9 +4980,13 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 	ctx context.Context,
 	ws os.WorkSource,
 	isUnoptimized bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStopped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStopped)
 	_compiledDescs := []string{
@@ -3926,16 +5014,26 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStopped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStopped, TransactionIBatteryStatsNoteBleScanStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStopped, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStopped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStopped)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3946,21 +5044,35 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 
 func (p *BatteryStatsProxy) NoteBleScanReset(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanReset, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanReset)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanReset, TransactionIBatteryStatsNoteBleScanReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanReset, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanReset, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanReset)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3973,9 +5085,13 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 	ctx context.Context,
 	ws os.WorkSource,
 	numNewResults int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanResults, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanResults)
 	_compiledDescs := []string{
@@ -4003,16 +5119,26 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanResults)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanResults, TransactionIBatteryStatsNoteBleScanResults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanResults, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanResults, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanResults)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4023,22 +5149,35 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 
 func (p *BatteryStatsProxy) GetCellularBatteryStats(
 	ctx context.Context,
-) (connectivity.CellularBatteryStats, error) {
-	var _result connectivity.CellularBatteryStats
+) (_result connectivity.CellularBatteryStats, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetCellularBatteryStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetCellularBatteryStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetCellularBatteryStats, TransactionIBatteryStatsGetCellularBatteryStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetCellularBatteryStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetCellularBatteryStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetCellularBatteryStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4059,22 +5198,35 @@ func (p *BatteryStatsProxy) GetCellularBatteryStats(
 
 func (p *BatteryStatsProxy) GetWifiBatteryStats(
 	ctx context.Context,
-) (connectivity.WifiBatteryStats, error) {
-	var _result connectivity.WifiBatteryStats
+) (_result connectivity.WifiBatteryStats, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWifiBatteryStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetWifiBatteryStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetWifiBatteryStats, TransactionIBatteryStatsGetWifiBatteryStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetWifiBatteryStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWifiBatteryStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWifiBatteryStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4095,22 +5247,35 @@ func (p *BatteryStatsProxy) GetWifiBatteryStats(
 
 func (p *BatteryStatsProxy) GetGpsBatteryStats(
 	ctx context.Context,
-) (connectivity.GpsBatteryStats, error) {
-	var _result connectivity.GpsBatteryStats
+) (_result connectivity.GpsBatteryStats, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetGpsBatteryStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetGpsBatteryStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetGpsBatteryStats, TransactionIBatteryStatsGetGpsBatteryStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetGpsBatteryStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetGpsBatteryStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetGpsBatteryStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4131,22 +5296,35 @@ func (p *BatteryStatsProxy) GetGpsBatteryStats(
 
 func (p *BatteryStatsProxy) GetWakeLockStats(
 	ctx context.Context,
-) (os.WakeLockStats, error) {
-	var _result os.WakeLockStats
+) (_result os.WakeLockStats, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWakeLockStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetWakeLockStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetWakeLockStats, TransactionIBatteryStatsGetWakeLockStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetWakeLockStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWakeLockStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWakeLockStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4167,22 +5345,35 @@ func (p *BatteryStatsProxy) GetWakeLockStats(
 
 func (p *BatteryStatsProxy) GetBluetoothBatteryStats(
 	ctx context.Context,
-) (os.BluetoothBatteryStats, error) {
-	var _result os.BluetoothBatteryStats
+) (_result os.BluetoothBatteryStats, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBluetoothBatteryStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetBluetoothBatteryStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetBluetoothBatteryStats, TransactionIBatteryStatsGetBluetoothBatteryStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetBluetoothBatteryStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBluetoothBatteryStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBluetoothBatteryStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4204,10 +5395,13 @@ func (p *BatteryStatsProxy) GetBluetoothBatteryStats(
 func (p *BatteryStatsProxy) TakeUidSnapshot(
 	ctx context.Context,
 	uid int32,
-) (osHealth.HealthStatsParceler, error) {
-	var _result osHealth.HealthStatsParceler
+) (_result osHealth.HealthStatsParceler, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshot, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshot)
 	_compiledDescs := []string{
@@ -4225,16 +5419,26 @@ func (p *BatteryStatsProxy) TakeUidSnapshot(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshot)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshot, TransactionIBatteryStatsTakeUidSnapshot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshot, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshot, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshot)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4256,19 +5460,20 @@ func (p *BatteryStatsProxy) TakeUidSnapshot(
 func (p *BatteryStatsProxy) TakeUidSnapshots(
 	ctx context.Context,
 	uid []int32,
-) ([]osHealth.HealthStatsParceler, error) {
-	var _result []osHealth.HealthStatsParceler
+) (_result []osHealth.HealthStatsParceler, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshots, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshots)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if uid == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(uid)))
 			for _, _item := range uid {
 				_data.WriteInt32(_item)
@@ -4279,9 +5484,7 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if uid == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(uid)))
 					for _, _item := range uid {
 						_data.WriteInt32(_item)
@@ -4291,16 +5494,26 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshots)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshots, TransactionIBatteryStatsTakeUidSnapshots)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshots, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshots, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshots)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4335,9 +5548,13 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 func (p *BatteryStatsProxy) NoteBluetoothControllerActivity(
 	ctx context.Context,
 	info bluetooth.BluetoothActivityEnergyInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBluetoothControllerActivity, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBluetoothControllerActivity)
 	_compiledDescs := []string{
@@ -4361,21 +5578,33 @@ func (p *BatteryStatsProxy) NoteBluetoothControllerActivity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBluetoothControllerActivity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteBluetoothControllerActivity, TransactionIBatteryStatsNoteBluetoothControllerActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteBluetoothControllerActivity, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBluetoothControllerActivity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BatteryStatsProxy) NoteModemControllerActivity(
 	ctx context.Context,
 	info telephony.ModemActivityInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteModemControllerActivity, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteModemControllerActivity)
 	_compiledDescs := []string{
@@ -4399,21 +5628,33 @@ func (p *BatteryStatsProxy) NoteModemControllerActivity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteModemControllerActivity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteModemControllerActivity, TransactionIBatteryStatsNoteModemControllerActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteModemControllerActivity, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteModemControllerActivity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BatteryStatsProxy) NoteWifiControllerActivity(
 	ctx context.Context,
 	info connectivity.WifiActivityEnergyInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiControllerActivity, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiControllerActivity)
 	_compiledDescs := []string{
@@ -4437,22 +5678,33 @@ func (p *BatteryStatsProxy) NoteWifiControllerActivity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiControllerActivity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiControllerActivity, TransactionIBatteryStatsNoteWifiControllerActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiControllerActivity, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiControllerActivity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BatteryStatsProxy) SetChargingStateUpdateDelayMillis(
 	ctx context.Context,
 	delay int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargingStateUpdateDelayMillis, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetChargingStateUpdateDelayMillis)
 	_compiledDescs := []string{
@@ -4470,16 +5722,26 @@ func (p *BatteryStatsProxy) SetChargingStateUpdateDelayMillis(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetChargingStateUpdateDelayMillis)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsSetChargingStateUpdateDelayMillis, TransactionIBatteryStatsSetChargingStateUpdateDelayMillis)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsSetChargingStateUpdateDelayMillis, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargingStateUpdateDelayMillis, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargingStateUpdateDelayMillis)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4497,9 +5759,13 @@ func (p *BatteryStatsProxy) SetChargerAcOnline(
 	ctx context.Context,
 	online bool,
 	forceUpdate bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargerAcOnline, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetChargerAcOnline)
 	_compiledDescs := []string{
@@ -4521,16 +5787,26 @@ func (p *BatteryStatsProxy) SetChargerAcOnline(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetChargerAcOnline)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsSetChargerAcOnline, TransactionIBatteryStatsSetChargerAcOnline)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsSetChargerAcOnline, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargerAcOnline, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargerAcOnline)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4543,9 +5819,13 @@ func (p *BatteryStatsProxy) SetBatteryLevel(
 	ctx context.Context,
 	level int32,
 	forceUpdate bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryLevel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryLevel)
 	_compiledDescs := []string{
@@ -4567,16 +5847,26 @@ func (p *BatteryStatsProxy) SetBatteryLevel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryLevel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryLevel, TransactionIBatteryStatsSetBatteryLevel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryLevel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryLevel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryLevel)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4588,9 +5878,13 @@ func (p *BatteryStatsProxy) SetBatteryLevel(
 func (p *BatteryStatsProxy) UnplugBattery(
 	ctx context.Context,
 	forceUpdate bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsUnplugBattery, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsUnplugBattery)
 	_compiledDescs := []string{
@@ -4608,16 +5902,26 @@ func (p *BatteryStatsProxy) UnplugBattery(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsUnplugBattery)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsUnplugBattery, TransactionIBatteryStatsUnplugBattery)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsUnplugBattery, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsUnplugBattery, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsUnplugBattery)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4629,9 +5933,13 @@ func (p *BatteryStatsProxy) UnplugBattery(
 func (p *BatteryStatsProxy) ResetBattery(
 	ctx context.Context,
 	forceUpdate bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsResetBattery, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsResetBattery)
 	_compiledDescs := []string{
@@ -4649,16 +5957,26 @@ func (p *BatteryStatsProxy) ResetBattery(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsResetBattery)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsResetBattery, TransactionIBatteryStatsResetBattery)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsResetBattery, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsResetBattery, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsResetBattery)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4669,21 +5987,35 @@ func (p *BatteryStatsProxy) ResetBattery(
 
 func (p *BatteryStatsProxy) SuspendBatteryInput(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSuspendBatteryInput, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSuspendBatteryInput)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsSuspendBatteryInput, TransactionIBatteryStatsSuspendBatteryInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsSuspendBatteryInput, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSuspendBatteryInput, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryStats+"."+MethodIBatteryStatsSuspendBatteryInput)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

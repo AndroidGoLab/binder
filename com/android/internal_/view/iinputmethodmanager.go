@@ -148,13 +148,17 @@ func (p *InputMethodManagerProxy) AddClient(
 	client internalInputmethod.IInputMethodClient,
 	inputmethod internalInputmethod.IRemoteInputConnection,
 	untrustedDisplayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAddClient, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerAddClient)
 	_compiledDescs := []string{
@@ -188,16 +192,26 @@ func (p *InputMethodManagerProxy) AddClient(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerAddClient)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerAddClient, TransactionIInputMethodManagerAddClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerAddClient, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAddClient, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAddClient)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -213,15 +227,18 @@ func (p *InputMethodManagerProxy) AddClient(
 
 func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 	ctx context.Context,
-) (viewInputmethod.InputMethodInfo, error) {
-	var _result viewInputmethod.InputMethodInfo
+) (_result viewInputmethod.InputMethodInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser)
 	_compiledDescs := []string{
@@ -239,16 +256,26 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser, TransactionIInputMethodManagerGetCurrentInputMethodInfoAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -275,15 +302,18 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 func (p *InputMethodManagerProxy) GetInputMethodList(
 	ctx context.Context,
 	directBootAwareness int32,
-) ([]viewInputmethod.InputMethodInfo, error) {
-	var _result []viewInputmethod.InputMethodInfo
+) (_result []viewInputmethod.InputMethodInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodList, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetInputMethodList)
 	_compiledDescs := []string{
@@ -305,16 +335,26 @@ func (p *InputMethodManagerProxy) GetInputMethodList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetInputMethodList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerGetInputMethodList, TransactionIInputMethodManagerGetInputMethodList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerGetInputMethodList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodList)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -353,15 +393,18 @@ func (p *InputMethodManagerProxy) GetInputMethodList(
 
 func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 	ctx context.Context,
-) ([]viewInputmethod.InputMethodInfo, error) {
-	var _result []viewInputmethod.InputMethodInfo
+) (_result []viewInputmethod.InputMethodInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodList, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodList)
 	_compiledDescs := []string{
@@ -379,16 +422,26 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodList, TransactionIInputMethodManagerGetEnabledInputMethodList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodList)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -429,15 +482,18 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 	ctx context.Context,
 	imiId string,
 	allowsImplicitlyEnabledSubtypes bool,
-) ([]viewInputmethod.InputMethodSubtype, error) {
-	var _result []viewInputmethod.InputMethodSubtype
+) (_result []viewInputmethod.InputMethodSubtype, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodSubtypeList, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodSubtypeList)
 	_compiledDescs := []string{
@@ -463,16 +519,26 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodSubtypeList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodSubtypeList, TransactionIInputMethodManagerGetEnabledInputMethodSubtypeList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodSubtypeList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodSubtypeList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodSubtypeList)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -511,15 +577,18 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 
 func (p *InputMethodManagerProxy) GetLastInputMethodSubtype(
 	ctx context.Context,
-) (viewInputmethod.InputMethodSubtype, error) {
-	var _result viewInputmethod.InputMethodSubtype
+) (_result viewInputmethod.InputMethodSubtype, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetLastInputMethodSubtype, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetLastInputMethodSubtype)
 	_compiledDescs := []string{
@@ -537,16 +606,26 @@ func (p *InputMethodManagerProxy) GetLastInputMethodSubtype(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetLastInputMethodSubtype)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerGetLastInputMethodSubtype, TransactionIInputMethodManagerGetLastInputMethodSubtype)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerGetLastInputMethodSubtype, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetLastInputMethodSubtype, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetLastInputMethodSubtype)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -579,14 +658,17 @@ func (p *InputMethodManagerProxy) ShowSoftInput(
 	lastClickToolType int32,
 	resultReceiver *os.ResultReceiver,
 	reason int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowSoftInput, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerShowSoftInput)
 	_compiledDescs := []string{
@@ -656,16 +738,26 @@ func (p *InputMethodManagerProxy) ShowSoftInput(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerShowSoftInput)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerShowSoftInput, TransactionIInputMethodManagerShowSoftInput)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerShowSoftInput, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowSoftInput, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowSoftInput)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -692,14 +784,17 @@ func (p *InputMethodManagerProxy) HideSoftInput(
 	flags int32,
 	resultReceiver *os.ResultReceiver,
 	reason int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerHideSoftInput, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerHideSoftInput)
 	_compiledDescs := []string{
@@ -765,16 +860,26 @@ func (p *InputMethodManagerProxy) HideSoftInput(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerHideSoftInput)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerHideSoftInput, TransactionIInputMethodManagerHideSoftInput)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerHideSoftInput, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerHideSoftInput, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerHideSoftInput)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -795,21 +900,35 @@ func (p *InputMethodManagerProxy) HideSoftInput(
 
 func (p *InputMethodManagerProxy) HideSoftInputFromServerForTest(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerHideSoftInputFromServerForTest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerHideSoftInputFromServerForTest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerHideSoftInputFromServerForTest, TransactionIInputMethodManagerHideSoftInputFromServerForTest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerHideSoftInputFromServerForTest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerHideSoftInputFromServerForTest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerHideSoftInputFromServerForTest)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -831,15 +950,18 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 	remoteAccessibilityInputConnection internalInputmethod.IRemoteAccessibilityInputConnection,
 	unverifiedTargetSdkVersion int32,
 	imeDispatcher window.ImeOnBackInvokedDispatcher,
-) (internalInputmethod.InputBindResult, error) {
-	var _result internalInputmethod.InputBindResult
+) (_result internalInputmethod.InputBindResult, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocus, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartInputOrWindowGainedFocus)
 	_compiledDescs := []string{
@@ -937,16 +1059,26 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartInputOrWindowGainedFocus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerStartInputOrWindowGainedFocus, TransactionIInputMethodManagerStartInputOrWindowGainedFocus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerStartInputOrWindowGainedFocus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocus)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -984,14 +1116,18 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocusAsync(
 	unverifiedTargetSdkVersion int32,
 	imeDispatcher window.ImeOnBackInvokedDispatcher,
 	startInputSeq int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocusAsync, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartInputOrWindowGainedFocusAsync)
 	_compiledDescs := []string{
@@ -1093,16 +1229,26 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocusAsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartInputOrWindowGainedFocusAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerStartInputOrWindowGainedFocusAsync, TransactionIInputMethodManagerStartInputOrWindowGainedFocusAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerStartInputOrWindowGainedFocusAsync, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocusAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocusAsync)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1120,13 +1266,17 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromClient(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
 	auxiliarySubtypeMode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowInputMethodPickerFromClient, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerShowInputMethodPickerFromClient)
 	_compiledDescs := []string{
@@ -1152,16 +1302,26 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromClient(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerShowInputMethodPickerFromClient)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerShowInputMethodPickerFromClient, TransactionIInputMethodManagerShowInputMethodPickerFromClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerShowInputMethodPickerFromClient, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowInputMethodPickerFromClient, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowInputMethodPickerFromClient)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1179,9 +1339,13 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromSystem(
 	ctx context.Context,
 	auxiliarySubtypeMode int32,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowInputMethodPickerFromSystem, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerShowInputMethodPickerFromSystem)
 	_compiledDescs := []string{
@@ -1203,16 +1367,26 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromSystem(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerShowInputMethodPickerFromSystem)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerShowInputMethodPickerFromSystem, TransactionIInputMethodManagerShowInputMethodPickerFromSystem)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerShowInputMethodPickerFromSystem, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowInputMethodPickerFromSystem, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowInputMethodPickerFromSystem)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1223,22 +1397,35 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromSystem(
 
 func (p *InputMethodManagerProxy) IsInputMethodPickerShownForTest(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerIsInputMethodPickerShownForTest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerIsInputMethodPickerShownForTest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerIsInputMethodPickerShownForTest, TransactionIInputMethodManagerIsInputMethodPickerShownForTest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerIsInputMethodPickerShownForTest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerIsInputMethodPickerShownForTest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerIsInputMethodPickerShownForTest)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1254,15 +1441,18 @@ func (p *InputMethodManagerProxy) IsInputMethodPickerShownForTest(
 
 func (p *InputMethodManagerProxy) GetCurrentInputMethodSubtype(
 	ctx context.Context,
-) (viewInputmethod.InputMethodSubtype, error) {
-	var _result viewInputmethod.InputMethodSubtype
+) (_result viewInputmethod.InputMethodSubtype, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodSubtype, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodSubtype)
 	_compiledDescs := []string{
@@ -1280,16 +1470,26 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodSubtype(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodSubtype)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodSubtype, TransactionIInputMethodManagerGetCurrentInputMethodSubtype)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodSubtype, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodSubtype, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodSubtype)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1317,14 +1517,18 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 	ctx context.Context,
 	id string,
 	subtypes []viewInputmethod.InputMethodSubtype,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetAdditionalInputMethodSubtypes, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerSetAdditionalInputMethodSubtypes)
 	_compiledDescs := []string{
@@ -1334,9 +1538,7 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(id)
-		if subtypes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(subtypes)))
 			for _, _item := range subtypes {
 				_data.WriteInt32(1)
@@ -1353,9 +1555,7 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 			case 0:
 				_data.WriteString16(id)
 			case 1:
-				if subtypes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(subtypes)))
 					for _, _item := range subtypes {
 						_data.WriteInt32(1)
@@ -1370,16 +1570,26 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerSetAdditionalInputMethodSubtypes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerSetAdditionalInputMethodSubtypes, TransactionIInputMethodManagerSetAdditionalInputMethodSubtypes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerSetAdditionalInputMethodSubtypes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetAdditionalInputMethodSubtypes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetAdditionalInputMethodSubtypes)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1397,10 +1607,14 @@ func (p *InputMethodManagerProxy) SetExplicitlyEnabledInputMethodSubtypes(
 	ctx context.Context,
 	imeId string,
 	subtypeHashCodes []int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetExplicitlyEnabledInputMethodSubtypes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerSetExplicitlyEnabledInputMethodSubtypes)
 	_compiledDescs := []string{
@@ -1410,9 +1624,7 @@ func (p *InputMethodManagerProxy) SetExplicitlyEnabledInputMethodSubtypes(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(imeId)
-		if subtypeHashCodes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(subtypeHashCodes)))
 			for _, _item := range subtypeHashCodes {
 				_data.WriteInt32(_item)
@@ -1426,9 +1638,7 @@ func (p *InputMethodManagerProxy) SetExplicitlyEnabledInputMethodSubtypes(
 			case 0:
 				_data.WriteString16(imeId)
 			case 1:
-				if subtypeHashCodes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(subtypeHashCodes)))
 					for _, _item := range subtypeHashCodes {
 						_data.WriteInt32(_item)
@@ -1440,16 +1650,26 @@ func (p *InputMethodManagerProxy) SetExplicitlyEnabledInputMethodSubtypes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerSetExplicitlyEnabledInputMethodSubtypes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerSetExplicitlyEnabledInputMethodSubtypes, TransactionIInputMethodManagerSetExplicitlyEnabledInputMethodSubtypes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerSetExplicitlyEnabledInputMethodSubtypes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetExplicitlyEnabledInputMethodSubtypes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetExplicitlyEnabledInputMethodSubtypes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1461,14 +1681,17 @@ func (p *InputMethodManagerProxy) SetExplicitlyEnabledInputMethodSubtypes(
 func (p *InputMethodManagerProxy) GetInputMethodWindowVisibleHeight(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodWindowVisibleHeight, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetInputMethodWindowVisibleHeight)
 	_compiledDescs := []string{
@@ -1490,16 +1713,26 @@ func (p *InputMethodManagerProxy) GetInputMethodWindowVisibleHeight(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetInputMethodWindowVisibleHeight)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerGetInputMethodWindowVisibleHeight, TransactionIInputMethodManagerGetInputMethodWindowVisibleHeight)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerGetInputMethodWindowVisibleHeight, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodWindowVisibleHeight, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodWindowVisibleHeight)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1522,13 +1755,17 @@ func (p *InputMethodManagerProxy) ReportPerceptibleAsync(
 	ctx context.Context,
 	windowToken binder.IBinder,
 	perceptible bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerReportPerceptibleAsync, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerReportPerceptibleAsync)
 	_compiledDescs := []string{
@@ -1554,32 +1791,54 @@ func (p *InputMethodManagerProxy) ReportPerceptibleAsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerReportPerceptibleAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerReportPerceptibleAsync, TransactionIInputMethodManagerReportPerceptibleAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerReportPerceptibleAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerReportPerceptibleAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputMethodManagerProxy) RemoveImeSurface(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerRemoveImeSurface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerRemoveImeSurface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerRemoveImeSurface, TransactionIInputMethodManagerRemoveImeSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerRemoveImeSurface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerRemoveImeSurface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerRemoveImeSurface)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1591,13 +1850,17 @@ func (p *InputMethodManagerProxy) RemoveImeSurface(
 func (p *InputMethodManagerProxy) RemoveImeSurfaceFromWindowAsync(
 	ctx context.Context,
 	windowToken binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerRemoveImeSurfaceFromWindowAsync, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerRemoveImeSurfaceFromWindowAsync)
 	_compiledDescs := []string{
@@ -1619,12 +1882,20 @@ func (p *InputMethodManagerProxy) RemoveImeSurfaceFromWindowAsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerRemoveImeSurfaceFromWindowAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerRemoveImeSurfaceFromWindowAsync, TransactionIInputMethodManagerRemoveImeSurfaceFromWindowAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerRemoveImeSurfaceFromWindowAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerRemoveImeSurfaceFromWindowAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1633,9 +1904,13 @@ func (p *InputMethodManagerProxy) StartProtoDump(
 	protoDump []byte,
 	source int32,
 	where string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartProtoDump, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartProtoDump)
 	_compiledDescs := []string{
@@ -1644,7 +1919,11 @@ func (p *InputMethodManagerProxy) StartProtoDump(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(protoDump)
+		if protoDump == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(protoDump)
+		}
 		_data.WriteInt32(source)
 		_data.WriteString16(where)
 	} else {
@@ -1652,7 +1931,11 @@ func (p *InputMethodManagerProxy) StartProtoDump(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(protoDump)
+				if protoDump == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(protoDump)
+				}
 			case 1:
 				_data.WriteInt32(source)
 			case 2:
@@ -1661,16 +1944,26 @@ func (p *InputMethodManagerProxy) StartProtoDump(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartProtoDump)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerStartProtoDump, TransactionIInputMethodManagerStartProtoDump)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerStartProtoDump, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartProtoDump, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartProtoDump)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1681,22 +1974,35 @@ func (p *InputMethodManagerProxy) StartProtoDump(
 
 func (p *InputMethodManagerProxy) IsImeTraceEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerIsImeTraceEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerIsImeTraceEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerIsImeTraceEnabled, TransactionIInputMethodManagerIsImeTraceEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerIsImeTraceEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerIsImeTraceEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerIsImeTraceEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1712,21 +2018,35 @@ func (p *InputMethodManagerProxy) IsImeTraceEnabled(
 
 func (p *InputMethodManagerProxy) StartImeTrace(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartImeTrace, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartImeTrace)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerStartImeTrace, TransactionIInputMethodManagerStartImeTrace)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerStartImeTrace, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartImeTrace, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartImeTrace)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1737,21 +2057,35 @@ func (p *InputMethodManagerProxy) StartImeTrace(
 
 func (p *InputMethodManagerProxy) StopImeTrace(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStopImeTrace, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStopImeTrace)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerStopImeTrace, TransactionIInputMethodManagerStopImeTrace)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerStopImeTrace, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStopImeTrace, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStopImeTrace)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1763,13 +2097,17 @@ func (p *InputMethodManagerProxy) StopImeTrace(
 func (p *InputMethodManagerProxy) StartStylusHandwriting(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartStylusHandwriting, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartStylusHandwriting)
 	_compiledDescs := []string{
@@ -1791,16 +2129,26 @@ func (p *InputMethodManagerProxy) StartStylusHandwriting(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartStylusHandwriting)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerStartStylusHandwriting, TransactionIInputMethodManagerStartStylusHandwriting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerStartStylusHandwriting, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartStylusHandwriting, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartStylusHandwriting)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1821,14 +2169,18 @@ func (p *InputMethodManagerProxy) StartConnectionlessStylusHandwriting(
 	delegatePackageName string,
 	delegatorPackageName string,
 	callback internalInputmethod.IConnectionlessHandwritingCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartConnectionlessStylusHandwriting, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartConnectionlessStylusHandwriting)
 	_compiledDescs := []string{
@@ -1880,12 +2232,20 @@ func (p *InputMethodManagerProxy) StartConnectionlessStylusHandwriting(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartConnectionlessStylusHandwriting)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerStartConnectionlessStylusHandwriting, TransactionIInputMethodManagerStartConnectionlessStylusHandwriting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerStartConnectionlessStylusHandwriting, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartConnectionlessStylusHandwriting, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1894,14 +2254,18 @@ func (p *InputMethodManagerProxy) PrepareStylusHandwritingDelegation(
 	client internalInputmethod.IInputMethodClient,
 	delegatePackageName string,
 	delegatorPackageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerPrepareStylusHandwritingDelegation, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerPrepareStylusHandwritingDelegation)
 	_compiledDescs := []string{
@@ -1935,16 +2299,26 @@ func (p *InputMethodManagerProxy) PrepareStylusHandwritingDelegation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerPrepareStylusHandwritingDelegation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerPrepareStylusHandwritingDelegation, TransactionIInputMethodManagerPrepareStylusHandwritingDelegation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerPrepareStylusHandwritingDelegation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerPrepareStylusHandwritingDelegation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerPrepareStylusHandwritingDelegation)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1964,15 +2338,18 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegation(
 	delegatePackageName string,
 	delegatorPackageName string,
 	flags int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAcceptStylusHandwritingDelegation, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerAcceptStylusHandwritingDelegation)
 	_compiledDescs := []string{
@@ -2010,16 +2387,26 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerAcceptStylusHandwritingDelegation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerAcceptStylusHandwritingDelegation, TransactionIInputMethodManagerAcceptStylusHandwritingDelegation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerAcceptStylusHandwritingDelegation, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAcceptStylusHandwritingDelegation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAcceptStylusHandwritingDelegation)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2045,14 +2432,18 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegationAsync(
 	delegatorPackageName string,
 	flags int32,
 	callback internalInputmethod.IBooleanListener,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAcceptStylusHandwritingDelegationAsync, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerAcceptStylusHandwritingDelegationAsync)
 	_compiledDescs := []string{
@@ -2098,23 +2489,34 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegationAsync(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerAcceptStylusHandwritingDelegationAsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerAcceptStylusHandwritingDelegationAsync, TransactionIInputMethodManagerAcceptStylusHandwritingDelegationAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerAcceptStylusHandwritingDelegationAsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAcceptStylusHandwritingDelegationAsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputMethodManagerProxy) IsStylusHandwritingAvailableAsUser(
 	ctx context.Context,
 	connectionless bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerIsStylusHandwritingAvailableAsUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerIsStylusHandwritingAvailableAsUser)
 	_compiledDescs := []string{
@@ -2136,16 +2538,26 @@ func (p *InputMethodManagerProxy) IsStylusHandwritingAvailableAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerIsStylusHandwritingAvailableAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerIsStylusHandwritingAvailableAsUser, TransactionIInputMethodManagerIsStylusHandwritingAvailableAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerIsStylusHandwritingAvailableAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerIsStylusHandwritingAvailableAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerIsStylusHandwritingAvailableAsUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2162,13 +2574,17 @@ func (p *InputMethodManagerProxy) IsStylusHandwritingAvailableAsUser(
 func (p *InputMethodManagerProxy) AddVirtualStylusIdForTestSession(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAddVirtualStylusIdForTestSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerAddVirtualStylusIdForTestSession)
 	_compiledDescs := []string{
@@ -2190,16 +2606,26 @@ func (p *InputMethodManagerProxy) AddVirtualStylusIdForTestSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerAddVirtualStylusIdForTestSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerAddVirtualStylusIdForTestSession, TransactionIInputMethodManagerAddVirtualStylusIdForTestSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerAddVirtualStylusIdForTestSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAddVirtualStylusIdForTestSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAddVirtualStylusIdForTestSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2217,13 +2643,17 @@ func (p *InputMethodManagerProxy) SetStylusWindowIdleTimeoutForTest(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
 	timeout int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetStylusWindowIdleTimeoutForTest, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerSetStylusWindowIdleTimeoutForTest)
 	_compiledDescs := []string{
@@ -2249,16 +2679,26 @@ func (p *InputMethodManagerProxy) SetStylusWindowIdleTimeoutForTest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerSetStylusWindowIdleTimeoutForTest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerSetStylusWindowIdleTimeoutForTest, TransactionIInputMethodManagerSetStylusWindowIdleTimeoutForTest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerSetStylusWindowIdleTimeoutForTest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetStylusWindowIdleTimeoutForTest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetStylusWindowIdleTimeoutForTest)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -2274,26 +2714,39 @@ func (p *InputMethodManagerProxy) SetStylusWindowIdleTimeoutForTest(
 
 func (p *InputMethodManagerProxy) GetImeTrackerService(
 	ctx context.Context,
-) (internalInputmethod.IImeTracker, error) {
-	var _result internalInputmethod.IImeTracker
+) (_result internalInputmethod.IImeTracker, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetImeTrackerService, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetImeTrackerService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerGetImeTrackerService, TransactionIInputMethodManagerGetImeTrackerService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerGetImeTrackerService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetImeTrackerService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetImeTrackerService)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

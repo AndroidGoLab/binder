@@ -54,9 +54,13 @@ func (p *DrmPluginListenerProxy) OnEvent(
 	eventType EventType,
 	sessionId []byte,
 	data []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPluginListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnEvent)
 	_compiledDescs := []string{
@@ -66,8 +70,16 @@ func (p *DrmPluginListenerProxy) OnEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(eventType))
-		_data.WriteByteArray(sessionId)
-		_data.WriteByteArray(data)
+		if sessionId == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(sessionId)
+		}
+		if data == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(data)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -75,19 +87,35 @@ func (p *DrmPluginListenerProxy) OnEvent(
 			case 0:
 				_data.WriteInt32(int32(eventType))
 			case 1:
-				_data.WriteByteArray(sessionId)
+				if sessionId == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(sessionId)
+				}
 			case 2:
-				_data.WriteByteArray(data)
+				if data == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(data)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnEvent, TransactionIDrmPluginListenerOnEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -95,9 +123,13 @@ func (p *DrmPluginListenerProxy) OnExpirationUpdate(
 	ctx context.Context,
 	sessionId []byte,
 	expiryTimeInMS int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnExpirationUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPluginListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnExpirationUpdate)
 	_compiledDescs := []string{
@@ -105,26 +137,42 @@ func (p *DrmPluginListenerProxy) OnExpirationUpdate(
 		"J",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(sessionId)
+		if sessionId == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(sessionId)
+		}
 		_data.WriteInt64(expiryTimeInMS)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(sessionId)
+				if sessionId == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(sessionId)
+				}
 			case 1:
 				_data.WriteInt64(expiryTimeInMS)
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnExpirationUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnExpirationUpdate, TransactionIDrmPluginListenerOnExpirationUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnExpirationUpdate, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnExpirationUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -133,9 +181,13 @@ func (p *DrmPluginListenerProxy) OnKeysChange(
 	sessionId []byte,
 	keyStatusList []KeyStatus,
 	hasNewUsableKey bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnKeysChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPluginListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnKeysChange)
 	_compiledDescs := []string{
@@ -144,10 +196,12 @@ func (p *DrmPluginListenerProxy) OnKeysChange(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(sessionId)
-		if keyStatusList == nil {
-			_data.WriteInt32(-1)
+		if sessionId == nil {
+			_data.WriteInt32(0)
 		} else {
+			_data.WriteByteArray(sessionId)
+		}
+		{
 			_data.WriteInt32(int32(len(keyStatusList)))
 			for _, _item := range keyStatusList {
 				_data.WriteInt32(1)
@@ -162,11 +216,13 @@ func (p *DrmPluginListenerProxy) OnKeysChange(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(sessionId)
-			case 1:
-				if keyStatusList == nil {
-					_data.WriteInt32(-1)
+				if sessionId == nil {
+					_data.WriteInt32(0)
 				} else {
+					_data.WriteByteArray(sessionId)
+				}
+			case 1:
+				{
 					_data.WriteInt32(int32(len(keyStatusList)))
 					for _, _item := range keyStatusList {
 						_data.WriteInt32(1)
@@ -181,44 +237,72 @@ func (p *DrmPluginListenerProxy) OnKeysChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnKeysChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnKeysChange, TransactionIDrmPluginListenerOnKeysChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnKeysChange, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnKeysChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DrmPluginListenerProxy) OnSessionLostState(
 	ctx context.Context,
 	sessionId []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnSessionLostState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPluginListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnSessionLostState)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(sessionId)
+		if sessionId == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(sessionId)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(sessionId)
+				if sessionId == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(sessionId)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnSessionLostState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnSessionLostState, TransactionIDrmPluginListenerOnSessionLostState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnSessionLostState, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnSessionLostState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

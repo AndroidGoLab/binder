@@ -64,9 +64,13 @@ func (p *DesktopModeProxy) ShowDesktopApps(
 	ctx context.Context,
 	displayId int32,
 	remoteTransition window.RemoteTransition,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApps)
 	_compiledDescs := []string{
@@ -94,16 +98,26 @@ func (p *DesktopModeProxy) ShowDesktopApps(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApps, TransactionIDesktopModeShowDesktopApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApps, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApps)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -115,9 +129,13 @@ func (p *DesktopModeProxy) ShowDesktopApps(
 func (p *DesktopModeProxy) StashDesktopApps(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeStashDesktopApps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopMode, MethodIDesktopModeStashDesktopApps)
 	_compiledDescs := []string{
@@ -135,16 +153,26 @@ func (p *DesktopModeProxy) StashDesktopApps(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeStashDesktopApps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDesktopMode, MethodIDesktopModeStashDesktopApps, TransactionIDesktopModeStashDesktopApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeStashDesktopApps, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeStashDesktopApps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDesktopMode+"."+MethodIDesktopModeStashDesktopApps)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -156,9 +184,13 @@ func (p *DesktopModeProxy) StashDesktopApps(
 func (p *DesktopModeProxy) HideStashedDesktopApps(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeHideStashedDesktopApps, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopMode, MethodIDesktopModeHideStashedDesktopApps)
 	_compiledDescs := []string{
@@ -176,16 +208,26 @@ func (p *DesktopModeProxy) HideStashedDesktopApps(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeHideStashedDesktopApps)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDesktopMode, MethodIDesktopModeHideStashedDesktopApps, TransactionIDesktopModeHideStashedDesktopApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeHideStashedDesktopApps, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeHideStashedDesktopApps, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDesktopMode+"."+MethodIDesktopModeHideStashedDesktopApps)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -197,9 +239,13 @@ func (p *DesktopModeProxy) HideStashedDesktopApps(
 func (p *DesktopModeProxy) ShowDesktopApp(
 	ctx context.Context,
 	taskId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApp)
 	_compiledDescs := []string{
@@ -217,22 +263,33 @@ func (p *DesktopModeProxy) ShowDesktopApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApp, TransactionIDesktopModeShowDesktopApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApp, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DesktopModeProxy) GetVisibleTaskCount(
 	ctx context.Context,
 	displayId int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeGetVisibleTaskCount, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopMode, MethodIDesktopModeGetVisibleTaskCount)
 	_compiledDescs := []string{
@@ -250,16 +307,26 @@ func (p *DesktopModeProxy) GetVisibleTaskCount(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeGetVisibleTaskCount)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDesktopMode, MethodIDesktopModeGetVisibleTaskCount, TransactionIDesktopModeGetVisibleTaskCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeGetVisibleTaskCount, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeGetVisibleTaskCount, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDesktopMode+"."+MethodIDesktopModeGetVisibleTaskCount)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -276,9 +343,13 @@ func (p *DesktopModeProxy) GetVisibleTaskCount(
 func (p *DesktopModeProxy) OnDesktopSplitSelectAnimComplete(
 	ctx context.Context,
 	taskInfo app.ActivityManagerRunningTaskInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeOnDesktopSplitSelectAnimComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopMode, MethodIDesktopModeOnDesktopSplitSelectAnimComplete)
 	_compiledDescs := []string{
@@ -302,25 +373,37 @@ func (p *DesktopModeProxy) OnDesktopSplitSelectAnimComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeOnDesktopSplitSelectAnimComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDesktopMode, MethodIDesktopModeOnDesktopSplitSelectAnimComplete, TransactionIDesktopModeOnDesktopSplitSelectAnimComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeOnDesktopSplitSelectAnimComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeOnDesktopSplitSelectAnimComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DesktopModeProxy) SetTaskListener(
 	ctx context.Context,
 	listener IDesktopTaskListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeSetTaskListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopMode, MethodIDesktopModeSetTaskListener)
 	_compiledDescs := []string{
@@ -342,12 +425,20 @@ func (p *DesktopModeProxy) SetTaskListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeSetTaskListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDesktopMode, MethodIDesktopModeSetTaskListener, TransactionIDesktopModeSetTaskListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeSetTaskListener, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeSetTaskListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

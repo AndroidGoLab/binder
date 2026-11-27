@@ -49,26 +49,42 @@ var _ IConditionProvider = (*ConditionProviderProxy)(nil)
 
 func (p *ConditionProviderProxy) OnConnected(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConditionProvider+"."+MethodIConditionProviderOnConnected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConditionProvider)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConditionProvider, MethodIConditionProviderOnConnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConditionProvider, MethodIConditionProviderOnConnected, TransactionIConditionProviderOnConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConditionProvider, MethodIConditionProviderOnConnected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConditionProvider+"."+MethodIConditionProviderOnConnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ConditionProviderProxy) OnSubscribe(
 	ctx context.Context,
 	conditionId net.Uri,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConditionProvider+"."+MethodIConditionProviderOnSubscribe, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConditionProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConditionProvider, MethodIConditionProviderOnSubscribe)
 	_compiledDescs := []string{
@@ -92,21 +108,33 @@ func (p *ConditionProviderProxy) OnSubscribe(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConditionProvider, MethodIConditionProviderOnSubscribe)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConditionProvider, MethodIConditionProviderOnSubscribe, TransactionIConditionProviderOnSubscribe)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConditionProvider, MethodIConditionProviderOnSubscribe, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConditionProvider+"."+MethodIConditionProviderOnSubscribe, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ConditionProviderProxy) OnUnsubscribe(
 	ctx context.Context,
 	conditionId net.Uri,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConditionProvider+"."+MethodIConditionProviderOnUnsubscribe, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIConditionProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConditionProvider, MethodIConditionProviderOnUnsubscribe)
 	_compiledDescs := []string{
@@ -130,12 +158,20 @@ func (p *ConditionProviderProxy) OnUnsubscribe(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConditionProvider, MethodIConditionProviderOnUnsubscribe)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConditionProvider, MethodIConditionProviderOnUnsubscribe, TransactionIConditionProviderOnUnsubscribe)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConditionProvider, MethodIConditionProviderOnUnsubscribe, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConditionProvider+"."+MethodIConditionProviderOnUnsubscribe, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

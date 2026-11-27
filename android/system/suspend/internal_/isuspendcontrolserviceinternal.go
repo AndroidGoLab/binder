@@ -55,14 +55,17 @@ var _ ISuspendControlServiceInternal = (*SuspendControlServiceInternalProxy)(nil
 func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 	ctx context.Context,
 	token binder.IBinder,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalEnableAutosuspend, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISuspendControlServiceInternal)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalEnableAutosuspend)
 	_compiledDescs := []string{
@@ -84,16 +87,26 @@ func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalEnableAutosuspend)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalEnableAutosuspend, TransactionISuspendControlServiceInternalEnableAutosuspend)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalEnableAutosuspend, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalEnableAutosuspend, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalEnableAutosuspend)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -114,22 +127,35 @@ func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 
 func (p *SuspendControlServiceInternalProxy) ForceSuspend(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalForceSuspend, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISuspendControlServiceInternal)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalForceSuspend)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalForceSuspend, TransactionISuspendControlServiceInternalForceSuspend)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalForceSuspend, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalForceSuspend, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalForceSuspend)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -145,22 +171,35 @@ func (p *SuspendControlServiceInternalProxy) ForceSuspend(
 
 func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 	ctx context.Context,
-) ([]WakeLockInfo, error) {
-	var _result []WakeLockInfo
+) (_result []WakeLockInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISuspendControlServiceInternal)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeLockStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeLockStats, TransactionISuspendControlServiceInternalGetWakeLockStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeLockStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -194,22 +233,35 @@ func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 
 func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 	ctx context.Context,
-) ([]WakeupInfo, error) {
-	var _result []WakeupInfo
+) (_result []WakeupInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISuspendControlServiceInternal)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeupStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeupStats, TransactionISuspendControlServiceInternalGetWakeupStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeupStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -243,22 +295,35 @@ func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 
 func (p *SuspendControlServiceInternalProxy) GetSuspendStats(
 	ctx context.Context,
-) (SuspendInfo, error) {
-	var _result SuspendInfo
+) (_result SuspendInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISuspendControlServiceInternal)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetSuspendStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetSuspendStats, TransactionISuspendControlServiceInternalGetSuspendStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetSuspendStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

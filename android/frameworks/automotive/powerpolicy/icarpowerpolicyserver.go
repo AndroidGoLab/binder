@@ -57,22 +57,35 @@ var _ ICarPowerPolicyServer = (*CarPowerPolicyServerProxy)(nil)
 
 func (p *CarPowerPolicyServerProxy) GetCurrentPowerPolicy(
 	ctx context.Context,
-) (CarPowerPolicy, error) {
-	var _result CarPowerPolicy
+) (_result CarPowerPolicy, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerGetCurrentPowerPolicy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarPowerPolicyServer)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerGetCurrentPowerPolicy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerGetCurrentPowerPolicy, TransactionICarPowerPolicyServerGetCurrentPowerPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerGetCurrentPowerPolicy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerGetCurrentPowerPolicy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerGetCurrentPowerPolicy)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -94,10 +107,13 @@ func (p *CarPowerPolicyServerProxy) GetCurrentPowerPolicy(
 func (p *CarPowerPolicyServerProxy) GetPowerComponentState(
 	ctx context.Context,
 	componentId PowerComponent,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerGetPowerComponentState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarPowerPolicyServer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerGetPowerComponentState)
 	_compiledDescs := []string{
@@ -115,16 +131,26 @@ func (p *CarPowerPolicyServerProxy) GetPowerComponentState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerGetPowerComponentState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerGetPowerComponentState, TransactionICarPowerPolicyServerGetPowerComponentState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerGetPowerComponentState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerGetPowerComponentState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerGetPowerComponentState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -142,13 +168,17 @@ func (p *CarPowerPolicyServerProxy) RegisterPowerPolicyChangeCallback(
 	ctx context.Context,
 	callback ICarPowerPolicyChangeCallback,
 	filter CarPowerPolicyFilter,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerRegisterPowerPolicyChangeCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarPowerPolicyServer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerRegisterPowerPolicyChangeCallback)
 	_compiledDescs := []string{
@@ -180,16 +210,26 @@ func (p *CarPowerPolicyServerProxy) RegisterPowerPolicyChangeCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerRegisterPowerPolicyChangeCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerRegisterPowerPolicyChangeCallback, TransactionICarPowerPolicyServerRegisterPowerPolicyChangeCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerRegisterPowerPolicyChangeCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerRegisterPowerPolicyChangeCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerRegisterPowerPolicyChangeCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -206,13 +246,17 @@ func (p *CarPowerPolicyServerProxy) RegisterPowerPolicyChangeCallback(
 func (p *CarPowerPolicyServerProxy) UnregisterPowerPolicyChangeCallback(
 	ctx context.Context,
 	callback ICarPowerPolicyChangeCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerUnregisterPowerPolicyChangeCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarPowerPolicyServer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerUnregisterPowerPolicyChangeCallback)
 	_compiledDescs := []string{
@@ -234,16 +278,26 @@ func (p *CarPowerPolicyServerProxy) UnregisterPowerPolicyChangeCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerUnregisterPowerPolicyChangeCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerUnregisterPowerPolicyChangeCallback, TransactionICarPowerPolicyServerUnregisterPowerPolicyChangeCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerUnregisterPowerPolicyChangeCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerUnregisterPowerPolicyChangeCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerUnregisterPowerPolicyChangeCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -260,9 +314,13 @@ func (p *CarPowerPolicyServerProxy) UnregisterPowerPolicyChangeCallback(
 func (p *CarPowerPolicyServerProxy) ApplyPowerPolicy(
 	ctx context.Context,
 	policyId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerApplyPowerPolicy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarPowerPolicyServer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerApplyPowerPolicy)
 	_compiledDescs := []string{
@@ -280,16 +338,26 @@ func (p *CarPowerPolicyServerProxy) ApplyPowerPolicy(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerApplyPowerPolicy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerApplyPowerPolicy, TransactionICarPowerPolicyServerApplyPowerPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerApplyPowerPolicy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerApplyPowerPolicy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerApplyPowerPolicy)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -301,9 +369,13 @@ func (p *CarPowerPolicyServerProxy) ApplyPowerPolicy(
 func (p *CarPowerPolicyServerProxy) SetPowerPolicyGroup(
 	ctx context.Context,
 	policyGroupId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerSetPowerPolicyGroup, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarPowerPolicyServer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerSetPowerPolicyGroup)
 	_compiledDescs := []string{
@@ -321,16 +393,26 @@ func (p *CarPowerPolicyServerProxy) SetPowerPolicyGroup(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerSetPowerPolicyGroup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerSetPowerPolicyGroup, TransactionICarPowerPolicyServerSetPowerPolicyGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerSetPowerPolicyGroup, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerSetPowerPolicyGroup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerSetPowerPolicyGroup)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

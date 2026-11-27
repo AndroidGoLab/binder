@@ -48,49 +48,85 @@ var _ IVirtualDisplayCallback = (*VirtualDisplayCallbackProxy)(nil)
 
 func (p *VirtualDisplayCallbackProxy) OnPaused(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDisplayCallback+"."+MethodIVirtualDisplayCallbackOnPaused, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDisplayCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnPaused)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnPaused, TransactionIVirtualDisplayCallbackOnPaused)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnPaused, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDisplayCallback+"."+MethodIVirtualDisplayCallbackOnPaused, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VirtualDisplayCallbackProxy) OnResumed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDisplayCallback+"."+MethodIVirtualDisplayCallbackOnResumed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDisplayCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnResumed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnResumed, TransactionIVirtualDisplayCallbackOnResumed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnResumed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDisplayCallback+"."+MethodIVirtualDisplayCallbackOnResumed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VirtualDisplayCallbackProxy) OnStopped(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDisplayCallback+"."+MethodIVirtualDisplayCallbackOnStopped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDisplayCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnStopped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnStopped, TransactionIVirtualDisplayCallbackOnStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnStopped, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDisplayCallback+"."+MethodIVirtualDisplayCallbackOnStopped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

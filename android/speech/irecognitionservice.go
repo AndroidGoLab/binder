@@ -58,13 +58,17 @@ func (p *RecognitionServiceProxy) StartListening(
 	recognizerIntent content.Intent,
 	listener IRecognitionListener,
 	attributionSource content.AttributionSource,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceStartListening, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecognitionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionService, MethodIRecognitionServiceStartListening)
 	_compiledDescs := []string{
@@ -106,25 +110,37 @@ func (p *RecognitionServiceProxy) StartListening(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceStartListening)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionService, MethodIRecognitionServiceStartListening, TransactionIRecognitionServiceStartListening)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionService, MethodIRecognitionServiceStartListening, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceStartListening, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *RecognitionServiceProxy) StopListening(
 	ctx context.Context,
 	listener IRecognitionListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceStopListening, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecognitionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionService, MethodIRecognitionServiceStopListening)
 	_compiledDescs := []string{
@@ -146,12 +162,20 @@ func (p *RecognitionServiceProxy) StopListening(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceStopListening)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionService, MethodIRecognitionServiceStopListening, TransactionIRecognitionServiceStopListening)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionService, MethodIRecognitionServiceStopListening, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceStopListening, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -159,13 +183,17 @@ func (p *RecognitionServiceProxy) Cancel(
 	ctx context.Context,
 	listener IRecognitionListener,
 	isShutdown bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceCancel, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecognitionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionService, MethodIRecognitionServiceCancel)
 	_compiledDescs := []string{
@@ -191,12 +219,20 @@ func (p *RecognitionServiceProxy) Cancel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceCancel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionService, MethodIRecognitionServiceCancel, TransactionIRecognitionServiceCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionService, MethodIRecognitionServiceCancel, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceCancel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -205,13 +241,17 @@ func (p *RecognitionServiceProxy) CheckRecognitionSupport(
 	recognizerIntent content.Intent,
 	attributionSource content.AttributionSource,
 	listener IRecognitionSupportCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceCheckRecognitionSupport, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecognitionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionService, MethodIRecognitionServiceCheckRecognitionSupport)
 	_compiledDescs := []string{
@@ -253,12 +293,20 @@ func (p *RecognitionServiceProxy) CheckRecognitionSupport(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceCheckRecognitionSupport)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionService, MethodIRecognitionServiceCheckRecognitionSupport, TransactionIRecognitionServiceCheckRecognitionSupport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionService, MethodIRecognitionServiceCheckRecognitionSupport, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceCheckRecognitionSupport, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -267,13 +315,17 @@ func (p *RecognitionServiceProxy) TriggerModelDownload(
 	recognizerIntent content.Intent,
 	attributionSource content.AttributionSource,
 	listener IModelDownloadListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceTriggerModelDownload, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecognitionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionService, MethodIRecognitionServiceTriggerModelDownload)
 	_compiledDescs := []string{
@@ -315,12 +367,20 @@ func (p *RecognitionServiceProxy) TriggerModelDownload(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceTriggerModelDownload)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionService, MethodIRecognitionServiceTriggerModelDownload, TransactionIRecognitionServiceTriggerModelDownload)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionService, MethodIRecognitionServiceTriggerModelDownload, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceTriggerModelDownload, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

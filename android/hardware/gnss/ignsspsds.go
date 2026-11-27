@@ -47,9 +47,13 @@ func (p *GnssPsdsProxy) InjectPsdsData(
 	ctx context.Context,
 	psdsType PsdsType,
 	psdsData []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPsds+"."+MethodIGnssPsdsInjectPsdsData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssPsds)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssPsds, MethodIGnssPsdsInjectPsdsData)
 	_compiledDescs := []string{
@@ -58,7 +62,11 @@ func (p *GnssPsdsProxy) InjectPsdsData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(psdsType))
-		_data.WriteByteArray(psdsData)
+		if psdsData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(psdsData)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -66,21 +74,35 @@ func (p *GnssPsdsProxy) InjectPsdsData(
 			case 0:
 				_data.WriteInt32(int32(psdsType))
 			case 1:
-				_data.WriteByteArray(psdsData)
+				if psdsData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(psdsData)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssPsds, MethodIGnssPsdsInjectPsdsData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssPsds, MethodIGnssPsdsInjectPsdsData, TransactionIGnssPsdsInjectPsdsData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssPsds, MethodIGnssPsdsInjectPsdsData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPsds+"."+MethodIGnssPsdsInjectPsdsData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssPsds+"."+MethodIGnssPsdsInjectPsdsData)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -92,13 +114,17 @@ func (p *GnssPsdsProxy) InjectPsdsData(
 func (p *GnssPsdsProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssPsdsCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPsds+"."+MethodIGnssPsdsSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnssPsds)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssPsds, MethodIGnssPsdsSetCallback)
 	_compiledDescs := []string{
@@ -120,16 +146,26 @@ func (p *GnssPsdsProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssPsds, MethodIGnssPsdsSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssPsds, MethodIGnssPsdsSetCallback, TransactionIGnssPsdsSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssPsds, MethodIGnssPsdsSetCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPsds+"."+MethodIGnssPsdsSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssPsds+"."+MethodIGnssPsdsSetCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

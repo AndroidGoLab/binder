@@ -54,22 +54,35 @@ var _ ILightsManager = (*LightsManagerProxy)(nil)
 
 func (p *LightsManagerProxy) GetLights(
 	ctx context.Context,
-) ([]Light, error) {
-	var _result []Light
+) (_result []Light, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILightsManager+"."+MethodILightsManagerGetLights, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILightsManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILightsManager, MethodILightsManagerGetLights)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILightsManager, MethodILightsManagerGetLights, TransactionILightsManagerGetLights)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILightsManager, MethodILightsManagerGetLights, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILightsManager+"."+MethodILightsManagerGetLights, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILightsManager+"."+MethodILightsManagerGetLights)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -104,10 +117,13 @@ func (p *LightsManagerProxy) GetLights(
 func (p *LightsManagerProxy) GetLightState(
 	ctx context.Context,
 	lightId int32,
-) (LightState, error) {
-	var _result LightState
+) (_result LightState, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILightsManager+"."+MethodILightsManagerGetLightState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILightsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILightsManager, MethodILightsManagerGetLightState)
 	_compiledDescs := []string{
@@ -125,16 +141,26 @@ func (p *LightsManagerProxy) GetLightState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILightsManager, MethodILightsManagerGetLightState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILightsManager, MethodILightsManagerGetLightState, TransactionILightsManagerGetLightState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILightsManager, MethodILightsManagerGetLightState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILightsManager+"."+MethodILightsManagerGetLightState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILightsManager+"."+MethodILightsManagerGetLightState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -157,13 +183,17 @@ func (p *LightsManagerProxy) OpenSession(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 	priority int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILightsManager+"."+MethodILightsManagerOpenSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILightsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILightsManager, MethodILightsManagerOpenSession)
 	_compiledDescs := []string{
@@ -189,16 +219,26 @@ func (p *LightsManagerProxy) OpenSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILightsManager, MethodILightsManagerOpenSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILightsManager, MethodILightsManagerOpenSession, TransactionILightsManagerOpenSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILightsManager, MethodILightsManagerOpenSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILightsManager+"."+MethodILightsManagerOpenSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILightsManager+"."+MethodILightsManagerOpenSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -215,13 +255,17 @@ func (p *LightsManagerProxy) OpenSession(
 func (p *LightsManagerProxy) CloseSession(
 	ctx context.Context,
 	sessionToken binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILightsManager+"."+MethodILightsManagerCloseSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILightsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILightsManager, MethodILightsManagerCloseSession)
 	_compiledDescs := []string{
@@ -243,16 +287,26 @@ func (p *LightsManagerProxy) CloseSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILightsManager, MethodILightsManagerCloseSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILightsManager, MethodILightsManagerCloseSession, TransactionILightsManagerCloseSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILightsManager, MethodILightsManagerCloseSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILightsManager+"."+MethodILightsManagerCloseSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILightsManager+"."+MethodILightsManagerCloseSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -271,13 +325,17 @@ func (p *LightsManagerProxy) SetLightStates(
 	sessionToken binder.IBinder,
 	lightIds []int32,
 	states []LightState,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILightsManager+"."+MethodILightsManagerSetLightStates, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILightsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILightsManager, MethodILightsManagerSetLightStates)
 	_compiledDescs := []string{
@@ -289,17 +347,13 @@ func (p *LightsManagerProxy) SetLightStates(
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if lightIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(lightIds)))
 			for _, _item := range lightIds {
 				_data.WriteInt32(_item)
 			}
 		}
-		if states == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(states)))
 			for _, _item := range states {
 				_data.WriteInt32(1)
@@ -317,18 +371,14 @@ func (p *LightsManagerProxy) SetLightStates(
 					return _err
 				}
 			case 1:
-				if lightIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(lightIds)))
 					for _, _item := range lightIds {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 2:
-				if states == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(states)))
 					for _, _item := range states {
 						_data.WriteInt32(1)
@@ -341,16 +391,26 @@ func (p *LightsManagerProxy) SetLightStates(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILightsManager, MethodILightsManagerSetLightStates)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILightsManager, MethodILightsManagerSetLightStates, TransactionILightsManagerSetLightStates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILightsManager, MethodILightsManagerSetLightStates, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILightsManager+"."+MethodILightsManagerSetLightStates, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILightsManager+"."+MethodILightsManagerSetLightStates)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

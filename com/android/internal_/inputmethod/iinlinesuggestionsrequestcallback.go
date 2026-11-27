@@ -65,17 +65,29 @@ var _ IInlineSuggestionsRequestCallback = (*InlineSuggestionsRequestCallbackProx
 
 func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsUnsupported(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsUnsupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsUnsupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsUnsupported, TransactionIInlineSuggestionsRequestCallbackOnInlineSuggestionsUnsupported)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsUnsupported, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsUnsupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -83,13 +95,17 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsRequest(
 	ctx context.Context,
 	request viewInputmethod.InlineSuggestionsRequest,
 	callback IInlineSuggestionsResponseCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsRequest, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsRequest)
 	_compiledDescs := []string{
@@ -121,21 +137,33 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsRequest, TransactionIInlineSuggestionsRequestCallbackOnInlineSuggestionsRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInput(
 	ctx context.Context,
 	imeFieldId autofill.AutofillId,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInput, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInput)
 	_compiledDescs := []string{
@@ -159,21 +187,33 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInput(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInput)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInput, TransactionIInlineSuggestionsRequestCallbackOnInputMethodStartInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInput, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInput, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodShowInputRequested(
 	ctx context.Context,
 	requestResult bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested)
 	_compiledDescs := []string{
@@ -191,76 +231,132 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodShowInputRequested(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested, TransactionIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInputView(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInputView, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInputView)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInputView, TransactionIInlineSuggestionsRequestCallbackOnInputMethodStartInputView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInputView, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInputView, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInputView(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInputView, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInputView)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInputView, TransactionIInlineSuggestionsRequestCallbackOnInputMethodFinishInputView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInputView, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInputView, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInput(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInput, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInput)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInput, TransactionIInlineSuggestionsRequestCallbackOnInputMethodFinishInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInput, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInput, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsSessionInvalidated(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsSessionInvalidated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsSessionInvalidated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsSessionInvalidated, TransactionIInlineSuggestionsRequestCallbackOnInlineSuggestionsSessionInvalidated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsSessionInvalidated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsSessionInvalidated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

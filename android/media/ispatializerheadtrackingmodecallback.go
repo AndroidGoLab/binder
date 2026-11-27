@@ -46,9 +46,13 @@ var _ ISpatializerHeadTrackingModeCallback = (*SpatializerHeadTrackingModeCallba
 func (p *SpatializerHeadTrackingModeCallbackProxy) DispatchSpatializerActualHeadTrackingModeChanged(
 	ctx context.Context,
 	mode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerHeadTrackingModeCallback+"."+MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializerHeadTrackingModeCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged)
 	_compiledDescs := []string{
@@ -66,21 +70,33 @@ func (p *SpatializerHeadTrackingModeCallbackProxy) DispatchSpatializerActualHead
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged, TransactionISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerHeadTrackingModeCallback+"."+MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SpatializerHeadTrackingModeCallbackProxy) DispatchSpatializerDesiredHeadTrackingModeChanged(
 	ctx context.Context,
 	mode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerHeadTrackingModeCallback+"."+MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISpatializerHeadTrackingModeCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged)
 	_compiledDescs := []string{
@@ -98,12 +114,20 @@ func (p *SpatializerHeadTrackingModeCallbackProxy) DispatchSpatializerDesiredHea
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged, TransactionISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerHeadTrackingModeCallback+"."+MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

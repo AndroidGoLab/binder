@@ -55,14 +55,17 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 	ctx context.Context,
 	surface Surface,
 	callbacks IScrollCaptureCallbacks,
-) (types.ICancellationSignal, error) {
-	var _result types.ICancellationSignal
+) (_result types.ICancellationSignal, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionStartCapture, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIScrollCaptureConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionStartCapture)
 	_compiledDescs := []string{
@@ -94,16 +97,26 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionStartCapture)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionStartCapture, TransactionIScrollCaptureConnectionStartCapture)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionStartCapture, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionStartCapture, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionStartCapture)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -128,14 +141,17 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 func (p *ScrollCaptureConnectionProxy) RequestImage(
 	ctx context.Context,
 	captureArea graphics.Rect,
-) (types.ICancellationSignal, error) {
-	var _result types.ICancellationSignal
+) (_result types.ICancellationSignal, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionRequestImage, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIScrollCaptureConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionRequestImage)
 	_compiledDescs := []string{
@@ -159,16 +175,26 @@ func (p *ScrollCaptureConnectionProxy) RequestImage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionRequestImage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionRequestImage, TransactionIScrollCaptureConnectionRequestImage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionRequestImage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionRequestImage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionRequestImage)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -192,26 +218,39 @@ func (p *ScrollCaptureConnectionProxy) RequestImage(
 
 func (p *ScrollCaptureConnectionProxy) EndCapture(
 	ctx context.Context,
-) (types.ICancellationSignal, error) {
-	var _result types.ICancellationSignal
+) (_result types.ICancellationSignal, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionEndCapture, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIScrollCaptureConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionEndCapture)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionEndCapture, TransactionIScrollCaptureConnectionEndCapture)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionEndCapture, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionEndCapture, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionEndCapture)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -235,17 +274,29 @@ func (p *ScrollCaptureConnectionProxy) EndCapture(
 
 func (p *ScrollCaptureConnectionProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIScrollCaptureConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionClose, TransactionIScrollCaptureConnectionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionClose, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

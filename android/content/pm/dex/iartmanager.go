@@ -49,14 +49,18 @@ func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 	packageName string,
 	codePath string,
 	callback ISnapshotRuntimeProfileCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIArtManager+"."+MethodIArtManagerSnapshotRuntimeProfile, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIArtManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIArtManager, MethodIArtManagerSnapshotRuntimeProfile)
 	_compiledDescs := []string{
@@ -94,16 +98,26 @@ func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIArtManager, MethodIArtManagerSnapshotRuntimeProfile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIArtManager, MethodIArtManagerSnapshotRuntimeProfile, TransactionIArtManagerSnapshotRuntimeProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIArtManager, MethodIArtManagerSnapshotRuntimeProfile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIArtManager+"."+MethodIArtManagerSnapshotRuntimeProfile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIArtManager+"."+MethodIArtManagerSnapshotRuntimeProfile)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -120,11 +134,14 @@ func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 func (p *ArtManagerProxy) IsRuntimeProfilingEnabled(
 	ctx context.Context,
 	profileType int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIArtManager+"."+MethodIArtManagerIsRuntimeProfilingEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIArtManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIArtManager, MethodIArtManagerIsRuntimeProfilingEnabled)
 	_compiledDescs := []string{
@@ -146,16 +163,26 @@ func (p *ArtManagerProxy) IsRuntimeProfilingEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIArtManager, MethodIArtManagerIsRuntimeProfilingEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIArtManager, MethodIArtManagerIsRuntimeProfilingEnabled, TransactionIArtManagerIsRuntimeProfilingEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIArtManager, MethodIArtManagerIsRuntimeProfilingEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIArtManager+"."+MethodIArtManagerIsRuntimeProfilingEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIArtManager+"."+MethodIArtManagerIsRuntimeProfilingEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

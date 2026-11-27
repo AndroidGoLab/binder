@@ -55,9 +55,13 @@ var _ ITvInteractiveAppManagerCallback = (*TvInteractiveAppManagerCallbackProxy)
 func (p *TvInteractiveAppManagerCallbackProxy) OnInteractiveAppServiceAdded(
 	ctx context.Context,
 	iAppServiceId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManagerCallback+"."+MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceAdded, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManagerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceAdded)
 	_compiledDescs := []string{
@@ -75,21 +79,33 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnInteractiveAppServiceAdded(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceAdded)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceAdded, TransactionITvInteractiveAppManagerCallbackOnInteractiveAppServiceAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceAdded, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManagerCallback+"."+MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceAdded, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvInteractiveAppManagerCallbackProxy) OnInteractiveAppServiceRemoved(
 	ctx context.Context,
 	iAppServiceId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManagerCallback+"."+MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceRemoved, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManagerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceRemoved)
 	_compiledDescs := []string{
@@ -107,21 +123,33 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnInteractiveAppServiceRemoved(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceRemoved)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceRemoved, TransactionITvInteractiveAppManagerCallbackOnInteractiveAppServiceRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceRemoved, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManagerCallback+"."+MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceRemoved, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvInteractiveAppManagerCallbackProxy) OnInteractiveAppServiceUpdated(
 	ctx context.Context,
 	iAppServiceId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManagerCallback+"."+MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManagerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceUpdated)
 	_compiledDescs := []string{
@@ -139,25 +167,37 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnInteractiveAppServiceUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceUpdated, TransactionITvInteractiveAppManagerCallbackOnInteractiveAppServiceUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManagerCallback+"."+MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvInteractiveAppManagerCallbackProxy) OnTvInteractiveAppServiceInfoUpdated(
 	ctx context.Context,
 	tvIAppInfo TvInteractiveAppServiceInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManagerCallback+"."+MethodITvInteractiveAppManagerCallbackOnTvInteractiveAppServiceInfoUpdated, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManagerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnTvInteractiveAppServiceInfoUpdated)
 	_compiledDescs := []string{
@@ -181,12 +221,20 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnTvInteractiveAppServiceInfoUpda
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnTvInteractiveAppServiceInfoUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnTvInteractiveAppServiceInfoUpdated, TransactionITvInteractiveAppManagerCallbackOnTvInteractiveAppServiceInfoUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnTvInteractiveAppServiceInfoUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManagerCallback+"."+MethodITvInteractiveAppManagerCallbackOnTvInteractiveAppServiceInfoUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -196,9 +244,13 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnStateChanged(
 	type_ int32,
 	state int32,
 	err int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManagerCallback+"."+MethodITvInteractiveAppManagerCallbackOnStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManagerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnStateChanged)
 	_compiledDescs := []string{
@@ -228,12 +280,20 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnStateChanged, TransactionITvInteractiveAppManagerCallbackOnStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManagerCallback+"."+MethodITvInteractiveAppManagerCallbackOnStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

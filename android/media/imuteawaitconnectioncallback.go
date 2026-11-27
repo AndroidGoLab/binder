@@ -47,9 +47,13 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnMutedUntilConnection(
 	ctx context.Context,
 	device AudioDeviceAttributes,
 	mutedUsages []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMuteAwaitConnectionCallback+"."+MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMuteAwaitConnectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection)
 	_compiledDescs := []string{
@@ -61,9 +65,7 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnMutedUntilConnection(
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if mutedUsages == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(mutedUsages)))
 			for _, _item := range mutedUsages {
 				_data.WriteInt32(_item)
@@ -79,9 +81,7 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnMutedUntilConnection(
 					return _err
 				}
 			case 1:
-				if mutedUsages == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(mutedUsages)))
 					for _, _item := range mutedUsages {
 						_data.WriteInt32(_item)
@@ -91,12 +91,20 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnMutedUntilConnection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection, TransactionIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMuteAwaitConnectionCallback+"."+MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -105,9 +113,13 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnUnmutedEvent(
 	event int32,
 	device AudioDeviceAttributes,
 	mutedUsages []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMuteAwaitConnectionCallback+"."+MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMuteAwaitConnectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent)
 	_compiledDescs := []string{
@@ -121,9 +133,7 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnUnmutedEvent(
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if mutedUsages == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(mutedUsages)))
 			for _, _item := range mutedUsages {
 				_data.WriteInt32(_item)
@@ -141,9 +151,7 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnUnmutedEvent(
 					return _err
 				}
 			case 2:
-				if mutedUsages == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(mutedUsages)))
 					for _, _item := range mutedUsages {
 						_data.WriteInt32(_item)
@@ -153,12 +161,20 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnUnmutedEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent, TransactionIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMuteAwaitConnectionCallback+"."+MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

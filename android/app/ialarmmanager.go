@@ -80,14 +80,18 @@ func (p *AlarmManagerProxy) Set(
 	listenerTag string,
 	workSource os.WorkSource,
 	alarmClock AlarmManagerAlarmClockInfo,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerSet, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerSet)
 	_compiledDescs := []string{
@@ -167,16 +171,26 @@ func (p *AlarmManagerProxy) Set(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerSet)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerSet, TransactionIAlarmManagerSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerSet, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerSet, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAlarmManager+"."+MethodIAlarmManagerSet)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -193,10 +207,13 @@ func (p *AlarmManagerProxy) Set(
 func (p *AlarmManagerProxy) SetTime(
 	ctx context.Context,
 	millis int64,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTime, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerSetTime)
 	_compiledDescs := []string{
@@ -214,16 +231,26 @@ func (p *AlarmManagerProxy) SetTime(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerSetTime)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerSetTime, TransactionIAlarmManagerSetTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerSetTime, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTime, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTime)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -240,9 +267,13 @@ func (p *AlarmManagerProxy) SetTime(
 func (p *AlarmManagerProxy) SetTimeZone(
 	ctx context.Context,
 	zone string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTimeZone, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerSetTimeZone)
 	_compiledDescs := []string{
@@ -260,16 +291,26 @@ func (p *AlarmManagerProxy) SetTimeZone(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerSetTimeZone)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerSetTimeZone, TransactionIAlarmManagerSetTimeZone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerSetTimeZone, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTimeZone, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTimeZone)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -282,13 +323,17 @@ func (p *AlarmManagerProxy) Remove(
 	ctx context.Context,
 	operation PendingIntent,
 	listener IAlarmListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerRemove, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerRemove)
 	_compiledDescs := []string{
@@ -320,16 +365,26 @@ func (p *AlarmManagerProxy) Remove(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerRemove)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerRemove, TransactionIAlarmManagerRemove)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerRemove, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerRemove, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAlarmManager+"."+MethodIAlarmManagerRemove)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -346,9 +401,13 @@ func (p *AlarmManagerProxy) Remove(
 func (p *AlarmManagerProxy) RemoveAll(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerRemoveAll, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerRemoveAll)
 	_compiledDescs := []string{
@@ -366,16 +425,26 @@ func (p *AlarmManagerProxy) RemoveAll(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerRemoveAll)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerRemoveAll, TransactionIAlarmManagerRemoveAll)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerRemoveAll, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerRemoveAll, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAlarmManager+"."+MethodIAlarmManagerRemoveAll)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -386,22 +455,35 @@ func (p *AlarmManagerProxy) RemoveAll(
 
 func (p *AlarmManagerProxy) GetNextWakeFromIdleTime(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextWakeFromIdleTime, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerGetNextWakeFromIdleTime)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerGetNextWakeFromIdleTime, TransactionIAlarmManagerGetNextWakeFromIdleTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerGetNextWakeFromIdleTime, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextWakeFromIdleTime, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextWakeFromIdleTime)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -417,11 +499,14 @@ func (p *AlarmManagerProxy) GetNextWakeFromIdleTime(
 
 func (p *AlarmManagerProxy) GetNextAlarmClock(
 	ctx context.Context,
-) (AlarmManagerAlarmClockInfo, error) {
-	var _result AlarmManagerAlarmClockInfo
+) (_result AlarmManagerAlarmClockInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextAlarmClock, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerGetNextAlarmClock)
 	_compiledDescs := []string{
@@ -439,16 +524,26 @@ func (p *AlarmManagerProxy) GetNextAlarmClock(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerGetNextAlarmClock)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerGetNextAlarmClock, TransactionIAlarmManagerGetNextAlarmClock)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerGetNextAlarmClock, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextAlarmClock, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextAlarmClock)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -470,10 +565,13 @@ func (p *AlarmManagerProxy) GetNextAlarmClock(
 func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerCanScheduleExactAlarms, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerCanScheduleExactAlarms)
 	_compiledDescs := []string{
@@ -491,16 +589,26 @@ func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerCanScheduleExactAlarms)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerCanScheduleExactAlarms, TransactionIAlarmManagerCanScheduleExactAlarms)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerCanScheduleExactAlarms, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerCanScheduleExactAlarms, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAlarmManager+"."+MethodIAlarmManagerCanScheduleExactAlarms)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -517,11 +625,14 @@ func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerHasScheduleExactAlarm, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerHasScheduleExactAlarm)
 	_compiledDescs := []string{
@@ -543,16 +654,26 @@ func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerHasScheduleExactAlarm)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerHasScheduleExactAlarm, TransactionIAlarmManagerHasScheduleExactAlarm)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerHasScheduleExactAlarm, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerHasScheduleExactAlarm, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAlarmManager+"."+MethodIAlarmManagerHasScheduleExactAlarm)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -568,22 +689,35 @@ func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 
 func (p *AlarmManagerProxy) GetConfigVersion(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerGetConfigVersion, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerGetConfigVersion)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerGetConfigVersion, TransactionIAlarmManagerGetConfigVersion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerGetConfigVersion, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerGetConfigVersion, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetConfigVersion)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

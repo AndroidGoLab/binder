@@ -50,9 +50,13 @@ func (p *GroupCallCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
 	message string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGroupCallCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnError)
 	_compiledDescs := []string{
@@ -74,12 +78,20 @@ func (p *GroupCallCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnError, TransactionIGroupCallCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -87,9 +99,13 @@ func (p *GroupCallCallbackProxy) OnGroupCallStateChanged(
 	ctx context.Context,
 	state int32,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnGroupCallStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGroupCallCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnGroupCallStateChanged)
 	_compiledDescs := []string{
@@ -111,21 +127,33 @@ func (p *GroupCallCallbackProxy) OnGroupCallStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnGroupCallStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnGroupCallStateChanged, TransactionIGroupCallCallbackOnGroupCallStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnGroupCallStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnGroupCallStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *GroupCallCallbackProxy) OnBroadcastSignalStrengthUpdated(
 	ctx context.Context,
 	signalStrength int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGroupCallCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated)
 	_compiledDescs := []string{
@@ -143,12 +171,20 @@ func (p *GroupCallCallbackProxy) OnBroadcastSignalStrengthUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated, TransactionIGroupCallCallbackOnBroadcastSignalStrengthUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

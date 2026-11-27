@@ -46,13 +46,17 @@ var _ IGnssAntennaInfo = (*GnssAntennaInfoProxy)(nil)
 func (p *GnssAntennaInfoProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssAntennaInfoCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssAntennaInfo+"."+MethodIGnssAntennaInfoSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGnssAntennaInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoSetCallback)
 	_compiledDescs := []string{
@@ -74,16 +78,26 @@ func (p *GnssAntennaInfoProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoSetCallback, TransactionIGnssAntennaInfoSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoSetCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssAntennaInfo+"."+MethodIGnssAntennaInfoSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssAntennaInfo+"."+MethodIGnssAntennaInfoSetCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -99,21 +113,35 @@ func (p *GnssAntennaInfoProxy) SetCallback(
 
 func (p *GnssAntennaInfoProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssAntennaInfo+"."+MethodIGnssAntennaInfoClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssAntennaInfo)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoClose, TransactionIGnssAntennaInfoClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoClose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssAntennaInfo+"."+MethodIGnssAntennaInfoClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssAntennaInfo+"."+MethodIGnssAntennaInfoClose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

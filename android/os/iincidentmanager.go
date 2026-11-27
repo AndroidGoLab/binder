@@ -70,9 +70,13 @@ var _ IIncidentManager = (*IncidentManagerProxy)(nil)
 func (p *IncidentManagerProxy) ReportIncident(
 	ctx context.Context,
 	args IncidentReportArgs,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncident, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncident)
 	_compiledDescs := []string{
@@ -96,12 +100,20 @@ func (p *IncidentManagerProxy) ReportIncident(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncident)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerReportIncident, TransactionIIncidentManagerReportIncident)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerReportIncident, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncident, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -110,13 +122,17 @@ func (p *IncidentManagerProxy) ReportIncidentToStream(
 	args IncidentReportArgs,
 	listener IIncidentReportStatusListener,
 	stream int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncidentToStream, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToStream)
 	_compiledDescs := []string{
@@ -152,12 +168,20 @@ func (p *IncidentManagerProxy) ReportIncidentToStream(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToStream)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToStream, TransactionIIncidentManagerReportIncidentToStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToStream, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncidentToStream, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -165,13 +189,17 @@ func (p *IncidentManagerProxy) ReportIncidentToDumpstate(
 	ctx context.Context,
 	stream int32,
 	listener IIncidentReportStatusListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncidentToDumpstate, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToDumpstate)
 	_compiledDescs := []string{
@@ -197,12 +225,20 @@ func (p *IncidentManagerProxy) ReportIncidentToDumpstate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToDumpstate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToDumpstate, TransactionIIncidentManagerReportIncidentToDumpstate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToDumpstate, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncidentToDumpstate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -211,13 +247,17 @@ func (p *IncidentManagerProxy) RegisterSection(
 	id int32,
 	name string,
 	callback IIncidentDumpCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerRegisterSection, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerRegisterSection)
 	_compiledDescs := []string{
@@ -247,21 +287,33 @@ func (p *IncidentManagerProxy) RegisterSection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerRegisterSection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerRegisterSection, TransactionIIncidentManagerRegisterSection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerRegisterSection, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerRegisterSection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *IncidentManagerProxy) UnregisterSection(
 	ctx context.Context,
 	id int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerUnregisterSection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerUnregisterSection)
 	_compiledDescs := []string{
@@ -279,28 +331,48 @@ func (p *IncidentManagerProxy) UnregisterSection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerUnregisterSection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerUnregisterSection, TransactionIIncidentManagerUnregisterSection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerUnregisterSection, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerUnregisterSection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *IncidentManagerProxy) SystemRunning(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerSystemRunning, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerSystemRunning)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerSystemRunning, TransactionIIncidentManagerSystemRunning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerSystemRunning, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerSystemRunning, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -308,10 +380,13 @@ func (p *IncidentManagerProxy) GetIncidentReportList(
 	ctx context.Context,
 	pkg string,
 	cls string,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerGetIncidentReportList, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReportList)
 	_compiledDescs := []string{
@@ -333,16 +408,26 @@ func (p *IncidentManagerProxy) GetIncidentReportList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReportList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReportList, TransactionIIncidentManagerGetIncidentReportList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReportList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerGetIncidentReportList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncidentManager+"."+MethodIIncidentManagerGetIncidentReportList)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -374,10 +459,13 @@ func (p *IncidentManagerProxy) GetIncidentReport(
 	pkg string,
 	cls string,
 	id string,
-) (IncidentManagerIncidentReport, error) {
-	var _result IncidentManagerIncidentReport
+) (_result IncidentManagerIncidentReport, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerGetIncidentReport, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReport)
 	_compiledDescs := []string{
@@ -403,16 +491,26 @@ func (p *IncidentManagerProxy) GetIncidentReport(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReport)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReport, TransactionIIncidentManagerGetIncidentReport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReport, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerGetIncidentReport, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncidentManager+"."+MethodIIncidentManagerGetIncidentReport)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -436,9 +534,13 @@ func (p *IncidentManagerProxy) DeleteIncidentReports(
 	pkg string,
 	cls string,
 	id string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerDeleteIncidentReports, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerDeleteIncidentReports)
 	_compiledDescs := []string{
@@ -464,16 +566,26 @@ func (p *IncidentManagerProxy) DeleteIncidentReports(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerDeleteIncidentReports)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerDeleteIncidentReports, TransactionIIncidentManagerDeleteIncidentReports)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerDeleteIncidentReports, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerDeleteIncidentReports, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncidentManager+"."+MethodIIncidentManagerDeleteIncidentReports)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -485,9 +597,13 @@ func (p *IncidentManagerProxy) DeleteIncidentReports(
 func (p *IncidentManagerProxy) DeleteAllIncidentReports(
 	ctx context.Context,
 	pkg string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerDeleteAllIncidentReports, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerDeleteAllIncidentReports)
 	_compiledDescs := []string{
@@ -505,16 +621,26 @@ func (p *IncidentManagerProxy) DeleteAllIncidentReports(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerDeleteAllIncidentReports)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerDeleteAllIncidentReports, TransactionIIncidentManagerDeleteAllIncidentReports)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerDeleteAllIncidentReports, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerDeleteAllIncidentReports, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIncidentManager+"."+MethodIIncidentManagerDeleteAllIncidentReports)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

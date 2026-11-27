@@ -56,9 +56,13 @@ var _ IUserSwitchObserver = (*UserSwitchObserverProxy)(nil)
 func (p *UserSwitchObserverProxy) OnBeforeUserSwitching(
 	ctx context.Context,
 	newUserId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnBeforeUserSwitching, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUserSwitchObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnBeforeUserSwitching)
 	_compiledDescs := []string{
@@ -76,12 +80,20 @@ func (p *UserSwitchObserverProxy) OnBeforeUserSwitching(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnBeforeUserSwitching)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnBeforeUserSwitching, TransactionIUserSwitchObserverOnBeforeUserSwitching)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnBeforeUserSwitching, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnBeforeUserSwitching, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -89,13 +101,17 @@ func (p *UserSwitchObserverProxy) OnUserSwitching(
 	ctx context.Context,
 	newUserId int32,
 	reply os.IRemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnUserSwitching, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUserSwitchObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitching)
 	_compiledDescs := []string{
@@ -121,21 +137,33 @@ func (p *UserSwitchObserverProxy) OnUserSwitching(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitching)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitching, TransactionIUserSwitchObserverOnUserSwitching)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitching, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnUserSwitching, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *UserSwitchObserverProxy) OnUserSwitchComplete(
 	ctx context.Context,
 	newUserId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnUserSwitchComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUserSwitchObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitchComplete)
 	_compiledDescs := []string{
@@ -153,21 +181,33 @@ func (p *UserSwitchObserverProxy) OnUserSwitchComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitchComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitchComplete, TransactionIUserSwitchObserverOnUserSwitchComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitchComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnUserSwitchComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *UserSwitchObserverProxy) OnForegroundProfileSwitch(
 	ctx context.Context,
 	newProfileId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnForegroundProfileSwitch, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUserSwitchObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnForegroundProfileSwitch)
 	_compiledDescs := []string{
@@ -185,21 +225,33 @@ func (p *UserSwitchObserverProxy) OnForegroundProfileSwitch(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnForegroundProfileSwitch)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnForegroundProfileSwitch, TransactionIUserSwitchObserverOnForegroundProfileSwitch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnForegroundProfileSwitch, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnForegroundProfileSwitch, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *UserSwitchObserverProxy) OnLockedBootComplete(
 	ctx context.Context,
 	newUserId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnLockedBootComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUserSwitchObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnLockedBootComplete)
 	_compiledDescs := []string{
@@ -217,12 +269,20 @@ func (p *UserSwitchObserverProxy) OnLockedBootComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnLockedBootComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnLockedBootComplete, TransactionIUserSwitchObserverOnLockedBootComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnLockedBootComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnLockedBootComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

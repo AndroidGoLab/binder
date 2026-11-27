@@ -71,13 +71,17 @@ func (p *PredictionManagerProxy) CreatePredictionSession(
 	context_ AppPredictionContext,
 	sessionId AppPredictionSessionId,
 	token binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerCreatePredictionSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerCreatePredictionSession)
 	_compiledDescs := []string{
@@ -119,16 +123,26 @@ func (p *PredictionManagerProxy) CreatePredictionSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerCreatePredictionSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionManager, MethodIPredictionManagerCreatePredictionSession, TransactionIPredictionManagerCreatePredictionSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerCreatePredictionSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerCreatePredictionSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPredictionManager+"."+MethodIPredictionManagerCreatePredictionSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -146,9 +160,13 @@ func (p *PredictionManagerProxy) NotifyAppTargetEvent(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
 	event AppTargetEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerNotifyAppTargetEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerNotifyAppTargetEvent)
 	_compiledDescs := []string{
@@ -182,16 +200,26 @@ func (p *PredictionManagerProxy) NotifyAppTargetEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerNotifyAppTargetEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionManager, MethodIPredictionManagerNotifyAppTargetEvent, TransactionIPredictionManagerNotifyAppTargetEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerNotifyAppTargetEvent, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerNotifyAppTargetEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPredictionManager+"."+MethodIPredictionManagerNotifyAppTargetEvent)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -205,9 +233,13 @@ func (p *PredictionManagerProxy) NotifyLaunchLocationShown(
 	sessionId AppPredictionSessionId,
 	launchLocation string,
 	targetIds pm.ParceledListSlice,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerNotifyLaunchLocationShown, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerNotifyLaunchLocationShown)
 	_compiledDescs := []string{
@@ -245,16 +277,26 @@ func (p *PredictionManagerProxy) NotifyLaunchLocationShown(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerNotifyLaunchLocationShown)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionManager, MethodIPredictionManagerNotifyLaunchLocationShown, TransactionIPredictionManagerNotifyLaunchLocationShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerNotifyLaunchLocationShown, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerNotifyLaunchLocationShown, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPredictionManager+"."+MethodIPredictionManagerNotifyLaunchLocationShown)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -268,13 +310,17 @@ func (p *PredictionManagerProxy) SortAppTargets(
 	sessionId AppPredictionSessionId,
 	targets pm.ParceledListSlice,
 	callback IPredictionCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerSortAppTargets, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerSortAppTargets)
 	_compiledDescs := []string{
@@ -316,16 +362,26 @@ func (p *PredictionManagerProxy) SortAppTargets(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerSortAppTargets)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionManager, MethodIPredictionManagerSortAppTargets, TransactionIPredictionManagerSortAppTargets)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerSortAppTargets, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerSortAppTargets, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPredictionManager+"."+MethodIPredictionManagerSortAppTargets)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -343,13 +399,17 @@ func (p *PredictionManagerProxy) RegisterPredictionUpdates(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
 	callback IPredictionCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerRegisterPredictionUpdates, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerRegisterPredictionUpdates)
 	_compiledDescs := []string{
@@ -381,16 +441,26 @@ func (p *PredictionManagerProxy) RegisterPredictionUpdates(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerRegisterPredictionUpdates)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionManager, MethodIPredictionManagerRegisterPredictionUpdates, TransactionIPredictionManagerRegisterPredictionUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerRegisterPredictionUpdates, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerRegisterPredictionUpdates, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPredictionManager+"."+MethodIPredictionManagerRegisterPredictionUpdates)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -408,13 +478,17 @@ func (p *PredictionManagerProxy) UnregisterPredictionUpdates(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
 	callback IPredictionCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerUnregisterPredictionUpdates, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerUnregisterPredictionUpdates)
 	_compiledDescs := []string{
@@ -446,16 +520,26 @@ func (p *PredictionManagerProxy) UnregisterPredictionUpdates(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerUnregisterPredictionUpdates)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionManager, MethodIPredictionManagerUnregisterPredictionUpdates, TransactionIPredictionManagerUnregisterPredictionUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerUnregisterPredictionUpdates, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerUnregisterPredictionUpdates, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPredictionManager+"."+MethodIPredictionManagerUnregisterPredictionUpdates)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -472,9 +556,13 @@ func (p *PredictionManagerProxy) UnregisterPredictionUpdates(
 func (p *PredictionManagerProxy) RequestPredictionUpdate(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerRequestPredictionUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerRequestPredictionUpdate)
 	_compiledDescs := []string{
@@ -498,16 +586,26 @@ func (p *PredictionManagerProxy) RequestPredictionUpdate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerRequestPredictionUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionManager, MethodIPredictionManagerRequestPredictionUpdate, TransactionIPredictionManagerRequestPredictionUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerRequestPredictionUpdate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerRequestPredictionUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPredictionManager+"."+MethodIPredictionManagerRequestPredictionUpdate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -519,9 +617,13 @@ func (p *PredictionManagerProxy) RequestPredictionUpdate(
 func (p *PredictionManagerProxy) OnDestroyPredictionSession(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerOnDestroyPredictionSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerOnDestroyPredictionSession)
 	_compiledDescs := []string{
@@ -545,16 +647,26 @@ func (p *PredictionManagerProxy) OnDestroyPredictionSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerOnDestroyPredictionSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionManager, MethodIPredictionManagerOnDestroyPredictionSession, TransactionIPredictionManagerOnDestroyPredictionSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerOnDestroyPredictionSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerOnDestroyPredictionSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPredictionManager+"."+MethodIPredictionManagerOnDestroyPredictionSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -567,13 +679,17 @@ func (p *PredictionManagerProxy) RequestServiceFeatures(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
 	callback os.IRemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerRequestServiceFeatures, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerRequestServiceFeatures)
 	_compiledDescs := []string{
@@ -605,16 +721,26 @@ func (p *PredictionManagerProxy) RequestServiceFeatures(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerRequestServiceFeatures)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionManager, MethodIPredictionManagerRequestServiceFeatures, TransactionIPredictionManagerRequestServiceFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerRequestServiceFeatures, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerRequestServiceFeatures, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPredictionManager+"."+MethodIPredictionManagerRequestServiceFeatures)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

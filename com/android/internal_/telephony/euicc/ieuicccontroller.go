@@ -115,13 +115,17 @@ func (p *EuiccControllerProxy) ContinueOperation(
 	cardId int32,
 	resolutionIntent content.Intent,
 	resolutionExtras os.Bundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerContinueOperation, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerContinueOperation)
 	_compiledDescs := []string{
@@ -159,12 +163,20 @@ func (p *EuiccControllerProxy) ContinueOperation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerContinueOperation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerContinueOperation, TransactionIEuiccControllerContinueOperation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerContinueOperation, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerContinueOperation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -173,14 +185,18 @@ func (p *EuiccControllerProxy) GetDownloadableSubscriptionMetadata(
 	cardId int32,
 	subscription telephonyEuicc.DownloadableSubscription,
 	callbackIntent app.PendingIntent,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetDownloadableSubscriptionMetadata, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerGetDownloadableSubscriptionMetadata)
 	_compiledDescs := []string{
@@ -222,12 +238,20 @@ func (p *EuiccControllerProxy) GetDownloadableSubscriptionMetadata(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerGetDownloadableSubscriptionMetadata)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerGetDownloadableSubscriptionMetadata, TransactionIEuiccControllerGetDownloadableSubscriptionMetadata)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerGetDownloadableSubscriptionMetadata, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetDownloadableSubscriptionMetadata, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -235,14 +259,18 @@ func (p *EuiccControllerProxy) GetDefaultDownloadableSubscriptionList(
 	ctx context.Context,
 	cardId int32,
 	callbackIntent app.PendingIntent,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetDefaultDownloadableSubscriptionList, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerGetDefaultDownloadableSubscriptionList)
 	_compiledDescs := []string{
@@ -274,23 +302,34 @@ func (p *EuiccControllerProxy) GetDefaultDownloadableSubscriptionList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerGetDefaultDownloadableSubscriptionList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerGetDefaultDownloadableSubscriptionList, TransactionIEuiccControllerGetDefaultDownloadableSubscriptionList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerGetDefaultDownloadableSubscriptionList, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetDefaultDownloadableSubscriptionList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *EuiccControllerProxy) GetEid(
 	ctx context.Context,
 	cardId int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetEid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerGetEid)
 	_compiledDescs := []string{
@@ -312,16 +351,26 @@ func (p *EuiccControllerProxy) GetEid(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerGetEid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerGetEid, TransactionIEuiccControllerGetEid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerGetEid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetEid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEuiccController+"."+MethodIEuiccControllerGetEid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -338,10 +387,13 @@ func (p *EuiccControllerProxy) GetEid(
 func (p *EuiccControllerProxy) GetOtaStatus(
 	ctx context.Context,
 	cardId int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetOtaStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerGetOtaStatus)
 	_compiledDescs := []string{
@@ -359,16 +411,26 @@ func (p *EuiccControllerProxy) GetOtaStatus(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerGetOtaStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerGetOtaStatus, TransactionIEuiccControllerGetOtaStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerGetOtaStatus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetOtaStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEuiccController+"."+MethodIEuiccControllerGetOtaStatus)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -389,14 +451,18 @@ func (p *EuiccControllerProxy) DownloadSubscription(
 	switchAfterDownload bool,
 	resolvedBundle os.Bundle,
 	callbackIntent app.PendingIntent,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerDownloadSubscription, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerDownloadSubscription)
 	_compiledDescs := []string{
@@ -452,22 +518,33 @@ func (p *EuiccControllerProxy) DownloadSubscription(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerDownloadSubscription)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerDownloadSubscription, TransactionIEuiccControllerDownloadSubscription)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerDownloadSubscription, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerDownloadSubscription, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *EuiccControllerProxy) GetEuiccInfo(
 	ctx context.Context,
 	cardId int32,
-) (telephonyEuicc.EuiccInfo, error) {
-	var _result telephonyEuicc.EuiccInfo
+) (_result telephonyEuicc.EuiccInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetEuiccInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerGetEuiccInfo)
 	_compiledDescs := []string{
@@ -485,16 +562,26 @@ func (p *EuiccControllerProxy) GetEuiccInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerGetEuiccInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerGetEuiccInfo, TransactionIEuiccControllerGetEuiccInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerGetEuiccInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetEuiccInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEuiccController+"."+MethodIEuiccControllerGetEuiccInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -518,14 +605,18 @@ func (p *EuiccControllerProxy) DeleteSubscription(
 	cardId int32,
 	subscriptionId int32,
 	callbackIntent app.PendingIntent,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerDeleteSubscription, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerDeleteSubscription)
 	_compiledDescs := []string{
@@ -561,12 +652,20 @@ func (p *EuiccControllerProxy) DeleteSubscription(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerDeleteSubscription)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerDeleteSubscription, TransactionIEuiccControllerDeleteSubscription)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerDeleteSubscription, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerDeleteSubscription, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -575,14 +674,18 @@ func (p *EuiccControllerProxy) SwitchToSubscription(
 	cardId int32,
 	subscriptionId int32,
 	callbackIntent app.PendingIntent,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerSwitchToSubscription, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerSwitchToSubscription)
 	_compiledDescs := []string{
@@ -618,12 +721,20 @@ func (p *EuiccControllerProxy) SwitchToSubscription(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerSwitchToSubscription)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerSwitchToSubscription, TransactionIEuiccControllerSwitchToSubscription)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerSwitchToSubscription, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerSwitchToSubscription, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -633,14 +744,18 @@ func (p *EuiccControllerProxy) SwitchToSubscriptionWithPort(
 	subscriptionId int32,
 	portIndex int32,
 	callbackIntent app.PendingIntent,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerSwitchToSubscriptionWithPort, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerSwitchToSubscriptionWithPort)
 	_compiledDescs := []string{
@@ -680,12 +795,20 @@ func (p *EuiccControllerProxy) SwitchToSubscriptionWithPort(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerSwitchToSubscriptionWithPort)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerSwitchToSubscriptionWithPort, TransactionIEuiccControllerSwitchToSubscriptionWithPort)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerSwitchToSubscriptionWithPort, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerSwitchToSubscriptionWithPort, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -695,14 +818,18 @@ func (p *EuiccControllerProxy) UpdateSubscriptionNickname(
 	subscriptionId int32,
 	nickname string,
 	callbackIntent app.PendingIntent,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerUpdateSubscriptionNickname, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerUpdateSubscriptionNickname)
 	_compiledDescs := []string{
@@ -742,12 +869,20 @@ func (p *EuiccControllerProxy) UpdateSubscriptionNickname(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerUpdateSubscriptionNickname)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerUpdateSubscriptionNickname, TransactionIEuiccControllerUpdateSubscriptionNickname)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerUpdateSubscriptionNickname, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerUpdateSubscriptionNickname, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -755,13 +890,17 @@ func (p *EuiccControllerProxy) EraseSubscriptions(
 	ctx context.Context,
 	cardId int32,
 	callbackIntent app.PendingIntent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerEraseSubscriptions, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerEraseSubscriptions)
 	_compiledDescs := []string{
@@ -789,12 +928,20 @@ func (p *EuiccControllerProxy) EraseSubscriptions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerEraseSubscriptions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerEraseSubscriptions, TransactionIEuiccControllerEraseSubscriptions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerEraseSubscriptions, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerEraseSubscriptions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -803,13 +950,17 @@ func (p *EuiccControllerProxy) EraseSubscriptionsWithOptions(
 	cardId int32,
 	options int32,
 	callbackIntent app.PendingIntent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerEraseSubscriptionsWithOptions, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerEraseSubscriptionsWithOptions)
 	_compiledDescs := []string{
@@ -841,12 +992,20 @@ func (p *EuiccControllerProxy) EraseSubscriptionsWithOptions(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerEraseSubscriptionsWithOptions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerEraseSubscriptionsWithOptions, TransactionIEuiccControllerEraseSubscriptionsWithOptions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerEraseSubscriptionsWithOptions, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerEraseSubscriptionsWithOptions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -854,13 +1013,17 @@ func (p *EuiccControllerProxy) RetainSubscriptionsForFactoryReset(
 	ctx context.Context,
 	cardId int32,
 	callbackIntent app.PendingIntent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerRetainSubscriptionsForFactoryReset, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerRetainSubscriptionsForFactoryReset)
 	_compiledDescs := []string{
@@ -888,12 +1051,20 @@ func (p *EuiccControllerProxy) RetainSubscriptionsForFactoryReset(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerRetainSubscriptionsForFactoryReset)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerRetainSubscriptionsForFactoryReset, TransactionIEuiccControllerRetainSubscriptionsForFactoryReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerRetainSubscriptionsForFactoryReset, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerRetainSubscriptionsForFactoryReset, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -901,9 +1072,13 @@ func (p *EuiccControllerProxy) SetSupportedCountries(
 	ctx context.Context,
 	isSupported bool,
 	countriesList []string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerSetSupportedCountries, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerSetSupportedCountries)
 	_compiledDescs := []string{
@@ -912,9 +1087,7 @@ func (p *EuiccControllerProxy) SetSupportedCountries(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(isSupported)
-		if countriesList == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(countriesList)))
 			for _, _item := range countriesList {
 				_data.WriteString16(_item)
@@ -927,9 +1100,7 @@ func (p *EuiccControllerProxy) SetSupportedCountries(
 			case 0:
 				_data.WriteBool(isSupported)
 			case 1:
-				if countriesList == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(countriesList)))
 					for _, _item := range countriesList {
 						_data.WriteString16(_item)
@@ -939,16 +1110,26 @@ func (p *EuiccControllerProxy) SetSupportedCountries(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerSetSupportedCountries)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerSetSupportedCountries, TransactionIEuiccControllerSetSupportedCountries)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerSetSupportedCountries, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerSetSupportedCountries, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEuiccController+"."+MethodIEuiccControllerSetSupportedCountries)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -960,10 +1141,13 @@ func (p *EuiccControllerProxy) SetSupportedCountries(
 func (p *EuiccControllerProxy) GetSupportedCountries(
 	ctx context.Context,
 	isSupported bool,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetSupportedCountries, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerGetSupportedCountries)
 	_compiledDescs := []string{
@@ -981,16 +1165,26 @@ func (p *EuiccControllerProxy) GetSupportedCountries(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerGetSupportedCountries)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerGetSupportedCountries, TransactionIEuiccControllerGetSupportedCountries)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerGetSupportedCountries, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetSupportedCountries, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEuiccController+"."+MethodIEuiccControllerGetSupportedCountries)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1020,10 +1214,13 @@ func (p *EuiccControllerProxy) GetSupportedCountries(
 func (p *EuiccControllerProxy) IsSupportedCountry(
 	ctx context.Context,
 	countryIso string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerIsSupportedCountry, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerIsSupportedCountry)
 	_compiledDescs := []string{
@@ -1041,16 +1238,26 @@ func (p *EuiccControllerProxy) IsSupportedCountry(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerIsSupportedCountry)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerIsSupportedCountry, TransactionIEuiccControllerIsSupportedCountry)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerIsSupportedCountry, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerIsSupportedCountry, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEuiccController+"."+MethodIEuiccControllerIsSupportedCountry)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1068,11 +1275,14 @@ func (p *EuiccControllerProxy) IsSimPortAvailable(
 	ctx context.Context,
 	cardId int32,
 	portIndex int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerIsSimPortAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerIsSimPortAvailable)
 	_compiledDescs := []string{
@@ -1098,16 +1308,26 @@ func (p *EuiccControllerProxy) IsSimPortAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerIsSimPortAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerIsSimPortAvailable, TransactionIEuiccControllerIsSimPortAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerIsSimPortAvailable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerIsSimPortAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEuiccController+"."+MethodIEuiccControllerIsSimPortAvailable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1123,11 +1343,14 @@ func (p *EuiccControllerProxy) IsSimPortAvailable(
 
 func (p *EuiccControllerProxy) HasCarrierPrivilegesForPackageOnAnyPhone(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerHasCarrierPrivilegesForPackageOnAnyPhone, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerHasCarrierPrivilegesForPackageOnAnyPhone)
 	_compiledDescs := []string{
@@ -1145,16 +1368,26 @@ func (p *EuiccControllerProxy) HasCarrierPrivilegesForPackageOnAnyPhone(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerHasCarrierPrivilegesForPackageOnAnyPhone)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerHasCarrierPrivilegesForPackageOnAnyPhone, TransactionIEuiccControllerHasCarrierPrivilegesForPackageOnAnyPhone)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerHasCarrierPrivilegesForPackageOnAnyPhone, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerHasCarrierPrivilegesForPackageOnAnyPhone, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEuiccController+"."+MethodIEuiccControllerHasCarrierPrivilegesForPackageOnAnyPhone)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1171,11 +1404,14 @@ func (p *EuiccControllerProxy) HasCarrierPrivilegesForPackageOnAnyPhone(
 func (p *EuiccControllerProxy) IsCompatChangeEnabled(
 	ctx context.Context,
 	changeId int64,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerIsCompatChangeEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerIsCompatChangeEnabled)
 	_compiledDescs := []string{
@@ -1197,16 +1433,26 @@ func (p *EuiccControllerProxy) IsCompatChangeEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerIsCompatChangeEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerIsCompatChangeEnabled, TransactionIEuiccControllerIsCompatChangeEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerIsCompatChangeEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerIsCompatChangeEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEuiccController+"."+MethodIEuiccControllerIsCompatChangeEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1223,18 +1469,20 @@ func (p *EuiccControllerProxy) IsCompatChangeEnabled(
 func (p *EuiccControllerProxy) SetPsimConversionSupportedCarriers(
 	ctx context.Context,
 	carrierIds []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerSetPsimConversionSupportedCarriers, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerSetPsimConversionSupportedCarriers)
 	_compiledDescs := []string{
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if carrierIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(carrierIds)))
 			for _, _item := range carrierIds {
 				_data.WriteInt32(_item)
@@ -1245,9 +1493,7 @@ func (p *EuiccControllerProxy) SetPsimConversionSupportedCarriers(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if carrierIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(carrierIds)))
 					for _, _item := range carrierIds {
 						_data.WriteInt32(_item)
@@ -1257,16 +1503,26 @@ func (p *EuiccControllerProxy) SetPsimConversionSupportedCarriers(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerSetPsimConversionSupportedCarriers)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerSetPsimConversionSupportedCarriers, TransactionIEuiccControllerSetPsimConversionSupportedCarriers)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerSetPsimConversionSupportedCarriers, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerSetPsimConversionSupportedCarriers, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEuiccController+"."+MethodIEuiccControllerSetPsimConversionSupportedCarriers)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1278,10 +1534,13 @@ func (p *EuiccControllerProxy) SetPsimConversionSupportedCarriers(
 func (p *EuiccControllerProxy) IsPsimConversionSupported(
 	ctx context.Context,
 	carrierId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerIsPsimConversionSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerIsPsimConversionSupported)
 	_compiledDescs := []string{
@@ -1299,16 +1558,26 @@ func (p *EuiccControllerProxy) IsPsimConversionSupported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerIsPsimConversionSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerIsPsimConversionSupported, TransactionIEuiccControllerIsPsimConversionSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerIsPsimConversionSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerIsPsimConversionSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEuiccController+"."+MethodIEuiccControllerIsPsimConversionSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1325,11 +1594,14 @@ func (p *EuiccControllerProxy) IsPsimConversionSupported(
 func (p *EuiccControllerProxy) GetAvailableMemoryInBytes(
 	ctx context.Context,
 	cardId int32,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetAvailableMemoryInBytes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerGetAvailableMemoryInBytes)
 	_compiledDescs := []string{
@@ -1351,16 +1623,26 @@ func (p *EuiccControllerProxy) GetAvailableMemoryInBytes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerGetAvailableMemoryInBytes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerGetAvailableMemoryInBytes, TransactionIEuiccControllerGetAvailableMemoryInBytes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerGetAvailableMemoryInBytes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetAvailableMemoryInBytes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEuiccController+"."+MethodIEuiccControllerGetAvailableMemoryInBytes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

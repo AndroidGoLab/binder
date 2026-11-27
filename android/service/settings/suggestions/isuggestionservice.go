@@ -48,26 +48,39 @@ var _ ISuggestionService = (*SuggestionServiceProxy)(nil)
 
 func (p *SuggestionServiceProxy) GetSuggestions(
 	ctx context.Context,
-) ([]Suggestion, error) {
-	var _result []Suggestion
+) (_result []Suggestion, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISuggestionService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuggestionService, MethodISuggestionServiceGetSuggestions)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuggestionService, MethodISuggestionServiceGetSuggestions, TransactionISuggestionServiceGetSuggestions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuggestionService, MethodISuggestionServiceGetSuggestions, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -107,13 +120,17 @@ func (p *SuggestionServiceProxy) GetSuggestions(
 func (p *SuggestionServiceProxy) DismissSuggestion(
 	ctx context.Context,
 	suggestion Suggestion,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuggestionService+"."+MethodISuggestionServiceDismissSuggestion, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISuggestionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISuggestionService, MethodISuggestionServiceDismissSuggestion)
 	_compiledDescs := []string{
@@ -137,16 +154,26 @@ func (p *SuggestionServiceProxy) DismissSuggestion(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuggestionService, MethodISuggestionServiceDismissSuggestion)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuggestionService, MethodISuggestionServiceDismissSuggestion, TransactionISuggestionServiceDismissSuggestion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISuggestionService, MethodISuggestionServiceDismissSuggestion, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuggestionService+"."+MethodISuggestionServiceDismissSuggestion, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuggestionService+"."+MethodISuggestionServiceDismissSuggestion)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -163,13 +190,17 @@ func (p *SuggestionServiceProxy) DismissSuggestion(
 func (p *SuggestionServiceProxy) LaunchSuggestion(
 	ctx context.Context,
 	suggestion Suggestion,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuggestionService+"."+MethodISuggestionServiceLaunchSuggestion, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISuggestionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISuggestionService, MethodISuggestionServiceLaunchSuggestion)
 	_compiledDescs := []string{
@@ -193,16 +224,26 @@ func (p *SuggestionServiceProxy) LaunchSuggestion(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuggestionService, MethodISuggestionServiceLaunchSuggestion)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuggestionService, MethodISuggestionServiceLaunchSuggestion, TransactionISuggestionServiceLaunchSuggestion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISuggestionService, MethodISuggestionServiceLaunchSuggestion, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuggestionService+"."+MethodISuggestionServiceLaunchSuggestion, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISuggestionService+"."+MethodISuggestionServiceLaunchSuggestion)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

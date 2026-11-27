@@ -55,9 +55,13 @@ var _ IEvsUltrasonicsArray = (*EvsUltrasonicsArrayProxy)(nil)
 func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 	ctx context.Context,
 	dataFrameDesc UltrasonicsDataFrameDesc,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayDoneWithDataFrame, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEvsUltrasonicsArray)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayDoneWithDataFrame)
 	_compiledDescs := []string{
@@ -81,16 +85,26 @@ func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayDoneWithDataFrame)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayDoneWithDataFrame, TransactionIEvsUltrasonicsArrayDoneWithDataFrame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayDoneWithDataFrame, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayDoneWithDataFrame, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayDoneWithDataFrame)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -101,22 +115,35 @@ func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 
 func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 	ctx context.Context,
-) (UltrasonicsArrayDesc, error) {
-	var _result UltrasonicsArrayDesc
+) (_result UltrasonicsArrayDesc, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEvsUltrasonicsArray)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, TransactionIEvsUltrasonicsArrayGetUltrasonicArrayInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -138,9 +165,13 @@ func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 func (p *EvsUltrasonicsArrayProxy) SetMaxFramesInFlight(
 	ctx context.Context,
 	bufferCount int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArraySetMaxFramesInFlight, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEvsUltrasonicsArray)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArraySetMaxFramesInFlight)
 	_compiledDescs := []string{
@@ -158,16 +189,26 @@ func (p *EvsUltrasonicsArrayProxy) SetMaxFramesInFlight(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArraySetMaxFramesInFlight)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArraySetMaxFramesInFlight, TransactionIEvsUltrasonicsArraySetMaxFramesInFlight)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArraySetMaxFramesInFlight, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArraySetMaxFramesInFlight, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArraySetMaxFramesInFlight)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -179,13 +220,17 @@ func (p *EvsUltrasonicsArrayProxy) SetMaxFramesInFlight(
 func (p *EvsUltrasonicsArrayProxy) StartStream(
 	ctx context.Context,
 	stream IEvsUltrasonicsArrayStream,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStartStream, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEvsUltrasonicsArray)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStartStream)
 	_compiledDescs := []string{
@@ -207,16 +252,26 @@ func (p *EvsUltrasonicsArrayProxy) StartStream(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStartStream)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStartStream, TransactionIEvsUltrasonicsArrayStartStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStartStream, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStartStream, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStartStream)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -232,21 +287,35 @@ func (p *EvsUltrasonicsArrayProxy) StartStream(
 
 func (p *EvsUltrasonicsArrayProxy) StopStream(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStopStream, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIEvsUltrasonicsArray)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStopStream)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStopStream, TransactionIEvsUltrasonicsArrayStopStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStopStream, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStopStream, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStopStream)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

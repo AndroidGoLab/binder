@@ -73,22 +73,35 @@ var _ ITimeDetectorService = (*TimeDetectorServiceProxy)(nil)
 
 func (p *TimeDetectorServiceProxy) GetCapabilitiesAndConfig(
 	ctx context.Context,
-) (appTime.TimeCapabilitiesAndConfig, error) {
-	var _result appTime.TimeCapabilitiesAndConfig
+) (_result appTime.TimeCapabilitiesAndConfig, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceGetCapabilitiesAndConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceGetCapabilitiesAndConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceGetCapabilitiesAndConfig, TransactionITimeDetectorServiceGetCapabilitiesAndConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceGetCapabilitiesAndConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceGetCapabilitiesAndConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceGetCapabilitiesAndConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -110,13 +123,17 @@ func (p *TimeDetectorServiceProxy) GetCapabilitiesAndConfig(
 func (p *TimeDetectorServiceProxy) AddListener(
 	ctx context.Context,
 	listener appTime.ITimeDetectorListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceAddListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceAddListener)
 	_compiledDescs := []string{
@@ -138,16 +155,26 @@ func (p *TimeDetectorServiceProxy) AddListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceAddListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceAddListener, TransactionITimeDetectorServiceAddListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceAddListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceAddListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceAddListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -164,13 +191,17 @@ func (p *TimeDetectorServiceProxy) AddListener(
 func (p *TimeDetectorServiceProxy) RemoveListener(
 	ctx context.Context,
 	listener appTime.ITimeDetectorListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceRemoveListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceRemoveListener)
 	_compiledDescs := []string{
@@ -192,16 +223,26 @@ func (p *TimeDetectorServiceProxy) RemoveListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceRemoveListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceRemoveListener, TransactionITimeDetectorServiceRemoveListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceRemoveListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceRemoveListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceRemoveListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -218,10 +259,13 @@ func (p *TimeDetectorServiceProxy) RemoveListener(
 func (p *TimeDetectorServiceProxy) UpdateConfiguration(
 	ctx context.Context,
 	timeConfiguration appTime.TimeConfiguration,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceUpdateConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceUpdateConfiguration)
 	_compiledDescs := []string{
@@ -245,16 +289,26 @@ func (p *TimeDetectorServiceProxy) UpdateConfiguration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceUpdateConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceUpdateConfiguration, TransactionITimeDetectorServiceUpdateConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceUpdateConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceUpdateConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceUpdateConfiguration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -270,22 +324,35 @@ func (p *TimeDetectorServiceProxy) UpdateConfiguration(
 
 func (p *TimeDetectorServiceProxy) GetTimeState(
 	ctx context.Context,
-) (appTime.TimeState, error) {
-	var _result appTime.TimeState
+) (_result appTime.TimeState, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceGetTimeState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceGetTimeState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceGetTimeState, TransactionITimeDetectorServiceGetTimeState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceGetTimeState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceGetTimeState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceGetTimeState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -307,10 +374,13 @@ func (p *TimeDetectorServiceProxy) GetTimeState(
 func (p *TimeDetectorServiceProxy) ConfirmTime(
 	ctx context.Context,
 	time appTime.UnixEpochTime,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceConfirmTime, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceConfirmTime)
 	_compiledDescs := []string{
@@ -334,16 +404,26 @@ func (p *TimeDetectorServiceProxy) ConfirmTime(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceConfirmTime)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceConfirmTime, TransactionITimeDetectorServiceConfirmTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceConfirmTime, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceConfirmTime, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceConfirmTime)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -360,10 +440,13 @@ func (p *TimeDetectorServiceProxy) ConfirmTime(
 func (p *TimeDetectorServiceProxy) SetManualTime(
 	ctx context.Context,
 	timeZoneSuggestion ManualTimeSuggestion,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSetManualTime, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSetManualTime)
 	_compiledDescs := []string{
@@ -387,16 +470,26 @@ func (p *TimeDetectorServiceProxy) SetManualTime(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSetManualTime)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceSetManualTime, TransactionITimeDetectorServiceSetManualTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceSetManualTime, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSetManualTime, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSetManualTime)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -413,9 +506,13 @@ func (p *TimeDetectorServiceProxy) SetManualTime(
 func (p *TimeDetectorServiceProxy) SuggestExternalTime(
 	ctx context.Context,
 	timeSuggestion appTime.ExternalTimeSuggestion,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestExternalTime, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestExternalTime)
 	_compiledDescs := []string{
@@ -439,16 +536,26 @@ func (p *TimeDetectorServiceProxy) SuggestExternalTime(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestExternalTime)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestExternalTime, TransactionITimeDetectorServiceSuggestExternalTime)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestExternalTime, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestExternalTime, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestExternalTime)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -460,10 +567,13 @@ func (p *TimeDetectorServiceProxy) SuggestExternalTime(
 func (p *TimeDetectorServiceProxy) SuggestManualTime(
 	ctx context.Context,
 	timeSuggestion ManualTimeSuggestion,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestManualTime, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestManualTime)
 	_compiledDescs := []string{
@@ -487,16 +597,26 @@ func (p *TimeDetectorServiceProxy) SuggestManualTime(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestManualTime)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestManualTime, TransactionITimeDetectorServiceSuggestManualTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestManualTime, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestManualTime, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestManualTime)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -513,9 +633,13 @@ func (p *TimeDetectorServiceProxy) SuggestManualTime(
 func (p *TimeDetectorServiceProxy) SuggestTelephonyTime(
 	ctx context.Context,
 	timeSuggestion TelephonyTimeSuggestion,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestTelephonyTime, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestTelephonyTime)
 	_compiledDescs := []string{
@@ -539,16 +663,26 @@ func (p *TimeDetectorServiceProxy) SuggestTelephonyTime(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestTelephonyTime)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestTelephonyTime, TransactionITimeDetectorServiceSuggestTelephonyTime)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestTelephonyTime, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestTelephonyTime, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestTelephonyTime)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -559,22 +693,35 @@ func (p *TimeDetectorServiceProxy) SuggestTelephonyTime(
 
 func (p *TimeDetectorServiceProxy) LatestNetworkTime(
 	ctx context.Context,
-) (appTime.UnixEpochTime, error) {
-	var _result appTime.UnixEpochTime
+) (_result appTime.UnixEpochTime, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceLatestNetworkTime, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceLatestNetworkTime)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceLatestNetworkTime, TransactionITimeDetectorServiceLatestNetworkTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceLatestNetworkTime, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceLatestNetworkTime, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceLatestNetworkTime)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

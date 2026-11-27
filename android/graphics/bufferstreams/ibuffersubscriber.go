@@ -55,13 +55,17 @@ var _ IBufferSubscriber = (*BufferSubscriberProxy)(nil)
 func (p *BufferSubscriberProxy) OnSubscribe(
 	ctx context.Context,
 	subscription IBufferSubscription,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnSubscribe, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBufferSubscriber)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnSubscribe)
 	_compiledDescs := []string{
@@ -83,25 +87,37 @@ func (p *BufferSubscriberProxy) OnSubscribe(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnSubscribe)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnSubscribe, TransactionIBufferSubscriberOnSubscribe)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBufferSubscriber, MethodIBufferSubscriberOnSubscribe, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnSubscribe, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BufferSubscriberProxy) OnBufferCacheUpdate(
 	ctx context.Context,
 	update BufferCacheUpdate,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnBufferCacheUpdate, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBufferSubscriber)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnBufferCacheUpdate)
 	_compiledDescs := []string{
@@ -125,21 +141,33 @@ func (p *BufferSubscriberProxy) OnBufferCacheUpdate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnBufferCacheUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnBufferCacheUpdate, TransactionIBufferSubscriberOnBufferCacheUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBufferSubscriber, MethodIBufferSubscriberOnBufferCacheUpdate, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnBufferCacheUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BufferSubscriberProxy) OnNext(
 	ctx context.Context,
 	frame Frame,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnNext, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBufferSubscriber)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnNext)
 	_compiledDescs := []string{
@@ -163,44 +191,76 @@ func (p *BufferSubscriberProxy) OnNext(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnNext)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnNext, TransactionIBufferSubscriberOnNext)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBufferSubscriber, MethodIBufferSubscriberOnNext, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnNext, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BufferSubscriberProxy) OnError(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBufferSubscriber)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnError, TransactionIBufferSubscriberOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBufferSubscriber, MethodIBufferSubscriberOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BufferSubscriberProxy) OnComplete(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBufferSubscriber)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnComplete, TransactionIBufferSubscriberOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBufferSubscriber, MethodIBufferSubscriberOnComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

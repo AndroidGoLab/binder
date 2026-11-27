@@ -54,9 +54,13 @@ var _ ICapabilityExchangeEventListener = (*CapabilityExchangeEventListenerProxy)
 func (p *CapabilityExchangeEventListenerProxy) OnRequestPublishCapabilities(
 	ctx context.Context,
 	publishTriggerType int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnRequestPublishCapabilities, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICapabilityExchangeEventListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnRequestPublishCapabilities)
 	_compiledDescs := []string{
@@ -74,37 +78,61 @@ func (p *CapabilityExchangeEventListenerProxy) OnRequestPublishCapabilities(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnRequestPublishCapabilities)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnRequestPublishCapabilities, TransactionICapabilityExchangeEventListenerOnRequestPublishCapabilities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnRequestPublishCapabilities, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnRequestPublishCapabilities, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *CapabilityExchangeEventListenerProxy) OnUnpublish(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnUnpublish, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICapabilityExchangeEventListener)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnUnpublish)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnUnpublish, TransactionICapabilityExchangeEventListenerOnUnpublish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnUnpublish, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnUnpublish, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *CapabilityExchangeEventListenerProxy) OnPublishUpdated(
 	ctx context.Context,
 	details ims.SipDetails,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnPublishUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICapabilityExchangeEventListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnPublishUpdated)
 	_compiledDescs := []string{
@@ -128,12 +156,20 @@ func (p *CapabilityExchangeEventListenerProxy) OnPublishUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnPublishUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnPublishUpdated, TransactionICapabilityExchangeEventListenerOnPublishUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnPublishUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnPublishUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -142,13 +178,17 @@ func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 	contactUri types.Uri,
 	remoteCapabilities []string,
 	cb IOptionsRequestCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnRemoteCapabilityRequest, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICapabilityExchangeEventListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnRemoteCapabilityRequest)
 	_compiledDescs := []string{
@@ -161,9 +201,7 @@ func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 		if _err := contactUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if remoteCapabilities == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(remoteCapabilities)))
 			for _, _item := range remoteCapabilities {
 				_data.WriteString16(_item)
@@ -182,9 +220,7 @@ func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 					return _err
 				}
 			case 1:
-				if remoteCapabilities == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(remoteCapabilities)))
 					for _, _item := range remoteCapabilities {
 						_data.WriteString16(_item)
@@ -198,12 +234,20 @@ func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnRemoteCapabilityRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnRemoteCapabilityRequest, TransactionICapabilityExchangeEventListenerOnRemoteCapabilityRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnRemoteCapabilityRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnRemoteCapabilityRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

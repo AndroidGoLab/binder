@@ -45,9 +45,13 @@ func (p *StartingWindowListenerProxy) OnTaskLaunching(
 	taskId int32,
 	supportedType int32,
 	splashScreenBackgroundColor int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStartingWindowListener+"."+MethodIStartingWindowListenerOnTaskLaunching, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStartingWindowListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStartingWindowListener, MethodIStartingWindowListenerOnTaskLaunching)
 	_compiledDescs := []string{
@@ -73,12 +77,20 @@ func (p *StartingWindowListenerProxy) OnTaskLaunching(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStartingWindowListener, MethodIStartingWindowListenerOnTaskLaunching)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStartingWindowListener, MethodIStartingWindowListenerOnTaskLaunching, TransactionIStartingWindowListenerOnTaskLaunching)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStartingWindowListener, MethodIStartingWindowListenerOnTaskLaunching, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStartingWindowListener+"."+MethodIStartingWindowListenerOnTaskLaunching, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

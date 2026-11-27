@@ -43,32 +43,52 @@ var _ IAudioTrackCallback = (*AudioTrackCallbackProxy)(nil)
 func (p *AudioTrackCallbackProxy) OnCodecFormatChanged(
 	ctx context.Context,
 	audioMetadata []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioTrackCallback+"."+MethodIAudioTrackCallbackOnCodecFormatChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrackCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioTrackCallback, MethodIAudioTrackCallbackOnCodecFormatChanged)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(audioMetadata)
+		if audioMetadata == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(audioMetadata)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(audioMetadata)
+				if audioMetadata == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(audioMetadata)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrackCallback, MethodIAudioTrackCallbackOnCodecFormatChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrackCallback, MethodIAudioTrackCallbackOnCodecFormatChanged, TransactionIAudioTrackCallbackOnCodecFormatChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrackCallback, MethodIAudioTrackCallbackOnCodecFormatChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioTrackCallback+"."+MethodIAudioTrackCallbackOnCodecFormatChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -80,11 +80,14 @@ var _ IStorageStatsManager = (*StorageStatsManagerProxy)(nil)
 func (p *StorageStatsManagerProxy) IsQuotaSupported(
 	ctx context.Context,
 	volumeUuid string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerIsQuotaSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsQuotaSupported)
 	_compiledDescs := []string{
@@ -106,16 +109,26 @@ func (p *StorageStatsManagerProxy) IsQuotaSupported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsQuotaSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsQuotaSupported, TransactionIStorageStatsManagerIsQuotaSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsQuotaSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerIsQuotaSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerIsQuotaSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -132,11 +145,14 @@ func (p *StorageStatsManagerProxy) IsQuotaSupported(
 func (p *StorageStatsManagerProxy) IsReservedSupported(
 	ctx context.Context,
 	volumeUuid string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerIsReservedSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsReservedSupported)
 	_compiledDescs := []string{
@@ -158,16 +174,26 @@ func (p *StorageStatsManagerProxy) IsReservedSupported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsReservedSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsReservedSupported, TransactionIStorageStatsManagerIsReservedSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsReservedSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerIsReservedSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerIsReservedSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -184,11 +210,14 @@ func (p *StorageStatsManagerProxy) IsReservedSupported(
 func (p *StorageStatsManagerProxy) GetTotalBytes(
 	ctx context.Context,
 	volumeUuid string,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetTotalBytes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetTotalBytes)
 	_compiledDescs := []string{
@@ -210,16 +239,26 @@ func (p *StorageStatsManagerProxy) GetTotalBytes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetTotalBytes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetTotalBytes, TransactionIStorageStatsManagerGetTotalBytes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetTotalBytes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetTotalBytes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetTotalBytes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -236,11 +275,14 @@ func (p *StorageStatsManagerProxy) GetTotalBytes(
 func (p *StorageStatsManagerProxy) GetFreeBytes(
 	ctx context.Context,
 	volumeUuid string,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetFreeBytes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetFreeBytes)
 	_compiledDescs := []string{
@@ -262,16 +304,26 @@ func (p *StorageStatsManagerProxy) GetFreeBytes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetFreeBytes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetFreeBytes, TransactionIStorageStatsManagerGetFreeBytes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetFreeBytes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetFreeBytes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetFreeBytes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -288,11 +340,14 @@ func (p *StorageStatsManagerProxy) GetFreeBytes(
 func (p *StorageStatsManagerProxy) GetCacheBytes(
 	ctx context.Context,
 	volumeUuid string,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetCacheBytes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheBytes)
 	_compiledDescs := []string{
@@ -314,16 +369,26 @@ func (p *StorageStatsManagerProxy) GetCacheBytes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheBytes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheBytes, TransactionIStorageStatsManagerGetCacheBytes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheBytes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetCacheBytes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetCacheBytes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -341,11 +406,14 @@ func (p *StorageStatsManagerProxy) GetCacheQuotaBytes(
 	ctx context.Context,
 	volumeUuid string,
 	uid int32,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetCacheQuotaBytes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheQuotaBytes)
 	_compiledDescs := []string{
@@ -371,16 +439,26 @@ func (p *StorageStatsManagerProxy) GetCacheQuotaBytes(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheQuotaBytes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheQuotaBytes, TransactionIStorageStatsManagerGetCacheQuotaBytes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheQuotaBytes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetCacheQuotaBytes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetCacheQuotaBytes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -398,11 +476,14 @@ func (p *StorageStatsManagerProxy) QueryStatsForPackage(
 	ctx context.Context,
 	volumeUuid string,
 	packageName string,
-) (StorageStats, error) {
-	var _result StorageStats
+) (_result StorageStats, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForPackage)
 	_compiledDescs := []string{
@@ -432,16 +513,26 @@ func (p *StorageStatsManagerProxy) QueryStatsForPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForPackage, TransactionIStorageStatsManagerQueryStatsForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -464,11 +555,14 @@ func (p *StorageStatsManagerProxy) QueryStatsForUid(
 	ctx context.Context,
 	volumeUuid string,
 	uid int32,
-) (StorageStats, error) {
-	var _result StorageStats
+) (_result StorageStats, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUid)
 	_compiledDescs := []string{
@@ -494,16 +588,26 @@ func (p *StorageStatsManagerProxy) QueryStatsForUid(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUid, TransactionIStorageStatsManagerQueryStatsForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -525,11 +629,14 @@ func (p *StorageStatsManagerProxy) QueryStatsForUid(
 func (p *StorageStatsManagerProxy) QueryStatsForUser(
 	ctx context.Context,
 	volumeUuid string,
-) (StorageStats, error) {
-	var _result StorageStats
+) (_result StorageStats, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUser)
 	_compiledDescs := []string{
@@ -555,16 +662,26 @@ func (p *StorageStatsManagerProxy) QueryStatsForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUser, TransactionIStorageStatsManagerQueryStatsForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -586,11 +703,14 @@ func (p *StorageStatsManagerProxy) QueryStatsForUser(
 func (p *StorageStatsManagerProxy) QueryExternalStatsForUser(
 	ctx context.Context,
 	volumeUuid string,
-) (ExternalStorageStats, error) {
-	var _result ExternalStorageStats
+) (_result ExternalStorageStats, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryExternalStatsForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryExternalStatsForUser)
 	_compiledDescs := []string{
@@ -616,16 +736,26 @@ func (p *StorageStatsManagerProxy) QueryExternalStatsForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryExternalStatsForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryExternalStatsForUser, TransactionIStorageStatsManagerQueryExternalStatsForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryExternalStatsForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryExternalStatsForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryExternalStatsForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -648,11 +778,14 @@ func (p *StorageStatsManagerProxy) QueryCratesForPackage(
 	ctx context.Context,
 	volumeUuid string,
 	packageName string,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForPackage)
 	_compiledDescs := []string{
@@ -682,16 +815,26 @@ func (p *StorageStatsManagerProxy) QueryCratesForPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForPackage, TransactionIStorageStatsManagerQueryCratesForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -714,11 +857,14 @@ func (p *StorageStatsManagerProxy) QueryCratesForUid(
 	ctx context.Context,
 	volumeUuid string,
 	uid int32,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUid, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUid)
 	_compiledDescs := []string{
@@ -744,16 +890,26 @@ func (p *StorageStatsManagerProxy) QueryCratesForUid(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUid)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUid, TransactionIStorageStatsManagerQueryCratesForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUid, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUid, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUid)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -775,11 +931,14 @@ func (p *StorageStatsManagerProxy) QueryCratesForUid(
 func (p *StorageStatsManagerProxy) QueryCratesForUser(
 	ctx context.Context,
 	volumeUuid string,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUser)
 	_compiledDescs := []string{
@@ -805,16 +964,26 @@ func (p *StorageStatsManagerProxy) QueryCratesForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUser, TransactionIStorageStatsManagerQueryCratesForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

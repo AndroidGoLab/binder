@@ -46,9 +46,13 @@ var _ ICaptivePortal = (*CaptivePortalProxy)(nil)
 func (p *CaptivePortalProxy) AppRequest(
 	ctx context.Context,
 	request int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptivePortal+"."+MethodICaptivePortalAppRequest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICaptivePortal)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptivePortal, MethodICaptivePortalAppRequest)
 	_compiledDescs := []string{
@@ -66,21 +70,33 @@ func (p *CaptivePortalProxy) AppRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptivePortal, MethodICaptivePortalAppRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptivePortal, MethodICaptivePortalAppRequest, TransactionICaptivePortalAppRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptivePortal, MethodICaptivePortalAppRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptivePortal+"."+MethodICaptivePortalAppRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *CaptivePortalProxy) AppResponse(
 	ctx context.Context,
 	response int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptivePortal+"."+MethodICaptivePortalAppResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICaptivePortal)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptivePortal, MethodICaptivePortalAppResponse)
 	_compiledDescs := []string{
@@ -98,12 +114,20 @@ func (p *CaptivePortalProxy) AppResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptivePortal, MethodICaptivePortalAppResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptivePortal, MethodICaptivePortalAppResponse, TransactionICaptivePortalAppResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptivePortal, MethodICaptivePortalAppResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptivePortal+"."+MethodICaptivePortalAppResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -251,14 +251,17 @@ func newCmdAaudioIAAudioService_OpenStream() *cobra.Command {
 			flagRequest.InService, _ = cmd.Flags().GetBool("request-in-service")
 
 			var flagParamsOut aaudio2.StreamParameters
-			result, err := svcProxy.OpenStream(ctx, flagRequest, flagParamsOut)
+			result, err := svcProxy.OpenStream(ctx, flagRequest, &flagParamsOut)
 			if err != nil {
 				return fmt.Errorf("aaudio.IAAudioService.OpenStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":    result,
+				"paramsOut": flagParamsOut,
+			})
 			return nil
 		},
 	}
@@ -382,14 +385,17 @@ func newCmdAaudioIAAudioService_GetStreamDescription() *cobra.Command {
 			}
 
 			var flagEndpoint aaudio2.Endpoint
-			result, err := svcProxy.GetStreamDescription(ctx, flagStreamHandle, flagEndpoint)
+			result, err := svcProxy.GetStreamDescription(ctx, flagStreamHandle, &flagEndpoint)
 			if err != nil {
 				return fmt.Errorf("aaudio.IAAudioService.GetStreamDescription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":   result,
+				"endpoint": flagEndpoint,
+			})
 			return nil
 		},
 	}
@@ -754,14 +760,17 @@ func newCmdAaudioIAAudioService_ExitStandby() *cobra.Command {
 			}
 
 			var flagEndpoint aaudio2.Endpoint
-			result, err := svcProxy.ExitStandby(ctx, flagStreamHandle, flagEndpoint)
+			result, err := svcProxy.ExitStandby(ctx, flagStreamHandle, &flagEndpoint)
 			if err != nil {
 				return fmt.Errorf("aaudio.IAAudioService.ExitStandby: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":   result,
+				"endpoint": flagEndpoint,
+			})
 			return nil
 		},
 	}

@@ -54,13 +54,17 @@ var _ IPowerStatsService = (*PowerStatsServiceProxy)(nil)
 func (p *PowerStatsServiceProxy) GetSupportedPowerMonitors(
 	ctx context.Context,
 	resultReceiver ResultReceiver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStatsService+"."+MethodIPowerStatsServiceGetSupportedPowerMonitors, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPowerStatsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerStatsService, MethodIPowerStatsServiceGetSupportedPowerMonitors)
 	_compiledDescs := []string{
@@ -84,12 +88,20 @@ func (p *PowerStatsServiceProxy) GetSupportedPowerMonitors(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerStatsService, MethodIPowerStatsServiceGetSupportedPowerMonitors)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerStatsService, MethodIPowerStatsServiceGetSupportedPowerMonitors, TransactionIPowerStatsServiceGetSupportedPowerMonitors)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStatsService, MethodIPowerStatsServiceGetSupportedPowerMonitors, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStatsService+"."+MethodIPowerStatsServiceGetSupportedPowerMonitors, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -97,13 +109,17 @@ func (p *PowerStatsServiceProxy) GetPowerMonitorReadings(
 	ctx context.Context,
 	powerMonitorIndices []int32,
 	resultReceiver ResultReceiver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStatsService+"."+MethodIPowerStatsServiceGetPowerMonitorReadings, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPowerStatsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerStatsService, MethodIPowerStatsServiceGetPowerMonitorReadings)
 	_compiledDescs := []string{
@@ -111,9 +127,7 @@ func (p *PowerStatsServiceProxy) GetPowerMonitorReadings(
 		"Landroid/os/ResultReceiver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if powerMonitorIndices == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(powerMonitorIndices)))
 			for _, _item := range powerMonitorIndices {
 				_data.WriteInt32(_item)
@@ -128,9 +142,7 @@ func (p *PowerStatsServiceProxy) GetPowerMonitorReadings(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if powerMonitorIndices == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(powerMonitorIndices)))
 					for _, _item := range powerMonitorIndices {
 						_data.WriteInt32(_item)
@@ -145,12 +157,20 @@ func (p *PowerStatsServiceProxy) GetPowerMonitorReadings(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerStatsService, MethodIPowerStatsServiceGetPowerMonitorReadings)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerStatsService, MethodIPowerStatsServiceGetPowerMonitorReadings, TransactionIPowerStatsServiceGetPowerMonitorReadings)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStatsService, MethodIPowerStatsServiceGetPowerMonitorReadings, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStatsService+"."+MethodIPowerStatsServiceGetPowerMonitorReadings, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

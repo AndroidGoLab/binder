@@ -60,9 +60,13 @@ var _ IAutoFillService = (*AutoFillServiceProxy)(nil)
 func (p *AutoFillServiceProxy) OnConnectedStateChanged(
 	ctx context.Context,
 	connected bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnConnectedStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAutoFillService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnConnectedStateChanged)
 	_compiledDescs := []string{
@@ -80,12 +84,20 @@ func (p *AutoFillServiceProxy) OnConnectedStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnConnectedStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillService, MethodIAutoFillServiceOnConnectedStateChanged, TransactionIAutoFillServiceOnConnectedStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillService, MethodIAutoFillServiceOnConnectedStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnConnectedStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -93,13 +105,17 @@ func (p *AutoFillServiceProxy) OnFillRequest(
 	ctx context.Context,
 	request FillRequest,
 	callback IFillCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnFillRequest, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnFillRequest)
 	_compiledDescs := []string{
@@ -131,12 +147,20 @@ func (p *AutoFillServiceProxy) OnFillRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnFillRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillService, MethodIAutoFillServiceOnFillRequest, TransactionIAutoFillServiceOnFillRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillService, MethodIAutoFillServiceOnFillRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnFillRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -145,13 +169,17 @@ func (p *AutoFillServiceProxy) OnFillCredentialRequest(
 	request FillRequest,
 	callback IFillCallback,
 	client types.IAutoFillManagerClient,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnFillCredentialRequest, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnFillCredentialRequest)
 	_compiledDescs := []string{
@@ -191,12 +219,20 @@ func (p *AutoFillServiceProxy) OnFillCredentialRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnFillCredentialRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillService, MethodIAutoFillServiceOnFillCredentialRequest, TransactionIAutoFillServiceOnFillCredentialRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillService, MethodIAutoFillServiceOnFillCredentialRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnFillCredentialRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -204,13 +240,17 @@ func (p *AutoFillServiceProxy) OnSaveRequest(
 	ctx context.Context,
 	request SaveRequest,
 	callback ISaveCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnSaveRequest, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnSaveRequest)
 	_compiledDescs := []string{
@@ -242,25 +282,37 @@ func (p *AutoFillServiceProxy) OnSaveRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnSaveRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillService, MethodIAutoFillServiceOnSaveRequest, TransactionIAutoFillServiceOnSaveRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillService, MethodIAutoFillServiceOnSaveRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnSaveRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AutoFillServiceProxy) OnSavedPasswordCountRequest(
 	ctx context.Context,
 	receiver os.IResultReceiver,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnSavedPasswordCountRequest, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnSavedPasswordCountRequest)
 	_compiledDescs := []string{
@@ -282,12 +334,20 @@ func (p *AutoFillServiceProxy) OnSavedPasswordCountRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnSavedPasswordCountRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillService, MethodIAutoFillServiceOnSavedPasswordCountRequest, TransactionIAutoFillServiceOnSavedPasswordCountRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillService, MethodIAutoFillServiceOnSavedPasswordCountRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnSavedPasswordCountRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -295,13 +355,17 @@ func (p *AutoFillServiceProxy) OnConvertCredentialRequest(
 	ctx context.Context,
 	convertCredentialRequest ConvertCredentialRequest,
 	convertCredentialCallback IConvertCredentialCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnConvertCredentialRequest, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnConvertCredentialRequest)
 	_compiledDescs := []string{
@@ -333,12 +397,20 @@ func (p *AutoFillServiceProxy) OnConvertCredentialRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnConvertCredentialRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillService, MethodIAutoFillServiceOnConvertCredentialRequest, TransactionIAutoFillServiceOnConvertCredentialRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillService, MethodIAutoFillServiceOnConvertCredentialRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnConvertCredentialRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

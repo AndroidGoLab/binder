@@ -65,9 +65,13 @@ func (p *AdapterProxy) OffToBleOn(
 	ctx context.Context,
 	quietMode bool,
 	hciInstanceName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterOffToBleOn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdapter, MethodIAdapterOffToBleOn)
 	_compiledDescs := []string{
@@ -89,73 +93,121 @@ func (p *AdapterProxy) OffToBleOn(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterOffToBleOn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdapter, MethodIAdapterOffToBleOn, TransactionIAdapterOffToBleOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterOffToBleOn, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterOffToBleOn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AdapterProxy) OnToBleOn(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterOnToBleOn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterOnToBleOn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdapter, MethodIAdapterOnToBleOn, TransactionIAdapterOnToBleOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterOnToBleOn, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterOnToBleOn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AdapterProxy) BleOnToOn(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterBleOnToOn, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterBleOnToOn)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdapter, MethodIAdapterBleOnToOn, TransactionIAdapterBleOnToOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterBleOnToOn, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterBleOnToOn, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AdapterProxy) BleOnToOff(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterBleOnToOff, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterBleOnToOff)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdapter, MethodIAdapterBleOnToOff, TransactionIAdapterBleOnToOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterBleOnToOff, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterBleOnToOff, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AdapterProxy) RegisterCallback(
 	ctx context.Context,
 	callback IBluetoothCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterRegisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdapter, MethodIAdapterRegisterCallback)
 	_compiledDescs := []string{
@@ -177,25 +229,37 @@ func (p *AdapterProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterRegisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdapter, MethodIAdapterRegisterCallback, TransactionIAdapterRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterRegisterCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterRegisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AdapterProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IBluetoothCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterUnregisterCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdapter, MethodIAdapterUnregisterCallback)
 	_compiledDescs := []string{
@@ -217,44 +281,76 @@ func (p *AdapterProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterUnregisterCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdapter, MethodIAdapterUnregisterCallback, TransactionIAdapterUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterUnregisterCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterUnregisterCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AdapterProxy) UnregAllGattClient(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterUnregAllGattClient, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterUnregAllGattClient)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdapter, MethodIAdapterUnregAllGattClient, TransactionIAdapterUnregAllGattClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterUnregAllGattClient, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterUnregAllGattClient, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AdapterProxy) KillBluetoothProcess(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterKillBluetoothProcess, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterKillBluetoothProcess)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdapter, MethodIAdapterKillBluetoothProcess, TransactionIAdapterKillBluetoothProcess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterKillBluetoothProcess, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterKillBluetoothProcess, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

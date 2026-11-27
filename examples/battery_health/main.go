@@ -74,16 +74,21 @@ func main() {
 	}
 
 	for _, q := range queries {
-		status, err := proxy.GetProperty(ctx, q.id, genOs.BatteryProperty{})
+		var prop genOs.BatteryProperty
+		status, err := proxy.GetProperty(ctx, q.id, &prop)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "GetProperty(%s): %v\n", q.name, err)
 			continue
 		}
+		if status != 0 {
+			fmt.Fprintf(os.Stderr, "GetProperty(%s): status %d\n", q.name, status)
+			continue
+		}
 		binderOK = true
 		if q.id == batteryPropertyStatus {
-			fmt.Printf("  %-20s %s (%d)\n", q.name+":", statusToString(int32(status)), status)
+			fmt.Printf("  %-20s %s (%d)\n", q.name+":", statusToString(int32(prop.ValueLong)), prop.ValueLong)
 		} else {
-			fmt.Printf("  %-20s %d%s\n", q.name+":", status, q.unit)
+			fmt.Printf("  %-20s %d%s\n", q.name+":", prop.ValueLong, q.unit)
 		}
 	}
 

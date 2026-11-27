@@ -1248,14 +1248,17 @@ func newCmdAndroidHardwareUsbIUsbManager_GetDeviceList() *cobra.Command {
 			svcProxy := usb.NewUsbManagerProxy(svc)
 
 			var flagDevices os2.Bundle
-			err = svcProxy.GetDeviceList(ctx, flagDevices)
+			err = svcProxy.GetDeviceList(ctx, &flagDevices)
 			if err != nil {
 				return fmt.Errorf("android.hardware.usb.IUsbManager.GetDeviceList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":  "ok",
+				"devices": flagDevices,
+			})
 			return nil
 		},
 	}

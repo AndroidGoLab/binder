@@ -50,9 +50,13 @@ func (p *MbmsStreamingSessionCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
 	message string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingSessionCallback+"."+MethodIMbmsStreamingSessionCallbackOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingSessionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnError)
 	_compiledDescs := []string{
@@ -74,30 +78,40 @@ func (p *MbmsStreamingSessionCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnError, TransactionIMbmsStreamingSessionCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingSessionCallback+"."+MethodIMbmsStreamingSessionCallbackOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MbmsStreamingSessionCallbackProxy) OnStreamingServicesUpdated(
 	ctx context.Context,
 	services []StreamingServiceInfo,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingSessionCallback+"."+MethodIMbmsStreamingSessionCallbackOnStreamingServicesUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingSessionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnStreamingServicesUpdated)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if services == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(services)))
 			for _, _item := range services {
 				_data.WriteInt32(1)
@@ -111,9 +125,7 @@ func (p *MbmsStreamingSessionCallbackProxy) OnStreamingServicesUpdated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if services == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(services)))
 					for _, _item := range services {
 						_data.WriteInt32(1)
@@ -126,28 +138,48 @@ func (p *MbmsStreamingSessionCallbackProxy) OnStreamingServicesUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnStreamingServicesUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnStreamingServicesUpdated, TransactionIMbmsStreamingSessionCallbackOnStreamingServicesUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnStreamingServicesUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingSessionCallback+"."+MethodIMbmsStreamingSessionCallbackOnStreamingServicesUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *MbmsStreamingSessionCallbackProxy) OnMiddlewareReady(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingSessionCallback+"."+MethodIMbmsStreamingSessionCallbackOnMiddlewareReady, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingSessionCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnMiddlewareReady)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnMiddlewareReady, TransactionIMbmsStreamingSessionCallbackOnMiddlewareReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnMiddlewareReady, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingSessionCallback+"."+MethodIMbmsStreamingSessionCallbackOnMiddlewareReady, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

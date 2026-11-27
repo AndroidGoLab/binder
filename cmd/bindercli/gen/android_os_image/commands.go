@@ -697,14 +697,17 @@ func newCmdAndroidOsImageIDynamicSystemService_GetAvbPublicKey() *cobra.Command 
 			svcProxy := image.NewDynamicSystemServiceProxy(svc)
 
 			var flagDst gsi.AvbPublicKey
-			result, err := svcProxy.GetAvbPublicKey(ctx, flagDst)
+			result, err := svcProxy.GetAvbPublicKey(ctx, &flagDst)
 			if err != nil {
 				return fmt.Errorf("android.os.image.IDynamicSystemService.GetAvbPublicKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result": result,
+				"dst":    flagDst,
+			})
 			return nil
 		},
 	}

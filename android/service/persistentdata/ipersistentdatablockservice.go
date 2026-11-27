@@ -79,37 +79,58 @@ var _ IPersistentDataBlockService = (*PersistentDataBlockServiceProxy)(nil)
 func (p *PersistentDataBlockServiceProxy) Write(
 	ctx context.Context,
 	data []byte,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWrite, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWrite)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(data)
+		if data == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(data)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(data)
+				if data == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(data)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWrite)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWrite, TransactionIPersistentDataBlockServiceWrite)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWrite, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWrite, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWrite)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -125,22 +146,35 @@ func (p *PersistentDataBlockServiceProxy) Write(
 
 func (p *PersistentDataBlockServiceProxy) Read(
 	ctx context.Context,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceRead, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceRead)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceRead, TransactionIPersistentDataBlockServiceRead)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceRead, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceRead, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceRead)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -156,21 +190,35 @@ func (p *PersistentDataBlockServiceProxy) Read(
 
 func (p *PersistentDataBlockServiceProxy) Wipe(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWipe, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWipe)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWipe, TransactionIPersistentDataBlockServiceWipe)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWipe, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWipe, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWipe)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -181,22 +229,35 @@ func (p *PersistentDataBlockServiceProxy) Wipe(
 
 func (p *PersistentDataBlockServiceProxy) GetDataBlockSize(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetDataBlockSize, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetDataBlockSize)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetDataBlockSize, TransactionIPersistentDataBlockServiceGetDataBlockSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetDataBlockSize, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetDataBlockSize, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetDataBlockSize)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -212,22 +273,35 @@ func (p *PersistentDataBlockServiceProxy) GetDataBlockSize(
 
 func (p *PersistentDataBlockServiceProxy) GetMaximumDataBlockSize(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetMaximumDataBlockSize, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetMaximumDataBlockSize)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetMaximumDataBlockSize, TransactionIPersistentDataBlockServiceGetMaximumDataBlockSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetMaximumDataBlockSize, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetMaximumDataBlockSize, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetMaximumDataBlockSize)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -244,9 +318,13 @@ func (p *PersistentDataBlockServiceProxy) GetMaximumDataBlockSize(
 func (p *PersistentDataBlockServiceProxy) SetOemUnlockEnabled(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetOemUnlockEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetOemUnlockEnabled)
 	_compiledDescs := []string{
@@ -264,16 +342,26 @@ func (p *PersistentDataBlockServiceProxy) SetOemUnlockEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetOemUnlockEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetOemUnlockEnabled, TransactionIPersistentDataBlockServiceSetOemUnlockEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetOemUnlockEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetOemUnlockEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetOemUnlockEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -284,22 +372,35 @@ func (p *PersistentDataBlockServiceProxy) SetOemUnlockEnabled(
 
 func (p *PersistentDataBlockServiceProxy) GetOemUnlockEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetOemUnlockEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetOemUnlockEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetOemUnlockEnabled, TransactionIPersistentDataBlockServiceGetOemUnlockEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetOemUnlockEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetOemUnlockEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetOemUnlockEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -315,22 +416,35 @@ func (p *PersistentDataBlockServiceProxy) GetOemUnlockEnabled(
 
 func (p *PersistentDataBlockServiceProxy) GetFlashLockState(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetFlashLockState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetFlashLockState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetFlashLockState, TransactionIPersistentDataBlockServiceGetFlashLockState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetFlashLockState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetFlashLockState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetFlashLockState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -346,22 +460,35 @@ func (p *PersistentDataBlockServiceProxy) GetFlashLockState(
 
 func (p *PersistentDataBlockServiceProxy) HasFrpCredentialHandle(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceHasFrpCredentialHandle, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceHasFrpCredentialHandle)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceHasFrpCredentialHandle, TransactionIPersistentDataBlockServiceHasFrpCredentialHandle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceHasFrpCredentialHandle, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceHasFrpCredentialHandle, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceHasFrpCredentialHandle)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -377,22 +504,35 @@ func (p *PersistentDataBlockServiceProxy) HasFrpCredentialHandle(
 
 func (p *PersistentDataBlockServiceProxy) GetPersistentDataPackageName(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetPersistentDataPackageName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetPersistentDataPackageName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetPersistentDataPackageName, TransactionIPersistentDataBlockServiceGetPersistentDataPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetPersistentDataPackageName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetPersistentDataPackageName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetPersistentDataPackageName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -408,22 +548,35 @@ func (p *PersistentDataBlockServiceProxy) GetPersistentDataPackageName(
 
 func (p *PersistentDataBlockServiceProxy) IsFactoryResetProtectionActive(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive, TransactionIPersistentDataBlockServiceIsFactoryResetProtectionActive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -440,37 +593,58 @@ func (p *PersistentDataBlockServiceProxy) IsFactoryResetProtectionActive(
 func (p *PersistentDataBlockServiceProxy) DeactivateFactoryResetProtection(
 	ctx context.Context,
 	secret []byte,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(secret)
+		if secret == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(secret)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(secret)
+				if secret == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(secret)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection, TransactionIPersistentDataBlockServiceDeactivateFactoryResetProtection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -487,37 +661,58 @@ func (p *PersistentDataBlockServiceProxy) DeactivateFactoryResetProtection(
 func (p *PersistentDataBlockServiceProxy) SetFactoryResetProtectionSecret(
 	ctx context.Context,
 	secret []byte,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(secret)
+		if secret == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(secret)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(secret)
+				if secret == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(secret)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret, TransactionIPersistentDataBlockServiceSetFactoryResetProtectionSecret)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

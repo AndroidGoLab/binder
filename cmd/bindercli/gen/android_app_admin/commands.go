@@ -6230,14 +6230,17 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GenerateKeyPair() *cobra.Command 
 			}
 
 			var flagAttestationChain keymaster.KeymasterCertificateChain
-			result, err := svcProxy.GenerateKeyPair(ctx, flagWho, flagCallerPackage, flagAlgorithm, flagKeySpec, flagIdAttestationFlags, flagAttestationChain)
+			result, err := svcProxy.GenerateKeyPair(ctx, flagWho, flagCallerPackage, flagAlgorithm, flagKeySpec, flagIdAttestationFlags, &flagAttestationChain)
 			if err != nil {
 				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GenerateKeyPair: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":           result,
+				"attestationChain": flagAttestationChain,
+			})
 			return nil
 		},
 	}

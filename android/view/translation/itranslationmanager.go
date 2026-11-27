@@ -73,14 +73,18 @@ func (p *TranslationManagerProxy) OnTranslationCapabilitiesRequest(
 	sourceFormat int32,
 	destFormat int32,
 	receiver os.ResultReceiver,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerOnTranslationCapabilitiesRequest, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerOnTranslationCapabilitiesRequest)
 	_compiledDescs := []string{
@@ -116,26 +120,38 @@ func (p *TranslationManagerProxy) OnTranslationCapabilitiesRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerOnTranslationCapabilitiesRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerOnTranslationCapabilitiesRequest, TransactionITranslationManagerOnTranslationCapabilitiesRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerOnTranslationCapabilitiesRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerOnTranslationCapabilitiesRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TranslationManagerProxy) RegisterTranslationCapabilityCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerRegisterTranslationCapabilityCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerRegisterTranslationCapabilityCallback)
 	_compiledDescs := []string{
@@ -161,26 +177,38 @@ func (p *TranslationManagerProxy) RegisterTranslationCapabilityCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerRegisterTranslationCapabilityCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerRegisterTranslationCapabilityCallback, TransactionITranslationManagerRegisterTranslationCapabilityCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerRegisterTranslationCapabilityCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerRegisterTranslationCapabilityCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TranslationManagerProxy) UnregisterTranslationCapabilityCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerUnregisterTranslationCapabilityCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerUnregisterTranslationCapabilityCallback)
 	_compiledDescs := []string{
@@ -206,12 +234,20 @@ func (p *TranslationManagerProxy) UnregisterTranslationCapabilityCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerUnregisterTranslationCapabilityCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerUnregisterTranslationCapabilityCallback, TransactionITranslationManagerUnregisterTranslationCapabilityCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerUnregisterTranslationCapabilityCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerUnregisterTranslationCapabilityCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -220,14 +256,18 @@ func (p *TranslationManagerProxy) OnSessionCreated(
 	translationContext TranslationContext,
 	sessionId int32,
 	receiver internalOs.IResultReceiver,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerOnSessionCreated, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerOnSessionCreated)
 	_compiledDescs := []string{
@@ -267,12 +307,20 @@ func (p *TranslationManagerProxy) OnSessionCreated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerOnSessionCreated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerOnSessionCreated, TransactionITranslationManagerOnSessionCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerOnSessionCreated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerOnSessionCreated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -285,14 +333,18 @@ func (p *TranslationManagerProxy) UpdateUiTranslationState(
 	token binder.IBinder,
 	taskId int32,
 	uiTranslationSpec UiTranslationSpec,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerUpdateUiTranslationState, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerUpdateUiTranslationState)
 	_compiledDescs := []string{
@@ -315,9 +367,7 @@ func (p *TranslationManagerProxy) UpdateUiTranslationState(
 		if _err := targetSpec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if viewIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(viewIds)))
 			for _, _item := range viewIds {
 				_data.WriteInt32(1)
@@ -352,9 +402,7 @@ func (p *TranslationManagerProxy) UpdateUiTranslationState(
 					return _err
 				}
 			case 3:
-				if viewIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(viewIds)))
 					for _, _item := range viewIds {
 						_data.WriteInt32(1)
@@ -380,26 +428,38 @@ func (p *TranslationManagerProxy) UpdateUiTranslationState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerUpdateUiTranslationState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerUpdateUiTranslationState, TransactionITranslationManagerUpdateUiTranslationState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerUpdateUiTranslationState, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerUpdateUiTranslationState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TranslationManagerProxy) RegisterUiTranslationStateCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerRegisterUiTranslationStateCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerRegisterUiTranslationStateCallback)
 	_compiledDescs := []string{
@@ -425,26 +485,38 @@ func (p *TranslationManagerProxy) RegisterUiTranslationStateCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerRegisterUiTranslationStateCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerRegisterUiTranslationStateCallback, TransactionITranslationManagerRegisterUiTranslationStateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerRegisterUiTranslationStateCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerRegisterUiTranslationStateCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TranslationManagerProxy) UnregisterUiTranslationStateCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerUnregisterUiTranslationStateCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerUnregisterUiTranslationStateCallback)
 	_compiledDescs := []string{
@@ -470,26 +542,38 @@ func (p *TranslationManagerProxy) UnregisterUiTranslationStateCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerUnregisterUiTranslationStateCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerUnregisterUiTranslationStateCallback, TransactionITranslationManagerUnregisterUiTranslationStateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerUnregisterUiTranslationStateCallback, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerUnregisterUiTranslationStateCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TranslationManagerProxy) GetServiceSettingsActivity(
 	ctx context.Context,
 	result internalOs.IResultReceiver,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerGetServiceSettingsActivity, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerGetServiceSettingsActivity)
 	_compiledDescs := []string{
@@ -515,12 +599,20 @@ func (p *TranslationManagerProxy) GetServiceSettingsActivity(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerGetServiceSettingsActivity)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerGetServiceSettingsActivity, TransactionITranslationManagerGetServiceSettingsActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerGetServiceSettingsActivity, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerGetServiceSettingsActivity, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -529,14 +621,18 @@ func (p *TranslationManagerProxy) OnTranslationFinished(
 	activityDestroyed bool,
 	token binder.IBinder,
 	componentName content.ComponentName,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerOnTranslationFinished, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerOnTranslationFinished)
 	_compiledDescs := []string{
@@ -576,12 +672,20 @@ func (p *TranslationManagerProxy) OnTranslationFinished(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerOnTranslationFinished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerOnTranslationFinished, TransactionITranslationManagerOnTranslationFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerOnTranslationFinished, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerOnTranslationFinished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

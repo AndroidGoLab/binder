@@ -45,22 +45,35 @@ var _ IDeviceIdentifiersPolicyService = (*DeviceIdentifiersPolicyServiceProxy)(n
 
 func (p *DeviceIdentifiersPolicyServiceProxy) GetSerial(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdentifiersPolicyService+"."+MethodIDeviceIdentifiersPolicyServiceGetSerial, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdentifiersPolicyService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdentifiersPolicyService, MethodIDeviceIdentifiersPolicyServiceGetSerial)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdentifiersPolicyService, MethodIDeviceIdentifiersPolicyServiceGetSerial, TransactionIDeviceIdentifiersPolicyServiceGetSerial)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdentifiersPolicyService, MethodIDeviceIdentifiersPolicyServiceGetSerial, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdentifiersPolicyService+"."+MethodIDeviceIdentifiersPolicyServiceGetSerial, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdentifiersPolicyService+"."+MethodIDeviceIdentifiersPolicyServiceGetSerial)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -76,11 +89,14 @@ func (p *DeviceIdentifiersPolicyServiceProxy) GetSerial(
 
 func (p *DeviceIdentifiersPolicyServiceProxy) GetSerialForPackage(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdentifiersPolicyService+"."+MethodIDeviceIdentifiersPolicyServiceGetSerialForPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdentifiersPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdentifiersPolicyService, MethodIDeviceIdentifiersPolicyServiceGetSerialForPackage)
 	_compiledDescs := []string{
@@ -102,16 +118,26 @@ func (p *DeviceIdentifiersPolicyServiceProxy) GetSerialForPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdentifiersPolicyService, MethodIDeviceIdentifiersPolicyServiceGetSerialForPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdentifiersPolicyService, MethodIDeviceIdentifiersPolicyServiceGetSerialForPackage, TransactionIDeviceIdentifiersPolicyServiceGetSerialForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdentifiersPolicyService, MethodIDeviceIdentifiersPolicyServiceGetSerialForPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdentifiersPolicyService+"."+MethodIDeviceIdentifiersPolicyServiceGetSerialForPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDeviceIdentifiersPolicyService+"."+MethodIDeviceIdentifiersPolicyServiceGetSerialForPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

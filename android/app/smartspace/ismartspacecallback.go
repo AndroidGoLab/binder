@@ -44,9 +44,13 @@ var _ ISmartspaceCallback = (*SmartspaceCallbackProxy)(nil)
 func (p *SmartspaceCallbackProxy) OnResult(
 	ctx context.Context,
 	result pm.ParceledListSlice,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceCallback+"."+MethodISmartspaceCallbackOnResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISmartspaceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISmartspaceCallback, MethodISmartspaceCallbackOnResult)
 	_compiledDescs := []string{
@@ -70,12 +74,20 @@ func (p *SmartspaceCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISmartspaceCallback, MethodISmartspaceCallbackOnResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISmartspaceCallback, MethodISmartspaceCallbackOnResult, TransactionISmartspaceCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISmartspaceCallback, MethodISmartspaceCallbackOnResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceCallback+"."+MethodISmartspaceCallbackOnResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

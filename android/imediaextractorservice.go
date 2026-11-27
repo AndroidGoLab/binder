@@ -50,14 +50,17 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 	ctx context.Context,
 	source IDataSource,
 	mime string,
-) (IMediaExtractor, error) {
-	var _result IMediaExtractor
+) (_result IMediaExtractor, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeExtractor, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaExtractorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeExtractor)
 	_compiledDescs := []string{
@@ -83,16 +86,26 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeExtractor)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeExtractor, TransactionIMediaExtractorServiceMakeExtractor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeExtractor, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeExtractor, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeExtractor)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -119,14 +132,17 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 	fd int32,
 	offset int64,
 	length int64,
-) (IDataSource, error) {
-	var _result IDataSource
+) (_result IDataSource, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeIDataSource, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaExtractorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeIDataSource)
 	_compiledDescs := []string{
@@ -152,16 +168,26 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeIDataSource)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeIDataSource, TransactionIMediaExtractorServiceMakeIDataSource)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeIDataSource, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeIDataSource, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeIDataSource)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -185,22 +211,35 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 
 func (p *MediaExtractorServiceProxy) GetSupportedTypes(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaExtractorService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceGetSupportedTypes)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceGetSupportedTypes, TransactionIMediaExtractorServiceGetSupportedTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaExtractorService, MethodIMediaExtractorServiceGetSupportedTypes, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

@@ -58,9 +58,13 @@ var _ IHintSession = (*HintSessionProxy)(nil)
 func (p *HintSessionProxy) UpdateTargetWorkDuration(
 	ctx context.Context,
 	targetDurationNanos int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintSession+"."+MethodIHintSessionUpdateTargetWorkDuration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHintSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintSession, MethodIHintSessionUpdateTargetWorkDuration)
 	_compiledDescs := []string{
@@ -78,12 +82,20 @@ func (p *HintSessionProxy) UpdateTargetWorkDuration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionUpdateTargetWorkDuration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintSession, MethodIHintSessionUpdateTargetWorkDuration, TransactionIHintSessionUpdateTargetWorkDuration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionUpdateTargetWorkDuration, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintSession+"."+MethodIHintSessionUpdateTargetWorkDuration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -91,9 +103,13 @@ func (p *HintSessionProxy) ReportActualWorkDuration(
 	ctx context.Context,
 	actualDurationNanos []int64,
 	timeStampNanos []int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintSession+"."+MethodIHintSessionReportActualWorkDuration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHintSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration)
 	_compiledDescs := []string{
@@ -101,17 +117,13 @@ func (p *HintSessionProxy) ReportActualWorkDuration(
 		"[J",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if actualDurationNanos == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(actualDurationNanos)))
 			for _, _item := range actualDurationNanos {
 				_data.WriteInt64(_item)
 			}
 		}
-		if timeStampNanos == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(timeStampNanos)))
 			for _, _item := range timeStampNanos {
 				_data.WriteInt64(_item)
@@ -122,18 +134,14 @@ func (p *HintSessionProxy) ReportActualWorkDuration(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if actualDurationNanos == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(actualDurationNanos)))
 					for _, _item := range actualDurationNanos {
 						_data.WriteInt64(_item)
 					}
 				}
 			case 1:
-				if timeStampNanos == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(timeStampNanos)))
 					for _, _item := range timeStampNanos {
 						_data.WriteInt64(_item)
@@ -143,37 +151,61 @@ func (p *HintSessionProxy) ReportActualWorkDuration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration, TransactionIHintSessionReportActualWorkDuration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintSession+"."+MethodIHintSessionReportActualWorkDuration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *HintSessionProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintSession+"."+MethodIHintSessionClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHintSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintSession, MethodIHintSessionClose, TransactionIHintSessionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionClose, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintSession+"."+MethodIHintSessionClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *HintSessionProxy) SendHint(
 	ctx context.Context,
 	hint int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintSession+"."+MethodIHintSessionSendHint, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHintSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintSession, MethodIHintSessionSendHint)
 	_compiledDescs := []string{
@@ -191,12 +223,20 @@ func (p *HintSessionProxy) SendHint(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionSendHint)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintSession, MethodIHintSessionSendHint, TransactionIHintSessionSendHint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionSendHint, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintSession+"."+MethodIHintSessionSendHint, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -204,9 +244,13 @@ func (p *HintSessionProxy) SetMode(
 	ctx context.Context,
 	mode int32,
 	enabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintSession+"."+MethodIHintSessionSetMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHintSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintSession, MethodIHintSessionSetMode)
 	_compiledDescs := []string{
@@ -228,30 +272,40 @@ func (p *HintSessionProxy) SetMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionSetMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintSession, MethodIHintSessionSetMode, TransactionIHintSessionSetMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionSetMode, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintSession+"."+MethodIHintSessionSetMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *HintSessionProxy) ReportActualWorkDuration2(
 	ctx context.Context,
 	workDurations []WorkDuration,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintSession+"."+MethodIHintSessionReportActualWorkDuration2, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHintSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration2)
 	_compiledDescs := []string{
 		"[Landroid/os/WorkDuration;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if workDurations == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(workDurations)))
 			for _, _item := range workDurations {
 				_data.WriteInt32(1)
@@ -265,9 +319,7 @@ func (p *HintSessionProxy) ReportActualWorkDuration2(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if workDurations == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(workDurations)))
 					for _, _item := range workDurations {
 						_data.WriteInt32(1)
@@ -280,12 +332,20 @@ func (p *HintSessionProxy) ReportActualWorkDuration2(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration2)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration2, TransactionIHintSessionReportActualWorkDuration2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration2, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintSession+"."+MethodIHintSessionReportActualWorkDuration2, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

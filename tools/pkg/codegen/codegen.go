@@ -266,6 +266,10 @@ func (g *Generator) GenerateAll() (_err error) {
 			if err != nil {
 				return fmt.Errorf("generating cycle copy %s: %w", qualifiedName, err)
 			}
+			// Native parcelables ship their split copy from native_impls.
+			if src == nil {
+				continue
+			}
 			if err := recordSplitImports(splitImports, typesPkg, src); err != nil {
 				return err
 			}
@@ -300,6 +304,9 @@ func (g *Generator) GenerateAll() (_err error) {
 		src, err := g.generateCycleTypeSource(name, typesPkg, registry, importGraph, cycleTypeCallback, splitImports, splitOwners, windowPlan)
 		if err != nil {
 			return fmt.Errorf("generating cycle copy %s: %w", name, err)
+		}
+		if src == nil {
+			continue
 		}
 		def, _ := registry.Lookup(name)
 		if err := writeOutputFile(filepath.Join(g.OutputDir, AIDLToGoPackage(typesPkg)), strings.ToLower(AIDLToGoName(def.GetName()))+".go", src); err != nil {
@@ -472,6 +479,9 @@ func (g *Generator) generateCycleTypeSource(
 	def, ok := registry.Lookup(qualifiedName)
 	if !ok {
 		return nil, fmt.Errorf("missing canonical declaration %s for %s", qualifiedName, typesPkg)
+	}
+	if parc, ok := def.(*parser.ParcelableDecl); ok && parc.NativeParcelable {
+		return nil, nil
 	}
 
 	goPackage := "types"

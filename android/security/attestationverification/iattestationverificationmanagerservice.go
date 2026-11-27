@@ -52,9 +52,17 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyAttestation(
 	requirements os.Bundle,
 	attestation []byte,
 	resultCallback infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttestationVerificationManagerService+"."+MethodIAttestationVerificationManagerServiceVerifyAttestation, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAttestationVerificationManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAttestationVerificationManagerService, MethodIAttestationVerificationManagerServiceVerifyAttestation)
 	_compiledDescs := []string{
@@ -74,7 +82,11 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyAttestation(
 		if _err := requirements.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		_data.WriteByteArray(attestation)
+		if attestation == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(attestation)
+		}
 		_data.WriteInt32(1)
 		if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -96,7 +108,11 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyAttestation(
 					return _err
 				}
 			case 3:
-				_data.WriteByteArray(attestation)
+				if attestation == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(attestation)
+				}
 			case 4:
 				_data.WriteInt32(1)
 				if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
@@ -106,12 +122,20 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyAttestation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttestationVerificationManagerService, MethodIAttestationVerificationManagerServiceVerifyAttestation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttestationVerificationManagerService, MethodIAttestationVerificationManagerServiceVerifyAttestation, TransactionIAttestationVerificationManagerServiceVerifyAttestation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttestationVerificationManagerService, MethodIAttestationVerificationManagerServiceVerifyAttestation, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttestationVerificationManagerService+"."+MethodIAttestationVerificationManagerServiceVerifyAttestation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -120,9 +144,13 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyToken(
 	token VerificationToken,
 	maximumTokenAge os.ParcelDuration,
 	resultCallback infra.AndroidFuture,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttestationVerificationManagerService+"."+MethodIAttestationVerificationManagerServiceVerifyToken, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAttestationVerificationManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAttestationVerificationManagerService, MethodIAttestationVerificationManagerServiceVerifyToken)
 	_compiledDescs := []string{
@@ -166,12 +194,20 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyToken(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttestationVerificationManagerService, MethodIAttestationVerificationManagerServiceVerifyToken)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttestationVerificationManagerService, MethodIAttestationVerificationManagerServiceVerifyToken, TransactionIAttestationVerificationManagerServiceVerifyToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttestationVerificationManagerService, MethodIAttestationVerificationManagerServiceVerifyToken, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttestationVerificationManagerService+"."+MethodIAttestationVerificationManagerServiceVerifyToken, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

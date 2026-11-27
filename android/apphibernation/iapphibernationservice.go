@@ -61,11 +61,14 @@ var _ IAppHibernationService = (*AppHibernationServiceProxy)(nil)
 func (p *AppHibernationServiceProxy) IsHibernatingForUser(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingForUser)
 	_compiledDescs := []string{
@@ -87,16 +90,26 @@ func (p *AppHibernationServiceProxy) IsHibernatingForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingForUser, TransactionIAppHibernationServiceIsHibernatingForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -114,10 +127,14 @@ func (p *AppHibernationServiceProxy) SetHibernatingForUser(
 	ctx context.Context,
 	packageName string,
 	isHibernating bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingForUser)
 	_compiledDescs := []string{
@@ -143,16 +160,26 @@ func (p *AppHibernationServiceProxy) SetHibernatingForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingForUser, TransactionIAppHibernationServiceSetHibernatingForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -164,10 +191,13 @@ func (p *AppHibernationServiceProxy) SetHibernatingForUser(
 func (p *AppHibernationServiceProxy) IsHibernatingGlobally(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingGlobally, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingGlobally)
 	_compiledDescs := []string{
@@ -185,16 +215,26 @@ func (p *AppHibernationServiceProxy) IsHibernatingGlobally(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingGlobally)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingGlobally, TransactionIAppHibernationServiceIsHibernatingGlobally)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingGlobally, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingGlobally, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingGlobally)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -212,9 +252,13 @@ func (p *AppHibernationServiceProxy) SetHibernatingGlobally(
 	ctx context.Context,
 	packageName string,
 	isHibernating bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingGlobally, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingGlobally)
 	_compiledDescs := []string{
@@ -236,16 +280,26 @@ func (p *AppHibernationServiceProxy) SetHibernatingGlobally(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingGlobally)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingGlobally, TransactionIAppHibernationServiceSetHibernatingGlobally)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingGlobally, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingGlobally, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingGlobally)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -256,11 +310,14 @@ func (p *AppHibernationServiceProxy) SetHibernatingGlobally(
 
 func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernatingPackagesForUser)
 	_compiledDescs := []string{
@@ -278,16 +335,26 @@ func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernatingPackagesForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernatingPackagesForUser, TransactionIAppHibernationServiceGetHibernatingPackagesForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernatingPackagesForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -317,11 +384,14 @@ func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 	ctx context.Context,
 	packageNames []string,
-) (map[string]HibernationStats, error) {
-	var _result map[string]HibernationStats
+) (_result map[string]HibernationStats, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernationStatsForUser)
 	_compiledDescs := []string{
@@ -329,9 +399,7 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -343,9 +411,7 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -357,16 +423,26 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernationStatsForUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernationStatsForUser, TransactionIAppHibernationServiceGetHibernationStatsForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernationStatsForUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -401,22 +477,35 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 
 func (p *AppHibernationServiceProxy) IsOatArtifactDeletionEnabled(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsOatArtifactDeletionEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsOatArtifactDeletionEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsOatArtifactDeletionEnabled, TransactionIAppHibernationServiceIsOatArtifactDeletionEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceIsOatArtifactDeletionEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsOatArtifactDeletionEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsOatArtifactDeletionEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

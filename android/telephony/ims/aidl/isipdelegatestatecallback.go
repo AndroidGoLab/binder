@@ -57,13 +57,17 @@ func (p *SipDelegateStateCallbackProxy) OnCreated(
 	ctx context.Context,
 	c ISipDelegate,
 	deniedFeatureTags []ims.FeatureTagState,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateStateCallback+"."+MethodISipDelegateStateCallbackOnCreated, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISipDelegateStateCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnCreated)
 	_compiledDescs := []string{
@@ -74,9 +78,7 @@ func (p *SipDelegateStateCallbackProxy) OnCreated(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if deniedFeatureTags == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(deniedFeatureTags)))
 			for _, _item := range deniedFeatureTags {
 				_data.WriteInt32(1)
@@ -94,9 +96,7 @@ func (p *SipDelegateStateCallbackProxy) OnCreated(
 					return _err
 				}
 			case 1:
-				if deniedFeatureTags == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(deniedFeatureTags)))
 					for _, _item := range deniedFeatureTags {
 						_data.WriteInt32(1)
@@ -109,21 +109,33 @@ func (p *SipDelegateStateCallbackProxy) OnCreated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnCreated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnCreated, TransactionISipDelegateStateCallbackOnCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnCreated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateStateCallback+"."+MethodISipDelegateStateCallbackOnCreated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SipDelegateStateCallbackProxy) OnFeatureTagRegistrationChanged(
 	ctx context.Context,
 	registrationState ims.DelegateRegistrationState,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateStateCallback+"."+MethodISipDelegateStateCallbackOnFeatureTagRegistrationChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISipDelegateStateCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnFeatureTagRegistrationChanged)
 	_compiledDescs := []string{
@@ -147,21 +159,33 @@ func (p *SipDelegateStateCallbackProxy) OnFeatureTagRegistrationChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnFeatureTagRegistrationChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnFeatureTagRegistrationChanged, TransactionISipDelegateStateCallbackOnFeatureTagRegistrationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnFeatureTagRegistrationChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateStateCallback+"."+MethodISipDelegateStateCallbackOnFeatureTagRegistrationChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SipDelegateStateCallbackProxy) OnImsConfigurationChanged(
 	ctx context.Context,
 	registeredSipConfig ims.SipDelegateImsConfiguration,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateStateCallback+"."+MethodISipDelegateStateCallbackOnImsConfigurationChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISipDelegateStateCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnImsConfigurationChanged)
 	_compiledDescs := []string{
@@ -185,21 +209,33 @@ func (p *SipDelegateStateCallbackProxy) OnImsConfigurationChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnImsConfigurationChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnImsConfigurationChanged, TransactionISipDelegateStateCallbackOnImsConfigurationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnImsConfigurationChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateStateCallback+"."+MethodISipDelegateStateCallbackOnImsConfigurationChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SipDelegateStateCallbackProxy) OnConfigurationChanged(
 	ctx context.Context,
 	registeredSipConfig ims.SipDelegateConfiguration,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateStateCallback+"."+MethodISipDelegateStateCallbackOnConfigurationChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISipDelegateStateCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnConfigurationChanged)
 	_compiledDescs := []string{
@@ -223,21 +259,33 @@ func (p *SipDelegateStateCallbackProxy) OnConfigurationChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnConfigurationChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnConfigurationChanged, TransactionISipDelegateStateCallbackOnConfigurationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnConfigurationChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateStateCallback+"."+MethodISipDelegateStateCallbackOnConfigurationChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SipDelegateStateCallbackProxy) OnDestroyed(
 	ctx context.Context,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateStateCallback+"."+MethodISipDelegateStateCallbackOnDestroyed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISipDelegateStateCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnDestroyed)
 	_compiledDescs := []string{
@@ -255,12 +303,20 @@ func (p *SipDelegateStateCallbackProxy) OnDestroyed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnDestroyed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnDestroyed, TransactionISipDelegateStateCallbackOnDestroyed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnDestroyed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateStateCallback+"."+MethodISipDelegateStateCallbackOnDestroyed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

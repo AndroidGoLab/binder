@@ -67,10 +67,13 @@ func (p *ImeTrackerProxy) OnStart(
 	origin int32,
 	reason int32,
 	fromUser bool,
-) (viewInputmethod.ImeTrackerToken, error) {
-	var _result viewInputmethod.ImeTrackerToken
+) (_result viewInputmethod.ImeTrackerToken, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnStart, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImeTracker, MethodIImeTrackerOnStart)
 	_compiledDescs := []string{
@@ -108,16 +111,26 @@ func (p *ImeTrackerProxy) OnStart(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImeTracker, MethodIImeTrackerOnStart)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImeTracker, MethodIImeTrackerOnStart, TransactionIImeTrackerOnStart)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImeTracker, MethodIImeTrackerOnStart, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnStart, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImeTracker+"."+MethodIImeTrackerOnStart)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -140,13 +153,17 @@ func (p *ImeTrackerProxy) OnProgress(
 	ctx context.Context,
 	binder_ binder.IBinder,
 	phase int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnProgress, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImeTracker, MethodIImeTrackerOnProgress)
 	_compiledDescs := []string{
@@ -172,12 +189,20 @@ func (p *ImeTrackerProxy) OnProgress(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImeTracker, MethodIImeTrackerOnProgress)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImeTracker, MethodIImeTrackerOnProgress, TransactionIImeTrackerOnProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImeTracker, MethodIImeTrackerOnProgress, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnProgress, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -185,9 +210,13 @@ func (p *ImeTrackerProxy) OnFailed(
 	ctx context.Context,
 	statsToken viewInputmethod.ImeTrackerToken,
 	phase int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImeTracker, MethodIImeTrackerOnFailed)
 	_compiledDescs := []string{
@@ -215,12 +244,20 @@ func (p *ImeTrackerProxy) OnFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImeTracker, MethodIImeTrackerOnFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImeTracker, MethodIImeTrackerOnFailed, TransactionIImeTrackerOnFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImeTracker, MethodIImeTrackerOnFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -228,9 +265,13 @@ func (p *ImeTrackerProxy) OnCancelled(
 	ctx context.Context,
 	statsToken viewInputmethod.ImeTrackerToken,
 	phase int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnCancelled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImeTracker, MethodIImeTrackerOnCancelled)
 	_compiledDescs := []string{
@@ -258,21 +299,33 @@ func (p *ImeTrackerProxy) OnCancelled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImeTracker, MethodIImeTrackerOnCancelled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImeTracker, MethodIImeTrackerOnCancelled, TransactionIImeTrackerOnCancelled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImeTracker, MethodIImeTrackerOnCancelled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnCancelled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImeTrackerProxy) OnShown(
 	ctx context.Context,
 	statsToken viewInputmethod.ImeTrackerToken,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnShown, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImeTracker, MethodIImeTrackerOnShown)
 	_compiledDescs := []string{
@@ -296,21 +349,33 @@ func (p *ImeTrackerProxy) OnShown(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImeTracker, MethodIImeTrackerOnShown)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImeTracker, MethodIImeTrackerOnShown, TransactionIImeTrackerOnShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImeTracker, MethodIImeTrackerOnShown, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnShown, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImeTrackerProxy) OnHidden(
 	ctx context.Context,
 	statsToken viewInputmethod.ImeTrackerToken,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnHidden, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImeTracker, MethodIImeTrackerOnHidden)
 	_compiledDescs := []string{
@@ -334,33 +399,54 @@ func (p *ImeTrackerProxy) OnHidden(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImeTracker, MethodIImeTrackerOnHidden)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImeTracker, MethodIImeTrackerOnHidden, TransactionIImeTrackerOnHidden)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImeTracker, MethodIImeTrackerOnHidden, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnHidden, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImeTrackerProxy) HasPendingImeVisibilityRequests(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerHasPendingImeVisibilityRequests, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImeTracker, MethodIImeTrackerHasPendingImeVisibilityRequests)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImeTracker, MethodIImeTrackerHasPendingImeVisibilityRequests, TransactionIImeTrackerHasPendingImeVisibilityRequests)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImeTracker, MethodIImeTrackerHasPendingImeVisibilityRequests, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerHasPendingImeVisibilityRequests, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImeTracker+"."+MethodIImeTrackerHasPendingImeVisibilityRequests)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

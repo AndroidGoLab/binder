@@ -45,33 +45,57 @@ var _ IInputMonitorHost = (*InputMonitorHostProxy)(nil)
 
 func (p *InputMonitorHostProxy) PilferPointers(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMonitorHost+"."+MethodIInputMonitorHostPilferPointers, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMonitorHost)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMonitorHost, MethodIInputMonitorHostPilferPointers)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMonitorHost, MethodIInputMonitorHostPilferPointers, TransactionIInputMonitorHostPilferPointers)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMonitorHost, MethodIInputMonitorHostPilferPointers, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMonitorHost+"."+MethodIInputMonitorHostPilferPointers, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InputMonitorHostProxy) Dispose(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMonitorHost+"."+MethodIInputMonitorHostDispose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputMonitorHost)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMonitorHost, MethodIInputMonitorHostDispose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMonitorHost, MethodIInputMonitorHostDispose, TransactionIInputMonitorHostDispose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMonitorHost, MethodIInputMonitorHostDispose, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMonitorHost+"."+MethodIInputMonitorHostDispose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

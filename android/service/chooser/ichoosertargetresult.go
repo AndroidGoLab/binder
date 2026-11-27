@@ -43,18 +43,20 @@ var _ IChooserTargetResult = (*ChooserTargetResultProxy)(nil)
 func (p *ChooserTargetResultProxy) SendResult(
 	ctx context.Context,
 	targets []ChooserTarget,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIChooserTargetResult+"."+MethodIChooserTargetResultSendResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIChooserTargetResult)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIChooserTargetResult, MethodIChooserTargetResultSendResult)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if targets == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(targets)))
 			for _, _item := range targets {
 				_data.WriteInt32(1)
@@ -68,9 +70,7 @@ func (p *ChooserTargetResultProxy) SendResult(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if targets == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(targets)))
 					for _, _item := range targets {
 						_data.WriteInt32(1)
@@ -83,12 +83,20 @@ func (p *ChooserTargetResultProxy) SendResult(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIChooserTargetResult, MethodIChooserTargetResultSendResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIChooserTargetResult, MethodIChooserTargetResultSendResult, TransactionIChooserTargetResultSendResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIChooserTargetResult, MethodIChooserTargetResultSendResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIChooserTargetResult+"."+MethodIChooserTargetResultSendResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

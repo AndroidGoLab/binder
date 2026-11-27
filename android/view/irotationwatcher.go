@@ -43,9 +43,13 @@ var _ IRotationWatcher = (*RotationWatcherProxy)(nil)
 func (p *RotationWatcherProxy) OnRotationChanged(
 	ctx context.Context,
 	rotation int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRotationWatcher+"."+MethodIRotationWatcherOnRotationChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRotationWatcher)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRotationWatcher, MethodIRotationWatcherOnRotationChanged)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *RotationWatcherProxy) OnRotationChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRotationWatcher, MethodIRotationWatcherOnRotationChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRotationWatcher, MethodIRotationWatcherOnRotationChanged, TransactionIRotationWatcherOnRotationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRotationWatcher, MethodIRotationWatcherOnRotationChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRotationWatcher+"."+MethodIRotationWatcherOnRotationChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

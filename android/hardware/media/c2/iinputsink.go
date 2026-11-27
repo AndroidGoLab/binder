@@ -43,9 +43,13 @@ var _ IInputSink = (*InputSinkProxy)(nil)
 func (p *InputSinkProxy) Queue(
 	ctx context.Context,
 	workBundle WorkBundle,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSink+"."+MethodIInputSinkQueue, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInputSink)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputSink, MethodIInputSinkQueue)
 	_compiledDescs := []string{
@@ -69,16 +73,26 @@ func (p *InputSinkProxy) Queue(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputSink, MethodIInputSinkQueue)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputSink, MethodIInputSinkQueue, TransactionIInputSinkQueue)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputSink, MethodIInputSinkQueue, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSink+"."+MethodIInputSinkQueue, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputSink+"."+MethodIInputSinkQueue)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

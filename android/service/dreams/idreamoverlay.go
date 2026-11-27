@@ -43,13 +43,17 @@ var _ IDreamOverlay = (*DreamOverlayProxy)(nil)
 func (p *DreamOverlayProxy) GetClient(
 	ctx context.Context,
 	callback IDreamOverlayClientCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamOverlay+"."+MethodIDreamOverlayGetClient, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDreamOverlay)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamOverlay, MethodIDreamOverlayGetClient)
 	_compiledDescs := []string{
@@ -71,16 +75,26 @@ func (p *DreamOverlayProxy) GetClient(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamOverlay, MethodIDreamOverlayGetClient)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamOverlay, MethodIDreamOverlayGetClient, TransactionIDreamOverlayGetClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamOverlay, MethodIDreamOverlayGetClient, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamOverlay+"."+MethodIDreamOverlayGetClient, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDreamOverlay+"."+MethodIDreamOverlayGetClient)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

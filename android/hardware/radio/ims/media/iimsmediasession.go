@@ -67,13 +67,17 @@ var _ IImsMediaSession = (*ImsMediaSessionProxy)(nil)
 func (p *ImsMediaSessionProxy) SetListener(
 	ctx context.Context,
 	sessionListener IImsMediaSessionListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionSetListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMediaSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionSetListener)
 	_compiledDescs := []string{
@@ -95,21 +99,33 @@ func (p *ImsMediaSessionProxy) SetListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionSetListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionSetListener, TransactionIImsMediaSessionSetListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionSetListener, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionSetListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsMediaSessionProxy) ModifySession(
 	ctx context.Context,
 	config RtpConfig,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionModifySession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsMediaSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionModifySession)
 	_compiledDescs := []string{
@@ -133,12 +149,20 @@ func (p *ImsMediaSessionProxy) ModifySession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionModifySession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionModifySession, TransactionIImsMediaSessionModifySession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionModifySession, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionModifySession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -146,9 +170,13 @@ func (p *ImsMediaSessionProxy) SendDtmf(
 	ctx context.Context,
 	dtmfDigit uint16,
 	duration int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionSendDtmf, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsMediaSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionSendDtmf)
 	_compiledDescs := []string{
@@ -170,21 +198,33 @@ func (p *ImsMediaSessionProxy) SendDtmf(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionSendDtmf)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionSendDtmf, TransactionIImsMediaSessionSendDtmf)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionSendDtmf, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionSendDtmf, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsMediaSessionProxy) StartDtmf(
 	ctx context.Context,
 	dtmfDigit uint16,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionStartDtmf, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsMediaSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionStartDtmf)
 	_compiledDescs := []string{
@@ -202,46 +242,68 @@ func (p *ImsMediaSessionProxy) StartDtmf(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionStartDtmf)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionStartDtmf, TransactionIImsMediaSessionStartDtmf)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionStartDtmf, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionStartDtmf, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsMediaSessionProxy) StopDtmf(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionStopDtmf, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsMediaSession)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionStopDtmf)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionStopDtmf, TransactionIImsMediaSessionStopDtmf)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionStopDtmf, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionStopDtmf, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsMediaSessionProxy) SendHeaderExtension(
 	ctx context.Context,
 	extensions []RtpHeaderExtension,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionSendHeaderExtension, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsMediaSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionSendHeaderExtension)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if extensions == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(extensions)))
 			for _, _item := range extensions {
 				_data.WriteInt32(1)
@@ -255,9 +317,7 @@ func (p *ImsMediaSessionProxy) SendHeaderExtension(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if extensions == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(extensions)))
 					for _, _item := range extensions {
 						_data.WriteInt32(1)
@@ -270,21 +330,33 @@ func (p *ImsMediaSessionProxy) SendHeaderExtension(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionSendHeaderExtension)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionSendHeaderExtension, TransactionIImsMediaSessionSendHeaderExtension)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionSendHeaderExtension, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionSendHeaderExtension, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsMediaSessionProxy) SetMediaQualityThreshold(
 	ctx context.Context,
 	threshold MediaQualityThreshold,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionSetMediaQualityThreshold, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsMediaSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionSetMediaQualityThreshold)
 	_compiledDescs := []string{
@@ -308,21 +380,33 @@ func (p *ImsMediaSessionProxy) SetMediaQualityThreshold(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionSetMediaQualityThreshold)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionSetMediaQualityThreshold, TransactionIImsMediaSessionSetMediaQualityThreshold)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionSetMediaQualityThreshold, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionSetMediaQualityThreshold, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsMediaSessionProxy) RequestRtpReceptionStats(
 	ctx context.Context,
 	intervalMs int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionRequestRtpReceptionStats, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsMediaSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionRequestRtpReceptionStats)
 	_compiledDescs := []string{
@@ -340,21 +424,33 @@ func (p *ImsMediaSessionProxy) RequestRtpReceptionStats(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionRequestRtpReceptionStats)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionRequestRtpReceptionStats, TransactionIImsMediaSessionRequestRtpReceptionStats)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionRequestRtpReceptionStats, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionRequestRtpReceptionStats, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ImsMediaSessionProxy) AdjustDelay(
 	ctx context.Context,
 	delayMs int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionAdjustDelay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsMediaSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionAdjustDelay)
 	_compiledDescs := []string{
@@ -372,12 +468,20 @@ func (p *ImsMediaSessionProxy) AdjustDelay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionAdjustDelay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionAdjustDelay, TransactionIImsMediaSessionAdjustDelay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionAdjustDelay, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSession+"."+MethodIImsMediaSessionAdjustDelay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

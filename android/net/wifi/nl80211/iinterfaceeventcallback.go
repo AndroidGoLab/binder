@@ -52,13 +52,17 @@ var _ IInterfaceEventCallback = (*InterfaceEventCallbackProxy)(nil)
 func (p *InterfaceEventCallbackProxy) OnClientInterfaceReady(
 	ctx context.Context,
 	network_interface IClientInterface,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientInterfaceReady, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInterfaceEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientInterfaceReady)
 	_compiledDescs := []string{
@@ -80,25 +84,37 @@ func (p *InterfaceEventCallbackProxy) OnClientInterfaceReady(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientInterfaceReady)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientInterfaceReady, TransactionIInterfaceEventCallbackOnClientInterfaceReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientInterfaceReady, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientInterfaceReady, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InterfaceEventCallbackProxy) OnApInterfaceReady(
 	ctx context.Context,
 	network_interface IApInterface,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApInterfaceReady, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInterfaceEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApInterfaceReady)
 	_compiledDescs := []string{
@@ -120,25 +136,37 @@ func (p *InterfaceEventCallbackProxy) OnApInterfaceReady(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApInterfaceReady)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApInterfaceReady, TransactionIInterfaceEventCallbackOnApInterfaceReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApInterfaceReady, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApInterfaceReady, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InterfaceEventCallbackProxy) OnClientTorndownEvent(
 	ctx context.Context,
 	network_interface IClientInterface,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientTorndownEvent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInterfaceEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientTorndownEvent)
 	_compiledDescs := []string{
@@ -160,25 +188,37 @@ func (p *InterfaceEventCallbackProxy) OnClientTorndownEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientTorndownEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientTorndownEvent, TransactionIInterfaceEventCallbackOnClientTorndownEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientTorndownEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientTorndownEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InterfaceEventCallbackProxy) OnApTorndownEvent(
 	ctx context.Context,
 	network_interface IApInterface,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApTorndownEvent, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInterfaceEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApTorndownEvent)
 	_compiledDescs := []string{
@@ -200,12 +240,20 @@ func (p *InterfaceEventCallbackProxy) OnApTorndownEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApTorndownEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApTorndownEvent, TransactionIInterfaceEventCallbackOnApTorndownEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApTorndownEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApTorndownEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -71,9 +71,13 @@ func (p *PredictionServiceProxy) OnCreatePredictionSession(
 	ctx context.Context,
 	context_ prediction.AppPredictionContext,
 	sessionId prediction.AppPredictionSessionId,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceOnCreatePredictionSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPredictionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionService, MethodIPredictionServiceOnCreatePredictionSession)
 	_compiledDescs := []string{
@@ -107,12 +111,20 @@ func (p *PredictionServiceProxy) OnCreatePredictionSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceOnCreatePredictionSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceOnCreatePredictionSession, TransactionIPredictionServiceOnCreatePredictionSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceOnCreatePredictionSession, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceOnCreatePredictionSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -120,9 +132,13 @@ func (p *PredictionServiceProxy) NotifyAppTargetEvent(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
 	event prediction.AppTargetEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceNotifyAppTargetEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPredictionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionService, MethodIPredictionServiceNotifyAppTargetEvent)
 	_compiledDescs := []string{
@@ -156,12 +172,20 @@ func (p *PredictionServiceProxy) NotifyAppTargetEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceNotifyAppTargetEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceNotifyAppTargetEvent, TransactionIPredictionServiceNotifyAppTargetEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceNotifyAppTargetEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceNotifyAppTargetEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -170,9 +194,13 @@ func (p *PredictionServiceProxy) NotifyLaunchLocationShown(
 	sessionId prediction.AppPredictionSessionId,
 	launchLocation string,
 	targetIds pm.ParceledListSlice,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceNotifyLaunchLocationShown, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPredictionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionService, MethodIPredictionServiceNotifyLaunchLocationShown)
 	_compiledDescs := []string{
@@ -210,12 +238,20 @@ func (p *PredictionServiceProxy) NotifyLaunchLocationShown(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceNotifyLaunchLocationShown)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceNotifyLaunchLocationShown, TransactionIPredictionServiceNotifyLaunchLocationShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceNotifyLaunchLocationShown, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceNotifyLaunchLocationShown, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -224,13 +260,17 @@ func (p *PredictionServiceProxy) SortAppTargets(
 	sessionId prediction.AppPredictionSessionId,
 	targets pm.ParceledListSlice,
 	callback prediction.IPredictionCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceSortAppTargets, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPredictionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionService, MethodIPredictionServiceSortAppTargets)
 	_compiledDescs := []string{
@@ -272,12 +312,20 @@ func (p *PredictionServiceProxy) SortAppTargets(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceSortAppTargets)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceSortAppTargets, TransactionIPredictionServiceSortAppTargets)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceSortAppTargets, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceSortAppTargets, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -285,13 +333,17 @@ func (p *PredictionServiceProxy) RegisterPredictionUpdates(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
 	callback prediction.IPredictionCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceRegisterPredictionUpdates, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPredictionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionService, MethodIPredictionServiceRegisterPredictionUpdates)
 	_compiledDescs := []string{
@@ -323,12 +375,20 @@ func (p *PredictionServiceProxy) RegisterPredictionUpdates(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceRegisterPredictionUpdates)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceRegisterPredictionUpdates, TransactionIPredictionServiceRegisterPredictionUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceRegisterPredictionUpdates, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceRegisterPredictionUpdates, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -336,13 +396,17 @@ func (p *PredictionServiceProxy) UnregisterPredictionUpdates(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
 	callback prediction.IPredictionCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceUnregisterPredictionUpdates, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPredictionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionService, MethodIPredictionServiceUnregisterPredictionUpdates)
 	_compiledDescs := []string{
@@ -374,21 +438,33 @@ func (p *PredictionServiceProxy) UnregisterPredictionUpdates(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceUnregisterPredictionUpdates)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceUnregisterPredictionUpdates, TransactionIPredictionServiceUnregisterPredictionUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceUnregisterPredictionUpdates, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceUnregisterPredictionUpdates, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PredictionServiceProxy) RequestPredictionUpdate(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceRequestPredictionUpdate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPredictionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionService, MethodIPredictionServiceRequestPredictionUpdate)
 	_compiledDescs := []string{
@@ -412,21 +488,33 @@ func (p *PredictionServiceProxy) RequestPredictionUpdate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceRequestPredictionUpdate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceRequestPredictionUpdate, TransactionIPredictionServiceRequestPredictionUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceRequestPredictionUpdate, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceRequestPredictionUpdate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PredictionServiceProxy) OnDestroyPredictionSession(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceOnDestroyPredictionSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPredictionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionService, MethodIPredictionServiceOnDestroyPredictionSession)
 	_compiledDescs := []string{
@@ -450,12 +538,20 @@ func (p *PredictionServiceProxy) OnDestroyPredictionSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceOnDestroyPredictionSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceOnDestroyPredictionSession, TransactionIPredictionServiceOnDestroyPredictionSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceOnDestroyPredictionSession, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceOnDestroyPredictionSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -463,13 +559,17 @@ func (p *PredictionServiceProxy) RequestServiceFeatures(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
 	callback os.IRemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceRequestServiceFeatures, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPredictionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionService, MethodIPredictionServiceRequestServiceFeatures)
 	_compiledDescs := []string{
@@ -501,12 +601,20 @@ func (p *PredictionServiceProxy) RequestServiceFeatures(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceRequestServiceFeatures)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceRequestServiceFeatures, TransactionIPredictionServiceRequestServiceFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceRequestServiceFeatures, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceRequestServiceFeatures, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

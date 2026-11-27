@@ -91,14 +91,17 @@ func (p *TextToSpeechServiceProxy) Speak(
 	queueMode int32,
 	params os.Bundle,
 	utteranceId string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSpeak, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceSpeak)
 	_compiledDescs := []string{
@@ -142,16 +145,26 @@ func (p *TextToSpeechServiceProxy) Speak(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceSpeak)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceSpeak, TransactionITextToSpeechServiceSpeak)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceSpeak, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSpeak, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSpeak)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -177,14 +190,17 @@ func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 	fileDescriptor int32,
 	params os.Bundle,
 	utteranceId string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSynthesizeToFileDescriptor, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceSynthesizeToFileDescriptor)
 	_compiledDescs := []string{
@@ -228,16 +244,26 @@ func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceSynthesizeToFileDescriptor)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceSynthesizeToFileDescriptor, TransactionITextToSpeechServiceSynthesizeToFileDescriptor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceSynthesizeToFileDescriptor, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSynthesizeToFileDescriptor, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSynthesizeToFileDescriptor)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -263,14 +289,17 @@ func (p *TextToSpeechServiceProxy) PlayAudio(
 	queueMode int32,
 	params os.Bundle,
 	utteranceId string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServicePlayAudio, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServicePlayAudio)
 	_compiledDescs := []string{
@@ -320,16 +349,26 @@ func (p *TextToSpeechServiceProxy) PlayAudio(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServicePlayAudio)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServicePlayAudio, TransactionITextToSpeechServicePlayAudio)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServicePlayAudio, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServicePlayAudio, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServicePlayAudio)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -354,14 +393,17 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 	duration int64,
 	queueMode int32,
 	utteranceId string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServicePlaySilence, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServicePlaySilence)
 	_compiledDescs := []string{
@@ -395,16 +437,26 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServicePlaySilence)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServicePlaySilence, TransactionITextToSpeechServicePlaySilence)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServicePlaySilence, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServicePlaySilence, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServicePlaySilence)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -425,22 +477,35 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 
 func (p *TextToSpeechServiceProxy) IsSpeaking(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceIsSpeaking, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceIsSpeaking)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceIsSpeaking, TransactionITextToSpeechServiceIsSpeaking)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceIsSpeaking, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceIsSpeaking, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceIsSpeaking)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -457,14 +522,17 @@ func (p *TextToSpeechServiceProxy) IsSpeaking(
 func (p *TextToSpeechServiceProxy) Stop(
 	ctx context.Context,
 	callingInstance binder.IBinder,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceStop, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceStop)
 	_compiledDescs := []string{
@@ -486,16 +554,26 @@ func (p *TextToSpeechServiceProxy) Stop(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceStop)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceStop, TransactionITextToSpeechServiceStop)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceStop, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceStop, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceStop)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -516,22 +594,35 @@ func (p *TextToSpeechServiceProxy) Stop(
 
 func (p *TextToSpeechServiceProxy) GetLanguage(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetLanguage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetLanguage, TransactionITextToSpeechServiceGetLanguage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceGetLanguage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -560,22 +651,35 @@ func (p *TextToSpeechServiceProxy) GetLanguage(
 
 func (p *TextToSpeechServiceProxy) GetClientDefaultLanguage(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetClientDefaultLanguage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetClientDefaultLanguage, TransactionITextToSpeechServiceGetClientDefaultLanguage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceGetClientDefaultLanguage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -607,10 +711,13 @@ func (p *TextToSpeechServiceProxy) IsLanguageAvailable(
 	lang string,
 	country string,
 	variant string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceIsLanguageAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceIsLanguageAvailable)
 	_compiledDescs := []string{
@@ -636,16 +743,26 @@ func (p *TextToSpeechServiceProxy) IsLanguageAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceIsLanguageAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceIsLanguageAvailable, TransactionITextToSpeechServiceIsLanguageAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceIsLanguageAvailable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceIsLanguageAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceIsLanguageAvailable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -664,10 +781,13 @@ func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 	lang string,
 	country string,
 	variant string,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetFeaturesForLanguage)
 	_compiledDescs := []string{
@@ -693,16 +813,26 @@ func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetFeaturesForLanguage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetFeaturesForLanguage, TransactionITextToSpeechServiceGetFeaturesForLanguage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceGetFeaturesForLanguage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -735,14 +865,17 @@ func (p *TextToSpeechServiceProxy) LoadLanguage(
 	lang string,
 	country string,
 	variant string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceLoadLanguage, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceLoadLanguage)
 	_compiledDescs := []string{
@@ -776,16 +909,26 @@ func (p *TextToSpeechServiceProxy) LoadLanguage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceLoadLanguage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceLoadLanguage, TransactionITextToSpeechServiceLoadLanguage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceLoadLanguage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceLoadLanguage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceLoadLanguage)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -808,13 +951,17 @@ func (p *TextToSpeechServiceProxy) SetCallback(
 	ctx context.Context,
 	caller binder.IBinder,
 	cb ITextToSpeechCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSetCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceSetCallback)
 	_compiledDescs := []string{
@@ -844,16 +991,26 @@ func (p *TextToSpeechServiceProxy) SetCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceSetCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceSetCallback, TransactionITextToSpeechServiceSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceSetCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSetCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSetCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -869,22 +1026,35 @@ func (p *TextToSpeechServiceProxy) SetCallback(
 
 func (p *TextToSpeechServiceProxy) GetVoices(
 	ctx context.Context,
-) ([]Voice, error) {
-	var _result []Voice
+) (_result []Voice, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetVoices)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetVoices, TransactionITextToSpeechServiceGetVoices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceGetVoices, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -920,14 +1090,17 @@ func (p *TextToSpeechServiceProxy) LoadVoice(
 	ctx context.Context,
 	caller binder.IBinder,
 	voiceName string,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceLoadVoice, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceLoadVoice)
 	_compiledDescs := []string{
@@ -953,16 +1126,26 @@ func (p *TextToSpeechServiceProxy) LoadVoice(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceLoadVoice)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceLoadVoice, TransactionITextToSpeechServiceLoadVoice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceLoadVoice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceLoadVoice, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceLoadVoice)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -986,10 +1169,13 @@ func (p *TextToSpeechServiceProxy) GetDefaultVoiceNameFor(
 	lang string,
 	country string,
 	variant string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetDefaultVoiceNameFor, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetDefaultVoiceNameFor)
 	_compiledDescs := []string{
@@ -1015,16 +1201,26 @@ func (p *TextToSpeechServiceProxy) GetDefaultVoiceNameFor(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetDefaultVoiceNameFor)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetDefaultVoiceNameFor, TransactionITextToSpeechServiceGetDefaultVoiceNameFor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceGetDefaultVoiceNameFor, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetDefaultVoiceNameFor, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetDefaultVoiceNameFor)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

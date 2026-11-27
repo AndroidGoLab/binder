@@ -65,22 +65,35 @@ var _ IRollbackManager = (*RollbackManagerProxy)(nil)
 
 func (p *RollbackManagerProxy) GetAvailableRollbacks(
 	ctx context.Context,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerGetAvailableRollbacks)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRollbackManager, MethodIRollbackManagerGetAvailableRollbacks, TransactionIRollbackManagerGetAvailableRollbacks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerGetAvailableRollbacks, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -101,22 +114,35 @@ func (p *RollbackManagerProxy) GetAvailableRollbacks(
 
 func (p *RollbackManagerProxy) GetRecentlyCommittedRollbacks(
 	ctx context.Context,
-) (pm.ParceledListSlice, error) {
-	var _result pm.ParceledListSlice
+) (_result pm.ParceledListSlice, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerGetRecentlyCommittedRollbacks)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRollbackManager, MethodIRollbackManagerGetRecentlyCommittedRollbacks, TransactionIRollbackManagerGetRecentlyCommittedRollbacks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerGetRecentlyCommittedRollbacks, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -141,13 +167,17 @@ func (p *RollbackManagerProxy) CommitRollback(
 	causePackages pm.ParceledListSlice,
 	callerPackageName string,
 	statusReceiver content.IntentSender,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerCommitRollback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRollbackManager, MethodIRollbackManagerCommitRollback)
 	_compiledDescs := []string{
@@ -189,16 +219,26 @@ func (p *RollbackManagerProxy) CommitRollback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerCommitRollback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRollbackManager, MethodIRollbackManagerCommitRollback, TransactionIRollbackManagerCommitRollback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerCommitRollback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerCommitRollback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRollbackManager+"."+MethodIRollbackManagerCommitRollback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -220,9 +260,13 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 	ceDataInode int64,
 	seInfo string,
 	token int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerSnapshotAndRestoreUserData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRollbackManager, MethodIRollbackManagerSnapshotAndRestoreUserData)
 	_compiledDescs := []string{
@@ -235,9 +279,7 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if userIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(userIds)))
 			for _, _item := range userIds {
 				_data.WriteInt32(_item)
@@ -254,9 +296,7 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if userIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(userIds)))
 					for _, _item := range userIds {
 						_data.WriteInt32(_item)
@@ -274,16 +314,26 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerSnapshotAndRestoreUserData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRollbackManager, MethodIRollbackManagerSnapshotAndRestoreUserData, TransactionIRollbackManagerSnapshotAndRestoreUserData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerSnapshotAndRestoreUserData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerSnapshotAndRestoreUserData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRollbackManager+"."+MethodIRollbackManagerSnapshotAndRestoreUserData)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -294,21 +344,35 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 
 func (p *RollbackManagerProxy) ReloadPersistedData(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerReloadPersistedData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerReloadPersistedData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRollbackManager, MethodIRollbackManagerReloadPersistedData, TransactionIRollbackManagerReloadPersistedData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerReloadPersistedData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerReloadPersistedData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRollbackManager+"."+MethodIRollbackManagerReloadPersistedData)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -320,9 +384,13 @@ func (p *RollbackManagerProxy) ReloadPersistedData(
 func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerExpireRollbackForPackage, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRollbackManager, MethodIRollbackManagerExpireRollbackForPackage)
 	_compiledDescs := []string{
@@ -340,16 +408,26 @@ func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerExpireRollbackForPackage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRollbackManager, MethodIRollbackManagerExpireRollbackForPackage, TransactionIRollbackManagerExpireRollbackForPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerExpireRollbackForPackage, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerExpireRollbackForPackage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRollbackManager+"."+MethodIRollbackManagerExpireRollbackForPackage)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -361,10 +439,13 @@ func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 func (p *RollbackManagerProxy) NotifyStagedSession(
 	ctx context.Context,
 	sessionId int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerNotifyStagedSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRollbackManager, MethodIRollbackManagerNotifyStagedSession)
 	_compiledDescs := []string{
@@ -382,16 +463,26 @@ func (p *RollbackManagerProxy) NotifyStagedSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerNotifyStagedSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRollbackManager, MethodIRollbackManagerNotifyStagedSession, TransactionIRollbackManagerNotifyStagedSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerNotifyStagedSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerNotifyStagedSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRollbackManager+"."+MethodIRollbackManagerNotifyStagedSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -408,9 +499,13 @@ func (p *RollbackManagerProxy) NotifyStagedSession(
 func (p *RollbackManagerProxy) BlockRollbackManager(
 	ctx context.Context,
 	millis int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerBlockRollbackManager, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRollbackManager, MethodIRollbackManagerBlockRollbackManager)
 	_compiledDescs := []string{
@@ -428,16 +523,26 @@ func (p *RollbackManagerProxy) BlockRollbackManager(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerBlockRollbackManager)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRollbackManager, MethodIRollbackManagerBlockRollbackManager, TransactionIRollbackManagerBlockRollbackManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerBlockRollbackManager, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerBlockRollbackManager, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRollbackManager+"."+MethodIRollbackManagerBlockRollbackManager)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

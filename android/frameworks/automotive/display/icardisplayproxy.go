@@ -59,22 +59,35 @@ var _ ICarDisplayProxy = (*CarDisplayProxyProxy)(nil)
 
 func (p *CarDisplayProxyProxy) GetDisplayIdList(
 	ctx context.Context,
-) ([]int64, error) {
-	var _result []int64
+) (_result []int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayIdList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayIdList, TransactionICarDisplayProxyGetDisplayIdList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayIdList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -104,10 +117,13 @@ func (p *CarDisplayProxyProxy) GetDisplayIdList(
 func (p *CarDisplayProxyProxy) GetDisplayInfo(
 	ctx context.Context,
 	id int64,
-) (DisplayDesc, error) {
-	var _result DisplayDesc
+) (_result DisplayDesc, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayInfo)
 	_compiledDescs := []string{
@@ -125,16 +141,26 @@ func (p *CarDisplayProxyProxy) GetDisplayInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayInfo, TransactionICarDisplayProxyGetDisplayInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -156,10 +182,13 @@ func (p *CarDisplayProxyProxy) GetDisplayInfo(
 func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 	ctx context.Context,
 	id int64,
-) (common.NativeHandle, error) {
-	var _result common.NativeHandle
+) (_result common.NativeHandle, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetHGraphicBufferProducer)
 	_compiledDescs := []string{
@@ -177,16 +206,26 @@ func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetHGraphicBufferProducer)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetHGraphicBufferProducer, TransactionICarDisplayProxyGetHGraphicBufferProducer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyGetHGraphicBufferProducer, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -208,9 +247,13 @@ func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 func (p *CarDisplayProxyProxy) HideWindow(
 	ctx context.Context,
 	id int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyHideWindow, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarDisplayProxy, MethodICarDisplayProxyHideWindow)
 	_compiledDescs := []string{
@@ -228,16 +271,26 @@ func (p *CarDisplayProxyProxy) HideWindow(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarDisplayProxy, MethodICarDisplayProxyHideWindow)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyHideWindow, TransactionICarDisplayProxyHideWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyHideWindow, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyHideWindow, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyHideWindow)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -249,9 +302,13 @@ func (p *CarDisplayProxyProxy) HideWindow(
 func (p *CarDisplayProxyProxy) ShowWindow(
 	ctx context.Context,
 	id int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyShowWindow, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarDisplayProxy, MethodICarDisplayProxyShowWindow)
 	_compiledDescs := []string{
@@ -269,16 +326,26 @@ func (p *CarDisplayProxyProxy) ShowWindow(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarDisplayProxy, MethodICarDisplayProxyShowWindow)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyShowWindow, TransactionICarDisplayProxyShowWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyShowWindow, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyShowWindow, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyShowWindow)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -290,10 +357,13 @@ func (p *CarDisplayProxyProxy) ShowWindow(
 func (p *CarDisplayProxyProxy) GetSurface(
 	ctx context.Context,
 	id int64,
-) (view.Surface, error) {
-	var _result view.Surface
+) (_result view.Surface, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetSurface)
 	_compiledDescs := []string{
@@ -311,16 +381,26 @@ func (p *CarDisplayProxyProxy) GetSurface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetSurface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetSurface, TransactionICarDisplayProxyGetSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyGetSurface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

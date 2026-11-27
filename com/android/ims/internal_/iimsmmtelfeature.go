@@ -95,14 +95,17 @@ func (p *ImsMMTelFeatureProxy) StartSession(
 	ctx context.Context,
 	incomingCallIntent types.PendingIntent,
 	listener IImsRegistrationListener,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureStartSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureStartSession)
 	_compiledDescs := []string{
@@ -134,16 +137,26 @@ func (p *ImsMMTelFeatureProxy) StartSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureStartSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureStartSession, TransactionIImsMMTelFeatureStartSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureStartSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureStartSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureStartSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -165,9 +178,13 @@ func (p *ImsMMTelFeatureProxy) StartSession(
 func (p *ImsMMTelFeatureProxy) EndSession(
 	ctx context.Context,
 	sessionId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureEndSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureEndSession)
 	_compiledDescs := []string{
@@ -185,16 +202,26 @@ func (p *ImsMMTelFeatureProxy) EndSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureEndSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureEndSession, TransactionIImsMMTelFeatureEndSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureEndSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureEndSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureEndSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -207,10 +234,13 @@ func (p *ImsMMTelFeatureProxy) IsConnected(
 	ctx context.Context,
 	callSessionType int32,
 	callType int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureIsConnected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureIsConnected)
 	_compiledDescs := []string{
@@ -232,16 +262,26 @@ func (p *ImsMMTelFeatureProxy) IsConnected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureIsConnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureIsConnected, TransactionIImsMMTelFeatureIsConnected)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureIsConnected, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureIsConnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureIsConnected)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -257,22 +297,35 @@ func (p *ImsMMTelFeatureProxy) IsConnected(
 
 func (p *ImsMMTelFeatureProxy) IsOpened(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureIsOpened, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureIsOpened)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureIsOpened, TransactionIImsMMTelFeatureIsOpened)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureIsOpened, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureIsOpened, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureIsOpened)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -288,22 +341,35 @@ func (p *ImsMMTelFeatureProxy) IsOpened(
 
 func (p *ImsMMTelFeatureProxy) GetFeatureStatus(
 	ctx context.Context,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetFeatureStatus, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetFeatureStatus)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetFeatureStatus, TransactionIImsMMTelFeatureGetFeatureStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetFeatureStatus, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetFeatureStatus, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetFeatureStatus)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -320,13 +386,17 @@ func (p *ImsMMTelFeatureProxy) GetFeatureStatus(
 func (p *ImsMMTelFeatureProxy) AddRegistrationListener(
 	ctx context.Context,
 	listener IImsRegistrationListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureAddRegistrationListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureAddRegistrationListener)
 	_compiledDescs := []string{
@@ -348,16 +418,26 @@ func (p *ImsMMTelFeatureProxy) AddRegistrationListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureAddRegistrationListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureAddRegistrationListener, TransactionIImsMMTelFeatureAddRegistrationListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureAddRegistrationListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureAddRegistrationListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureAddRegistrationListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -374,13 +454,17 @@ func (p *ImsMMTelFeatureProxy) AddRegistrationListener(
 func (p *ImsMMTelFeatureProxy) RemoveRegistrationListener(
 	ctx context.Context,
 	listener IImsRegistrationListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureRemoveRegistrationListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureRemoveRegistrationListener)
 	_compiledDescs := []string{
@@ -402,16 +486,26 @@ func (p *ImsMMTelFeatureProxy) RemoveRegistrationListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureRemoveRegistrationListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureRemoveRegistrationListener, TransactionIImsMMTelFeatureRemoveRegistrationListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureRemoveRegistrationListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureRemoveRegistrationListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureRemoveRegistrationListener)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -430,10 +524,13 @@ func (p *ImsMMTelFeatureProxy) CreateCallProfile(
 	sessionId int32,
 	callSessionType int32,
 	callType int32,
-) (ims.ImsCallProfile, error) {
-	var _result ims.ImsCallProfile
+) (_result ims.ImsCallProfile, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureCreateCallProfile, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureCreateCallProfile)
 	_compiledDescs := []string{
@@ -459,16 +556,26 @@ func (p *ImsMMTelFeatureProxy) CreateCallProfile(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureCreateCallProfile)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureCreateCallProfile, TransactionIImsMMTelFeatureCreateCallProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureCreateCallProfile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureCreateCallProfile, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureCreateCallProfile)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -491,14 +598,17 @@ func (p *ImsMMTelFeatureProxy) CreateCallSession(
 	ctx context.Context,
 	sessionId int32,
 	profile ims.ImsCallProfile,
-) (IImsCallSession, error) {
-	var _result IImsCallSession
+) (_result IImsCallSession, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureCreateCallSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureCreateCallSession)
 	_compiledDescs := []string{
@@ -526,16 +636,26 @@ func (p *ImsMMTelFeatureProxy) CreateCallSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureCreateCallSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureCreateCallSession, TransactionIImsMMTelFeatureCreateCallSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureCreateCallSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureCreateCallSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureCreateCallSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -561,14 +681,17 @@ func (p *ImsMMTelFeatureProxy) GetPendingCallSession(
 	ctx context.Context,
 	sessionId int32,
 	callId string,
-) (IImsCallSession, error) {
-	var _result IImsCallSession
+) (_result IImsCallSession, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetPendingCallSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetPendingCallSession)
 	_compiledDescs := []string{
@@ -590,16 +713,26 @@ func (p *ImsMMTelFeatureProxy) GetPendingCallSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetPendingCallSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetPendingCallSession, TransactionIImsMMTelFeatureGetPendingCallSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetPendingCallSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetPendingCallSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetPendingCallSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -623,26 +756,39 @@ func (p *ImsMMTelFeatureProxy) GetPendingCallSession(
 
 func (p *ImsMMTelFeatureProxy) GetUtInterface(
 	ctx context.Context,
-) (IImsUt, error) {
-	var _result IImsUt
+) (_result IImsUt, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetUtInterface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetUtInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetUtInterface, TransactionIImsMMTelFeatureGetUtInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetUtInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetUtInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetUtInterface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -666,26 +812,39 @@ func (p *ImsMMTelFeatureProxy) GetUtInterface(
 
 func (p *ImsMMTelFeatureProxy) GetConfigInterface(
 	ctx context.Context,
-) (IImsConfig, error) {
-	var _result IImsConfig
+) (_result IImsConfig, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetConfigInterface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetConfigInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetConfigInterface, TransactionIImsMMTelFeatureGetConfigInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetConfigInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetConfigInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetConfigInterface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -709,21 +868,35 @@ func (p *ImsMMTelFeatureProxy) GetConfigInterface(
 
 func (p *ImsMMTelFeatureProxy) TurnOnIms(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureTurnOnIms, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureTurnOnIms)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureTurnOnIms, TransactionIImsMMTelFeatureTurnOnIms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureTurnOnIms, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureTurnOnIms, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureTurnOnIms)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -734,21 +907,35 @@ func (p *ImsMMTelFeatureProxy) TurnOnIms(
 
 func (p *ImsMMTelFeatureProxy) TurnOffIms(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureTurnOffIms, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureTurnOffIms)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureTurnOffIms, TransactionIImsMMTelFeatureTurnOffIms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureTurnOffIms, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureTurnOffIms, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureTurnOffIms)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -759,26 +946,39 @@ func (p *ImsMMTelFeatureProxy) TurnOffIms(
 
 func (p *ImsMMTelFeatureProxy) GetEcbmInterface(
 	ctx context.Context,
-) (IImsEcbm, error) {
-	var _result IImsEcbm
+) (_result IImsEcbm, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetEcbmInterface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetEcbmInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetEcbmInterface, TransactionIImsMMTelFeatureGetEcbmInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetEcbmInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetEcbmInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetEcbmInterface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -804,9 +1004,13 @@ func (p *ImsMMTelFeatureProxy) SetUiTTYMode(
 	ctx context.Context,
 	uiTtyMode int32,
 	onComplete osTypes.Message,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureSetUiTTYMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureSetUiTTYMode)
 	_compiledDescs := []string{
@@ -834,16 +1038,26 @@ func (p *ImsMMTelFeatureProxy) SetUiTTYMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureSetUiTTYMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureSetUiTTYMode, TransactionIImsMMTelFeatureSetUiTTYMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureSetUiTTYMode, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureSetUiTTYMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureSetUiTTYMode)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -854,26 +1068,39 @@ func (p *ImsMMTelFeatureProxy) SetUiTTYMode(
 
 func (p *ImsMMTelFeatureProxy) GetMultiEndpointInterface(
 	ctx context.Context,
-) (IImsMultiEndpoint, error) {
-	var _result IImsMultiEndpoint
+) (_result IImsMultiEndpoint, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetMultiEndpointInterface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetMultiEndpointInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetMultiEndpointInterface, TransactionIImsMMTelFeatureGetMultiEndpointInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetMultiEndpointInterface, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetMultiEndpointInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetMultiEndpointInterface)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

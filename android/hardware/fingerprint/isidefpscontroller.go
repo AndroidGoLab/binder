@@ -47,9 +47,13 @@ func (p *SidefpsControllerProxy) Show(
 	ctx context.Context,
 	sensorId int32,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISidefpsController+"."+MethodISidefpsControllerShow, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISidefpsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISidefpsController, MethodISidefpsControllerShow)
 	_compiledDescs := []string{
@@ -71,21 +75,33 @@ func (p *SidefpsControllerProxy) Show(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISidefpsController, MethodISidefpsControllerShow)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISidefpsController, MethodISidefpsControllerShow, TransactionISidefpsControllerShow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISidefpsController, MethodISidefpsControllerShow, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISidefpsController+"."+MethodISidefpsControllerShow, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SidefpsControllerProxy) Hide(
 	ctx context.Context,
 	sensorId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISidefpsController+"."+MethodISidefpsControllerHide, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISidefpsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISidefpsController, MethodISidefpsControllerHide)
 	_compiledDescs := []string{
@@ -103,12 +119,20 @@ func (p *SidefpsControllerProxy) Hide(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISidefpsController, MethodISidefpsControllerHide)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISidefpsController, MethodISidefpsControllerHide, TransactionISidefpsControllerHide)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISidefpsController, MethodISidefpsControllerHide, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISidefpsController+"."+MethodISidefpsControllerHide, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

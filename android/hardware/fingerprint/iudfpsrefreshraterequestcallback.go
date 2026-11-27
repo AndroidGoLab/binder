@@ -49,9 +49,13 @@ var _ IUdfpsRefreshRateRequestCallback = (*UdfpsRefreshRateRequestCallbackProxy)
 func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestEnabled(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUdfpsRefreshRateRequestCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled)
 	_compiledDescs := []string{
@@ -69,21 +73,33 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled, TransactionIUdfpsRefreshRateRequestCallbackOnRequestEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestDisabled(
 	ctx context.Context,
 	displayId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUdfpsRefreshRateRequestCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled)
 	_compiledDescs := []string{
@@ -101,12 +117,20 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestDisabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled, TransactionIUdfpsRefreshRateRequestCallbackOnRequestDisabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -114,9 +138,13 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnAuthenticationPossible(
 	ctx context.Context,
 	displayId int32,
 	isPossible bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUdfpsRefreshRateRequestCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible)
 	_compiledDescs := []string{
@@ -138,12 +166,20 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnAuthenticationPossible(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible, TransactionIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

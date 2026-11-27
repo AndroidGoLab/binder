@@ -114,13 +114,17 @@ func (p *ImsRcsControllerProxy) RegisterImsRegistrationCallback(
 	ctx context.Context,
 	subId int32,
 	c IImsRegistrationCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterImsRegistrationCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterImsRegistrationCallback)
 	_compiledDescs := []string{
@@ -146,16 +150,26 @@ func (p *ImsRcsControllerProxy) RegisterImsRegistrationCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterImsRegistrationCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterImsRegistrationCallback, TransactionIImsRcsControllerRegisterImsRegistrationCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerRegisterImsRegistrationCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterImsRegistrationCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterImsRegistrationCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -173,13 +187,17 @@ func (p *ImsRcsControllerProxy) UnregisterImsRegistrationCallback(
 	ctx context.Context,
 	subId int32,
 	c IImsRegistrationCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterImsRegistrationCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterImsRegistrationCallback)
 	_compiledDescs := []string{
@@ -205,16 +223,26 @@ func (p *ImsRcsControllerProxy) UnregisterImsRegistrationCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterImsRegistrationCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterImsRegistrationCallback, TransactionIImsRcsControllerUnregisterImsRegistrationCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterImsRegistrationCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterImsRegistrationCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterImsRegistrationCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -232,13 +260,17 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationState(
 	ctx context.Context,
 	subId int32,
 	consumer types.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetImsRcsRegistrationState, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerGetImsRcsRegistrationState)
 	_compiledDescs := []string{
@@ -264,16 +296,26 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerGetImsRcsRegistrationState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerGetImsRcsRegistrationState, TransactionIImsRcsControllerGetImsRcsRegistrationState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerGetImsRcsRegistrationState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetImsRcsRegistrationState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetImsRcsRegistrationState)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -291,13 +333,17 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationTransportType(
 	ctx context.Context,
 	subId int32,
 	consumer types.IIntegerConsumer,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetImsRcsRegistrationTransportType, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerGetImsRcsRegistrationTransportType)
 	_compiledDescs := []string{
@@ -323,16 +369,26 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationTransportType(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerGetImsRcsRegistrationTransportType)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerGetImsRcsRegistrationTransportType, TransactionIImsRcsControllerGetImsRcsRegistrationTransportType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerGetImsRcsRegistrationTransportType, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetImsRcsRegistrationTransportType, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetImsRcsRegistrationTransportType)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -350,13 +406,17 @@ func (p *ImsRcsControllerProxy) RegisterRcsAvailabilityCallback(
 	ctx context.Context,
 	subId int32,
 	c IImsCapabilityCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterRcsAvailabilityCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterRcsAvailabilityCallback)
 	_compiledDescs := []string{
@@ -382,16 +442,26 @@ func (p *ImsRcsControllerProxy) RegisterRcsAvailabilityCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterRcsAvailabilityCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterRcsAvailabilityCallback, TransactionIImsRcsControllerRegisterRcsAvailabilityCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerRegisterRcsAvailabilityCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterRcsAvailabilityCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterRcsAvailabilityCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -409,13 +479,17 @@ func (p *ImsRcsControllerProxy) UnregisterRcsAvailabilityCallback(
 	ctx context.Context,
 	subId int32,
 	c IImsCapabilityCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterRcsAvailabilityCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterRcsAvailabilityCallback)
 	_compiledDescs := []string{
@@ -441,16 +515,26 @@ func (p *ImsRcsControllerProxy) UnregisterRcsAvailabilityCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterRcsAvailabilityCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterRcsAvailabilityCallback, TransactionIImsRcsControllerUnregisterRcsAvailabilityCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterRcsAvailabilityCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterRcsAvailabilityCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterRcsAvailabilityCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -469,10 +553,13 @@ func (p *ImsRcsControllerProxy) IsCapable(
 	subId int32,
 	capability int32,
 	radioTech int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsCapable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerIsCapable)
 	_compiledDescs := []string{
@@ -498,16 +585,26 @@ func (p *ImsRcsControllerProxy) IsCapable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerIsCapable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerIsCapable, TransactionIImsRcsControllerIsCapable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerIsCapable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsCapable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsCapable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -526,10 +623,13 @@ func (p *ImsRcsControllerProxy) IsAvailable(
 	subId int32,
 	capability int32,
 	radioTech int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerIsAvailable)
 	_compiledDescs := []string{
@@ -555,16 +655,26 @@ func (p *ImsRcsControllerProxy) IsAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerIsAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerIsAvailable, TransactionIImsRcsControllerIsAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerIsAvailable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsAvailable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -583,14 +693,18 @@ func (p *ImsRcsControllerProxy) RequestCapabilities(
 	subId int32,
 	contactNumbers []netTypes.Uri,
 	c IRcsUceControllerCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRequestCapabilities, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRequestCapabilities)
 	_compiledDescs := []string{
@@ -604,9 +718,7 @@ func (p *ImsRcsControllerProxy) RequestCapabilities(
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
-		if contactNumbers == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(contactNumbers)))
 			for _, _item := range contactNumbers {
 				_data.WriteInt32(1)
@@ -629,9 +741,7 @@ func (p *ImsRcsControllerProxy) RequestCapabilities(
 			case 2:
 				_data.WriteString16(_identity.AttributionTag)
 			case 3:
-				if contactNumbers == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(contactNumbers)))
 					for _, _item := range contactNumbers {
 						_data.WriteInt32(1)
@@ -648,16 +758,26 @@ func (p *ImsRcsControllerProxy) RequestCapabilities(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRequestCapabilities)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerRequestCapabilities, TransactionIImsRcsControllerRequestCapabilities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerRequestCapabilities, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRequestCapabilities, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRequestCapabilities)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -676,14 +796,18 @@ func (p *ImsRcsControllerProxy) RequestAvailability(
 	subId int32,
 	contactNumber netTypes.Uri,
 	c IRcsUceControllerCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRequestAvailability, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRequestAvailability)
 	_compiledDescs := []string{
@@ -727,16 +851,26 @@ func (p *ImsRcsControllerProxy) RequestAvailability(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRequestAvailability)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerRequestAvailability, TransactionIImsRcsControllerRequestAvailability)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerRequestAvailability, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRequestAvailability, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRequestAvailability)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -753,10 +887,13 @@ func (p *ImsRcsControllerProxy) RequestAvailability(
 func (p *ImsRcsControllerProxy) GetUcePublishState(
 	ctx context.Context,
 	subId int32,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetUcePublishState, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerGetUcePublishState)
 	_compiledDescs := []string{
@@ -774,16 +911,26 @@ func (p *ImsRcsControllerProxy) GetUcePublishState(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerGetUcePublishState)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerGetUcePublishState, TransactionIImsRcsControllerGetUcePublishState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerGetUcePublishState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetUcePublishState, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetUcePublishState)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -800,11 +947,14 @@ func (p *ImsRcsControllerProxy) GetUcePublishState(
 func (p *ImsRcsControllerProxy) IsUceSettingEnabled(
 	ctx context.Context,
 	subId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsUceSettingEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerIsUceSettingEnabled)
 	_compiledDescs := []string{
@@ -830,16 +980,26 @@ func (p *ImsRcsControllerProxy) IsUceSettingEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerIsUceSettingEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerIsUceSettingEnabled, TransactionIImsRcsControllerIsUceSettingEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerIsUceSettingEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsUceSettingEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsUceSettingEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -857,9 +1017,13 @@ func (p *ImsRcsControllerProxy) SetUceSettingEnabled(
 	ctx context.Context,
 	subId int32,
 	isEnabled bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerSetUceSettingEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerSetUceSettingEnabled)
 	_compiledDescs := []string{
@@ -881,16 +1045,26 @@ func (p *ImsRcsControllerProxy) SetUceSettingEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerSetUceSettingEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerSetUceSettingEnabled, TransactionIImsRcsControllerSetUceSettingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerSetUceSettingEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerSetUceSettingEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerSetUceSettingEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -903,13 +1077,17 @@ func (p *ImsRcsControllerProxy) RegisterUcePublishStateCallback(
 	ctx context.Context,
 	subId int32,
 	c IRcsUcePublishStateCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterUcePublishStateCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterUcePublishStateCallback)
 	_compiledDescs := []string{
@@ -935,16 +1113,26 @@ func (p *ImsRcsControllerProxy) RegisterUcePublishStateCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterUcePublishStateCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterUcePublishStateCallback, TransactionIImsRcsControllerRegisterUcePublishStateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerRegisterUcePublishStateCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterUcePublishStateCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterUcePublishStateCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -962,13 +1150,17 @@ func (p *ImsRcsControllerProxy) UnregisterUcePublishStateCallback(
 	ctx context.Context,
 	subId int32,
 	c IRcsUcePublishStateCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterUcePublishStateCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterUcePublishStateCallback)
 	_compiledDescs := []string{
@@ -994,16 +1186,26 @@ func (p *ImsRcsControllerProxy) UnregisterUcePublishStateCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterUcePublishStateCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterUcePublishStateCallback, TransactionIImsRcsControllerUnregisterUcePublishStateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterUcePublishStateCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterUcePublishStateCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterUcePublishStateCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1020,10 +1222,13 @@ func (p *ImsRcsControllerProxy) UnregisterUcePublishStateCallback(
 func (p *ImsRcsControllerProxy) IsSipDelegateSupported(
 	ctx context.Context,
 	subId int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsSipDelegateSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerIsSipDelegateSupported)
 	_compiledDescs := []string{
@@ -1041,16 +1246,26 @@ func (p *ImsRcsControllerProxy) IsSipDelegateSupported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerIsSipDelegateSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerIsSipDelegateSupported, TransactionIImsRcsControllerIsSipDelegateSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerIsSipDelegateSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsSipDelegateSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsSipDelegateSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1071,13 +1286,17 @@ func (p *ImsRcsControllerProxy) CreateSipDelegate(
 	packageName string,
 	delegateState ISipDelegateConnectionStateCallback,
 	delegateMessage ISipDelegateMessageCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerCreateSipDelegate, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerCreateSipDelegate)
 	_compiledDescs := []string{
@@ -1125,16 +1344,26 @@ func (p *ImsRcsControllerProxy) CreateSipDelegate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerCreateSipDelegate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerCreateSipDelegate, TransactionIImsRcsControllerCreateSipDelegate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerCreateSipDelegate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerCreateSipDelegate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerCreateSipDelegate)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1153,13 +1382,17 @@ func (p *ImsRcsControllerProxy) DestroySipDelegate(
 	subId int32,
 	connection ISipDelegate,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerDestroySipDelegate, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerDestroySipDelegate)
 	_compiledDescs := []string{
@@ -1189,16 +1422,26 @@ func (p *ImsRcsControllerProxy) DestroySipDelegate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerDestroySipDelegate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerDestroySipDelegate, TransactionIImsRcsControllerDestroySipDelegate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerDestroySipDelegate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerDestroySipDelegate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerDestroySipDelegate)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1218,13 +1461,17 @@ func (p *ImsRcsControllerProxy) TriggerNetworkRegistration(
 	connection ISipDelegate,
 	sipCode int32,
 	sipReason string,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerTriggerNetworkRegistration, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerTriggerNetworkRegistration)
 	_compiledDescs := []string{
@@ -1258,16 +1505,26 @@ func (p *ImsRcsControllerProxy) TriggerNetworkRegistration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerTriggerNetworkRegistration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerTriggerNetworkRegistration, TransactionIImsRcsControllerTriggerNetworkRegistration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerTriggerNetworkRegistration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerTriggerNetworkRegistration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerTriggerNetworkRegistration)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1285,13 +1542,17 @@ func (p *ImsRcsControllerProxy) RegisterSipDialogStateCallback(
 	ctx context.Context,
 	subId int32,
 	cb types.ISipDialogStateCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterSipDialogStateCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterSipDialogStateCallback)
 	_compiledDescs := []string{
@@ -1317,16 +1578,26 @@ func (p *ImsRcsControllerProxy) RegisterSipDialogStateCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterSipDialogStateCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterSipDialogStateCallback, TransactionIImsRcsControllerRegisterSipDialogStateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerRegisterSipDialogStateCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterSipDialogStateCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterSipDialogStateCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1344,13 +1615,17 @@ func (p *ImsRcsControllerProxy) UnregisterSipDialogStateCallback(
 	ctx context.Context,
 	subId int32,
 	cb types.ISipDialogStateCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterSipDialogStateCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterSipDialogStateCallback)
 	_compiledDescs := []string{
@@ -1376,16 +1651,26 @@ func (p *ImsRcsControllerProxy) UnregisterSipDialogStateCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterSipDialogStateCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterSipDialogStateCallback, TransactionIImsRcsControllerUnregisterSipDialogStateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterSipDialogStateCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterSipDialogStateCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterSipDialogStateCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1403,13 +1688,17 @@ func (p *ImsRcsControllerProxy) RegisterRcsFeatureCallback(
 	ctx context.Context,
 	slotId int32,
 	callback internal.IImsServiceFeatureCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterRcsFeatureCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterRcsFeatureCallback)
 	_compiledDescs := []string{
@@ -1435,16 +1724,26 @@ func (p *ImsRcsControllerProxy) RegisterRcsFeatureCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterRcsFeatureCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterRcsFeatureCallback, TransactionIImsRcsControllerRegisterRcsFeatureCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerRegisterRcsFeatureCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterRcsFeatureCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterRcsFeatureCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -1461,13 +1760,17 @@ func (p *ImsRcsControllerProxy) RegisterRcsFeatureCallback(
 func (p *ImsRcsControllerProxy) UnregisterImsFeatureCallback(
 	ctx context.Context,
 	callback internal.IImsServiceFeatureCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterImsFeatureCallback, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterImsFeatureCallback)
 	_compiledDescs := []string{
@@ -1489,16 +1792,26 @@ func (p *ImsRcsControllerProxy) UnregisterImsFeatureCallback(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterImsFeatureCallback)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterImsFeatureCallback, TransactionIImsRcsControllerUnregisterImsFeatureCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterImsFeatureCallback, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterImsFeatureCallback, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterImsFeatureCallback)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

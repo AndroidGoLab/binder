@@ -137,13 +137,17 @@ func (p *TvInputClientProxy) OnSessionCreated(
 	token binder.IBinder,
 	channel view.InputChannel,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnSessionCreated, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnSessionCreated)
 	_compiledDescs := []string{
@@ -183,21 +187,33 @@ func (p *TvInputClientProxy) OnSessionCreated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnSessionCreated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnSessionCreated, TransactionITvInputClientOnSessionCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnSessionCreated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnSessionCreated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvInputClientProxy) OnSessionReleased(
 	ctx context.Context,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnSessionReleased, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnSessionReleased)
 	_compiledDescs := []string{
@@ -215,12 +231,20 @@ func (p *TvInputClientProxy) OnSessionReleased(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnSessionReleased)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnSessionReleased, TransactionITvInputClientOnSessionReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnSessionReleased, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnSessionReleased, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -229,9 +253,17 @@ func (p *TvInputClientProxy) OnSessionEvent(
 	name string,
 	args os.Bundle,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnSessionEvent, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnSessionEvent)
 	_compiledDescs := []string{
@@ -263,12 +295,20 @@ func (p *TvInputClientProxy) OnSessionEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnSessionEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnSessionEvent, TransactionITvInputClientOnSessionEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnSessionEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnSessionEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -276,9 +316,13 @@ func (p *TvInputClientProxy) OnChannelRetuned(
 	ctx context.Context,
 	channelUri net.Uri,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnChannelRetuned, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnChannelRetuned)
 	_compiledDescs := []string{
@@ -306,12 +350,20 @@ func (p *TvInputClientProxy) OnChannelRetuned(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnChannelRetuned)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnChannelRetuned, TransactionITvInputClientOnChannelRetuned)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnChannelRetuned, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnChannelRetuned, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -319,9 +371,13 @@ func (p *TvInputClientProxy) OnAudioPresentationsChanged(
 	ctx context.Context,
 	AudioPresentations []media.AudioPresentation,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnAudioPresentationsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnAudioPresentationsChanged)
 	_compiledDescs := []string{
@@ -329,9 +385,7 @@ func (p *TvInputClientProxy) OnAudioPresentationsChanged(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if AudioPresentations == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(AudioPresentations)))
 			for _, _item := range AudioPresentations {
 				_data.WriteInt32(1)
@@ -346,9 +400,7 @@ func (p *TvInputClientProxy) OnAudioPresentationsChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if AudioPresentations == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(AudioPresentations)))
 					for _, _item := range AudioPresentations {
 						_data.WriteInt32(1)
@@ -363,12 +415,20 @@ func (p *TvInputClientProxy) OnAudioPresentationsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnAudioPresentationsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnAudioPresentationsChanged, TransactionITvInputClientOnAudioPresentationsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnAudioPresentationsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnAudioPresentationsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -377,9 +437,13 @@ func (p *TvInputClientProxy) OnAudioPresentationSelected(
 	presentationId int32,
 	programId int32,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnAudioPresentationSelected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnAudioPresentationSelected)
 	_compiledDescs := []string{
@@ -405,12 +469,20 @@ func (p *TvInputClientProxy) OnAudioPresentationSelected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnAudioPresentationSelected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnAudioPresentationSelected, TransactionITvInputClientOnAudioPresentationSelected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnAudioPresentationSelected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnAudioPresentationSelected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -418,9 +490,13 @@ func (p *TvInputClientProxy) OnTracksChanged(
 	ctx context.Context,
 	tracks []TvTrackInfo,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTracksChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTracksChanged)
 	_compiledDescs := []string{
@@ -428,9 +504,7 @@ func (p *TvInputClientProxy) OnTracksChanged(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if tracks == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(tracks)))
 			for _, _item := range tracks {
 				_data.WriteInt32(1)
@@ -445,9 +519,7 @@ func (p *TvInputClientProxy) OnTracksChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if tracks == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(tracks)))
 					for _, _item := range tracks {
 						_data.WriteInt32(1)
@@ -462,12 +534,20 @@ func (p *TvInputClientProxy) OnTracksChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTracksChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnTracksChanged, TransactionITvInputClientOnTracksChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTracksChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTracksChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -476,9 +556,13 @@ func (p *TvInputClientProxy) OnTrackSelected(
 	type_ int32,
 	trackId string,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTrackSelected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTrackSelected)
 	_compiledDescs := []string{
@@ -504,21 +588,33 @@ func (p *TvInputClientProxy) OnTrackSelected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTrackSelected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnTrackSelected, TransactionITvInputClientOnTrackSelected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTrackSelected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTrackSelected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvInputClientProxy) OnVideoAvailable(
 	ctx context.Context,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnVideoAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnVideoAvailable)
 	_compiledDescs := []string{
@@ -536,12 +632,20 @@ func (p *TvInputClientProxy) OnVideoAvailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnVideoAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnVideoAvailable, TransactionITvInputClientOnVideoAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnVideoAvailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnVideoAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -549,9 +653,13 @@ func (p *TvInputClientProxy) OnVideoUnavailable(
 	ctx context.Context,
 	reason int32,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnVideoUnavailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnVideoUnavailable)
 	_compiledDescs := []string{
@@ -573,12 +681,20 @@ func (p *TvInputClientProxy) OnVideoUnavailable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnVideoUnavailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnVideoUnavailable, TransactionITvInputClientOnVideoUnavailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnVideoUnavailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnVideoUnavailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -586,9 +702,13 @@ func (p *TvInputClientProxy) OnVideoFreezeUpdated(
 	ctx context.Context,
 	isFrozen bool,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnVideoFreezeUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnVideoFreezeUpdated)
 	_compiledDescs := []string{
@@ -610,21 +730,33 @@ func (p *TvInputClientProxy) OnVideoFreezeUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnVideoFreezeUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnVideoFreezeUpdated, TransactionITvInputClientOnVideoFreezeUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnVideoFreezeUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnVideoFreezeUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *TvInputClientProxy) OnContentAllowed(
 	ctx context.Context,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnContentAllowed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnContentAllowed)
 	_compiledDescs := []string{
@@ -642,12 +774,20 @@ func (p *TvInputClientProxy) OnContentAllowed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnContentAllowed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnContentAllowed, TransactionITvInputClientOnContentAllowed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnContentAllowed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnContentAllowed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -655,9 +795,13 @@ func (p *TvInputClientProxy) OnContentBlocked(
 	ctx context.Context,
 	rating string,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnContentBlocked, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnContentBlocked)
 	_compiledDescs := []string{
@@ -679,12 +823,20 @@ func (p *TvInputClientProxy) OnContentBlocked(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnContentBlocked)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnContentBlocked, TransactionITvInputClientOnContentBlocked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnContentBlocked, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnContentBlocked, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -695,9 +847,13 @@ func (p *TvInputClientProxy) OnLayoutSurface(
 	right int32,
 	bottom int32,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnLayoutSurface, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnLayoutSurface)
 	_compiledDescs := []string{
@@ -731,12 +887,20 @@ func (p *TvInputClientProxy) OnLayoutSurface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnLayoutSurface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnLayoutSurface, TransactionITvInputClientOnLayoutSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnLayoutSurface, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnLayoutSurface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -744,9 +908,13 @@ func (p *TvInputClientProxy) OnTimeShiftStatusChanged(
 	ctx context.Context,
 	status int32,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftStatusChanged)
 	_compiledDescs := []string{
@@ -768,12 +936,20 @@ func (p *TvInputClientProxy) OnTimeShiftStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftStatusChanged, TransactionITvInputClientOnTimeShiftStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTimeShiftStatusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -781,9 +957,13 @@ func (p *TvInputClientProxy) OnTimeShiftStartPositionChanged(
 	ctx context.Context,
 	timeMs int64,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftStartPositionChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftStartPositionChanged)
 	_compiledDescs := []string{
@@ -805,12 +985,20 @@ func (p *TvInputClientProxy) OnTimeShiftStartPositionChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftStartPositionChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftStartPositionChanged, TransactionITvInputClientOnTimeShiftStartPositionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTimeShiftStartPositionChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftStartPositionChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -818,9 +1006,13 @@ func (p *TvInputClientProxy) OnTimeShiftCurrentPositionChanged(
 	ctx context.Context,
 	timeMs int64,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftCurrentPositionChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftCurrentPositionChanged)
 	_compiledDescs := []string{
@@ -842,12 +1034,20 @@ func (p *TvInputClientProxy) OnTimeShiftCurrentPositionChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftCurrentPositionChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftCurrentPositionChanged, TransactionITvInputClientOnTimeShiftCurrentPositionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTimeShiftCurrentPositionChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftCurrentPositionChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -855,9 +1055,13 @@ func (p *TvInputClientProxy) OnAitInfoUpdated(
 	ctx context.Context,
 	aitInfo AitInfo,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnAitInfoUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnAitInfoUpdated)
 	_compiledDescs := []string{
@@ -885,12 +1089,20 @@ func (p *TvInputClientProxy) OnAitInfoUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnAitInfoUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnAitInfoUpdated, TransactionITvInputClientOnAitInfoUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnAitInfoUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnAitInfoUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -898,9 +1110,13 @@ func (p *TvInputClientProxy) OnSignalStrength(
 	ctx context.Context,
 	stength int32,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnSignalStrength, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnSignalStrength)
 	_compiledDescs := []string{
@@ -922,12 +1138,20 @@ func (p *TvInputClientProxy) OnSignalStrength(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnSignalStrength)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnSignalStrength, TransactionITvInputClientOnSignalStrength)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnSignalStrength, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnSignalStrength, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -935,9 +1159,13 @@ func (p *TvInputClientProxy) OnCueingMessageAvailability(
 	ctx context.Context,
 	available bool,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnCueingMessageAvailability, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnCueingMessageAvailability)
 	_compiledDescs := []string{
@@ -959,12 +1187,20 @@ func (p *TvInputClientProxy) OnCueingMessageAvailability(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnCueingMessageAvailability)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnCueingMessageAvailability, TransactionITvInputClientOnCueingMessageAvailability)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnCueingMessageAvailability, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnCueingMessageAvailability, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -972,9 +1208,13 @@ func (p *TvInputClientProxy) OnTimeShiftMode(
 	ctx context.Context,
 	mode int32,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftMode, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftMode)
 	_compiledDescs := []string{
@@ -996,12 +1236,20 @@ func (p *TvInputClientProxy) OnTimeShiftMode(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftMode)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftMode, TransactionITvInputClientOnTimeShiftMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTimeShiftMode, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftMode, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1009,9 +1257,13 @@ func (p *TvInputClientProxy) OnAvailableSpeeds(
 	ctx context.Context,
 	speeds []float32,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnAvailableSpeeds, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnAvailableSpeeds)
 	_compiledDescs := []string{
@@ -1019,9 +1271,7 @@ func (p *TvInputClientProxy) OnAvailableSpeeds(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if speeds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(speeds)))
 			for _, _item := range speeds {
 				_data.WriteFloat32(_item)
@@ -1033,9 +1283,7 @@ func (p *TvInputClientProxy) OnAvailableSpeeds(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if speeds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(speeds)))
 					for _, _item := range speeds {
 						_data.WriteFloat32(_item)
@@ -1047,12 +1295,20 @@ func (p *TvInputClientProxy) OnAvailableSpeeds(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnAvailableSpeeds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnAvailableSpeeds, TransactionITvInputClientOnAvailableSpeeds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnAvailableSpeeds, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnAvailableSpeeds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1061,9 +1317,17 @@ func (p *TvInputClientProxy) OnTvMessage(
 	type_ int32,
 	data os.Bundle,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTvMessage, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTvMessage)
 	_compiledDescs := []string{
@@ -1095,12 +1359,20 @@ func (p *TvInputClientProxy) OnTvMessage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTvMessage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnTvMessage, TransactionITvInputClientOnTvMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTvMessage, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTvMessage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1108,9 +1380,13 @@ func (p *TvInputClientProxy) OnTuned(
 	ctx context.Context,
 	channelUri net.Uri,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTuned, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTuned)
 	_compiledDescs := []string{
@@ -1138,12 +1414,20 @@ func (p *TvInputClientProxy) OnTuned(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTuned)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnTuned, TransactionITvInputClientOnTuned)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTuned, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTuned, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1151,9 +1435,13 @@ func (p *TvInputClientProxy) OnRecordingStopped(
 	ctx context.Context,
 	recordedProgramUri net.Uri,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnRecordingStopped, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnRecordingStopped)
 	_compiledDescs := []string{
@@ -1181,12 +1469,20 @@ func (p *TvInputClientProxy) OnRecordingStopped(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnRecordingStopped)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnRecordingStopped, TransactionITvInputClientOnRecordingStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnRecordingStopped, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnRecordingStopped, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1194,9 +1490,13 @@ func (p *TvInputClientProxy) OnError(
 	ctx context.Context,
 	error_ int32,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnError)
 	_compiledDescs := []string{
@@ -1218,12 +1518,20 @@ func (p *TvInputClientProxy) OnError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnError, TransactionITvInputClientOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1231,9 +1539,13 @@ func (p *TvInputClientProxy) OnBroadcastInfoResponse(
 	ctx context.Context,
 	response BroadcastInfoResponse,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnBroadcastInfoResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnBroadcastInfoResponse)
 	_compiledDescs := []string{
@@ -1261,12 +1573,20 @@ func (p *TvInputClientProxy) OnBroadcastInfoResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnBroadcastInfoResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnBroadcastInfoResponse, TransactionITvInputClientOnBroadcastInfoResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnBroadcastInfoResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnBroadcastInfoResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1274,9 +1594,13 @@ func (p *TvInputClientProxy) OnAdResponse(
 	ctx context.Context,
 	response AdResponse,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnAdResponse, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnAdResponse)
 	_compiledDescs := []string{
@@ -1304,12 +1628,20 @@ func (p *TvInputClientProxy) OnAdResponse(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnAdResponse)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnAdResponse, TransactionITvInputClientOnAdResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnAdResponse, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnAdResponse, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1317,9 +1649,13 @@ func (p *TvInputClientProxy) OnAdBufferConsumed(
 	ctx context.Context,
 	buffer AdBuffer,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnAdBufferConsumed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnAdBufferConsumed)
 	_compiledDescs := []string{
@@ -1347,12 +1683,20 @@ func (p *TvInputClientProxy) OnAdBufferConsumed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnAdBufferConsumed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnAdBufferConsumed, TransactionITvInputClientOnAdBufferConsumed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnAdBufferConsumed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnAdBufferConsumed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -1361,9 +1705,17 @@ func (p *TvInputClientProxy) OnTvInputSessionData(
 	type_ string,
 	data os.Bundle,
 	seq int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTvInputSessionData, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTvInputSessionData)
 	_compiledDescs := []string{
@@ -1395,12 +1747,20 @@ func (p *TvInputClientProxy) OnTvInputSessionData(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTvInputSessionData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputClient, MethodITvInputClientOnTvInputSessionData, TransactionITvInputClientOnTvInputSessionData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTvInputSessionData, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTvInputSessionData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

@@ -71,10 +71,18 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextImage(
 	ctx context.Context,
 	taskId int32,
 	imageContextRequestExtras os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextImage, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextImage)
 	_compiledDescs := []string{
@@ -106,12 +114,20 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextImage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextImage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextImage, TransactionIContentSuggestionsManagerProvideContextImage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextImage, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextImage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -119,10 +135,18 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 	ctx context.Context,
 	bitmap graphics.Bitmap,
 	imageContextRequestExtras os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextBitmap, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextBitmap)
 	_compiledDescs := []string{
@@ -160,12 +184,20 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextBitmap)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextBitmap, TransactionIContentSuggestionsManagerProvideContextBitmap)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextBitmap, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextBitmap, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -173,14 +205,18 @@ func (p *ContentSuggestionsManagerProxy) SuggestContentSelections(
 	ctx context.Context,
 	request SelectionsRequest,
 	callback ISelectionsCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSuggestContentSelections, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSuggestContentSelections)
 	_compiledDescs := []string{
@@ -216,12 +252,20 @@ func (p *ContentSuggestionsManagerProxy) SuggestContentSelections(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSuggestContentSelections)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSuggestContentSelections, TransactionIContentSuggestionsManagerSuggestContentSelections)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSuggestContentSelections, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSuggestContentSelections, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -229,14 +273,18 @@ func (p *ContentSuggestionsManagerProxy) ClassifyContentSelections(
 	ctx context.Context,
 	request ClassificationsRequest,
 	callback IClassificationsCallback,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerClassifyContentSelections, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerClassifyContentSelections)
 	_compiledDescs := []string{
@@ -272,12 +320,20 @@ func (p *ContentSuggestionsManagerProxy) ClassifyContentSelections(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerClassifyContentSelections)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerClassifyContentSelections, TransactionIContentSuggestionsManagerClassifyContentSelections)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerClassifyContentSelections, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerClassifyContentSelections, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -285,10 +341,18 @@ func (p *ContentSuggestionsManagerProxy) NotifyInteraction(
 	ctx context.Context,
 	requestId string,
 	interaction os.Bundle,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerNotifyInteraction, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerNotifyInteraction)
 	_compiledDescs := []string{
@@ -320,26 +384,38 @@ func (p *ContentSuggestionsManagerProxy) NotifyInteraction(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerNotifyInteraction)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerNotifyInteraction, TransactionIContentSuggestionsManagerNotifyInteraction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerNotifyInteraction, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerNotifyInteraction, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContentSuggestionsManagerProxy) IsEnabled(
 	ctx context.Context,
 	receiver internalOs.IResultReceiver,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerIsEnabled, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerIsEnabled)
 	_compiledDescs := []string{
@@ -365,21 +441,33 @@ func (p *ContentSuggestionsManagerProxy) IsEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerIsEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerIsEnabled, TransactionIContentSuggestionsManagerIsEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerIsEnabled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerIsEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContentSuggestionsManagerProxy) ResetTemporaryService(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerResetTemporaryService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerResetTemporaryService)
 	_compiledDescs := []string{
@@ -397,12 +485,20 @@ func (p *ContentSuggestionsManagerProxy) ResetTemporaryService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerResetTemporaryService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerResetTemporaryService, TransactionIContentSuggestionsManagerResetTemporaryService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerResetTemporaryService, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerResetTemporaryService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -410,10 +506,14 @@ func (p *ContentSuggestionsManagerProxy) SetTemporaryService(
 	ctx context.Context,
 	serviceName string,
 	duration int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetTemporaryService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetTemporaryService)
 	_compiledDescs := []string{
@@ -439,22 +539,34 @@ func (p *ContentSuggestionsManagerProxy) SetTemporaryService(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetTemporaryService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetTemporaryService, TransactionIContentSuggestionsManagerSetTemporaryService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetTemporaryService, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetTemporaryService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *ContentSuggestionsManagerProxy) SetDefaultServiceEnabled(
 	ctx context.Context,
 	enabled bool,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetDefaultServiceEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetDefaultServiceEnabled)
 	_compiledDescs := []string{
@@ -476,12 +588,20 @@ func (p *ContentSuggestionsManagerProxy) SetDefaultServiceEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetDefaultServiceEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetDefaultServiceEnabled, TransactionIContentSuggestionsManagerSetDefaultServiceEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetDefaultServiceEnabled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetDefaultServiceEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

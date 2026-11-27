@@ -44,9 +44,13 @@ func (p *UidFrozenStateChangedCallbackProxy) OnUidFrozenStateChanged(
 	ctx context.Context,
 	uids []int32,
 	frozenStates []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUidFrozenStateChangedCallback+"."+MethodIUidFrozenStateChangedCallbackOnUidFrozenStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIUidFrozenStateChangedCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUidFrozenStateChangedCallback, MethodIUidFrozenStateChangedCallbackOnUidFrozenStateChanged)
 	_compiledDescs := []string{
@@ -54,17 +58,13 @@ func (p *UidFrozenStateChangedCallbackProxy) OnUidFrozenStateChanged(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if uids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(uids)))
 			for _, _item := range uids {
 				_data.WriteInt32(_item)
 			}
 		}
-		if frozenStates == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(frozenStates)))
 			for _, _item := range frozenStates {
 				_data.WriteInt32(_item)
@@ -75,18 +75,14 @@ func (p *UidFrozenStateChangedCallbackProxy) OnUidFrozenStateChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if uids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(uids)))
 					for _, _item := range uids {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 1:
-				if frozenStates == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(frozenStates)))
 					for _, _item := range frozenStates {
 						_data.WriteInt32(_item)
@@ -96,12 +92,20 @@ func (p *UidFrozenStateChangedCallbackProxy) OnUidFrozenStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUidFrozenStateChangedCallback, MethodIUidFrozenStateChangedCallbackOnUidFrozenStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUidFrozenStateChangedCallback, MethodIUidFrozenStateChangedCallbackOnUidFrozenStateChanged, TransactionIUidFrozenStateChangedCallbackOnUidFrozenStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUidFrozenStateChangedCallback, MethodIUidFrozenStateChangedCallbackOnUidFrozenStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUidFrozenStateChangedCallback+"."+MethodIUidFrozenStateChangedCallbackOnUidFrozenStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

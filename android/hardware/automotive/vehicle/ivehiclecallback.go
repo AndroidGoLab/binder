@@ -52,9 +52,13 @@ var _ IVehicleCallback = (*VehicleCallbackProxy)(nil)
 func (p *VehicleCallbackProxy) OnGetValues(
 	ctx context.Context,
 	responses GetValueResults,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnGetValues, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVehicleCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVehicleCallback, MethodIVehicleCallbackOnGetValues)
 	_compiledDescs := []string{
@@ -78,21 +82,33 @@ func (p *VehicleCallbackProxy) OnGetValues(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVehicleCallback, MethodIVehicleCallbackOnGetValues)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnGetValues, TransactionIVehicleCallbackOnGetValues)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicleCallback, MethodIVehicleCallbackOnGetValues, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnGetValues, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VehicleCallbackProxy) OnSetValues(
 	ctx context.Context,
 	responses SetValueResults,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnSetValues, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVehicleCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVehicleCallback, MethodIVehicleCallbackOnSetValues)
 	_compiledDescs := []string{
@@ -116,12 +132,20 @@ func (p *VehicleCallbackProxy) OnSetValues(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVehicleCallback, MethodIVehicleCallbackOnSetValues)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnSetValues, TransactionIVehicleCallbackOnSetValues)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicleCallback, MethodIVehicleCallbackOnSetValues, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnSetValues, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -129,9 +153,13 @@ func (p *VehicleCallbackProxy) OnPropertyEvent(
 	ctx context.Context,
 	propValues VehiclePropValues,
 	sharedMemoryFileCount int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnPropertyEvent, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVehicleCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertyEvent)
 	_compiledDescs := []string{
@@ -159,21 +187,33 @@ func (p *VehicleCallbackProxy) OnPropertyEvent(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertyEvent)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertyEvent, TransactionIVehicleCallbackOnPropertyEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertyEvent, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnPropertyEvent, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VehicleCallbackProxy) OnPropertySetError(
 	ctx context.Context,
 	errors VehiclePropErrors,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnPropertySetError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVehicleCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertySetError)
 	_compiledDescs := []string{
@@ -197,12 +237,20 @@ func (p *VehicleCallbackProxy) OnPropertySetError(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertySetError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertySetError, TransactionIVehicleCallbackOnPropertySetError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertySetError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnPropertySetError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

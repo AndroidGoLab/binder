@@ -46,18 +46,20 @@ var _ IAmbientContextObserver = (*AmbientContextObserverProxy)(nil)
 func (p *AmbientContextObserverProxy) OnEvents(
 	ctx context.Context,
 	events []AmbientContextEvent,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextObserver+"."+MethodIAmbientContextObserverOnEvents, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAmbientContextObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextObserver, MethodIAmbientContextObserverOnEvents)
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if events == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(events)))
 			for _, _item := range events {
 				_data.WriteInt32(1)
@@ -71,9 +73,7 @@ func (p *AmbientContextObserverProxy) OnEvents(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if events == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(events)))
 					for _, _item := range events {
 						_data.WriteInt32(1)
@@ -86,21 +86,33 @@ func (p *AmbientContextObserverProxy) OnEvents(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextObserver, MethodIAmbientContextObserverOnEvents)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextObserver, MethodIAmbientContextObserverOnEvents, TransactionIAmbientContextObserverOnEvents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextObserver, MethodIAmbientContextObserverOnEvents, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextObserver+"."+MethodIAmbientContextObserverOnEvents, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *AmbientContextObserverProxy) OnRegistrationComplete(
 	ctx context.Context,
 	statusCode int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextObserver+"."+MethodIAmbientContextObserverOnRegistrationComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAmbientContextObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextObserver, MethodIAmbientContextObserverOnRegistrationComplete)
 	_compiledDescs := []string{
@@ -118,12 +130,20 @@ func (p *AmbientContextObserverProxy) OnRegistrationComplete(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextObserver, MethodIAmbientContextObserverOnRegistrationComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextObserver, MethodIAmbientContextObserverOnRegistrationComplete, TransactionIAmbientContextObserverOnRegistrationComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextObserver, MethodIAmbientContextObserverOnRegistrationComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextObserver+"."+MethodIAmbientContextObserverOnRegistrationComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

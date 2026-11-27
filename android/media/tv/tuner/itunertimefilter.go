@@ -55,9 +55,13 @@ var _ ITunerTimeFilter = (*TunerTimeFilterProxy)(nil)
 func (p *TunerTimeFilterProxy) SetTimeStamp(
 	ctx context.Context,
 	timeStamp int64,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerTimeFilter+"."+MethodITunerTimeFilterSetTimeStamp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerTimeFilter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerTimeFilter, MethodITunerTimeFilterSetTimeStamp)
 	_compiledDescs := []string{
@@ -75,16 +79,26 @@ func (p *TunerTimeFilterProxy) SetTimeStamp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerTimeFilter, MethodITunerTimeFilterSetTimeStamp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerTimeFilter, MethodITunerTimeFilterSetTimeStamp, TransactionITunerTimeFilterSetTimeStamp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerTimeFilter, MethodITunerTimeFilterSetTimeStamp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerTimeFilter+"."+MethodITunerTimeFilterSetTimeStamp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerTimeFilter+"."+MethodITunerTimeFilterSetTimeStamp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -95,21 +109,35 @@ func (p *TunerTimeFilterProxy) SetTimeStamp(
 
 func (p *TunerTimeFilterProxy) ClearTimeStamp(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerTimeFilter+"."+MethodITunerTimeFilterClearTimeStamp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerTimeFilter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerTimeFilter, MethodITunerTimeFilterClearTimeStamp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerTimeFilter, MethodITunerTimeFilterClearTimeStamp, TransactionITunerTimeFilterClearTimeStamp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerTimeFilter, MethodITunerTimeFilterClearTimeStamp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerTimeFilter+"."+MethodITunerTimeFilterClearTimeStamp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerTimeFilter+"."+MethodITunerTimeFilterClearTimeStamp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -120,22 +148,35 @@ func (p *TunerTimeFilterProxy) ClearTimeStamp(
 
 func (p *TunerTimeFilterProxy) GetSourceTime(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerTimeFilter+"."+MethodITunerTimeFilterGetSourceTime, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerTimeFilter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerTimeFilter, MethodITunerTimeFilterGetSourceTime)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerTimeFilter, MethodITunerTimeFilterGetSourceTime, TransactionITunerTimeFilterGetSourceTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerTimeFilter, MethodITunerTimeFilterGetSourceTime, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerTimeFilter+"."+MethodITunerTimeFilterGetSourceTime, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerTimeFilter+"."+MethodITunerTimeFilterGetSourceTime)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -151,22 +192,35 @@ func (p *TunerTimeFilterProxy) GetSourceTime(
 
 func (p *TunerTimeFilterProxy) GetTimeStamp(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerTimeFilter+"."+MethodITunerTimeFilterGetTimeStamp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerTimeFilter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerTimeFilter, MethodITunerTimeFilterGetTimeStamp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerTimeFilter, MethodITunerTimeFilterGetTimeStamp, TransactionITunerTimeFilterGetTimeStamp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerTimeFilter, MethodITunerTimeFilterGetTimeStamp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerTimeFilter+"."+MethodITunerTimeFilterGetTimeStamp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerTimeFilter+"."+MethodITunerTimeFilterGetTimeStamp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -182,21 +236,35 @@ func (p *TunerTimeFilterProxy) GetTimeStamp(
 
 func (p *TunerTimeFilterProxy) Close(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerTimeFilter+"."+MethodITunerTimeFilterClose, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorITunerTimeFilter)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerTimeFilter, MethodITunerTimeFilterClose)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerTimeFilter, MethodITunerTimeFilterClose, TransactionITunerTimeFilterClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerTimeFilter, MethodITunerTimeFilterClose, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerTimeFilter+"."+MethodITunerTimeFilterClose, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerTimeFilter+"."+MethodITunerTimeFilterClose)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

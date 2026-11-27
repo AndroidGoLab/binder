@@ -84,11 +84,14 @@ var _ IOverlayManager = (*OverlayManagerProxy)(nil)
 
 func (p *OverlayManagerProxy) GetAllOverlays(
 	ctx context.Context,
-) (map[string][]OverlayInfo, error) {
-	var _result map[string][]OverlayInfo
+) (_result map[string][]OverlayInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetAllOverlays)
 	_compiledDescs := []string{
@@ -106,16 +109,26 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetAllOverlays)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerGetAllOverlays, TransactionIOverlayManagerGetAllOverlays)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetAllOverlays, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -162,11 +175,14 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 	ctx context.Context,
 	targetPackageName string,
-) ([]OverlayInfo, error) {
-	var _result []OverlayInfo
+) (_result []OverlayInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfosForTarget)
 	_compiledDescs := []string{
@@ -188,16 +204,26 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfosForTarget)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfosForTarget, TransactionIOverlayManagerGetOverlayInfosForTarget)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfosForTarget, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -232,11 +258,14 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 func (p *OverlayManagerProxy) GetOverlayInfo(
 	ctx context.Context,
 	packageName string,
-) (OverlayInfo, error) {
-	var _result OverlayInfo
+) (_result OverlayInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfo)
 	_compiledDescs := []string{
@@ -258,16 +287,26 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfo, TransactionIOverlayManagerGetOverlayInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -289,11 +328,14 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 	ctx context.Context,
 	packageName OverlayIdentifier,
-) (OverlayInfo, error) {
-	var _result OverlayInfo
+) (_result OverlayInfo, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfoByIdentifier)
 	_compiledDescs := []string{
@@ -321,16 +363,26 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfoByIdentifier)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfoByIdentifier, TransactionIOverlayManagerGetOverlayInfoByIdentifier)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfoByIdentifier, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -353,11 +405,14 @@ func (p *OverlayManagerProxy) SetEnabled(
 	ctx context.Context,
 	packageName string,
 	enable bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabled)
 	_compiledDescs := []string{
@@ -383,16 +438,26 @@ func (p *OverlayManagerProxy) SetEnabled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabled, TransactionIOverlayManagerSetEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetEnabled, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabled)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -410,11 +475,14 @@ func (p *OverlayManagerProxy) SetEnabledExclusive(
 	ctx context.Context,
 	packageName string,
 	enable bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusive, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusive)
 	_compiledDescs := []string{
@@ -440,16 +508,26 @@ func (p *OverlayManagerProxy) SetEnabledExclusive(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusive)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusive, TransactionIOverlayManagerSetEnabledExclusive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusive, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusive, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusive)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -466,11 +544,14 @@ func (p *OverlayManagerProxy) SetEnabledExclusive(
 func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusiveInCategory, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusiveInCategory)
 	_compiledDescs := []string{
@@ -492,16 +573,26 @@ func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusiveInCategory)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusiveInCategory, TransactionIOverlayManagerSetEnabledExclusiveInCategory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusiveInCategory, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusiveInCategory, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusiveInCategory)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -519,11 +610,14 @@ func (p *OverlayManagerProxy) SetPriority(
 	ctx context.Context,
 	packageName string,
 	newParentPackageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetPriority, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetPriority)
 	_compiledDescs := []string{
@@ -549,16 +643,26 @@ func (p *OverlayManagerProxy) SetPriority(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetPriority)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerSetPriority, TransactionIOverlayManagerSetPriority)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetPriority, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetPriority, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetPriority)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -575,11 +679,14 @@ func (p *OverlayManagerProxy) SetPriority(
 func (p *OverlayManagerProxy) SetHighestPriority(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetHighestPriority, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetHighestPriority)
 	_compiledDescs := []string{
@@ -601,16 +708,26 @@ func (p *OverlayManagerProxy) SetHighestPriority(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetHighestPriority)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerSetHighestPriority, TransactionIOverlayManagerSetHighestPriority)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetHighestPriority, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetHighestPriority, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetHighestPriority)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -627,11 +744,14 @@ func (p *OverlayManagerProxy) SetHighestPriority(
 func (p *OverlayManagerProxy) SetLowestPriority(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetLowestPriority, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetLowestPriority)
 	_compiledDescs := []string{
@@ -653,16 +773,26 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetLowestPriority)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerSetLowestPriority, TransactionIOverlayManagerSetLowestPriority)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetLowestPriority, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetLowestPriority, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetLowestPriority)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -678,22 +808,35 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 
 func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 	ctx context.Context,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetDefaultOverlayPackages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerGetDefaultOverlayPackages, TransactionIOverlayManagerGetDefaultOverlayPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetDefaultOverlayPackages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -723,10 +866,14 @@ func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 	ctx context.Context,
 	packageName string,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerInvalidateCachesForOverlay, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerInvalidateCachesForOverlay)
 	_compiledDescs := []string{
@@ -748,16 +895,26 @@ func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerInvalidateCachesForOverlay)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerInvalidateCachesForOverlay, TransactionIOverlayManagerInvalidateCachesForOverlay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerInvalidateCachesForOverlay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerInvalidateCachesForOverlay, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerInvalidateCachesForOverlay)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -769,9 +926,13 @@ func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 func (p *OverlayManagerProxy) Commit(
 	ctx context.Context,
 	transaction OverlayManagerTransaction,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerCommit, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerCommit)
 	_compiledDescs := []string{
@@ -795,16 +956,26 @@ func (p *OverlayManagerProxy) Commit(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerCommit)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerCommit, TransactionIOverlayManagerCommit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerCommit, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerCommit, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerCommit)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -815,22 +986,35 @@ func (p *OverlayManagerProxy) Commit(
 
 func (p *OverlayManagerProxy) GetPartitionOrder(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetPartitionOrder, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetPartitionOrder)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerGetPartitionOrder, TransactionIOverlayManagerGetPartitionOrder)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetPartitionOrder, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetPartitionOrder, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetPartitionOrder)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -846,22 +1030,35 @@ func (p *OverlayManagerProxy) GetPartitionOrder(
 
 func (p *OverlayManagerProxy) IsDefaultPartitionOrder(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerIsDefaultPartitionOrder, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerIsDefaultPartitionOrder)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerIsDefaultPartitionOrder, TransactionIOverlayManagerIsDefaultPartitionOrder)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerIsDefaultPartitionOrder, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerIsDefaultPartitionOrder, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOverlayManager+"."+MethodIOverlayManagerIsDefaultPartitionOrder)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

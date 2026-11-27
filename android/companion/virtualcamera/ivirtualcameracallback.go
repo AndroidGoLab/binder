@@ -54,9 +54,13 @@ func (p *VirtualCameraCallbackProxy) OnStreamConfigured(
 	width int32,
 	height int32,
 	pixelFormat Format,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnStreamConfigured, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualCameraCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamConfigured)
 	_compiledDescs := []string{
@@ -96,12 +100,20 @@ func (p *VirtualCameraCallbackProxy) OnStreamConfigured(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamConfigured)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamConfigured, TransactionIVirtualCameraCallbackOnStreamConfigured)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamConfigured, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnStreamConfigured, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -109,9 +121,13 @@ func (p *VirtualCameraCallbackProxy) OnProcessCaptureRequest(
 	ctx context.Context,
 	streamId int32,
 	frameId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnProcessCaptureRequest, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualCameraCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnProcessCaptureRequest)
 	_compiledDescs := []string{
@@ -133,21 +149,33 @@ func (p *VirtualCameraCallbackProxy) OnProcessCaptureRequest(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnProcessCaptureRequest)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnProcessCaptureRequest, TransactionIVirtualCameraCallbackOnProcessCaptureRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnProcessCaptureRequest, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnProcessCaptureRequest, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *VirtualCameraCallbackProxy) OnStreamClosed(
 	ctx context.Context,
 	streamId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnStreamClosed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualCameraCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamClosed)
 	_compiledDescs := []string{
@@ -165,12 +193,20 @@ func (p *VirtualCameraCallbackProxy) OnStreamClosed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamClosed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamClosed, TransactionIVirtualCameraCallbackOnStreamClosed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamClosed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnStreamClosed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

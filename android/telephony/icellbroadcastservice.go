@@ -55,9 +55,13 @@ func (p *CellBroadcastServiceProxy) HandleGsmCellBroadcastSms(
 	ctx context.Context,
 	slotId int32,
 	message []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleGsmCellBroadcastSms, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICellBroadcastService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleGsmCellBroadcastSms)
 	_compiledDescs := []string{
@@ -66,7 +70,11 @@ func (p *CellBroadcastServiceProxy) HandleGsmCellBroadcastSms(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
-		_data.WriteByteArray(message)
+		if message == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(message)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -74,17 +82,29 @@ func (p *CellBroadcastServiceProxy) HandleGsmCellBroadcastSms(
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
-				_data.WriteByteArray(message)
+				if message == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(message)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleGsmCellBroadcastSms)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleGsmCellBroadcastSms, TransactionICellBroadcastServiceHandleGsmCellBroadcastSms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleGsmCellBroadcastSms, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleGsmCellBroadcastSms, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -93,9 +113,13 @@ func (p *CellBroadcastServiceProxy) HandleCdmaCellBroadcastSms(
 	slotId int32,
 	bearerData []byte,
 	serviceCategory int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaCellBroadcastSms, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorICellBroadcastService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaCellBroadcastSms)
 	_compiledDescs := []string{
@@ -105,7 +129,11 @@ func (p *CellBroadcastServiceProxy) HandleCdmaCellBroadcastSms(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
-		_data.WriteByteArray(bearerData)
+		if bearerData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(bearerData)
+		}
 		_data.WriteInt32(serviceCategory)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -114,19 +142,31 @@ func (p *CellBroadcastServiceProxy) HandleCdmaCellBroadcastSms(
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
-				_data.WriteByteArray(bearerData)
+				if bearerData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(bearerData)
+				}
 			case 2:
 				_data.WriteInt32(serviceCategory)
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaCellBroadcastSms)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaCellBroadcastSms, TransactionICellBroadcastServiceHandleCdmaCellBroadcastSms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaCellBroadcastSms, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaCellBroadcastSms, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -136,13 +176,17 @@ func (p *CellBroadcastServiceProxy) HandleCdmaScpMessage(
 	programData []cdma.CdmaSmsCbProgramData,
 	originatingAddress string,
 	callback types.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaScpMessage, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICellBroadcastService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaScpMessage)
 	_compiledDescs := []string{
@@ -153,9 +197,7 @@ func (p *CellBroadcastServiceProxy) HandleCdmaScpMessage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
-		if programData == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(programData)))
 			for _, _item := range programData {
 				_data.WriteInt32(1)
@@ -176,9 +218,7 @@ func (p *CellBroadcastServiceProxy) HandleCdmaScpMessage(
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
-				if programData == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(programData)))
 					for _, _item := range programData {
 						_data.WriteInt32(1)
@@ -198,26 +238,37 @@ func (p *CellBroadcastServiceProxy) HandleCdmaScpMessage(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaScpMessage)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaScpMessage, TransactionICellBroadcastServiceHandleCdmaScpMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaScpMessage, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaScpMessage, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *CellBroadcastServiceProxy) GetCellBroadcastAreaInfo(
 	ctx context.Context,
 	slotIndex int32,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceGetCellBroadcastAreaInfo, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICellBroadcastService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceGetCellBroadcastAreaInfo)
 	_compiledDescs := []string{
@@ -235,16 +286,26 @@ func (p *CellBroadcastServiceProxy) GetCellBroadcastAreaInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceGetCellBroadcastAreaInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICellBroadcastService, MethodICellBroadcastServiceGetCellBroadcastAreaInfo, TransactionICellBroadcastServiceGetCellBroadcastAreaInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICellBroadcastService, MethodICellBroadcastServiceGetCellBroadcastAreaInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceGetCellBroadcastAreaInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceGetCellBroadcastAreaInfo)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

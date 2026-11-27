@@ -5809,14 +5809,17 @@ func newCmdAndroidViewIWindowManager_GetInitialDisplaySize() *cobra.Command {
 			}
 
 			var flagSize graphics.Point
-			err = svcProxy.GetInitialDisplaySize(ctx, flagDisplayId, flagSize)
+			err = svcProxy.GetInitialDisplaySize(ctx, flagDisplayId, &flagSize)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowManager.GetInitialDisplaySize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status": "ok",
+				"size":   flagSize,
+			})
 			return nil
 		},
 	}
@@ -5860,14 +5863,17 @@ func newCmdAndroidViewIWindowManager_GetBaseDisplaySize() *cobra.Command {
 			}
 
 			var flagSize graphics.Point
-			err = svcProxy.GetBaseDisplaySize(ctx, flagDisplayId, flagSize)
+			err = svcProxy.GetBaseDisplaySize(ctx, flagDisplayId, &flagSize)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowManager.GetBaseDisplaySize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status": "ok",
+				"size":   flagSize,
+			})
 			return nil
 		},
 	}
@@ -9919,14 +9925,17 @@ func newCmdAndroidViewIWindowManager_GetStableInsets() *cobra.Command {
 			}
 
 			var flagOutInsets graphics.Rect
-			err = svcProxy.GetStableInsets(ctx, flagDisplayId, flagOutInsets)
+			err = svcProxy.GetStableInsets(ctx, flagDisplayId, &flagOutInsets)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowManager.GetStableInsets: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":    "ok",
+				"outInsets": flagOutInsets,
+			})
 			return nil
 		},
 	}
@@ -10046,14 +10055,17 @@ func newCmdAndroidViewIWindowManager_CreateInputConsumer() *cobra.Command {
 			}
 
 			var flagInputChannel view.InputChannel
-			err = svcProxy.CreateInputConsumer(ctx, flagToken, flagName, flagDisplayId, flagInputChannel)
+			err = svcProxy.CreateInputConsumer(ctx, flagToken, flagName, flagDisplayId, &flagInputChannel)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowManager.CreateInputConsumer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":       "ok",
+				"inputChannel": flagInputChannel,
+			})
 			return nil
 		},
 	}
@@ -11404,14 +11416,17 @@ func newCmdAndroidViewIWindowManager_MirrorDisplay() *cobra.Command {
 			}
 
 			var flagOutSurfaceControl view.SurfaceControl
-			result, err := svcProxy.MirrorDisplay(ctx, flagDisplayId, flagOutSurfaceControl)
+			result, err := svcProxy.MirrorDisplay(ctx, flagDisplayId, &flagOutSurfaceControl)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowManager.MirrorDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":            result,
+				"outSurfaceControl": flagOutSurfaceControl,
+			})
 			return nil
 		},
 	}
@@ -11583,14 +11598,17 @@ func newCmdAndroidViewIWindowManager_GetWindowInsets() *cobra.Command {
 			}
 
 			var flagOutInsetsState view.InsetsState
-			result, err := svcProxy.GetWindowInsets(ctx, flagDisplayId, flagToken, flagOutInsetsState)
+			result, err := svcProxy.GetWindowInsets(ctx, flagDisplayId, flagToken, &flagOutInsetsState)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowManager.GetWindowInsets: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":         result,
+				"outInsetsState": flagOutInsetsState,
+			})
 			return nil
 		},
 	}
@@ -13156,14 +13174,17 @@ func newCmdAndroidViewIWindowManager_AddToSurfaceSyncGroup() *cobra.Command {
 			var flagCompletedListener window.ISurfaceSyncGroupCompletedListener = window.NewSurfaceSyncGroupCompletedListenerProxy(flagCompletedListenerBinder)
 
 			var flagAddToSurfaceSyncGroupResult window.AddToSurfaceSyncGroupResult
-			result, err := svcProxy.AddToSurfaceSyncGroup(ctx, flagSyncGroupToken, flagParentSyncGroupMerge, flagCompletedListener, flagAddToSurfaceSyncGroupResult)
+			result, err := svcProxy.AddToSurfaceSyncGroup(ctx, flagSyncGroupToken, flagParentSyncGroupMerge, flagCompletedListener, &flagAddToSurfaceSyncGroupResult)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowManager.AddToSurfaceSyncGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":                      result,
+				"addToSurfaceSyncGroupResult": flagAddToSurfaceSyncGroupResult,
+			})
 			return nil
 		},
 	}
@@ -13919,14 +13940,21 @@ func newCmdAndroidViewIWindowSession_AddToDisplay() *cobra.Command {
 			var flagActiveControls view.InsetsSourceControlArray
 			var flagAttachedFrame graphics.Rect
 			var flagSizeCompatScale []float32
-			result, err := svcProxy.AddToDisplay(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, flagRequestedVisibleTypes, flagOutInputChannel, flagInsetsState, flagActiveControls, flagAttachedFrame, flagSizeCompatScale)
+			result, err := svcProxy.AddToDisplay(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, flagRequestedVisibleTypes, &flagOutInputChannel, &flagInsetsState, &flagActiveControls, &flagAttachedFrame, &flagSizeCompatScale)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowSession.AddToDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":          result,
+				"outInputChannel": flagOutInputChannel,
+				"insetsState":     flagInsetsState,
+				"activeControls":  flagActiveControls,
+				"attachedFrame":   flagAttachedFrame,
+				"sizeCompatScale": flagSizeCompatScale,
+			})
 			return nil
 		},
 	}
@@ -14002,14 +14030,21 @@ func newCmdAndroidViewIWindowSession_AddToDisplayAsUser() *cobra.Command {
 			var flagActiveControls view.InsetsSourceControlArray
 			var flagAttachedFrame graphics.Rect
 			var flagSizeCompatScale []float32
-			result, err := svcProxy.AddToDisplayAsUser(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, flagRequestedVisibleTypes, flagOutInputChannel, flagInsetsState, flagActiveControls, flagAttachedFrame, flagSizeCompatScale)
+			result, err := svcProxy.AddToDisplayAsUser(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, flagRequestedVisibleTypes, &flagOutInputChannel, &flagInsetsState, &flagActiveControls, &flagAttachedFrame, &flagSizeCompatScale)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowSession.AddToDisplayAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":          result,
+				"outInputChannel": flagOutInputChannel,
+				"insetsState":     flagInsetsState,
+				"activeControls":  flagActiveControls,
+				"attachedFrame":   flagAttachedFrame,
+				"sizeCompatScale": flagSizeCompatScale,
+			})
 			return nil
 		},
 	}
@@ -14078,14 +14113,19 @@ func newCmdAndroidViewIWindowSession_AddToDisplayWithoutInputChannel() *cobra.Co
 			var flagInsetsState view.InsetsState
 			var flagAttachedFrame graphics.Rect
 			var flagSizeCompatScale []float32
-			result, err := svcProxy.AddToDisplayWithoutInputChannel(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, flagInsetsState, flagAttachedFrame, flagSizeCompatScale)
+			result, err := svcProxy.AddToDisplayWithoutInputChannel(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, &flagInsetsState, &flagAttachedFrame, &flagSizeCompatScale)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowSession.AddToDisplayWithoutInputChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":          result,
+				"insetsState":     flagInsetsState,
+				"attachedFrame":   flagAttachedFrame,
+				"sizeCompatScale": flagSizeCompatScale,
+			})
 			return nil
 		},
 	}
@@ -14229,14 +14269,22 @@ func newCmdAndroidViewIWindowSession_Relayout() *cobra.Command {
 			var flagInsetsState view.InsetsState
 			var flagActiveControls view.InsetsSourceControlArray
 			var flagBundle types2.Bundle
-			result, err := svcProxy.Relayout(ctx, flagWindow, flagAttrs, flagRequestedWidth, flagRequestedHeight, flagViewVisibility, flagFlags, flagSeq, flagLastSyncSeqId, flagOutFrames, flagOutMergedConfiguration, flagOutSurfaceControl, flagInsetsState, flagActiveControls, flagBundle)
+			result, err := svcProxy.Relayout(ctx, flagWindow, flagAttrs, flagRequestedWidth, flagRequestedHeight, flagViewVisibility, flagFlags, flagSeq, flagLastSyncSeqId, &flagOutFrames, &flagOutMergedConfiguration, &flagOutSurfaceControl, &flagInsetsState, &flagActiveControls, &flagBundle)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowSession.Relayout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
+			f.Result(map[string]any{
+				"result":                 result,
+				"outFrames":              flagOutFrames,
+				"outMergedConfiguration": flagOutMergedConfiguration,
+				"outSurfaceControl":      flagOutSurfaceControl,
+				"insetsState":            flagInsetsState,
+				"activeControls":         flagActiveControls,
+				"bundle":                 flagBundle,
+			})
 			return nil
 		},
 	}
@@ -16319,14 +16367,17 @@ func newCmdAndroidViewIWindowSession_GrantInputChannel() *cobra.Command {
 			}
 
 			var flagOutInputChannel view.InputChannel
-			err = svcProxy.GrantInputChannel(ctx, flagDisplayId, flagSurface, flagClientToken, flagHostInputTransferToken, flagFlags, flagPrivateFlags, flagInputFeatures, flagType_, flagWindowToken, flagEmbeddedInputTransferToken, flagInputHandleName, flagOutInputChannel)
+			err = svcProxy.GrantInputChannel(ctx, flagDisplayId, flagSurface, flagClientToken, flagHostInputTransferToken, flagFlags, flagPrivateFlags, flagInputFeatures, flagType_, flagWindowToken, flagEmbeddedInputTransferToken, flagInputHandleName, &flagOutInputChannel)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowSession.GrantInputChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
+			f.Result(map[string]any{
+				"status":          "ok",
+				"outInputChannel": flagOutInputChannel,
+			})
 			return nil
 		},
 	}

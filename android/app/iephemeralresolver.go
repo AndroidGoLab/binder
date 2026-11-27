@@ -49,13 +49,17 @@ func (p *EphemeralResolverProxy) GetEphemeralResolveInfoList(
 	callback os.IRemoteCallback,
 	digestPrefix []int32,
 	sequence int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEphemeralResolver+"."+MethodIEphemeralResolverGetEphemeralResolveInfoList, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEphemeralResolver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEphemeralResolver, MethodIEphemeralResolverGetEphemeralResolveInfoList)
 	_compiledDescs := []string{
@@ -67,9 +71,7 @@ func (p *EphemeralResolverProxy) GetEphemeralResolveInfoList(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if digestPrefix == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(digestPrefix)))
 			for _, _item := range digestPrefix {
 				_data.WriteInt32(_item)
@@ -85,9 +87,7 @@ func (p *EphemeralResolverProxy) GetEphemeralResolveInfoList(
 					return _err
 				}
 			case 1:
-				if digestPrefix == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(digestPrefix)))
 					for _, _item := range digestPrefix {
 						_data.WriteInt32(_item)
@@ -99,12 +99,20 @@ func (p *EphemeralResolverProxy) GetEphemeralResolveInfoList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEphemeralResolver, MethodIEphemeralResolverGetEphemeralResolveInfoList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEphemeralResolver, MethodIEphemeralResolverGetEphemeralResolveInfoList, TransactionIEphemeralResolverGetEphemeralResolveInfoList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEphemeralResolver, MethodIEphemeralResolverGetEphemeralResolveInfoList, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEphemeralResolver+"."+MethodIEphemeralResolverGetEphemeralResolveInfoList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -113,13 +121,17 @@ func (p *EphemeralResolverProxy) GetEphemeralIntentFilterList(
 	callback os.IRemoteCallback,
 	hostName string,
 	sequence int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEphemeralResolver+"."+MethodIEphemeralResolverGetEphemeralIntentFilterList, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEphemeralResolver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEphemeralResolver, MethodIEphemeralResolverGetEphemeralIntentFilterList)
 	_compiledDescs := []string{
@@ -149,12 +161,20 @@ func (p *EphemeralResolverProxy) GetEphemeralIntentFilterList(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEphemeralResolver, MethodIEphemeralResolverGetEphemeralIntentFilterList)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEphemeralResolver, MethodIEphemeralResolverGetEphemeralIntentFilterList, TransactionIEphemeralResolverGetEphemeralIntentFilterList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEphemeralResolver, MethodIEphemeralResolverGetEphemeralIntentFilterList, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEphemeralResolver+"."+MethodIEphemeralResolverGetEphemeralIntentFilterList, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

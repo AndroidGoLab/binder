@@ -61,9 +61,13 @@ var _ IBpcTestAppCmdService = (*BpcTestAppCmdServiceProxy)(nil)
 func (p *BpcTestAppCmdServiceProxy) CreateSystemBinders(
 	ctx context.Context,
 	count int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateSystemBinders, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateSystemBinders)
 	_compiledDescs := []string{
@@ -81,16 +85,26 @@ func (p *BpcTestAppCmdServiceProxy) CreateSystemBinders(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateSystemBinders)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateSystemBinders, TransactionIBpcTestAppCmdServiceCreateSystemBinders)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateSystemBinders, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateSystemBinders, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateSystemBinders)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -102,9 +116,13 @@ func (p *BpcTestAppCmdServiceProxy) CreateSystemBinders(
 func (p *BpcTestAppCmdServiceProxy) ReleaseSystemBinders(
 	ctx context.Context,
 	count int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseSystemBinders, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseSystemBinders)
 	_compiledDescs := []string{
@@ -122,16 +140,26 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseSystemBinders(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseSystemBinders)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseSystemBinders, TransactionIBpcTestAppCmdServiceReleaseSystemBinders)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseSystemBinders, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseSystemBinders, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseSystemBinders)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -143,9 +171,13 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseSystemBinders(
 func (p *BpcTestAppCmdServiceProxy) CreateTestBinders(
 	ctx context.Context,
 	count int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateTestBinders, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateTestBinders)
 	_compiledDescs := []string{
@@ -163,16 +195,26 @@ func (p *BpcTestAppCmdServiceProxy) CreateTestBinders(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateTestBinders)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateTestBinders, TransactionIBpcTestAppCmdServiceCreateTestBinders)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateTestBinders, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateTestBinders, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateTestBinders)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -184,9 +226,13 @@ func (p *BpcTestAppCmdServiceProxy) CreateTestBinders(
 func (p *BpcTestAppCmdServiceProxy) ReleaseTestBinders(
 	ctx context.Context,
 	count int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseTestBinders, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseTestBinders)
 	_compiledDescs := []string{
@@ -204,16 +250,26 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseTestBinders(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseTestBinders)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseTestBinders, TransactionIBpcTestAppCmdServiceReleaseTestBinders)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseTestBinders, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseTestBinders, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseTestBinders)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -224,21 +280,35 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseTestBinders(
 
 func (p *BpcTestAppCmdServiceProxy) ReleaseAllBinders(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseAllBinders, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseAllBinders)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseAllBinders, TransactionIBpcTestAppCmdServiceReleaseAllBinders)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseAllBinders, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseAllBinders, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseAllBinders)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -249,22 +319,35 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseAllBinders(
 
 func (p *BpcTestAppCmdServiceProxy) BindToTestService(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceBindToTestService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceBindToTestService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceBindToTestService, TransactionIBpcTestAppCmdServiceBindToTestService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceBindToTestService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceBindToTestService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceBindToTestService)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -280,21 +363,35 @@ func (p *BpcTestAppCmdServiceProxy) BindToTestService(
 
 func (p *BpcTestAppCmdServiceProxy) UnbindFromTestService(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceUnbindFromTestService, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceUnbindFromTestService)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceUnbindFromTestService, TransactionIBpcTestAppCmdServiceUnbindFromTestService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceUnbindFromTestService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceUnbindFromTestService, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceUnbindFromTestService)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

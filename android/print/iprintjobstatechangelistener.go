@@ -43,9 +43,13 @@ var _ IPrintJobStateChangeListener = (*PrintJobStateChangeListenerProxy)(nil)
 func (p *PrintJobStateChangeListenerProxy) OnPrintJobStateChanged(
 	ctx context.Context,
 	printJobId PrintJobId,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintJobStateChangeListener+"."+MethodIPrintJobStateChangeListenerOnPrintJobStateChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPrintJobStateChangeListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintJobStateChangeListener, MethodIPrintJobStateChangeListenerOnPrintJobStateChanged)
 	_compiledDescs := []string{
@@ -69,12 +73,20 @@ func (p *PrintJobStateChangeListenerProxy) OnPrintJobStateChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintJobStateChangeListener, MethodIPrintJobStateChangeListenerOnPrintJobStateChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintJobStateChangeListener, MethodIPrintJobStateChangeListenerOnPrintJobStateChanged, TransactionIPrintJobStateChangeListenerOnPrintJobStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintJobStateChangeListener, MethodIPrintJobStateChangeListenerOnPrintJobStateChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintJobStateChangeListener+"."+MethodIPrintJobStateChangeListenerOnPrintJobStateChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

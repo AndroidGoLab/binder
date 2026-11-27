@@ -44,9 +44,13 @@ func (p *LoadBoundProfilePackageCallbackProxy) OnComplete(
 	ctx context.Context,
 	resultCode int32,
 	response []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILoadBoundProfilePackageCallback+"."+MethodILoadBoundProfilePackageCallbackOnComplete, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILoadBoundProfilePackageCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILoadBoundProfilePackageCallback, MethodILoadBoundProfilePackageCallbackOnComplete)
 	_compiledDescs := []string{
@@ -55,7 +59,11 @@ func (p *LoadBoundProfilePackageCallbackProxy) OnComplete(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(resultCode)
-		_data.WriteByteArray(response)
+		if response == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(response)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -63,17 +71,29 @@ func (p *LoadBoundProfilePackageCallbackProxy) OnComplete(
 			case 0:
 				_data.WriteInt32(resultCode)
 			case 1:
-				_data.WriteByteArray(response)
+				if response == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(response)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILoadBoundProfilePackageCallback, MethodILoadBoundProfilePackageCallbackOnComplete)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILoadBoundProfilePackageCallback, MethodILoadBoundProfilePackageCallbackOnComplete, TransactionILoadBoundProfilePackageCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILoadBoundProfilePackageCallback, MethodILoadBoundProfilePackageCallbackOnComplete, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILoadBoundProfilePackageCallback+"."+MethodILoadBoundProfilePackageCallbackOnComplete, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

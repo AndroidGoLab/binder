@@ -56,14 +56,18 @@ func (p *InlineSuggestionRenderServiceProxy) RenderSuggestion(
 	hostInputToken binder.IBinder,
 	displayId int32,
 	sessionId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionRenderService+"."+MethodIInlineSuggestionRenderServiceRenderSuggestion, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionRenderService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceRenderSuggestion)
 	_compiledDescs := []string{
@@ -123,25 +127,37 @@ func (p *InlineSuggestionRenderServiceProxy) RenderSuggestion(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceRenderSuggestion)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceRenderSuggestion, TransactionIInlineSuggestionRenderServiceRenderSuggestion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceRenderSuggestion, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionRenderService+"."+MethodIInlineSuggestionRenderServiceRenderSuggestion, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InlineSuggestionRenderServiceProxy) GetInlineSuggestionsRendererInfo(
 	ctx context.Context,
 	callback os.RemoteCallback,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionRenderService+"."+MethodIInlineSuggestionRenderServiceGetInlineSuggestionsRendererInfo, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionRenderService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceGetInlineSuggestionsRendererInfo)
 	_compiledDescs := []string{
@@ -165,22 +181,34 @@ func (p *InlineSuggestionRenderServiceProxy) GetInlineSuggestionsRendererInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceGetInlineSuggestionsRendererInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceGetInlineSuggestionsRendererInfo, TransactionIInlineSuggestionRenderServiceGetInlineSuggestionsRendererInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceGetInlineSuggestionsRendererInfo, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionRenderService+"."+MethodIInlineSuggestionRenderServiceGetInlineSuggestionsRendererInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *InlineSuggestionRenderServiceProxy) DestroySuggestionViews(
 	ctx context.Context,
 	sessionId int32,
-) error {
+) (_err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionRenderService+"."+MethodIInlineSuggestionRenderServiceDestroySuggestionViews, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionRenderService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceDestroySuggestionViews)
 	_compiledDescs := []string{
@@ -202,12 +230,20 @@ func (p *InlineSuggestionRenderServiceProxy) DestroySuggestionViews(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceDestroySuggestionViews)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceDestroySuggestionViews, TransactionIInlineSuggestionRenderServiceDestroySuggestionViews)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceDestroySuggestionViews, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionRenderService+"."+MethodIInlineSuggestionRenderServiceDestroySuggestionViews, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

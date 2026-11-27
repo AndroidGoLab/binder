@@ -55,14 +55,17 @@ var _ IMediaCasService = (*MediaCasServiceProxy)(nil)
 func (p *MediaCasServiceProxy) CreateDescrambler(
 	ctx context.Context,
 	CA_system_id int32,
-) (IDescrambler, error) {
-	var _result IDescrambler
+) (_result IDescrambler, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreateDescrambler, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaCasService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaCasService, MethodIMediaCasServiceCreateDescrambler)
 	_compiledDescs := []string{
@@ -80,16 +83,26 @@ func (p *MediaCasServiceProxy) CreateDescrambler(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaCasService, MethodIMediaCasServiceCreateDescrambler)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceCreateDescrambler, TransactionIMediaCasServiceCreateDescrambler)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCasService, MethodIMediaCasServiceCreateDescrambler, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreateDescrambler, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreateDescrambler)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -115,14 +128,17 @@ func (p *MediaCasServiceProxy) CreatePlugin(
 	ctx context.Context,
 	CA_system_id int32,
 	listener ICasListener,
-) (ICas, error) {
-	var _result ICas
+) (_result ICas, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreatePlugin, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaCasService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaCasService, MethodIMediaCasServiceCreatePlugin)
 	_compiledDescs := []string{
@@ -148,16 +164,26 @@ func (p *MediaCasServiceProxy) CreatePlugin(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaCasService, MethodIMediaCasServiceCreatePlugin)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceCreatePlugin, TransactionIMediaCasServiceCreatePlugin)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCasService, MethodIMediaCasServiceCreatePlugin, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreatePlugin, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreatePlugin)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -181,22 +207,35 @@ func (p *MediaCasServiceProxy) CreatePlugin(
 
 func (p *MediaCasServiceProxy) EnumeratePlugins(
 	ctx context.Context,
-) ([]AidlCasPluginDescriptor, error) {
-	var _result []AidlCasPluginDescriptor
+) (_result []AidlCasPluginDescriptor, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaCasService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaCasService, MethodIMediaCasServiceEnumeratePlugins)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceEnumeratePlugins, TransactionIMediaCasServiceEnumeratePlugins)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCasService, MethodIMediaCasServiceEnumeratePlugins, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -231,10 +270,13 @@ func (p *MediaCasServiceProxy) EnumeratePlugins(
 func (p *MediaCasServiceProxy) IsDescramblerSupported(
 	ctx context.Context,
 	CA_system_id int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceIsDescramblerSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaCasService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaCasService, MethodIMediaCasServiceIsDescramblerSupported)
 	_compiledDescs := []string{
@@ -252,16 +294,26 @@ func (p *MediaCasServiceProxy) IsDescramblerSupported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaCasService, MethodIMediaCasServiceIsDescramblerSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceIsDescramblerSupported, TransactionIMediaCasServiceIsDescramblerSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCasService, MethodIMediaCasServiceIsDescramblerSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceIsDescramblerSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaCasService+"."+MethodIMediaCasServiceIsDescramblerSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -278,10 +330,13 @@ func (p *MediaCasServiceProxy) IsDescramblerSupported(
 func (p *MediaCasServiceProxy) IsSystemIdSupported(
 	ctx context.Context,
 	CA_system_id int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceIsSystemIdSupported, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIMediaCasService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaCasService, MethodIMediaCasServiceIsSystemIdSupported)
 	_compiledDescs := []string{
@@ -299,16 +354,26 @@ func (p *MediaCasServiceProxy) IsSystemIdSupported(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaCasService, MethodIMediaCasServiceIsSystemIdSupported)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceIsSystemIdSupported, TransactionIMediaCasServiceIsSystemIdSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCasService, MethodIMediaCasServiceIsSystemIdSupported, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceIsSystemIdSupported, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIMediaCasService+"."+MethodIMediaCasServiceIsSystemIdSupported)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

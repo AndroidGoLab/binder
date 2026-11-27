@@ -59,12 +59,16 @@ var _ ISharedConnectivityCallback = (*SharedConnectivityCallbackProxy)(nil)
 func (p *SharedConnectivityCallbackProxy) OnHotspotNetworksUpdated(
 	ctx context.Context,
 	networks []app.HotspotNetwork,
-) error {
+) (_err error) {
 	if len(networks) != 0 {
 		return fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetwork networks: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworksUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworksUpdated)
 	_compiledDescs := []string{
@@ -90,24 +94,36 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworksUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworksUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworksUpdated, TransactionISharedConnectivityCallbackOnHotspotNetworksUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworksUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworksUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SharedConnectivityCallbackProxy) OnHotspotNetworkConnectionStatusChanged(
 	ctx context.Context,
 	status *app.HotspotNetworkConnectionStatus,
-) error {
+) (_err error) {
 	if status != nil {
 		return fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetworkConnectionStatus status: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged)
 	_compiledDescs := []string{
@@ -125,24 +141,36 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworkConnectionStatusChange
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged, TransactionISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SharedConnectivityCallbackProxy) OnKnownNetworksUpdated(
 	ctx context.Context,
 	networks []app.KnownNetwork,
-) error {
+) (_err error) {
 	if len(networks) != 0 {
 		return fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetwork networks: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworksUpdated, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworksUpdated)
 	_compiledDescs := []string{
@@ -168,24 +196,36 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworksUpdated(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworksUpdated)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworksUpdated, TransactionISharedConnectivityCallbackOnKnownNetworksUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworksUpdated, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworksUpdated, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SharedConnectivityCallbackProxy) OnKnownNetworkConnectionStatusChanged(
 	ctx context.Context,
 	status *app.KnownNetworkConnectionStatus,
-) error {
+) (_err error) {
 	if status != nil {
 		return fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetworkConnectionStatus status: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged)
 	_compiledDescs := []string{
@@ -203,24 +243,36 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworkConnectionStatusChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged, TransactionISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SharedConnectivityCallbackProxy) OnSharedConnectivitySettingsChanged(
 	ctx context.Context,
 	state *app.SharedConnectivitySettingsState,
-) error {
+) (_err error) {
 	if state != nil {
 		return fmt.Errorf("android.net.wifi.sharedconnectivity.app.SharedConnectivitySettingsState state: %w", parcel.ErrIncompleteCodec)
 	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged)
 	_compiledDescs := []string{
@@ -238,28 +290,48 @@ func (p *SharedConnectivityCallbackProxy) OnSharedConnectivitySettingsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged, TransactionISharedConnectivityCallbackOnSharedConnectivitySettingsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SharedConnectivityCallbackProxy) OnServiceConnected(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnServiceConnected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnServiceConnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnServiceConnected, TransactionISharedConnectivityCallbackOnServiceConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnServiceConnected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnServiceConnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

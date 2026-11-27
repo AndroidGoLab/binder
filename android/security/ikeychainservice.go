@@ -130,10 +130,13 @@ var _ IKeyChainService = (*KeyChainServiceProxy)(nil)
 func (p *KeyChainServiceProxy) RequestPrivateKey(
 	ctx context.Context,
 	alias string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceRequestPrivateKey, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceRequestPrivateKey)
 	_compiledDescs := []string{
@@ -151,16 +154,26 @@ func (p *KeyChainServiceProxy) RequestPrivateKey(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceRequestPrivateKey)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceRequestPrivateKey, TransactionIKeyChainServiceRequestPrivateKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceRequestPrivateKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceRequestPrivateKey, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRequestPrivateKey)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -177,10 +190,13 @@ func (p *KeyChainServiceProxy) RequestPrivateKey(
 func (p *KeyChainServiceProxy) GetCertificate(
 	ctx context.Context,
 	alias string,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCertificate)
 	_compiledDescs := []string{
@@ -198,16 +214,26 @@ func (p *KeyChainServiceProxy) GetCertificate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCertificate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetCertificate, TransactionIKeyChainServiceGetCertificate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetCertificate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -224,10 +250,13 @@ func (p *KeyChainServiceProxy) GetCertificate(
 func (p *KeyChainServiceProxy) GetCaCertificates(
 	ctx context.Context,
 	alias string,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificates)
 	_compiledDescs := []string{
@@ -245,16 +274,26 @@ func (p *KeyChainServiceProxy) GetCaCertificates(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificates)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificates, TransactionIKeyChainServiceGetCaCertificates)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificates, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -271,10 +310,13 @@ func (p *KeyChainServiceProxy) GetCaCertificates(
 func (p *KeyChainServiceProxy) IsUserSelectable(
 	ctx context.Context,
 	alias string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsUserSelectable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceIsUserSelectable)
 	_compiledDescs := []string{
@@ -292,16 +334,26 @@ func (p *KeyChainServiceProxy) IsUserSelectable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceIsUserSelectable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceIsUserSelectable, TransactionIKeyChainServiceIsUserSelectable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceIsUserSelectable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsUserSelectable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsUserSelectable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -319,9 +371,13 @@ func (p *KeyChainServiceProxy) SetUserSelectable(
 	ctx context.Context,
 	alias string,
 	isUserSelectable bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetUserSelectable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetUserSelectable)
 	_compiledDescs := []string{
@@ -343,16 +399,26 @@ func (p *KeyChainServiceProxy) SetUserSelectable(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetUserSelectable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceSetUserSelectable, TransactionIKeyChainServiceSetUserSelectable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceSetUserSelectable, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetUserSelectable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetUserSelectable)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -365,10 +431,13 @@ func (p *KeyChainServiceProxy) GenerateKeyPair(
 	ctx context.Context,
 	algorithm string,
 	spec keystore.ParcelableKeyGenParameterSpec,
-) (int32, error) {
-	var _result int32
+) (_result int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGenerateKeyPair, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGenerateKeyPair)
 	_compiledDescs := []string{
@@ -396,16 +465,26 @@ func (p *KeyChainServiceProxy) GenerateKeyPair(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGenerateKeyPair)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGenerateKeyPair, TransactionIKeyChainServiceGenerateKeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGenerateKeyPair, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGenerateKeyPair, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGenerateKeyPair)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -424,10 +503,13 @@ func (p *KeyChainServiceProxy) SetKeyPairCertificate(
 	alias string,
 	userCert []byte,
 	certChain []byte,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetKeyPairCertificate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetKeyPairCertificate)
 	_compiledDescs := []string{
@@ -437,8 +519,16 @@ func (p *KeyChainServiceProxy) SetKeyPairCertificate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(alias)
-		_data.WriteByteArray(userCert)
-		_data.WriteByteArray(certChain)
+		if userCert == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(userCert)
+		}
+		if certChain == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(certChain)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -446,23 +536,41 @@ func (p *KeyChainServiceProxy) SetKeyPairCertificate(
 			case 0:
 				_data.WriteString16(alias)
 			case 1:
-				_data.WriteByteArray(userCert)
+				if userCert == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(userCert)
+				}
 			case 2:
-				_data.WriteByteArray(certChain)
+				if certChain == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(certChain)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetKeyPairCertificate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceSetKeyPairCertificate, TransactionIKeyChainServiceSetKeyPairCertificate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceSetKeyPairCertificate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetKeyPairCertificate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetKeyPairCertificate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -479,37 +587,58 @@ func (p *KeyChainServiceProxy) SetKeyPairCertificate(
 func (p *KeyChainServiceProxy) InstallCaCertificate(
 	ctx context.Context,
 	caCertificate []byte,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallCaCertificate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceInstallCaCertificate)
 	_compiledDescs := []string{
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(caCertificate)
+		if caCertificate == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(caCertificate)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(caCertificate)
+				if caCertificate == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(caCertificate)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceInstallCaCertificate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceInstallCaCertificate, TransactionIKeyChainServiceInstallCaCertificate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceInstallCaCertificate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallCaCertificate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallCaCertificate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -530,10 +659,13 @@ func (p *KeyChainServiceProxy) InstallKeyPair(
 	certChain []byte,
 	alias string,
 	uid int32,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallKeyPair, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceInstallKeyPair)
 	_compiledDescs := []string{
@@ -544,9 +676,21 @@ func (p *KeyChainServiceProxy) InstallKeyPair(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(privateKey)
-		_data.WriteByteArray(userCert)
-		_data.WriteByteArray(certChain)
+		if privateKey == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(privateKey)
+		}
+		if userCert == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(userCert)
+		}
+		if certChain == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(certChain)
+		}
 		_data.WriteString16(alias)
 		_data.WriteInt32(uid)
 	} else {
@@ -554,11 +698,23 @@ func (p *KeyChainServiceProxy) InstallKeyPair(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(privateKey)
+				if privateKey == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(privateKey)
+				}
 			case 1:
-				_data.WriteByteArray(userCert)
+				if userCert == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(userCert)
+				}
 			case 2:
-				_data.WriteByteArray(certChain)
+				if certChain == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(certChain)
+				}
 			case 3:
 				_data.WriteString16(alias)
 			case 4:
@@ -567,16 +723,26 @@ func (p *KeyChainServiceProxy) InstallKeyPair(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceInstallKeyPair)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceInstallKeyPair, TransactionIKeyChainServiceInstallKeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceInstallKeyPair, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallKeyPair, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallKeyPair)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -593,10 +759,13 @@ func (p *KeyChainServiceProxy) InstallKeyPair(
 func (p *KeyChainServiceProxy) RemoveKeyPair(
 	ctx context.Context,
 	alias string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveKeyPair, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceRemoveKeyPair)
 	_compiledDescs := []string{
@@ -614,16 +783,26 @@ func (p *KeyChainServiceProxy) RemoveKeyPair(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceRemoveKeyPair)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceRemoveKeyPair, TransactionIKeyChainServiceRemoveKeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceRemoveKeyPair, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveKeyPair, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveKeyPair)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -640,10 +819,13 @@ func (p *KeyChainServiceProxy) RemoveKeyPair(
 func (p *KeyChainServiceProxy) ContainsKeyPair(
 	ctx context.Context,
 	alias string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsKeyPair, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceContainsKeyPair)
 	_compiledDescs := []string{
@@ -661,16 +843,26 @@ func (p *KeyChainServiceProxy) ContainsKeyPair(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceContainsKeyPair)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceContainsKeyPair, TransactionIKeyChainServiceContainsKeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceContainsKeyPair, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsKeyPair, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsKeyPair)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -687,10 +879,13 @@ func (p *KeyChainServiceProxy) ContainsKeyPair(
 func (p *KeyChainServiceProxy) GetGrants(
 	ctx context.Context,
 	alias string,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetGrants)
 	_compiledDescs := []string{
@@ -708,16 +903,26 @@ func (p *KeyChainServiceProxy) GetGrants(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetGrants)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetGrants, TransactionIKeyChainServiceGetGrants)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetGrants, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -747,10 +952,13 @@ func (p *KeyChainServiceProxy) GetGrants(
 func (p *KeyChainServiceProxy) DeleteCaCertificate(
 	ctx context.Context,
 	alias string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceDeleteCaCertificate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceDeleteCaCertificate)
 	_compiledDescs := []string{
@@ -768,16 +976,26 @@ func (p *KeyChainServiceProxy) DeleteCaCertificate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceDeleteCaCertificate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceDeleteCaCertificate, TransactionIKeyChainServiceDeleteCaCertificate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceDeleteCaCertificate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceDeleteCaCertificate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceDeleteCaCertificate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -793,22 +1011,35 @@ func (p *KeyChainServiceProxy) DeleteCaCertificate(
 
 func (p *KeyChainServiceProxy) Reset(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceReset, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceReset)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceReset, TransactionIKeyChainServiceReset)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceReset, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceReset, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceReset)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -824,22 +1055,35 @@ func (p *KeyChainServiceProxy) Reset(
 
 func (p *KeyChainServiceProxy) GetUserCaAliases(
 	ctx context.Context,
-) (pm.StringParceledListSlice, error) {
-	var _result pm.StringParceledListSlice
+) (_result pm.StringParceledListSlice, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetUserCaAliases)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetUserCaAliases, TransactionIKeyChainServiceGetUserCaAliases)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetUserCaAliases, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -860,22 +1104,35 @@ func (p *KeyChainServiceProxy) GetUserCaAliases(
 
 func (p *KeyChainServiceProxy) GetSystemCaAliases(
 	ctx context.Context,
-) (pm.StringParceledListSlice, error) {
-	var _result pm.StringParceledListSlice
+) (_result pm.StringParceledListSlice, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetSystemCaAliases)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetSystemCaAliases, TransactionIKeyChainServiceGetSystemCaAliases)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetSystemCaAliases, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -897,10 +1154,13 @@ func (p *KeyChainServiceProxy) GetSystemCaAliases(
 func (p *KeyChainServiceProxy) ContainsCaAlias(
 	ctx context.Context,
 	alias string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsCaAlias, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceContainsCaAlias)
 	_compiledDescs := []string{
@@ -918,16 +1178,26 @@ func (p *KeyChainServiceProxy) ContainsCaAlias(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceContainsCaAlias)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceContainsCaAlias, TransactionIKeyChainServiceContainsCaAlias)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceContainsCaAlias, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsCaAlias, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsCaAlias)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -945,10 +1215,13 @@ func (p *KeyChainServiceProxy) GetEncodedCaCertificate(
 	ctx context.Context,
 	alias string,
 	includeDeletedSystem bool,
-) ([]byte, error) {
-	var _result []byte
+) (_result []byte, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetEncodedCaCertificate)
 	_compiledDescs := []string{
@@ -970,16 +1243,26 @@ func (p *KeyChainServiceProxy) GetEncodedCaCertificate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetEncodedCaCertificate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetEncodedCaCertificate, TransactionIKeyChainServiceGetEncodedCaCertificate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetEncodedCaCertificate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -997,10 +1280,13 @@ func (p *KeyChainServiceProxy) GetCaCertificateChainAliases(
 	ctx context.Context,
 	rootAlias string,
 	includeDeletedSystem bool,
-) ([]string, error) {
-	var _result []string
+) (_result []string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificateChainAliases)
 	_compiledDescs := []string{
@@ -1022,16 +1308,26 @@ func (p *KeyChainServiceProxy) GetCaCertificateChainAliases(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificateChainAliases)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificateChainAliases, TransactionIKeyChainServiceGetCaCertificateChainAliases)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificateChainAliases, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1062,9 +1358,13 @@ func (p *KeyChainServiceProxy) SetCredentialManagementApp(
 	ctx context.Context,
 	packageName string,
 	policy AppUriAuthenticationPolicy,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetCredentialManagementApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetCredentialManagementApp)
 	_compiledDescs := []string{
@@ -1092,16 +1392,26 @@ func (p *KeyChainServiceProxy) SetCredentialManagementApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetCredentialManagementApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceSetCredentialManagementApp, TransactionIKeyChainServiceSetCredentialManagementApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceSetCredentialManagementApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetCredentialManagementApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetCredentialManagementApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1112,22 +1422,35 @@ func (p *KeyChainServiceProxy) SetCredentialManagementApp(
 
 func (p *KeyChainServiceProxy) HasCredentialManagementApp(
 	ctx context.Context,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasCredentialManagementApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceHasCredentialManagementApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceHasCredentialManagementApp, TransactionIKeyChainServiceHasCredentialManagementApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceHasCredentialManagementApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasCredentialManagementApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasCredentialManagementApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1143,22 +1466,35 @@ func (p *KeyChainServiceProxy) HasCredentialManagementApp(
 
 func (p *KeyChainServiceProxy) GetCredentialManagementAppPackageName(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPackageName, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPackageName)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPackageName, TransactionIKeyChainServiceGetCredentialManagementAppPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPackageName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPackageName, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPackageName)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1174,22 +1510,35 @@ func (p *KeyChainServiceProxy) GetCredentialManagementAppPackageName(
 
 func (p *KeyChainServiceProxy) GetCredentialManagementAppPolicy(
 	ctx context.Context,
-) (AppUriAuthenticationPolicy, error) {
-	var _result AppUriAuthenticationPolicy
+) (_result AppUriAuthenticationPolicy, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPolicy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPolicy, TransactionIKeyChainServiceGetCredentialManagementAppPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPolicy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1212,10 +1561,13 @@ func (p *KeyChainServiceProxy) GetPredefinedAliasForPackageAndUri(
 	ctx context.Context,
 	packageName string,
 	uri net.Uri,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri)
 	_compiledDescs := []string{
@@ -1243,16 +1595,26 @@ func (p *KeyChainServiceProxy) GetPredefinedAliasForPackageAndUri(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri, TransactionIKeyChainServiceGetPredefinedAliasForPackageAndUri)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1268,21 +1630,35 @@ func (p *KeyChainServiceProxy) GetPredefinedAliasForPackageAndUri(
 
 func (p *KeyChainServiceProxy) RemoveCredentialManagementApp(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveCredentialManagementApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceRemoveCredentialManagementApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceRemoveCredentialManagementApp, TransactionIKeyChainServiceRemoveCredentialManagementApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceRemoveCredentialManagementApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveCredentialManagementApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveCredentialManagementApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1294,10 +1670,13 @@ func (p *KeyChainServiceProxy) RemoveCredentialManagementApp(
 func (p *KeyChainServiceProxy) IsCredentialManagementApp(
 	ctx context.Context,
 	packageName string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsCredentialManagementApp, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceIsCredentialManagementApp)
 	_compiledDescs := []string{
@@ -1315,16 +1694,26 @@ func (p *KeyChainServiceProxy) IsCredentialManagementApp(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceIsCredentialManagementApp)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceIsCredentialManagementApp, TransactionIKeyChainServiceIsCredentialManagementApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceIsCredentialManagementApp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsCredentialManagementApp, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsCredentialManagementApp)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1343,10 +1732,13 @@ func (p *KeyChainServiceProxy) SetGrant(
 	uid int32,
 	alias string,
 	value bool,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetGrant, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetGrant)
 	_compiledDescs := []string{
@@ -1372,16 +1764,26 @@ func (p *KeyChainServiceProxy) SetGrant(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetGrant)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceSetGrant, TransactionIKeyChainServiceSetGrant)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceSetGrant, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetGrant, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetGrant)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1399,10 +1801,13 @@ func (p *KeyChainServiceProxy) HasGrant(
 	ctx context.Context,
 	uid int32,
 	alias string,
-) (bool, error) {
-	var _result bool
+) (_result bool, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasGrant, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceHasGrant)
 	_compiledDescs := []string{
@@ -1424,16 +1829,26 @@ func (p *KeyChainServiceProxy) HasGrant(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceHasGrant)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceHasGrant, TransactionIKeyChainServiceHasGrant)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceHasGrant, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasGrant, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasGrant)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1450,10 +1865,13 @@ func (p *KeyChainServiceProxy) HasGrant(
 func (p *KeyChainServiceProxy) GetWifiKeyGrantAsUser(
 	ctx context.Context,
 	alias string,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetWifiKeyGrantAsUser, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetWifiKeyGrantAsUser)
 	_compiledDescs := []string{
@@ -1471,16 +1889,26 @@ func (p *KeyChainServiceProxy) GetWifiKeyGrantAsUser(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetWifiKeyGrantAsUser)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetWifiKeyGrantAsUser, TransactionIKeyChainServiceGetWifiKeyGrantAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetWifiKeyGrantAsUser, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetWifiKeyGrantAsUser, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetWifiKeyGrantAsUser)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

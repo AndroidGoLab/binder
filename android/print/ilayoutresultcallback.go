@@ -54,13 +54,17 @@ func (p *LayoutResultCallbackProxy) OnLayoutStarted(
 	ctx context.Context,
 	cancellation os.ICancellationSignal,
 	sequence int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutStarted, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILayoutResultCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutStarted)
 	_compiledDescs := []string{
@@ -86,12 +90,20 @@ func (p *LayoutResultCallbackProxy) OnLayoutStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutStarted, TransactionILayoutResultCallbackOnLayoutStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutStarted, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -100,9 +112,13 @@ func (p *LayoutResultCallbackProxy) OnLayoutFinished(
 	info PrintDocumentInfo,
 	changed bool,
 	sequence int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutFinished, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILayoutResultCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutFinished)
 	_compiledDescs := []string{
@@ -134,12 +150,20 @@ func (p *LayoutResultCallbackProxy) OnLayoutFinished(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutFinished)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutFinished, TransactionILayoutResultCallbackOnLayoutFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutFinished, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutFinished, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -147,13 +171,17 @@ func (p *LayoutResultCallbackProxy) OnLayoutFailed(
 	ctx context.Context,
 	error_ string,
 	sequence int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutFailed, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILayoutResultCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutFailed)
 	_compiledDescs := []string{
@@ -175,21 +203,33 @@ func (p *LayoutResultCallbackProxy) OnLayoutFailed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutFailed, TransactionILayoutResultCallbackOnLayoutFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *LayoutResultCallbackProxy) OnLayoutCanceled(
 	ctx context.Context,
 	sequence int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutCanceled, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorILayoutResultCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutCanceled)
 	_compiledDescs := []string{
@@ -207,12 +247,20 @@ func (p *LayoutResultCallbackProxy) OnLayoutCanceled(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutCanceled)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutCanceled, TransactionILayoutResultCallbackOnLayoutCanceled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutCanceled, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutCanceled, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

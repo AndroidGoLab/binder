@@ -65,13 +65,17 @@ var _ IBubbles = (*BubblesProxy)(nil)
 func (p *BubblesProxy) RegisterBubbleListener(
 	ctx context.Context,
 	listener IBubblesListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesRegisterBubbleListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBubbles)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBubbles, MethodIBubblesRegisterBubbleListener)
 	_compiledDescs := []string{
@@ -93,25 +97,37 @@ func (p *BubblesProxy) RegisterBubbleListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesRegisterBubbleListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBubbles, MethodIBubblesRegisterBubbleListener, TransactionIBubblesRegisterBubbleListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesRegisterBubbleListener, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesRegisterBubbleListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BubblesProxy) UnregisterBubbleListener(
 	ctx context.Context,
 	listener IBubblesListener,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesUnregisterBubbleListener, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBubbles)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBubbles, MethodIBubblesUnregisterBubbleListener)
 	_compiledDescs := []string{
@@ -133,12 +149,20 @@ func (p *BubblesProxy) UnregisterBubbleListener(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesUnregisterBubbleListener)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBubbles, MethodIBubblesUnregisterBubbleListener, TransactionIBubblesUnregisterBubbleListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesUnregisterBubbleListener, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesUnregisterBubbleListener, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -146,9 +170,13 @@ func (p *BubblesProxy) ShowBubble(
 	ctx context.Context,
 	key string,
 	bubbleBarBounds graphics.Rect,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesShowBubble, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBubbles)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBubbles, MethodIBubblesShowBubble)
 	_compiledDescs := []string{
@@ -176,21 +204,33 @@ func (p *BubblesProxy) ShowBubble(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesShowBubble)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBubbles, MethodIBubblesShowBubble, TransactionIBubblesShowBubble)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesShowBubble, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesShowBubble, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BubblesProxy) RemoveBubble(
 	ctx context.Context,
 	key string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesRemoveBubble, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBubbles)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBubbles, MethodIBubblesRemoveBubble)
 	_compiledDescs := []string{
@@ -208,44 +248,76 @@ func (p *BubblesProxy) RemoveBubble(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesRemoveBubble)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBubbles, MethodIBubblesRemoveBubble, TransactionIBubblesRemoveBubble)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesRemoveBubble, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesRemoveBubble, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BubblesProxy) RemoveAllBubbles(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesRemoveAllBubbles, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBubbles)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesRemoveAllBubbles)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBubbles, MethodIBubblesRemoveAllBubbles, TransactionIBubblesRemoveAllBubbles)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesRemoveAllBubbles, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesRemoveAllBubbles, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BubblesProxy) CollapseBubbles(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesCollapseBubbles, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBubbles)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesCollapseBubbles)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBubbles, MethodIBubblesCollapseBubbles, TransactionIBubblesCollapseBubbles)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesCollapseBubbles, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesCollapseBubbles, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -253,9 +325,13 @@ func (p *BubblesProxy) OnBubbleDrag(
 	ctx context.Context,
 	key string,
 	isBeingDragged bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesOnBubbleDrag, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBubbles)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBubbles, MethodIBubblesOnBubbleDrag)
 	_compiledDescs := []string{
@@ -277,12 +353,20 @@ func (p *BubblesProxy) OnBubbleDrag(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesOnBubbleDrag)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBubbles, MethodIBubblesOnBubbleDrag, TransactionIBubblesOnBubbleDrag)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesOnBubbleDrag, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesOnBubbleDrag, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -290,9 +374,13 @@ func (p *BubblesProxy) ShowUserEducation(
 	ctx context.Context,
 	positionX int32,
 	positionY int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesShowUserEducation, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBubbles)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBubbles, MethodIBubblesShowUserEducation)
 	_compiledDescs := []string{
@@ -314,12 +402,20 @@ func (p *BubblesProxy) ShowUserEducation(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesShowUserEducation)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBubbles, MethodIBubblesShowUserEducation, TransactionIBubblesShowUserEducation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesShowUserEducation, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesShowUserEducation, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

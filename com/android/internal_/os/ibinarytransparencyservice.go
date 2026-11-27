@@ -55,22 +55,35 @@ var _ IBinaryTransparencyService = (*BinaryTransparencyServiceProxy)(nil)
 
 func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 	ctx context.Context,
-) (string, error) {
-	var _result string
+) (_result string, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceGetSignedImageInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBinaryTransparencyService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceGetSignedImageInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceGetSignedImageInfo, TransactionIBinaryTransparencyServiceGetSignedImageInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceGetSignedImageInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceGetSignedImageInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceGetSignedImageInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -86,21 +99,35 @@ func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 
 func (p *BinaryTransparencyServiceProxy) RecordMeasurementsForAllPackages(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBinaryTransparencyService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages, TransactionIBinaryTransparencyServiceRecordMeasurementsForAllPackages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -112,10 +139,13 @@ func (p *BinaryTransparencyServiceProxy) RecordMeasurementsForAllPackages(
 func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 	ctx context.Context,
 	includeTestOnly bool,
-) ([]IBinaryTransparencyServiceApexInfo, error) {
-	var _result []IBinaryTransparencyServiceApexInfo
+) (_result []IBinaryTransparencyServiceApexInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBinaryTransparencyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllApexInfo)
 	_compiledDescs := []string{
@@ -133,16 +163,26 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllApexInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllApexInfo, TransactionIBinaryTransparencyServiceCollectAllApexInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllApexInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -177,10 +217,17 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 	ctx context.Context,
 	packagesToSkip types.Bundle,
-) ([]IBinaryTransparencyServiceAppInfo, error) {
-	var _result []IBinaryTransparencyServiceAppInfo
+) (_result []IBinaryTransparencyServiceAppInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBinaryTransparencyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo)
 	_compiledDescs := []string{
@@ -204,16 +251,31 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, TransactionIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -248,10 +310,17 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 	ctx context.Context,
 	packagesToSkip types.Bundle,
-) ([]IBinaryTransparencyServiceAppInfo, error) {
-	var _result []IBinaryTransparencyServiceAppInfo
+) (_result []IBinaryTransparencyServiceAppInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, "request", _cleanupErr)
+		}
+	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBinaryTransparencyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo)
 	_compiledDescs := []string{
@@ -275,16 +344,31 @@ func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, TransactionIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo)
+	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -397,8 +481,18 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CollectAllUpdatedPreloadInfo(ctx, _arg_packagesToSkip)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -413,6 +507,7 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo:
 		var _arg_packagesToSkip types.Bundle
@@ -429,8 +524,18 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CollectAllSilentInstalledMbaInfo(ctx, _arg_packagesToSkip)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -445,6 +550,7 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

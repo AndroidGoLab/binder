@@ -42,6 +42,8 @@ func handleListSettings(
 		return mcp.NewToolResultError(err.Error()), nil
 	}
 
+	// TODO: read settings over binder (package settings) instead of shelling
+	// out to `settings`; listing needs a LIST_<table> call and cursor decoding.
 	cmd := fmt.Sprintf("settings list %s", shellQuote(namespace))
 	out, err := shellExec(cmd)
 	if err != nil {

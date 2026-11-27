@@ -58,9 +58,13 @@ var _ ISurfaceControlViewHost = (*SurfaceControlViewHostProxy)(nil)
 func (p *SurfaceControlViewHostProxy) OnConfigurationChanged(
 	ctx context.Context,
 	newConfig res.Configuration,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnConfigurationChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHost)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnConfigurationChanged)
 	_compiledDescs := []string{
@@ -84,28 +88,48 @@ func (p *SurfaceControlViewHostProxy) OnConfigurationChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnConfigurationChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnConfigurationChanged, TransactionISurfaceControlViewHostOnConfigurationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnConfigurationChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnConfigurationChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SurfaceControlViewHostProxy) OnDispatchDetachedFromWindow(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnDispatchDetachedFromWindow, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHost)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnDispatchDetachedFromWindow)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnDispatchDetachedFromWindow, TransactionISurfaceControlViewHostOnDispatchDetachedFromWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnDispatchDetachedFromWindow, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnDispatchDetachedFromWindow, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -113,9 +137,13 @@ func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 	ctx context.Context,
 	state InsetsState,
 	insetFrame graphics.Rect,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnInsetsChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHost)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnInsetsChanged)
 	_compiledDescs := []string{
@@ -149,37 +177,58 @@ func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnInsetsChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnInsetsChanged, TransactionISurfaceControlViewHostOnInsetsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnInsetsChanged, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnInsetsChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 	ctx context.Context,
-) (window.ISurfaceSyncGroup, error) {
-	var _result window.ISurfaceSyncGroup
+) (_result window.ISurfaceSyncGroup, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHost)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostGetSurfaceSyncGroup)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostGetSurfaceSyncGroup, TransactionISurfaceControlViewHostGetSurfaceSyncGroup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostGetSurfaceSyncGroup, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -204,13 +253,17 @@ func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 func (p *SurfaceControlViewHostProxy) AttachParentInterface(
 	ctx context.Context,
 	parentInterface ISurfaceControlViewHostParent,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostAttachParentInterface, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHost)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostAttachParentInterface)
 	_compiledDescs := []string{
@@ -232,12 +285,20 @@ func (p *SurfaceControlViewHostProxy) AttachParentInterface(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostAttachParentInterface)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostAttachParentInterface, TransactionISurfaceControlViewHostAttachParentInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostAttachParentInterface, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostAttachParentInterface, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

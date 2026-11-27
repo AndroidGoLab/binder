@@ -58,7 +58,7 @@ type IBluetoothAudioProvider interface {
 	StreamSuspended(ctx context.Context, status BluetoothAudioStatus) error
 	UpdateAudioConfiguration(ctx context.Context, audioConfig AudioConfiguration) error
 	SetLowLatencyModeAllowed(ctx context.Context, allowed bool) error
-	ParseA2dpConfiguration(ctx context.Context, codecId CodecId, configuration []byte, codecParameters CodecParameters) (A2dpStatus, error)
+	ParseA2dpConfiguration(ctx context.Context, codecId CodecId, configuration []byte, codecParameters *CodecParameters) (A2dpStatus, error)
 	GetA2dpConfiguration(ctx context.Context, remoteA2dpCapabilities []A2dpRemoteCapabilities, hint A2dpConfigurationHint) (A2dpConfiguration, error)
 	SetCodecPriority(ctx context.Context, codecId CodecId, priority int32) error
 	GetLeAudioAseConfiguration(ctx context.Context, remoteSinkAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities, remoteSourceAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities, requirements []IBluetoothAudioProviderLeAudioConfigurationRequirement) ([]IBluetoothAudioProviderLeAudioAseConfigurationSetting, error)
@@ -93,21 +93,35 @@ var _ IBluetoothAudioProvider = (*BluetoothAudioProviderProxy)(nil)
 
 func (p *BluetoothAudioProviderProxy) EndSession(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderEndSession, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderEndSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderEndSession, TransactionIBluetoothAudioProviderEndSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderEndSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderEndSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderEndSession)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -121,14 +135,17 @@ func (p *BluetoothAudioProviderProxy) StartSession(
 	hostIf IBluetoothAudioPort,
 	audioConfig AudioConfiguration,
 	supportedLatencyModes []LatencyMode,
-) (fmq.MQDescriptor, error) {
-	var _result fmq.MQDescriptor
+) (_result fmq.MQDescriptor, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStartSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStartSession)
 	_compiledDescs := []string{
@@ -144,9 +161,7 @@ func (p *BluetoothAudioProviderProxy) StartSession(
 		if _err := audioConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		if supportedLatencyModes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(supportedLatencyModes)))
 			for _, _item := range supportedLatencyModes {
 				_data.WriteInt32(int32(_item))
@@ -166,9 +181,7 @@ func (p *BluetoothAudioProviderProxy) StartSession(
 					return _result, _err
 				}
 			case 2:
-				if supportedLatencyModes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(supportedLatencyModes)))
 					for _, _item := range supportedLatencyModes {
 						_data.WriteInt32(int32(_item))
@@ -178,16 +191,26 @@ func (p *BluetoothAudioProviderProxy) StartSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStartSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStartSession, TransactionIBluetoothAudioProviderStartSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStartSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStartSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStartSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -214,9 +237,13 @@ func (p *BluetoothAudioProviderProxy) StartSession(
 func (p *BluetoothAudioProviderProxy) StreamStarted(
 	ctx context.Context,
 	status BluetoothAudioStatus,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStreamStarted, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStreamStarted)
 	_compiledDescs := []string{
@@ -234,16 +261,26 @@ func (p *BluetoothAudioProviderProxy) StreamStarted(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStreamStarted)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStreamStarted, TransactionIBluetoothAudioProviderStreamStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStreamStarted, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStreamStarted, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStreamStarted)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -255,9 +292,13 @@ func (p *BluetoothAudioProviderProxy) StreamStarted(
 func (p *BluetoothAudioProviderProxy) StreamSuspended(
 	ctx context.Context,
 	status BluetoothAudioStatus,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStreamSuspended, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStreamSuspended)
 	_compiledDescs := []string{
@@ -275,16 +316,26 @@ func (p *BluetoothAudioProviderProxy) StreamSuspended(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStreamSuspended)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStreamSuspended, TransactionIBluetoothAudioProviderStreamSuspended)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStreamSuspended, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStreamSuspended, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStreamSuspended)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -296,9 +347,13 @@ func (p *BluetoothAudioProviderProxy) StreamSuspended(
 func (p *BluetoothAudioProviderProxy) UpdateAudioConfiguration(
 	ctx context.Context,
 	audioConfig AudioConfiguration,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderUpdateAudioConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderUpdateAudioConfiguration)
 	_compiledDescs := []string{
@@ -322,16 +377,26 @@ func (p *BluetoothAudioProviderProxy) UpdateAudioConfiguration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderUpdateAudioConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderUpdateAudioConfiguration, TransactionIBluetoothAudioProviderUpdateAudioConfiguration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderUpdateAudioConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderUpdateAudioConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderUpdateAudioConfiguration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -343,9 +408,13 @@ func (p *BluetoothAudioProviderProxy) UpdateAudioConfiguration(
 func (p *BluetoothAudioProviderProxy) SetLowLatencyModeAllowed(
 	ctx context.Context,
 	allowed bool,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderSetLowLatencyModeAllowed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderSetLowLatencyModeAllowed)
 	_compiledDescs := []string{
@@ -363,16 +432,26 @@ func (p *BluetoothAudioProviderProxy) SetLowLatencyModeAllowed(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderSetLowLatencyModeAllowed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderSetLowLatencyModeAllowed, TransactionIBluetoothAudioProviderSetLowLatencyModeAllowed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderSetLowLatencyModeAllowed, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderSetLowLatencyModeAllowed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderSetLowLatencyModeAllowed)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -385,11 +464,17 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 	ctx context.Context,
 	codecId CodecId,
 	configuration []byte,
-	codecParameters CodecParameters,
-) (A2dpStatus, error) {
-	var _result A2dpStatus
+	codecParameters *CodecParameters,
+) (_result A2dpStatus, _err error) {
+	if codecParameters == nil {
+		return _result, fmt.Errorf("%s: nil codecParameters destination", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderParseA2dpConfiguration)
 	_compiledDescs := []string{
@@ -401,7 +486,11 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 		if _err := codecId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		_data.WriteByteArray(configuration)
+		if configuration == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(configuration)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -412,21 +501,35 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 					return _result, _err
 				}
 			case 1:
-				_data.WriteByteArray(configuration)
+				if configuration == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(configuration)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderParseA2dpConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderParseA2dpConfiguration, TransactionIBluetoothAudioProviderParseA2dpConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderParseA2dpConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -443,7 +546,7 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 			return _result, _err
 		}
 		if _nullInd != 0 {
-			if _err = codecParameters.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*codecParameters).UnmarshalParcel(_reply); _err != nil {
 				return _result, _err
 			}
 		}
@@ -456,10 +559,13 @@ func (p *BluetoothAudioProviderProxy) GetA2dpConfiguration(
 	ctx context.Context,
 	remoteA2dpCapabilities []A2dpRemoteCapabilities,
 	hint A2dpConfigurationHint,
-) (A2dpConfiguration, error) {
-	var _result A2dpConfiguration
+) (_result A2dpConfiguration, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetA2dpConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetA2dpConfiguration)
 	_compiledDescs := []string{
@@ -467,9 +573,7 @@ func (p *BluetoothAudioProviderProxy) GetA2dpConfiguration(
 		"Landroid/hardware/bluetooth/audio/A2dpConfigurationHint;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if remoteA2dpCapabilities == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(remoteA2dpCapabilities)))
 			for _, _item := range remoteA2dpCapabilities {
 				_data.WriteInt32(1)
@@ -487,9 +591,7 @@ func (p *BluetoothAudioProviderProxy) GetA2dpConfiguration(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if remoteA2dpCapabilities == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(remoteA2dpCapabilities)))
 					for _, _item := range remoteA2dpCapabilities {
 						_data.WriteInt32(1)
@@ -507,16 +609,26 @@ func (p *BluetoothAudioProviderProxy) GetA2dpConfiguration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetA2dpConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetA2dpConfiguration, TransactionIBluetoothAudioProviderGetA2dpConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetA2dpConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetA2dpConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetA2dpConfiguration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -539,9 +651,13 @@ func (p *BluetoothAudioProviderProxy) SetCodecPriority(
 	ctx context.Context,
 	codecId CodecId,
 	priority int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderSetCodecPriority, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderSetCodecPriority)
 	_compiledDescs := []string{
@@ -569,16 +685,26 @@ func (p *BluetoothAudioProviderProxy) SetCodecPriority(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderSetCodecPriority)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderSetCodecPriority, TransactionIBluetoothAudioProviderSetCodecPriority)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderSetCodecPriority, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderSetCodecPriority, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderSetCodecPriority)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -592,10 +718,13 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 	remoteSinkAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities,
 	remoteSourceAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities,
 	requirements []IBluetoothAudioProviderLeAudioConfigurationRequirement,
-) ([]IBluetoothAudioProviderLeAudioAseConfigurationSetting, error) {
-	var _result []IBluetoothAudioProviderLeAudioAseConfigurationSetting
+) (_result []IBluetoothAudioProviderLeAudioAseConfigurationSetting, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseConfiguration)
 	_compiledDescs := []string{
@@ -626,9 +755,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 				}
 			}
 		}
-		if requirements == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(requirements)))
 			for _, _item := range requirements {
 				_data.WriteInt32(1)
@@ -666,9 +793,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 					}
 				}
 			case 2:
-				if requirements == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(requirements)))
 					for _, _item := range requirements {
 						_data.WriteInt32(1)
@@ -681,16 +806,26 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseConfiguration, TransactionIBluetoothAudioProviderGetLeAudioAseConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseConfiguration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -725,10 +860,13 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 func (p *BluetoothAudioProviderProxy) GetLeAudioAseQosConfiguration(
 	ctx context.Context,
 	qosRequirement IBluetoothAudioProviderLeAudioAseQosConfigurationRequirement,
-) (IBluetoothAudioProviderLeAudioAseQosConfigurationPair, error) {
-	var _result IBluetoothAudioProviderLeAudioAseQosConfigurationPair
+) (_result IBluetoothAudioProviderLeAudioAseQosConfigurationPair, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration)
 	_compiledDescs := []string{
@@ -752,16 +890,26 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseQosConfiguration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration, TransactionIBluetoothAudioProviderGetLeAudioAseQosConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -784,10 +932,13 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseDatapathConfiguration(
 	ctx context.Context,
 	sinkConfig *IBluetoothAudioProviderStreamConfig,
 	sourceConfig *IBluetoothAudioProviderStreamConfig,
-) (IBluetoothAudioProviderLeAudioDataPathConfigurationPair, error) {
-	var _result IBluetoothAudioProviderLeAudioDataPathConfigurationPair
+) (_result IBluetoothAudioProviderLeAudioDataPathConfigurationPair, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration)
 	_compiledDescs := []string{
@@ -837,16 +988,26 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseDatapathConfiguration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, TransactionIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -871,9 +1032,13 @@ func (p *BluetoothAudioProviderProxy) OnSinkAseMetadataChanged(
 	cigId int32,
 	cisId int32,
 	metadata []MetadataLtv,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderOnSinkAseMetadataChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderOnSinkAseMetadataChanged)
 	_compiledDescs := []string{
@@ -923,16 +1088,26 @@ func (p *BluetoothAudioProviderProxy) OnSinkAseMetadataChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderOnSinkAseMetadataChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderOnSinkAseMetadataChanged, TransactionIBluetoothAudioProviderOnSinkAseMetadataChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderOnSinkAseMetadataChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderOnSinkAseMetadataChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderOnSinkAseMetadataChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -947,9 +1122,13 @@ func (p *BluetoothAudioProviderProxy) OnSourceAseMetadataChanged(
 	cigId int32,
 	cisId int32,
 	metadata []MetadataLtv,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderOnSourceAseMetadataChanged, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderOnSourceAseMetadataChanged)
 	_compiledDescs := []string{
@@ -999,16 +1178,26 @@ func (p *BluetoothAudioProviderProxy) OnSourceAseMetadataChanged(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderOnSourceAseMetadataChanged)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderOnSourceAseMetadataChanged, TransactionIBluetoothAudioProviderOnSourceAseMetadataChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderOnSourceAseMetadataChanged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderOnSourceAseMetadataChanged, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderOnSourceAseMetadataChanged)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1021,10 +1210,13 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastConfiguration(
 	ctx context.Context,
 	remoteSinkAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities,
 	requirement IBluetoothAudioProviderLeAudioBroadcastConfigurationRequirement,
-) (IBluetoothAudioProviderLeAudioBroadcastConfigurationSetting, error) {
-	var _result IBluetoothAudioProviderLeAudioBroadcastConfigurationSetting
+) (_result IBluetoothAudioProviderLeAudioBroadcastConfigurationSetting, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration)
 	_compiledDescs := []string{
@@ -1072,16 +1264,26 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastConfiguration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, TransactionIBluetoothAudioProviderGetLeAudioBroadcastConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1104,10 +1306,13 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastDatapathConfiguration(
 	ctx context.Context,
 	audioContext AudioContext,
 	streamMap []LeAudioBroadcastConfigurationBroadcastStreamMap,
-) (IBluetoothAudioProviderLeAudioDataPathConfiguration, error) {
-	var _result IBluetoothAudioProviderLeAudioDataPathConfiguration
+) (_result IBluetoothAudioProviderLeAudioDataPathConfiguration, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration)
 	_compiledDescs := []string{
@@ -1119,9 +1324,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastDatapathConfiguration(
 		if _err := audioContext.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		if streamMap == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(streamMap)))
 			for _, _item := range streamMap {
 				_data.WriteInt32(1)
@@ -1140,9 +1343,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastDatapathConfiguration(
 					return _result, _err
 				}
 			case 1:
-				if streamMap == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(streamMap)))
 					for _, _item := range streamMap {
 						_data.WriteInt32(1)
@@ -1155,16 +1356,26 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastDatapathConfiguration(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, TransactionIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1365,7 +1576,7 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 			_arg_configuration = _bytes
 		}
 		var _arg_codecParameters CodecParameters
-		_result, _err := s.Impl.ParseA2dpConfiguration(ctx, _arg_codecId, _arg_configuration, _arg_codecParameters)
+		_result, _err := s.Impl.ParseA2dpConfiguration(ctx, _arg_codecId, _arg_configuration, &_arg_codecParameters)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1813,7 +2024,7 @@ type IBluetoothAudioProviderServer interface {
 	StreamSuspended(ctx context.Context, status BluetoothAudioStatus) error
 	UpdateAudioConfiguration(ctx context.Context, audioConfig AudioConfiguration) error
 	SetLowLatencyModeAllowed(ctx context.Context, allowed bool) error
-	ParseA2dpConfiguration(ctx context.Context, codecId CodecId, configuration []byte, codecParameters CodecParameters) (A2dpStatus, error)
+	ParseA2dpConfiguration(ctx context.Context, codecId CodecId, configuration []byte, codecParameters *CodecParameters) (A2dpStatus, error)
 	GetA2dpConfiguration(ctx context.Context, remoteA2dpCapabilities []A2dpRemoteCapabilities, hint A2dpConfigurationHint) (A2dpConfiguration, error)
 	SetCodecPriority(ctx context.Context, codecId CodecId, priority int32) error
 	GetLeAudioAseConfiguration(ctx context.Context, remoteSinkAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities, remoteSourceAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities, requirements []IBluetoothAudioProviderLeAudioConfigurationRequirement) ([]IBluetoothAudioProviderLeAudioAseConfigurationSetting, error)
@@ -1881,7 +2092,7 @@ func (w *bluetoothAudioProviderStubWrapper) ParseA2dpConfiguration(
 	ctx context.Context,
 	codecId CodecId,
 	configuration []byte,
-	codecParameters CodecParameters,
+	codecParameters *CodecParameters,
 ) (A2dpStatus, error) {
 	return w.impl.ParseA2dpConfiguration(ctx, codecId, configuration, codecParameters)
 }

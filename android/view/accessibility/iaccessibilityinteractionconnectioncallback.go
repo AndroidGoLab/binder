@@ -59,9 +59,13 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetFindAccessibilityNo
 	ctx context.Context,
 	info AccessibilityNodeInfo,
 	interactionId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnectionCallback+"."+MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfoResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInteractionConnectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfoResult)
 	_compiledDescs := []string{
@@ -89,12 +93,20 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetFindAccessibilityNo
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfoResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfoResult, TransactionIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfoResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfoResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnectionCallback+"."+MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfoResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -102,9 +114,13 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetFindAccessibilityNo
 	ctx context.Context,
 	infos []AccessibilityNodeInfo,
 	interactionId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnectionCallback+"."+MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfosResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInteractionConnectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfosResult)
 	_compiledDescs := []string{
@@ -112,9 +128,7 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetFindAccessibilityNo
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if infos == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(infos)))
 			for _, _item := range infos {
 				_data.WriteInt32(1)
@@ -129,9 +143,7 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetFindAccessibilityNo
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if infos == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(infos)))
 					for _, _item := range infos {
 						_data.WriteInt32(1)
@@ -146,12 +158,20 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetFindAccessibilityNo
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfosResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfosResult, TransactionIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfosResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfosResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnectionCallback+"."+MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfosResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -159,9 +179,13 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetPrefetchAccessibili
 	ctx context.Context,
 	infos []AccessibilityNodeInfo,
 	interactionId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnectionCallback+"."+MethodIAccessibilityInteractionConnectionCallbackSetPrefetchAccessibilityNodeInfoResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInteractionConnectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetPrefetchAccessibilityNodeInfoResult)
 	_compiledDescs := []string{
@@ -169,9 +193,7 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetPrefetchAccessibili
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if infos == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(infos)))
 			for _, _item := range infos {
 				_data.WriteInt32(1)
@@ -186,9 +208,7 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetPrefetchAccessibili
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if infos == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(infos)))
 					for _, _item := range infos {
 						_data.WriteInt32(1)
@@ -203,12 +223,20 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetPrefetchAccessibili
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetPrefetchAccessibilityNodeInfoResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetPrefetchAccessibilityNodeInfoResult, TransactionIAccessibilityInteractionConnectionCallbackSetPrefetchAccessibilityNodeInfoResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetPrefetchAccessibilityNodeInfoResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnectionCallback+"."+MethodIAccessibilityInteractionConnectionCallbackSetPrefetchAccessibilityNodeInfoResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -216,9 +244,13 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetPerformAccessibilit
 	ctx context.Context,
 	succeeded bool,
 	interactionId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnectionCallback+"."+MethodIAccessibilityInteractionConnectionCallbackSetPerformAccessibilityActionResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInteractionConnectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetPerformAccessibilityActionResult)
 	_compiledDescs := []string{
@@ -240,12 +272,20 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetPerformAccessibilit
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetPerformAccessibilityActionResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetPerformAccessibilityActionResult, TransactionIAccessibilityInteractionConnectionCallbackSetPerformAccessibilityActionResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetPerformAccessibilityActionResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnectionCallback+"."+MethodIAccessibilityInteractionConnectionCallbackSetPerformAccessibilityActionResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -253,9 +293,13 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SendTakeScreenshotOfWi
 	ctx context.Context,
 	errorCode int32,
 	interactionId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnectionCallback+"."+MethodIAccessibilityInteractionConnectionCallbackSendTakeScreenshotOfWindowError, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInteractionConnectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSendTakeScreenshotOfWindowError)
 	_compiledDescs := []string{
@@ -277,12 +321,20 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SendTakeScreenshotOfWi
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSendTakeScreenshotOfWindowError)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSendTakeScreenshotOfWindowError, TransactionIAccessibilityInteractionConnectionCallbackSendTakeScreenshotOfWindowError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSendTakeScreenshotOfWindowError, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnectionCallback+"."+MethodIAccessibilityInteractionConnectionCallbackSendTakeScreenshotOfWindowError, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -290,9 +342,13 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SendAttachOverlayResul
 	ctx context.Context,
 	result int32,
 	interactionId int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnectionCallback+"."+MethodIAccessibilityInteractionConnectionCallbackSendAttachOverlayResult, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInteractionConnectionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSendAttachOverlayResult)
 	_compiledDescs := []string{
@@ -314,12 +370,20 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SendAttachOverlayResul
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSendAttachOverlayResult)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSendAttachOverlayResult, TransactionIAccessibilityInteractionConnectionCallbackSendAttachOverlayResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSendAttachOverlayResult, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInteractionConnectionCallback+"."+MethodIAccessibilityInteractionConnectionCallbackSendAttachOverlayResult, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

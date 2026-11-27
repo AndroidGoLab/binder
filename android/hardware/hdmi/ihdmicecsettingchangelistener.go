@@ -43,9 +43,13 @@ var _ IHdmiCecSettingChangeListener = (*HdmiCecSettingChangeListenerProxy)(nil)
 func (p *HdmiCecSettingChangeListenerProxy) OnChange(
 	ctx context.Context,
 	setting string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCecSettingChangeListener+"."+MethodIHdmiCecSettingChangeListenerOnChange, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCecSettingChangeListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiCecSettingChangeListener, MethodIHdmiCecSettingChangeListenerOnChange)
 	_compiledDescs := []string{
@@ -63,12 +67,20 @@ func (p *HdmiCecSettingChangeListenerProxy) OnChange(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiCecSettingChangeListener, MethodIHdmiCecSettingChangeListenerOnChange)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiCecSettingChangeListener, MethodIHdmiCecSettingChangeListenerOnChange, TransactionIHdmiCecSettingChangeListenerOnChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCecSettingChangeListener, MethodIHdmiCecSettingChangeListenerOnChange, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCecSettingChangeListener+"."+MethodIHdmiCecSettingChangeListenerOnChange, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

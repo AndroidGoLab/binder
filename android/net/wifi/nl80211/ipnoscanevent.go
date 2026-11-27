@@ -45,33 +45,57 @@ var _ IPnoScanEvent = (*PnoScanEventProxy)(nil)
 
 func (p *PnoScanEventProxy) OnPnoNetworkFound(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPnoScanEvent+"."+MethodIPnoScanEventOnPnoNetworkFound, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPnoScanEvent)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPnoScanEvent, MethodIPnoScanEventOnPnoNetworkFound)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPnoScanEvent, MethodIPnoScanEventOnPnoNetworkFound, TransactionIPnoScanEventOnPnoNetworkFound)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPnoScanEvent, MethodIPnoScanEventOnPnoNetworkFound, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPnoScanEvent+"."+MethodIPnoScanEventOnPnoNetworkFound, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *PnoScanEventProxy) OnPnoScanFailed(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPnoScanEvent+"."+MethodIPnoScanEventOnPnoScanFailed, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIPnoScanEvent)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPnoScanEvent, MethodIPnoScanEventOnPnoScanFailed)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPnoScanEvent, MethodIPnoScanEventOnPnoScanFailed, TransactionIPnoScanEventOnPnoScanFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPnoScanEvent, MethodIPnoScanEventOnPnoScanFailed, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPnoScanEvent+"."+MethodIPnoScanEventOnPnoScanFailed, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

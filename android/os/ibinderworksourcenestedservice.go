@@ -46,10 +46,13 @@ var _ IBinderWorkSourceNestedService = (*BinderWorkSourceNestedServiceProxy)(nil
 func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 	ctx context.Context,
 	uidToBlame int32,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceNestedService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet)
 	_compiledDescs := []string{
@@ -67,16 +70,26 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, TransactionIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -105,22 +118,35 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 
 func (p *BinderWorkSourceNestedServiceProxy) NestedCall(
 	ctx context.Context,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceNestedService)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCall)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCall, TransactionIBinderWorkSourceNestedServiceNestedCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCall, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err

@@ -54,22 +54,35 @@ var _ IWeaver = (*WeaverProxy)(nil)
 
 func (p *WeaverProxy) GetConfig(
 	ctx context.Context,
-) (WeaverConfig, error) {
-	var _result WeaverConfig
+) (_result WeaverConfig, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWeaver+"."+MethodIWeaverGetConfig, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWeaver)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWeaver, MethodIWeaverGetConfig)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWeaver, MethodIWeaverGetConfig, TransactionIWeaverGetConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWeaver, MethodIWeaverGetConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWeaver+"."+MethodIWeaverGetConfig, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWeaver+"."+MethodIWeaverGetConfig)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -92,10 +105,13 @@ func (p *WeaverProxy) Read(
 	ctx context.Context,
 	slotId int32,
 	key []byte,
-) (WeaverReadResponse, error) {
-	var _result WeaverReadResponse
+) (_result WeaverReadResponse, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWeaver+"."+MethodIWeaverRead, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWeaver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWeaver, MethodIWeaverRead)
 	_compiledDescs := []string{
@@ -104,7 +120,11 @@ func (p *WeaverProxy) Read(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
-		_data.WriteByteArray(key)
+		if key == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(key)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -112,21 +132,35 @@ func (p *WeaverProxy) Read(
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
-				_data.WriteByteArray(key)
+				if key == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(key)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWeaver, MethodIWeaverRead)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWeaver, MethodIWeaverRead, TransactionIWeaverRead)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWeaver, MethodIWeaverRead, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWeaver+"."+MethodIWeaverRead, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWeaver+"."+MethodIWeaverRead)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -150,9 +184,13 @@ func (p *WeaverProxy) Write(
 	slotId int32,
 	key []byte,
 	value []byte,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWeaver+"."+MethodIWeaverWrite, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWeaver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWeaver, MethodIWeaverWrite)
 	_compiledDescs := []string{
@@ -162,8 +200,16 @@ func (p *WeaverProxy) Write(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
-		_data.WriteByteArray(key)
-		_data.WriteByteArray(value)
+		if key == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(key)
+		}
+		if value == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(value)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -171,23 +217,41 @@ func (p *WeaverProxy) Write(
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
-				_data.WriteByteArray(key)
+				if key == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(key)
+				}
 			case 2:
-				_data.WriteByteArray(value)
+				if value == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(value)
+				}
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWeaver, MethodIWeaverWrite)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWeaver, MethodIWeaverWrite, TransactionIWeaverWrite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWeaver, MethodIWeaverWrite, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWeaver+"."+MethodIWeaverWrite, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWeaver+"."+MethodIWeaverWrite)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

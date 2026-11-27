@@ -29,7 +29,7 @@ const (
 
 type IDisplayEventConnection interface {
 	AsBinder() binder.IBinder
-	StealReceiveChannel(ctx context.Context, outChannel BitTube) error
+	StealReceiveChannel(ctx context.Context, outChannel *BitTube) error
 	SetVsyncRate(ctx context.Context, count int32) error
 	RequestNextVsync(ctx context.Context) error
 	GetLatestVsyncEventData(ctx context.Context) (ParcelableVsyncEventData, error)
@@ -54,22 +54,39 @@ var _ IDisplayEventConnection = (*DisplayEventConnectionProxy)(nil)
 
 func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 	ctx context.Context,
-	outChannel BitTube,
-) error {
+	outChannel *BitTube,
+) (_err error) {
+	if outChannel == nil {
+		return fmt.Errorf("%s: nil outChannel destination", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel)
+	}
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionStealReceiveChannel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionStealReceiveChannel, TransactionIDisplayEventConnectionStealReceiveChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionStealReceiveChannel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -80,7 +97,7 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 			return _err
 		}
 		if _nullInd != 0 {
-			if _err = outChannel.UnmarshalParcel(_reply); _err != nil {
+			if _err = (*outChannel).UnmarshalParcel(_reply); _err != nil {
 				return _err
 			}
 		}
@@ -92,9 +109,13 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 func (p *DisplayEventConnectionProxy) SetVsyncRate(
 	ctx context.Context,
 	count int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionSetVsyncRate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionSetVsyncRate)
 	_compiledDescs := []string{
@@ -112,16 +133,26 @@ func (p *DisplayEventConnectionProxy) SetVsyncRate(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionSetVsyncRate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionSetVsyncRate, TransactionIDisplayEventConnectionSetVsyncRate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionSetVsyncRate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionSetVsyncRate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionSetVsyncRate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -132,38 +163,63 @@ func (p *DisplayEventConnectionProxy) SetVsyncRate(
 
 func (p *DisplayEventConnectionProxy) RequestNextVsync(
 	ctx context.Context,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionRequestNextVsync, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionRequestNextVsync)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionRequestNextVsync, TransactionIDisplayEventConnectionRequestNextVsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionRequestNextVsync, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionRequestNextVsync, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 	ctx context.Context,
-) (ParcelableVsyncEventData, error) {
-	var _result ParcelableVsyncEventData
+) (_result ParcelableVsyncEventData, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetLatestVsyncEventData, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetLatestVsyncEventData)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetLatestVsyncEventData, TransactionIDisplayEventConnectionGetLatestVsyncEventData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetLatestVsyncEventData, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetLatestVsyncEventData, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetLatestVsyncEventData)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -184,22 +240,35 @@ func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 
 func (p *DisplayEventConnectionProxy) GetSchedulingPolicy(
 	ctx context.Context,
-) (SchedulingPolicy, error) {
-	var _result SchedulingPolicy
+) (_result SchedulingPolicy, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetSchedulingPolicy, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetSchedulingPolicy)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetSchedulingPolicy, TransactionIDisplayEventConnectionGetSchedulingPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetSchedulingPolicy, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetSchedulingPolicy, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetSchedulingPolicy)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -243,7 +312,7 @@ func (s *DisplayEventConnectionStub) OnTransaction(
 	switch code {
 	case TransactionIDisplayEventConnectionStealReceiveChannel:
 		var _arg_outChannel BitTube
-		_err := s.Impl.StealReceiveChannel(ctx, _arg_outChannel)
+		_err := s.Impl.StealReceiveChannel(ctx, &_arg_outChannel)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -306,7 +375,7 @@ func (s *DisplayEventConnectionStub) OnTransaction(
 // provide to NewDisplayEventConnectionStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IDisplayEventConnectionServer interface {
-	StealReceiveChannel(ctx context.Context, outChannel BitTube) error
+	StealReceiveChannel(ctx context.Context, outChannel *BitTube) error
 	SetVsyncRate(ctx context.Context, count int32) error
 	RequestNextVsync(ctx context.Context) error
 	GetLatestVsyncEventData(ctx context.Context) (ParcelableVsyncEventData, error)
@@ -324,7 +393,7 @@ func (w *displayEventConnectionStubWrapper) AsBinder() binder.IBinder {
 
 func (w *displayEventConnectionStubWrapper) StealReceiveChannel(
 	ctx context.Context,
-	outChannel BitTube,
+	outChannel *BitTube,
 ) error {
 	return w.impl.StealReceiveChannel(ctx, outChannel)
 }

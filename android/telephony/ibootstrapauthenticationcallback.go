@@ -48,9 +48,13 @@ func (p *BootstrapAuthenticationCallbackProxy) OnKeysAvailable(
 	token int32,
 	gbaKey []byte,
 	btId string,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootstrapAuthenticationCallback+"."+MethodIBootstrapAuthenticationCallbackOnKeysAvailable, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBootstrapAuthenticationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBootstrapAuthenticationCallback, MethodIBootstrapAuthenticationCallbackOnKeysAvailable)
 	_compiledDescs := []string{
@@ -60,7 +64,11 @@ func (p *BootstrapAuthenticationCallbackProxy) OnKeysAvailable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(token)
-		_data.WriteByteArray(gbaKey)
+		if gbaKey == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(gbaKey)
+		}
 		_data.WriteString16(btId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -69,19 +77,31 @@ func (p *BootstrapAuthenticationCallbackProxy) OnKeysAvailable(
 			case 0:
 				_data.WriteInt32(token)
 			case 1:
-				_data.WriteByteArray(gbaKey)
+				if gbaKey == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(gbaKey)
+				}
 			case 2:
 				_data.WriteString16(btId)
 			}
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBootstrapAuthenticationCallback, MethodIBootstrapAuthenticationCallbackOnKeysAvailable)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootstrapAuthenticationCallback, MethodIBootstrapAuthenticationCallbackOnKeysAvailable, TransactionIBootstrapAuthenticationCallbackOnKeysAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBootstrapAuthenticationCallback, MethodIBootstrapAuthenticationCallbackOnKeysAvailable, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootstrapAuthenticationCallback+"."+MethodIBootstrapAuthenticationCallbackOnKeysAvailable, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
@@ -89,9 +109,13 @@ func (p *BootstrapAuthenticationCallbackProxy) OnAuthenticationFailure(
 	ctx context.Context,
 	token int32,
 	reason int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootstrapAuthenticationCallback+"."+MethodIBootstrapAuthenticationCallbackOnAuthenticationFailure, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBootstrapAuthenticationCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBootstrapAuthenticationCallback, MethodIBootstrapAuthenticationCallbackOnAuthenticationFailure)
 	_compiledDescs := []string{
@@ -113,12 +137,20 @@ func (p *BootstrapAuthenticationCallbackProxy) OnAuthenticationFailure(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBootstrapAuthenticationCallback, MethodIBootstrapAuthenticationCallbackOnAuthenticationFailure)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootstrapAuthenticationCallback, MethodIBootstrapAuthenticationCallbackOnAuthenticationFailure, TransactionIBootstrapAuthenticationCallbackOnAuthenticationFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBootstrapAuthenticationCallback, MethodIBootstrapAuthenticationCallbackOnAuthenticationFailure, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootstrapAuthenticationCallback+"."+MethodIBootstrapAuthenticationCallbackOnAuthenticationFailure, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

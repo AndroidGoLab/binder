@@ -54,14 +54,17 @@ func (p *HintManagerProxy) CreateHintSession(
 	token binder.IBinder,
 	tids []int32,
 	durationNanos int64,
-) (IHintSession, error) {
-	var _result IHintSession
+) (_result IHintSession, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIHintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintManager, MethodIHintManagerCreateHintSession)
 	_compiledDescs := []string{
@@ -73,9 +76,7 @@ func (p *HintManagerProxy) CreateHintSession(
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
-		if tids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(tids)))
 			for _, _item := range tids {
 				_data.WriteInt32(_item)
@@ -91,9 +92,7 @@ func (p *HintManagerProxy) CreateHintSession(
 					return _result, _err
 				}
 			case 1:
-				if tids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(tids)))
 					for _, _item := range tids {
 						_data.WriteInt32(_item)
@@ -105,16 +104,26 @@ func (p *HintManagerProxy) CreateHintSession(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintManager, MethodIHintManagerCreateHintSession)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintManager, MethodIHintManagerCreateHintSession, TransactionIHintManagerCreateHintSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHintManager, MethodIHintManagerCreateHintSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -138,22 +147,35 @@ func (p *HintManagerProxy) CreateHintSession(
 
 func (p *HintManagerProxy) GetHintSessionPreferredRate(
 	ctx context.Context,
-) (int64, error) {
-	var _result int64
+) (_result int64, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionPreferredRate, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIHintManager)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintManager, MethodIHintManagerGetHintSessionPreferredRate)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintManager, MethodIHintManagerGetHintSessionPreferredRate, TransactionIHintManagerGetHintSessionPreferredRate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHintManager, MethodIHintManagerGetHintSessionPreferredRate, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionPreferredRate, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionPreferredRate)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -171,13 +193,17 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 	ctx context.Context,
 	hintSession IHintSession,
 	tids []int32,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerSetHintSessionThreads, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIHintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintManager, MethodIHintManagerSetHintSessionThreads)
 	_compiledDescs := []string{
@@ -188,9 +214,7 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(hintSession), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if tids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(tids)))
 			for _, _item := range tids {
 				_data.WriteInt32(_item)
@@ -205,9 +229,7 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 					return _err
 				}
 			case 1:
-				if tids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(tids)))
 					for _, _item := range tids {
 						_data.WriteInt32(_item)
@@ -217,16 +239,26 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintManager, MethodIHintManagerSetHintSessionThreads)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintManager, MethodIHintManagerSetHintSessionThreads, TransactionIHintManagerSetHintSessionThreads)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintManager, MethodIHintManagerSetHintSessionThreads, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerSetHintSessionThreads, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHintManager+"."+MethodIHintManagerSetHintSessionThreads)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -243,14 +275,17 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 func (p *HintManagerProxy) GetHintSessionThreadIds(
 	ctx context.Context,
 	hintSession IHintSession,
-) ([]int32, error) {
-	var _result []int32
+) (_result []int32, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIHintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintManager, MethodIHintManagerGetHintSessionThreadIds)
 	_compiledDescs := []string{
@@ -272,16 +307,26 @@ func (p *HintManagerProxy) GetHintSessionThreadIds(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintManager, MethodIHintManagerGetHintSessionThreadIds)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintManager, MethodIHintManagerGetHintSessionThreadIds, TransactionIHintManagerGetHintSessionThreadIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHintManager, MethodIHintManagerGetHintSessionThreadIds, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())

@@ -44,9 +44,13 @@ func (p *WifiRttControllerEventCallbackProxy) OnResults(
 	ctx context.Context,
 	cmdId int32,
 	results []RttResult,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttControllerEventCallback+"."+MethodIWifiRttControllerEventCallbackOnResults, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIWifiRttControllerEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiRttControllerEventCallback, MethodIWifiRttControllerEventCallbackOnResults)
 	_compiledDescs := []string{
@@ -55,9 +59,7 @@ func (p *WifiRttControllerEventCallbackProxy) OnResults(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
-		if results == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(results)))
 			for _, _item := range results {
 				_data.WriteInt32(1)
@@ -73,9 +75,7 @@ func (p *WifiRttControllerEventCallbackProxy) OnResults(
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:
-				if results == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(results)))
 					for _, _item := range results {
 						_data.WriteInt32(1)
@@ -88,12 +88,20 @@ func (p *WifiRttControllerEventCallbackProxy) OnResults(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiRttControllerEventCallback, MethodIWifiRttControllerEventCallbackOnResults)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttControllerEventCallback, MethodIWifiRttControllerEventCallbackOnResults, TransactionIWifiRttControllerEventCallbackOnResults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttControllerEventCallback, MethodIWifiRttControllerEventCallbackOnResults, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiRttControllerEventCallback+"."+MethodIWifiRttControllerEventCallbackOnResults, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

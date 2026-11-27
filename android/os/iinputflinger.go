@@ -50,14 +50,17 @@ var _ IInputFlinger = (*InputFlingerProxy)(nil)
 func (p *InputFlingerProxy) CreateInputChannel(
 	ctx context.Context,
 	name string,
-) (InputChannelCore, error) {
-	var _result InputChannelCore
+) (_result InputChannelCore, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlinger+"."+MethodIInputFlingerCreateInputChannel, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputFlinger)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFlinger, MethodIInputFlingerCreateInputChannel)
 	_compiledDescs := []string{
@@ -75,16 +78,26 @@ func (p *InputFlingerProxy) CreateInputChannel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFlinger, MethodIInputFlingerCreateInputChannel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFlinger, MethodIInputFlingerCreateInputChannel, TransactionIInputFlingerCreateInputChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFlinger, MethodIInputFlingerCreateInputChannel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlinger+"."+MethodIInputFlingerCreateInputChannel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputFlinger+"."+MethodIInputFlingerCreateInputChannel)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -111,13 +124,17 @@ func (p *InputFlingerProxy) CreateInputChannel(
 func (p *InputFlingerProxy) RemoveInputChannel(
 	ctx context.Context,
 	connectionToken binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlinger+"."+MethodIInputFlingerRemoveInputChannel, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputFlinger)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFlinger, MethodIInputFlingerRemoveInputChannel)
 	_compiledDescs := []string{
@@ -139,16 +156,26 @@ func (p *InputFlingerProxy) RemoveInputChannel(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFlinger, MethodIInputFlingerRemoveInputChannel)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFlinger, MethodIInputFlingerRemoveInputChannel, TransactionIInputFlingerRemoveInputChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFlinger, MethodIInputFlingerRemoveInputChannel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlinger+"."+MethodIInputFlingerRemoveInputChannel, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputFlinger+"."+MethodIInputFlingerRemoveInputChannel)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -165,13 +192,17 @@ func (p *InputFlingerProxy) RemoveInputChannel(
 func (p *InputFlingerProxy) SetFocusedWindow(
 	ctx context.Context,
 	request gui.FocusRequest,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlinger+"."+MethodIInputFlingerSetFocusedWindow, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputFlinger)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFlinger, MethodIInputFlingerSetFocusedWindow)
 	_compiledDescs := []string{
@@ -195,12 +226,20 @@ func (p *InputFlingerProxy) SetFocusedWindow(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFlinger, MethodIInputFlingerSetFocusedWindow)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFlinger, MethodIInputFlingerSetFocusedWindow, TransactionIInputFlingerSetFocusedWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFlinger, MethodIInputFlingerSetFocusedWindow, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlinger+"."+MethodIInputFlingerSetFocusedWindow, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 

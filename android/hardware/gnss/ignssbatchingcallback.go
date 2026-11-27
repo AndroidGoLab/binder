@@ -43,18 +43,20 @@ var _ IGnssBatchingCallback = (*GnssBatchingCallbackProxy)(nil)
 func (p *GnssBatchingCallbackProxy) GnssLocationBatchCb(
 	ctx context.Context,
 	locations []GnssLocation,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatchingCallback+"."+MethodIGnssBatchingCallbackGnssLocationBatchCb, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIGnssBatchingCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssBatchingCallback, MethodIGnssBatchingCallbackGnssLocationBatchCb)
 	_compiledDescs := []string{
 		"[Landroid/hardware/gnss/GnssLocation;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if locations == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(locations)))
 			for _, _item := range locations {
 				_data.WriteInt32(1)
@@ -68,9 +70,7 @@ func (p *GnssBatchingCallbackProxy) GnssLocationBatchCb(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if locations == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(locations)))
 					for _, _item := range locations {
 						_data.WriteInt32(1)
@@ -83,16 +83,26 @@ func (p *GnssBatchingCallbackProxy) GnssLocationBatchCb(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssBatchingCallback, MethodIGnssBatchingCallbackGnssLocationBatchCb)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssBatchingCallback, MethodIGnssBatchingCallbackGnssLocationBatchCb, TransactionIGnssBatchingCallbackGnssLocationBatchCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatchingCallback, MethodIGnssBatchingCallbackGnssLocationBatchCb, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatchingCallback+"."+MethodIGnssBatchingCallbackGnssLocationBatchCb, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGnssBatchingCallback+"."+MethodIGnssBatchingCallbackGnssLocationBatchCb)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

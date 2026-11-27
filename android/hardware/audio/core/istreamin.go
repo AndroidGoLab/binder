@@ -76,26 +76,39 @@ var _ IStreamIn = (*StreamInProxy)(nil)
 
 func (p *StreamInProxy) GetStreamCommon(
 	ctx context.Context,
-) (IStreamCommon, error) {
-	var _result IStreamCommon
+) (_result IStreamCommon, _err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetStreamCommon, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamIn, MethodIStreamInGetStreamCommon)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetStreamCommon, TransactionIStreamInGetStreamCommon)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInGetStreamCommon, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetStreamCommon, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamIn+"."+MethodIStreamInGetStreamCommon)
+	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
@@ -119,22 +132,35 @@ func (p *StreamInProxy) GetStreamCommon(
 
 func (p *StreamInProxy) GetActiveMicrophones(
 	ctx context.Context,
-) ([]common.MicrophoneDynamicInfo, error) {
-	var _result []common.MicrophoneDynamicInfo
+) (_result []common.MicrophoneDynamicInfo, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetActiveMicrophones, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamIn, MethodIStreamInGetActiveMicrophones)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetActiveMicrophones, TransactionIStreamInGetActiveMicrophones)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInGetActiveMicrophones, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetActiveMicrophones, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamIn+"."+MethodIStreamInGetActiveMicrophones)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -168,22 +194,35 @@ func (p *StreamInProxy) GetActiveMicrophones(
 
 func (p *StreamInProxy) GetMicrophoneDirection(
 	ctx context.Context,
-) (IStreamInMicrophoneDirection, error) {
-	var _result IStreamInMicrophoneDirection
+) (_result IStreamInMicrophoneDirection, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetMicrophoneDirection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamIn, MethodIStreamInGetMicrophoneDirection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetMicrophoneDirection, TransactionIStreamInGetMicrophoneDirection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInGetMicrophoneDirection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetMicrophoneDirection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamIn+"."+MethodIStreamInGetMicrophoneDirection)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -201,9 +240,13 @@ func (p *StreamInProxy) GetMicrophoneDirection(
 func (p *StreamInProxy) SetMicrophoneDirection(
 	ctx context.Context,
 	direction IStreamInMicrophoneDirection,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneDirection, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamIn, MethodIStreamInSetMicrophoneDirection)
 	_compiledDescs := []string{
@@ -221,16 +264,26 @@ func (p *StreamInProxy) SetMicrophoneDirection(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamIn, MethodIStreamInSetMicrophoneDirection)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInSetMicrophoneDirection, TransactionIStreamInSetMicrophoneDirection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInSetMicrophoneDirection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneDirection, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneDirection)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -241,22 +294,35 @@ func (p *StreamInProxy) SetMicrophoneDirection(
 
 func (p *StreamInProxy) GetMicrophoneFieldDimension(
 	ctx context.Context,
-) (float32, error) {
-	var _result float32
+) (_result float32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetMicrophoneFieldDimension, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamIn, MethodIStreamInGetMicrophoneFieldDimension)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetMicrophoneFieldDimension, TransactionIStreamInGetMicrophoneFieldDimension)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInGetMicrophoneFieldDimension, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetMicrophoneFieldDimension, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamIn+"."+MethodIStreamInGetMicrophoneFieldDimension)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -273,9 +339,13 @@ func (p *StreamInProxy) GetMicrophoneFieldDimension(
 func (p *StreamInProxy) SetMicrophoneFieldDimension(
 	ctx context.Context,
 	zoom float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneFieldDimension, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamIn, MethodIStreamInSetMicrophoneFieldDimension)
 	_compiledDescs := []string{
@@ -293,16 +363,26 @@ func (p *StreamInProxy) SetMicrophoneFieldDimension(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamIn, MethodIStreamInSetMicrophoneFieldDimension)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInSetMicrophoneFieldDimension, TransactionIStreamInSetMicrophoneFieldDimension)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInSetMicrophoneFieldDimension, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneFieldDimension, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneFieldDimension)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -314,9 +394,13 @@ func (p *StreamInProxy) SetMicrophoneFieldDimension(
 func (p *StreamInProxy) UpdateMetadata(
 	ctx context.Context,
 	sinkMetadata audioCommon.SinkMetadata,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInUpdateMetadata, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamIn, MethodIStreamInUpdateMetadata)
 	_compiledDescs := []string{
@@ -340,16 +424,26 @@ func (p *StreamInProxy) UpdateMetadata(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamIn, MethodIStreamInUpdateMetadata)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInUpdateMetadata, TransactionIStreamInUpdateMetadata)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInUpdateMetadata, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInUpdateMetadata, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamIn+"."+MethodIStreamInUpdateMetadata)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -360,22 +454,35 @@ func (p *StreamInProxy) UpdateMetadata(
 
 func (p *StreamInProxy) GetHwGain(
 	ctx context.Context,
-) ([]float32, error) {
-	var _result []float32
+) (_result []float32, _err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetHwGain, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamIn, MethodIStreamInGetHwGain)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetHwGain, TransactionIStreamInGetHwGain)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInGetHwGain, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetHwGain, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _result, _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamIn+"."+MethodIStreamInGetHwGain)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -405,18 +512,20 @@ func (p *StreamInProxy) GetHwGain(
 func (p *StreamInProxy) SetHwGain(
 	ctx context.Context,
 	channelGains []float32,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInSetHwGain, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamIn, MethodIStreamInSetHwGain)
 	_compiledDescs := []string{
 		"[F",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if channelGains == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(channelGains)))
 			for _, _item := range channelGains {
 				_data.WriteFloat32(_item)
@@ -427,9 +536,7 @@ func (p *StreamInProxy) SetHwGain(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if channelGains == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(channelGains)))
 					for _, _item := range channelGains {
 						_data.WriteFloat32(_item)
@@ -439,16 +546,26 @@ func (p *StreamInProxy) SetHwGain(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamIn, MethodIStreamInSetHwGain)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInSetHwGain, TransactionIStreamInSetHwGain)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInSetHwGain, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInSetHwGain, "reply", _cleanupErr)
+			}
+		}()
+	}
 	if _err != nil {
 		return _err
 	}
-	defer _reply.Recycle()
+	if !_replyOwned {
+		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIStreamIn+"."+MethodIStreamInSetHwGain)
+	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err

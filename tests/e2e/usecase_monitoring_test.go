@@ -32,7 +32,7 @@ func TestUsecase_BatteryHealth(t *testing.T) {
 
 	// Query battery capacity (%).
 	const batteryPropertyCapacity = 4
-	cap, err := proxy.GetProperty(ctx, batteryPropertyCapacity, genOs.BatteryProperty{})
+	cap, err := readBatteryProperty(ctx, proxy, batteryPropertyCapacity)
 	requireOrSkip(t, err)
 	t.Logf("Battery capacity: %d%%", cap)
 	require.GreaterOrEqual(t, int32(cap), int32(0), "capacity should be >= 0")
@@ -40,7 +40,7 @@ func TestUsecase_BatteryHealth(t *testing.T) {
 
 	// Query current draw.
 	const batteryPropertyCurrentNow = 2
-	current, err := proxy.GetProperty(ctx, batteryPropertyCurrentNow, genOs.BatteryProperty{})
+	current, err := readBatteryProperty(ctx, proxy, batteryPropertyCurrentNow)
 	requireOrSkip(t, err)
 	t.Logf("Battery current: %d uA", current)
 }
@@ -200,8 +200,8 @@ func TestUsecase_MemoryPressure(t *testing.T) {
 	am := genApp.NewActivityManagerProxy(svc)
 
 	// Memory info (struct fields not exposed, but call must succeed).
-	memInfo := genApp.ActivityManagerMemoryInfo{}
-	err := am.GetMemoryInfo(ctx, memInfo)
+	var memInfo genApp.ActivityManagerMemoryInfo
+	err := am.GetMemoryInfo(ctx, &memInfo)
 	requireOrSkip(t, err)
 	t.Log("GetMemoryInfo: succeeded")
 
@@ -211,8 +211,8 @@ func TestUsecase_MemoryPressure(t *testing.T) {
 	t.Logf("Memory trim level: %d", trimLevel)
 
 	// Own memory state.
-	myState := genApp.ActivityManagerRunningAppProcessInfo{}
-	err = am.GetMyMemoryState(ctx, myState)
+	var myState genApp.ActivityManagerRunningAppProcessInfo
+	err = am.GetMyMemoryState(ctx, &myState)
 	requireOrSkip(t, err)
 	t.Log("GetMyMemoryState: succeeded")
 

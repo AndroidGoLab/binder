@@ -48,13 +48,17 @@ func (p *BluetoothProfileServiceConnectionProxy) OnServiceConnected(
 	ctx context.Context,
 	comp content.ComponentName,
 	service binder.IBinder,
-) error {
+) (_err error) {
 	_data := parcel.New()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothProfileServiceConnection+"."+MethodIBluetoothProfileServiceConnectionOnServiceConnected, "request", _cleanupErr)
+		}
+	}()
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothProfileServiceConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothProfileServiceConnection, MethodIBluetoothProfileServiceConnectionOnServiceConnected)
 	_compiledDescs := []string{
@@ -86,21 +90,33 @@ func (p *BluetoothProfileServiceConnectionProxy) OnServiceConnected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothProfileServiceConnection, MethodIBluetoothProfileServiceConnectionOnServiceConnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothProfileServiceConnection, MethodIBluetoothProfileServiceConnectionOnServiceConnected, TransactionIBluetoothProfileServiceConnectionOnServiceConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothProfileServiceConnection, MethodIBluetoothProfileServiceConnectionOnServiceConnected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothProfileServiceConnection+"."+MethodIBluetoothProfileServiceConnectionOnServiceConnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
 func (p *BluetoothProfileServiceConnectionProxy) OnServiceDisconnected(
 	ctx context.Context,
 	comp content.ComponentName,
-) error {
+) (_err error) {
 	_data := parcel.New()
-	defer _data.Recycle()
+	defer func() {
+		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothProfileServiceConnection+"."+MethodIBluetoothProfileServiceConnectionOnServiceDisconnected, "request", _cleanupErr)
+		}
+	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothProfileServiceConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothProfileServiceConnection, MethodIBluetoothProfileServiceConnectionOnServiceDisconnected)
 	_compiledDescs := []string{
@@ -124,12 +140,20 @@ func (p *BluetoothProfileServiceConnectionProxy) OnServiceDisconnected(
 		}
 	}
 
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothProfileServiceConnection, MethodIBluetoothProfileServiceConnectionOnServiceDisconnected)
+	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothProfileServiceConnection, MethodIBluetoothProfileServiceConnectionOnServiceDisconnected, TransactionIBluetoothProfileServiceConnectionOnServiceDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothProfileServiceConnection, MethodIBluetoothProfileServiceConnectionOnServiceDisconnected, _err)
 	}
 
-	_, _err = p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_replyOwned := _reply != nil && _reply != _data
+	if _replyOwned {
+		defer func() {
+			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothProfileServiceConnection+"."+MethodIBluetoothProfileServiceConnectionOnServiceDisconnected, "reply", _cleanupErr)
+			}
+		}()
+	}
 	return _err
 }
 
