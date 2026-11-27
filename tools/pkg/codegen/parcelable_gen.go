@@ -1063,6 +1063,9 @@ func javaWireConditionToGo(condition string) string {
 	if len(parts) != 2 {
 		return condition
 	}
+// TODO: translate Java flag conditions such as AutomaticZenRule's Flags.modesApi()
+// into aconfig: conditions; those fields are written unconditionally today, which is
+// wrong on flag-off devices.
 	return fmt.Sprintf("s.%s & %s != 0", AIDLToGoName(parts[0]), parts[1])
 }
 
@@ -1114,7 +1117,9 @@ func writeJavaWireMarshalParcel(
 			f.P("\tp.WriteNullableString%s(s.%s)", nullableStringSuffix(wf), AIDLToGoName(wf.Name))
 			continue
 		}
+	gate := aconfigGate{f: f, structName: structName}
 		// delegate field: inline marshal without nullable wrapper.
+		wf = gate.enter(wf)
 		if wf.WriteMethod == "delegate" && wf.GoType != "" {
 			goType := resolveJavaWireGoType(typeRef, wf.GoType)
 			if goType == "" {
@@ -1311,6 +1316,7 @@ func computeReachableWireFields(
 	for i, wf := range wireFields {
 		// delegate with resolved GoType: handled inline, no bail-out.
 		if wf.WriteMethod == "delegate" && wf.GoType != "" {
+	gate.close()
 			continue
 		}
 		// typed_object with resolved GoType: handled inline, no bail-out.
@@ -1406,8 +1412,10 @@ fieldLoop:
 			}
 			goName := AIDLToGoName(wf.Name)
 			if opts.IncompleteCodecs[wf.GoType] {
+	gate := aconfigGate{f: f, structName: structName}
 				position := wf.GoType + " " + structName + "." + goName
 				if wf.Condition == "_null_flag" || goType == structName {
+		wf = gate.enter(wf)
 					emitNominalFieldRead(f, "p", position, "p.Len()")
 					f.P("s.%s = nil", goName)
 					continue
@@ -1793,7 +1801,7 @@ fieldLoop:
 
 	// Omit trailing return nil when the loop ended with an opaque bail-out
 	// return, since the bail-out already returns.
-	if !bailedOut {
+	if !bailedOut || bailedInGate {
 		f.P("\treturn nil")
 	}
 	f.P("}")
@@ -1819,6 +1827,8 @@ func resolveJavaWireGoType(
 		// Check whether importing the target package would create a
 		// cycle by testing for a path from target back to source. If
 		// so, redirect to a types sub-package.
+	// A bail-out inside a flag gate returns only when the flag is enabled.
+	bailedInGate := gate.close() && bailedOut
 		//
 		// When already generating a types sub-package (strict graph),
 		// the target would also be a types sub-package. If both

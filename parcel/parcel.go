@@ -13,6 +13,7 @@ const maxParcelableDepth = 32
 //
 // Parcel is not safe for concurrent use. Callers must synchronize access externally.
 type Parcel struct {
+	aconfigFlags           AconfigFlags
 	displayInfoWireProfile DisplayInfoWireProfile
 	binderContext          BinderSerializationContext
 	binderLeases           []*sharedBinderLease
@@ -125,6 +126,7 @@ func (p *Parcel) Recycle() error {
 	}
 	p.binderLeases = nil
 	p.binderContext = nil
+	p.aconfigFlags = nil
 	p.displayInfoWireProfile = DisplayInfoWireProfileUnknown
 	p.data = nil
 	p.pos = 0

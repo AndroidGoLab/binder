@@ -19,9 +19,11 @@ const (
 //
 // Example: inspect the API level and native layout of a remote target.
 type ProtocolCapabilities struct {
-	APILevel int
+	APILevel               int
 	DisplayInfoWireProfile parcel.DisplayInfoWireProfile
 	SurfaceComposerCapture SurfaceComposerCapture
+	// AconfigFlags is the target image's read-only flag snapshot, or nil when unknown.
+	AconfigFlags parcel.AconfigFlags
 }
 
 // ProtocolCapabilitiesProvider supplies an immutable snapshot by value.

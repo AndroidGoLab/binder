@@ -28,6 +28,11 @@ func (r *profiledReceiver) OnTransaction(
 		profile = caps.DisplayInfoWireProfile
 		data.SetDisplayInfoWireProfile(profile)
 	}
+	flags := data.AconfigFlags()
+	if flags == nil {
+		flags = caps.AconfigFlags
+		data.SetAconfigFlags(flags)
+	}
 	data.SetTargetAPILevel(caps.APILevel)
 	data.SetBinderSerializationContext(binder.NewBinderSerializationContext(r.transport))
 	reply, err := r.receiver.OnTransaction(ctx, code, data)
@@ -35,6 +40,9 @@ func (r *profiledReceiver) OnTransaction(
 		reply.SetTargetAPILevel(caps.APILevel)
 		if reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 			reply.SetDisplayInfoWireProfile(profile)
+		}
+		if reply.AconfigFlags() == nil {
+			reply.SetAconfigFlags(flags)
 		}
 		reply.SetBinderSerializationContext(binder.NewBinderSerializationContext(r.transport))
 	}

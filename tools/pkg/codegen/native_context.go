@@ -80,6 +80,9 @@ func javaWireNeedsNativeContext(fields []parser.JavaWireField, opts GenOptions, 
 		if f.WriteMethod == "binder" || f.WriteMethod == "char_sequence" {
 			return true
 		}
+		if _, gated := aconfigConditionFlag(f.Condition); gated {
+			return true
+		}
 		if (f.WriteMethod == "delegate" || f.WriteMethod == "typed_object") && f.GoType != "" && typeNeedsNativeContext(&parser.TypeSpecifier{Name: f.GoType}, opts, seen) {
 			return true
 		}

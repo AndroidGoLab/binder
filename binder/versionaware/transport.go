@@ -50,9 +50,12 @@ type Transport struct {
 	table                       VersionTable
 	overrides                   VersionTable
 	surfaceComposerAndroid14R35 bool
-	surfaceComposerDiagnostic   string
-	version                     string
-	cachePath                   string
+	// aconfigOnce loads aconfigSnapshot from the device flag file on first use.
+	aconfigOnce               sync.Once
+	aconfigSnapshot           parcel.AconfigFlags
+	surfaceComposerDiagnostic string
+	version                   string
+	cachePath                 string
 	// Revision is the detected AOSP firmware revision (e.g. "36.r4").
 	// Set during NewTransport when libbinder.so symbol inspection
 	// narrows the candidates to exactly one. Empty if ambiguous.
@@ -1183,6 +1186,9 @@ func (t *Transport) Transact(
 		if reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 			reply.SetDisplayInfoWireProfile(caps.DisplayInfoWireProfile)
 		}
+		if reply.AconfigFlags() == nil {
+			reply.SetAconfigFlags(caps.AconfigFlags)
+		}
 	}
 	return reply, err
 }
@@ -1280,7 +1286,7 @@ func (t *Transport) APILevel() int {
 //
 // Example: choose a capture request format without inferring it from the API.
 func (t *Transport) ProtocolCapabilities() binder.ProtocolCapabilities {
-	caps := binder.ProtocolCapabilities{APILevel: t.apiLevel}
+	caps := binder.ProtocolCapabilities{APILevel: t.apiLevel, AconfigFlags: t.aconfigFlags()}
 	if t.surfaceComposerAndroid14R35 {
 		caps.SurfaceComposerCapture = binder.SurfaceComposerCaptureAndroid14R35
 	}

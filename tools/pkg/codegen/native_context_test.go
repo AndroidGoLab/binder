@@ -26,6 +26,9 @@ func TestMethodNativeContextReachability(t *testing.T) {
 	registry.Register("vendor.CharSequence", &parser.ParcelableDecl{ParcName: "CharSequence"})
 	registry.Register("example.PlainCycleA", &parser.ParcelableDecl{ParcName: "PlainCycleA", Fields: []*parser.FieldDecl{{Type: &parser.TypeSpecifier{Name: "PlainCycleB"}}}})
 	registry.Register("example.PlainCycleB", &parser.ParcelableDecl{ParcName: "PlainCycleB", Fields: []*parser.FieldDecl{{Type: &parser.TypeSpecifier{Name: "PlainCycleA"}}}})
+	registry.Register("example.FlagGated", &parser.ParcelableDecl{ParcName: "FlagGated", JavaWireFormat: []parser.JavaWireField{{Name: "Tail", WriteMethod: "int32", Condition: "aconfig:android.security.prevent_intent_redirect"}}})
+	registry.Register("example.FlagHolder", &parser.ParcelableDecl{ParcName: "FlagHolder", JavaWireFormat: []parser.JavaWireField{{WriteMethod: "int32"}, {WriteMethod: "typed_object", GoType: "example.FlagGated"}}})
+	registry.Register("example.MaskGated", &parser.ParcelableDecl{ParcName: "MaskGated", JavaWireFormat: []parser.JavaWireField{{Name: "Value", WriteMethod: "int32", Condition: "Mask & 1"}}})
 	registry.Register("other.Inner", &parser.ParcelableDecl{ParcName: "Inner"})
 	registry.Register("example.Outer.Nested", &parser.ParcelableDecl{ParcName: "Nested", Fields: []*parser.FieldDecl{{Type: &parser.TypeSpecifier{Name: "example.Outer.Sibling"}}}})
 	registry.Register("example.Outer.Sibling", &parser.ParcelableDecl{ParcName: "Sibling", NativeParcelable: true})
@@ -52,6 +55,9 @@ func TestMethodNativeContextReachability(t *testing.T) {
 		{"empty java wire", &parser.TypeSpecifier{Name: "EmptyJava"}, true},
 		{"direct java delegate", &parser.TypeSpecifier{Name: "JavaDelegate"}, true},
 		{"java wire override", &parser.TypeSpecifier{Name: "JavaOverride"}, false},
+		{"aconfig gated java wire", &parser.TypeSpecifier{Name: "FlagGated"}, true},
+		{"transitive aconfig gate", &parser.TypeSpecifier{Name: "FlagHolder"}, true},
+		{"bitmask gate", &parser.TypeSpecifier{Name: "MaskGated"}, false},
 		{"plain interface", &parser.TypeSpecifier{Name: "IPlain"}, true},
 		{"repeated text", &parser.TypeSpecifier{Name: "RepeatedText"}, true},
 		{"vendor binder", &parser.TypeSpecifier{Name: "vendor.IBinder"}, false},
