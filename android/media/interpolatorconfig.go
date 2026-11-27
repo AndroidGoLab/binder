@@ -24,9 +24,7 @@ func (s *InterpolatorConfig) MarshalParcel(
 	p.WriteInt32(int32(s.Type))
 	p.WriteFloat32(s.FirstSlope)
 	p.WriteFloat32(s.LastSlope)
-	if s.Xy == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Xy)))
 		for _, _item := range s.Xy {
 			p.WriteFloat32(_item)

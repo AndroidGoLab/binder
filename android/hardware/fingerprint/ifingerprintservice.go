@@ -186,7 +186,7 @@ func (p *FingerprintServiceProxy) CreateTestSession(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceCreateTestSession)
@@ -241,8 +241,8 @@ func (p *FingerprintServiceProxy) CreateTestSession(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -490,7 +490,7 @@ func (p *FingerprintServiceProxy) Authenticate(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceAuthenticate)
@@ -559,8 +559,8 @@ func (p *FingerprintServiceProxy) Authenticate(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -591,7 +591,7 @@ func (p *FingerprintServiceProxy) DetectFingerprint(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceDetectFingerprint)
@@ -656,8 +656,8 @@ func (p *FingerprintServiceProxy) DetectFingerprint(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -693,7 +693,7 @@ func (p *FingerprintServiceProxy) PrepareForAuthentication(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServicePrepareForAuthentication)
@@ -778,8 +778,8 @@ func (p *FingerprintServiceProxy) PrepareForAuthentication(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -865,7 +865,7 @@ func (p *FingerprintServiceProxy) CancelAuthentication(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceCancelAuthentication)
@@ -924,8 +924,8 @@ func (p *FingerprintServiceProxy) CancelAuthentication(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -951,7 +951,7 @@ func (p *FingerprintServiceProxy) CancelFingerprintDetect(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceCancelFingerprintDetect)
@@ -1006,8 +1006,8 @@ func (p *FingerprintServiceProxy) CancelFingerprintDetect(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -1034,7 +1034,7 @@ func (p *FingerprintServiceProxy) CancelAuthenticationFromService(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceCancelAuthenticationFromService)
@@ -1093,8 +1093,8 @@ func (p *FingerprintServiceProxy) CancelAuthenticationFromService(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -1123,7 +1123,7 @@ func (p *FingerprintServiceProxy) Enroll(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceEnroll)
@@ -1204,8 +1204,8 @@ func (p *FingerprintServiceProxy) Enroll(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -1235,7 +1235,7 @@ func (p *FingerprintServiceProxy) CancelEnrollment(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceCancelEnrollment)
@@ -1286,8 +1286,8 @@ func (p *FingerprintServiceProxy) CancelEnrollment(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -1314,7 +1314,7 @@ func (p *FingerprintServiceProxy) Remove(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceRemove)
@@ -1381,8 +1381,8 @@ func (p *FingerprintServiceProxy) Remove(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -1408,7 +1408,7 @@ func (p *FingerprintServiceProxy) RemoveAll(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceRemoveAll)
@@ -1471,8 +1471,8 @@ func (p *FingerprintServiceProxy) RemoveAll(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -1779,7 +1779,7 @@ func (p *FingerprintServiceProxy) GenerateChallenge(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceGenerateChallenge)
@@ -1846,8 +1846,8 @@ func (p *FingerprintServiceProxy) GenerateChallenge(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -1874,7 +1874,7 @@ func (p *FingerprintServiceProxy) RevokeChallenge(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceRevokeChallenge)
@@ -1937,8 +1937,8 @@ func (p *FingerprintServiceProxy) RevokeChallenge(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -2166,7 +2166,7 @@ func (p *FingerprintServiceProxy) InvalidateAuthenticatorId(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceInvalidateAuthenticatorId)
@@ -2221,8 +2221,8 @@ func (p *FingerprintServiceProxy) InvalidateAuthenticatorId(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -2315,7 +2315,7 @@ func (p *FingerprintServiceProxy) ResetLockout(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceResetLockout)
@@ -2378,8 +2378,8 @@ func (p *FingerprintServiceProxy) ResetLockout(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -2404,7 +2404,7 @@ func (p *FingerprintServiceProxy) AddLockoutResetCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceAddLockoutResetCallback)
@@ -2455,8 +2455,8 @@ func (p *FingerprintServiceProxy) AddLockoutResetCallback(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -2524,7 +2524,7 @@ func (p *FingerprintServiceProxy) AddClientActiveCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceAddClientActiveCallback)
@@ -2571,8 +2571,8 @@ func (p *FingerprintServiceProxy) AddClientActiveCallback(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -2596,7 +2596,7 @@ func (p *FingerprintServiceProxy) RemoveClientActiveCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceRemoveClientActiveCallback)
@@ -2643,8 +2643,8 @@ func (p *FingerprintServiceProxy) RemoveClientActiveCallback(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -2804,7 +2804,7 @@ func (p *FingerprintServiceProxy) AddAuthenticatorsRegisteredCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceAddAuthenticatorsRegisteredCallback)
@@ -2851,8 +2851,8 @@ func (p *FingerprintServiceProxy) AddAuthenticatorsRegisteredCallback(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -3083,7 +3083,7 @@ func (p *FingerprintServiceProxy) SetUdfpsOverlayController(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceSetUdfpsOverlayController)
@@ -3130,8 +3130,8 @@ func (p *FingerprintServiceProxy) SetUdfpsOverlayController(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -3155,7 +3155,7 @@ func (p *FingerprintServiceProxy) SetSidefpsController(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceSetSidefpsController)
@@ -3202,8 +3202,8 @@ func (p *FingerprintServiceProxy) SetSidefpsController(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -3227,7 +3227,7 @@ func (p *FingerprintServiceProxy) RegisterAuthenticationStateListener(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceRegisterAuthenticationStateListener)
@@ -3274,8 +3274,8 @@ func (p *FingerprintServiceProxy) RegisterAuthenticationStateListener(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -3299,7 +3299,7 @@ func (p *FingerprintServiceProxy) UnregisterAuthenticationStateListener(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceUnregisterAuthenticationStateListener)
@@ -3346,8 +3346,8 @@ func (p *FingerprintServiceProxy) UnregisterAuthenticationStateListener(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -3371,7 +3371,7 @@ func (p *FingerprintServiceProxy) RegisterBiometricStateListener(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintService, MethodIFingerprintServiceRegisterBiometricStateListener)
@@ -3418,8 +3418,8 @@ func (p *FingerprintServiceProxy) RegisterBiometricStateListener(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -3537,7 +3537,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3656,7 +3656,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3708,7 +3708,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3780,7 +3780,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3836,7 +3836,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3872,7 +3872,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3912,7 +3912,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3981,7 +3981,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4015,7 +4015,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4064,7 +4064,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4109,7 +4109,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4240,7 +4240,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4283,7 +4283,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4377,7 +4377,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4442,7 +4442,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4476,7 +4476,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4517,7 +4517,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4548,7 +4548,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4633,7 +4633,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4743,7 +4743,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4774,7 +4774,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4805,7 +4805,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4836,7 +4836,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4867,7 +4867,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

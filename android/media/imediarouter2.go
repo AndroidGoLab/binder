@@ -70,7 +70,7 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRouterRegistered)
@@ -149,7 +149,7 @@ func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRoutesUpdated)
@@ -230,7 +230,7 @@ func (p *MediaRouter2Proxy) NotifySessionCreated(
 				return _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -245,7 +245,7 @@ func (p *MediaRouter2Proxy) NotifySessionCreated(
 						return _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			}
 		}
@@ -385,7 +385,7 @@ func (p *MediaRouter2Proxy) RequestCreateSessionByManager(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2RequestCreateSessionByManager)

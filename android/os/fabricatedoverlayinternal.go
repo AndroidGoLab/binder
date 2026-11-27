@@ -26,9 +26,7 @@ func (s *FabricatedOverlayInternal) MarshalParcel(
 	p.WriteString16(s.OverlayName)
 	p.WriteString16(s.TargetPackageName)
 	p.WriteString16(s.TargetOverlayable)
-	if s.Entries == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Entries)))
 		for _, _item := range s.Entries {
 			p.WriteInt32(1)

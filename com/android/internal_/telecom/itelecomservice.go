@@ -2797,7 +2797,7 @@ func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceGetAdnUriForPhoneAccount)
@@ -2850,8 +2850,8 @@ func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -3015,7 +3015,7 @@ func (p *TelecomServiceProxy) AddNewIncomingCall(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceAddNewIncomingCall)
@@ -3078,8 +3078,8 @@ func (p *TelecomServiceProxy) AddNewIncomingCall(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -3105,7 +3105,7 @@ func (p *TelecomServiceProxy) AddNewIncomingConference(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceAddNewIncomingConference)
@@ -3168,8 +3168,8 @@ func (p *TelecomServiceProxy) AddNewIncomingConference(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -3194,7 +3194,7 @@ func (p *TelecomServiceProxy) AddNewUnknownCall(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceAddNewUnknownCall)
@@ -3253,8 +3253,8 @@ func (p *TelecomServiceProxy) AddNewUnknownCall(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -3280,7 +3280,7 @@ func (p *TelecomServiceProxy) StartConference(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceStartConference)
@@ -3357,8 +3357,8 @@ func (p *TelecomServiceProxy) StartConference(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -3384,7 +3384,7 @@ func (p *TelecomServiceProxy) PlaceCall(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServicePlaceCall)
@@ -3451,8 +3451,8 @@ func (p *TelecomServiceProxy) PlaceCall(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -3646,7 +3646,7 @@ func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceCreateManageBlockedNumbersIntent)
@@ -3689,8 +3689,8 @@ func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -3724,7 +3724,7 @@ func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceCreateLaunchEmergencyDialerIntent)
@@ -3767,8 +3767,8 @@ func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -3986,7 +3986,7 @@ func (p *TelecomServiceProxy) AcceptHandover(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceAcceptHandover)
@@ -4053,8 +4053,8 @@ func (p *TelecomServiceProxy) AcceptHandover(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -4178,7 +4178,7 @@ func (p *TelecomServiceProxy) HandleCallIntent(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceHandleCallIntent)
@@ -4231,8 +4231,8 @@ func (p *TelecomServiceProxy) HandleCallIntent(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -4973,7 +4973,7 @@ func (p *TelecomServiceProxy) AddCall(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceAddCall)
@@ -5038,8 +5038,8 @@ func (p *TelecomServiceProxy) AddCall(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -5811,7 +5811,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5895,7 +5895,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5943,7 +5943,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5988,7 +5988,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6048,7 +6048,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6099,7 +6099,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6172,7 +6172,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6201,7 +6201,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6316,7 +6316,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6376,7 +6376,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6617,7 +6617,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

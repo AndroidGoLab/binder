@@ -22,33 +22,25 @@ func (s *CodecInfoLeAudio) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.ChannelMode == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ChannelMode)))
 		for _, _item := range s.ChannelMode {
 			p.WritePaddedByte(byte(_item))
 		}
 	}
-	if s.SamplingFrequencyHz == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SamplingFrequencyHz)))
 		for _, _item := range s.SamplingFrequencyHz {
 			p.WriteInt32(_item)
 		}
 	}
-	if s.FrameDurationUs == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.FrameDurationUs)))
 		for _, _item := range s.FrameDurationUs {
 			p.WriteInt32(_item)
 		}
 	}
-	if s.Bitdepth == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Bitdepth)))
 		for _, _item := range s.Bitdepth {
 			p.WriteInt32(_item)

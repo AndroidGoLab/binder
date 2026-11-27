@@ -120,7 +120,7 @@ func (p *DeviceStateManagerProxy) RegisterCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDeviceStateManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceStateManager, MethodIDeviceStateManagerRegisterCallback)
@@ -167,8 +167,8 @@ func (p *DeviceStateManagerProxy) RegisterCallback(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -194,7 +194,7 @@ func (p *DeviceStateManagerProxy) RequestState(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDeviceStateManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceStateManager, MethodIDeviceStateManagerRequestState)
@@ -249,8 +249,8 @@ func (p *DeviceStateManagerProxy) RequestState(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -315,7 +315,7 @@ func (p *DeviceStateManagerProxy) RequestBaseStateOverride(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDeviceStateManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceStateManager, MethodIDeviceStateManagerRequestBaseStateOverride)
@@ -370,8 +370,8 @@ func (p *DeviceStateManagerProxy) RequestBaseStateOverride(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -533,7 +533,7 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -570,7 +570,7 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -616,7 +616,7 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

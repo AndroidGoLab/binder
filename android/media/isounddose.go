@@ -133,9 +133,7 @@ func (p *SoundDoseProxy) ResetCsd(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(currentCsd)
-		if records == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(records)))
 			for _, _item := range records {
 				_data.WriteInt32(1)
@@ -151,9 +149,7 @@ func (p *SoundDoseProxy) ResetCsd(
 			case 0:
 				_data.WriteFloat32(currentCsd)
 			case 1:
-				if records == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(records)))
 					for _, _item := range records {
 						_data.WriteInt32(1)
@@ -292,9 +288,7 @@ func (p *SoundDoseProxy) InitCachedAudioDeviceCategories(
 		"[Landroid/media/ISoundDose$AudioDeviceCategory;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if audioDevices == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(audioDevices)))
 			for _, _item := range audioDevices {
 				_data.WriteInt32(1)
@@ -308,9 +302,7 @@ func (p *SoundDoseProxy) InitCachedAudioDeviceCategories(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if audioDevices == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(audioDevices)))
 					for _, _item := range audioDevices {
 						_data.WriteInt32(1)

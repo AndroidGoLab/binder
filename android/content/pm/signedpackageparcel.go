@@ -20,7 +20,11 @@ func (s *SignedPackageParcel) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.PackageName)
-	p.WriteByteArray(s.CertificateDigest)
+	if s.CertificateDigest == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.CertificateDigest)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

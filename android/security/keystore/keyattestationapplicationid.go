@@ -18,9 +18,7 @@ func (s *KeyAttestationApplicationId) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.PackageInfos == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.PackageInfos)))
 		for _, _item := range s.PackageInfos {
 			p.WriteInt32(1)

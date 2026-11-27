@@ -154,7 +154,7 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITunerResourceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRegisterClientProfile)
@@ -218,8 +218,8 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -242,6 +242,8 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 					return _err
 				}
 			}
+		} else {
+			(*clientId) = nil
 		}
 	}
 
@@ -866,6 +868,8 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 					return _result, _err
 				}
 			}
+		} else {
+			(*frontendHandle) = nil
 		}
 	}
 
@@ -1216,6 +1220,8 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 					return _result, _err
 				}
 			}
+		} else {
+			(*demuxHandle) = nil
 		}
 	}
 
@@ -1311,6 +1317,8 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 					return _result, _err
 				}
 			}
+		} else {
+			(*descramblerHandle) = nil
 		}
 	}
 
@@ -1406,6 +1414,8 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 					return _result, _err
 				}
 			}
+		} else {
+			(*casSessionHandle) = nil
 		}
 	}
 
@@ -1501,6 +1511,8 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 					return _result, _err
 				}
 			}
+		} else {
+			(*ciCamHandle) = nil
 		}
 	}
 
@@ -1596,6 +1608,8 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 					return _result, _err
 				}
 			}
+		} else {
+			(*lnbHandle) = nil
 		}
 	}
 
@@ -2528,7 +2542,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

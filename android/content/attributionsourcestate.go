@@ -42,9 +42,7 @@ func (s *AttributionSourceState) MarshalParcel(
 			p.WriteString16(_item)
 		}
 	}
-	if s.Next == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Next)))
 		for _, _item := range s.Next {
 			p.WriteInt32(1)

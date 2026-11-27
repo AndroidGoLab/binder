@@ -252,9 +252,7 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 		if _err := clientConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if clientEffects == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(clientEffects)))
 			for _, _item := range clientEffects {
 				_data.WriteInt32(1)
@@ -267,9 +265,7 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 		if _err := deviceConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if effects == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(effects)))
 			for _, _item := range effects {
 				_data.WriteInt32(1)
@@ -297,9 +293,7 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 					return _err
 				}
 			case 3:
-				if clientEffects == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(clientEffects)))
 					for _, _item := range clientEffects {
 						_data.WriteInt32(1)
@@ -314,9 +308,7 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 					return _err
 				}
 			case 5:
-				if effects == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(effects)))
 					for _, _item := range effects {
 						_data.WriteInt32(1)

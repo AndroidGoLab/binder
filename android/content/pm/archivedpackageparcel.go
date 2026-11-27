@@ -37,9 +37,7 @@ func (s *ArchivedPackageParcel) MarshalParcel(
 	p.WriteString16(s.DefaultToDeviceProtectedStorage)
 	p.WriteString16(s.RequestLegacyExternalStorage)
 	p.WriteString16(s.UserDataFragile)
-	if s.ArchivedActivities == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ArchivedActivities)))
 		for _, _item := range s.ArchivedActivities {
 			p.WriteInt32(1)

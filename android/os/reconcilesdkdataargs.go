@@ -27,9 +27,7 @@ func (s *ReconcileSdkDataArgs) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.Uuid)
 	p.WriteString16(s.PackageName)
-	if s.SubDirNames == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SubDirNames)))
 		for _, _item := range s.SubDirNames {
 			p.WriteString16(_item)

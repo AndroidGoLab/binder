@@ -81,7 +81,7 @@ func (p *GeofenceHardwareProxy) SetGpsGeofenceHardware(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareSetGpsGeofenceHardware)
@@ -128,8 +128,8 @@ func (p *GeofenceHardwareProxy) SetGpsGeofenceHardware(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -153,7 +153,7 @@ func (p *GeofenceHardwareProxy) SetFusedGeofenceHardware(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareSetFusedGeofenceHardware)
@@ -200,8 +200,8 @@ func (p *GeofenceHardwareProxy) SetFusedGeofenceHardware(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -344,7 +344,7 @@ func (p *GeofenceHardwareProxy) AddCircularFence(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareAddCircularFence)
@@ -405,8 +405,8 @@ func (p *GeofenceHardwareProxy) AddCircularFence(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -636,7 +636,7 @@ func (p *GeofenceHardwareProxy) RegisterForMonitorStateChangeCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareRegisterForMonitorStateChangeCallback)
@@ -687,8 +687,8 @@ func (p *GeofenceHardwareProxy) RegisterForMonitorStateChangeCallback(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -718,7 +718,7 @@ func (p *GeofenceHardwareProxy) UnregisterForMonitorStateChangeCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareUnregisterForMonitorStateChangeCallback)
@@ -769,8 +769,8 @@ func (p *GeofenceHardwareProxy) UnregisterForMonitorStateChangeCallback(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -830,7 +830,7 @@ func (s *GeofenceHardwareStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -861,7 +861,7 @@ func (s *GeofenceHardwareStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -939,7 +939,7 @@ func (s *GeofenceHardwareStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1033,7 +1033,7 @@ func (s *GeofenceHardwareStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1069,7 +1069,7 @@ func (s *GeofenceHardwareStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

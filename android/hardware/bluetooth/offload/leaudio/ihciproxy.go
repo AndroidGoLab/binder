@@ -56,7 +56,7 @@ func (p *HciProxyProxy) RegisterCallbacks(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIHciProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHciProxy, MethodIHciProxyRegisterCallbacks)
@@ -103,8 +103,8 @@ func (p *HciProxyProxy) RegisterCallbacks(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -137,7 +137,11 @@ func (p *HciProxyProxy) SendPacket(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(handle)
 		_data.WriteInt32(sequence_number)
-		_data.WriteByteArray(data)
+		if data == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(data)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -147,7 +151,11 @@ func (p *HciProxyProxy) SendPacket(
 			case 1:
 				_data.WriteInt32(sequence_number)
 			case 2:
-				_data.WriteByteArray(data)
+				if data == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(data)
+				}
 			}
 		}
 	}
@@ -213,7 +221,7 @@ func (s *HciProxyStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

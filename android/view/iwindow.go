@@ -349,7 +349,7 @@ func (p *WindowProxy) ShowInsets(
 				return _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -366,7 +366,7 @@ func (p *WindowProxy) ShowInsets(
 						return _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			}
 		}
@@ -417,7 +417,7 @@ func (p *WindowProxy) HideInsets(
 				return _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -434,7 +434,7 @@ func (p *WindowProxy) HideInsets(
 						return _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			}
 		}
@@ -709,7 +709,7 @@ func (p *WindowProxy) DispatchWallpaperCommand(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWindow)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowDispatchWallpaperCommand)
@@ -912,7 +912,7 @@ func (p *WindowProxy) RequestAppKeyboardShortcuts(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWindow)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowRequestAppKeyboardShortcuts)
@@ -969,7 +969,7 @@ func (p *WindowProxy) RequestScrollCapture(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWindow)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowRequestScrollCapture)

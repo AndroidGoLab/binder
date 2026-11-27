@@ -23,9 +23,7 @@ func (s *SatelliteCapabilities) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.SupportedRadioTechnologies == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SupportedRadioTechnologies)))
 		for _, _item := range s.SupportedRadioTechnologies {
 			p.WriteInt32(int32(_item))
@@ -33,17 +31,13 @@ func (s *SatelliteCapabilities) MarshalParcel(
 	}
 	p.WriteBool(s.IsPointingRequired)
 	p.WriteInt32(s.MaxBytesPerOutgoingDatagram)
-	if s.AntennaPositionKeys == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AntennaPositionKeys)))
 		for _, _item := range s.AntennaPositionKeys {
 			p.WriteInt32(_item)
 		}
 	}
-	if s.AntennaPositionValues == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AntennaPositionValues)))
 		for _, _item := range s.AntennaPositionValues {
 			p.WriteInt32(1)

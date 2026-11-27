@@ -122,7 +122,11 @@ func (u *StatsBootstrapAtomValue) MarshalParcel(
 	case StatsBootstrapAtomValueTagStringValue:
 		p.WriteString16(u.StringValue)
 	case StatsBootstrapAtomValueTagBytesValue:
-		p.WriteByteArray(u.BytesValue)
+		if u.BytesValue == nil {
+			p.WriteInt32(0)
+		} else {
+			p.WriteByteArray(u.BytesValue)
+		}
 	default:
 		return fmt.Errorf("unknown union tag %d for StatsBootstrapAtomValue", u.Tag)
 	}

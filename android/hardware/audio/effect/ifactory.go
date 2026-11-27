@@ -76,7 +76,7 @@ func (p *FactoryProxy) QueryEffects(
 				return _result, _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 		if implementation != nil {
 			_data.WriteInt32(1)
@@ -84,7 +84,7 @@ func (p *FactoryProxy) QueryEffects(
 				return _result, _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 		if proxy != nil {
 			_data.WriteInt32(1)
@@ -92,7 +92,7 @@ func (p *FactoryProxy) QueryEffects(
 				return _result, _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -105,7 +105,7 @@ func (p *FactoryProxy) QueryEffects(
 						return _result, _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			case 1:
 				if implementation != nil {
@@ -114,7 +114,7 @@ func (p *FactoryProxy) QueryEffects(
 						return _result, _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			case 2:
 				if proxy != nil {
@@ -123,7 +123,7 @@ func (p *FactoryProxy) QueryEffects(
 						return _result, _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			}
 		}
@@ -202,7 +202,7 @@ func (p *FactoryProxy) QueryProcessing(
 				return _result, _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -215,7 +215,7 @@ func (p *FactoryProxy) QueryProcessing(
 						return _result, _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			}
 		}
@@ -285,7 +285,7 @@ func (p *FactoryProxy) CreateEffect(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFactory)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFactory, MethodIFactoryCreateEffect)
@@ -334,8 +334,8 @@ func (p *FactoryProxy) CreateEffect(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -367,7 +367,7 @@ func (p *FactoryProxy) DestroyEffect(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFactory)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFactory, MethodIFactoryDestroyEffect)
@@ -414,8 +414,8 @@ func (p *FactoryProxy) DestroyEffect(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -560,7 +560,7 @@ func (s *FactoryStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -594,7 +594,7 @@ func (s *FactoryStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

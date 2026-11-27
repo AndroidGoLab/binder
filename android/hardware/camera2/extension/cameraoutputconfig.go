@@ -53,9 +53,7 @@ func (s *CameraOutputConfig) MarshalParcel(
 	}
 	p.WriteInt32(s.SurfaceGroupId)
 	p.WriteString16(s.PhysicalCameraId)
-	if s.SharedSurfaceConfigs == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SharedSurfaceConfigs)))
 		for _, _item := range s.SharedSurfaceConfigs {
 			p.WriteInt32(1)

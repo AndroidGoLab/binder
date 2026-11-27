@@ -498,6 +498,8 @@ func (p *AidlTestProxy) ListParcelableLonger(
 					return _result, _err
 				}
 			}
+		} else {
+			(*list) = nil
 		}
 	}
 
@@ -609,6 +611,8 @@ func (p *AidlTestProxy) ListParcelableShorter(
 					return _result, _err
 				}
 			}
+		} else {
+			(*list) = nil
 		}
 	}
 
@@ -750,6 +754,8 @@ func (p *AidlTestProxy) BooleanArray(
 					return _result, _err
 				}
 			}
+		} else {
+			(*a1) = nil
 		}
 	}
 	if _sent2 {
@@ -768,6 +774,8 @@ func (p *AidlTestProxy) BooleanArray(
 					return _result, _err
 				}
 			}
+		} else {
+			(*a2) = nil
 		}
 	}
 
@@ -911,6 +919,8 @@ func (p *AidlTestProxy) CharArray(
 				}
 				(*a1)[_i] = uint16(_raw)
 			}
+		} else {
+			(*a1) = nil
 		}
 	}
 	if _sent2 {
@@ -930,6 +940,8 @@ func (p *AidlTestProxy) CharArray(
 				}
 				(*a2)[_i] = uint16(_raw)
 			}
+		} else {
+			(*a2) = nil
 		}
 	}
 
@@ -1071,6 +1083,8 @@ func (p *AidlTestProxy) IntArray(
 					return _result, _err
 				}
 			}
+		} else {
+			(*a1) = nil
 		}
 	}
 	if _sent2 {
@@ -1089,6 +1103,8 @@ func (p *AidlTestProxy) IntArray(
 					return _result, _err
 				}
 			}
+		} else {
+			(*a2) = nil
 		}
 	}
 
@@ -1230,6 +1246,8 @@ func (p *AidlTestProxy) LongArray(
 					return _result, _err
 				}
 			}
+		} else {
+			(*a1) = nil
 		}
 	}
 	if _sent2 {
@@ -1248,6 +1266,8 @@ func (p *AidlTestProxy) LongArray(
 					return _result, _err
 				}
 			}
+		} else {
+			(*a2) = nil
 		}
 	}
 
@@ -1389,6 +1409,8 @@ func (p *AidlTestProxy) FloatArray(
 					return _result, _err
 				}
 			}
+		} else {
+			(*a1) = nil
 		}
 	}
 	if _sent2 {
@@ -1407,6 +1429,8 @@ func (p *AidlTestProxy) FloatArray(
 					return _result, _err
 				}
 			}
+		} else {
+			(*a2) = nil
 		}
 	}
 
@@ -1548,6 +1572,8 @@ func (p *AidlTestProxy) DoubleArray(
 					return _result, _err
 				}
 			}
+		} else {
+			(*a1) = nil
 		}
 	}
 	if _sent2 {
@@ -1566,6 +1592,8 @@ func (p *AidlTestProxy) DoubleArray(
 					return _result, _err
 				}
 			}
+		} else {
+			(*a2) = nil
 		}
 	}
 
@@ -1707,6 +1735,8 @@ func (p *AidlTestProxy) StringArray(
 					return _result, _err
 				}
 			}
+		} else {
+			(*a1) = nil
 		}
 	}
 	if _sent2 {
@@ -1725,6 +1755,8 @@ func (p *AidlTestProxy) StringArray(
 					return _result, _err
 				}
 			}
+		} else {
+			(*a2) = nil
 		}
 	}
 
@@ -1885,6 +1917,8 @@ func (p *AidlTestProxy) ParcelableArray(
 					return _result, _err
 				}
 			}
+		} else {
+			(*a1) = nil
 		}
 	}
 	if _sent2 {
@@ -1905,6 +1939,8 @@ func (p *AidlTestProxy) ParcelableArray(
 					return _result, _err
 				}
 			}
+		} else {
+			(*a2) = nil
 		}
 	}
 

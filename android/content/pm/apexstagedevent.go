@@ -18,9 +18,7 @@ func (s *ApexStagedEvent) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.StagedApexModuleNames == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.StagedApexModuleNames)))
 		for _, _item := range s.StagedApexModuleNames {
 			p.WriteString16(_item)

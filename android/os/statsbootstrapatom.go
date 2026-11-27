@@ -20,9 +20,7 @@ func (s *StatsBootstrapAtom) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.AtomId)
-	if s.Values == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Values)))
 		for _, _item := range s.Values {
 			p.WriteInt32(1)

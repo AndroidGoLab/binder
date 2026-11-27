@@ -25,11 +25,13 @@ func (s *IBinaryTransparencyServiceApexInfo) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.PackageName)
 	p.WriteInt64(s.LongVersion)
-	p.WriteByteArray(s.Digest)
-	p.WriteInt32(s.DigestAlgorithm)
-	if s.SignerDigests == nil {
-		p.WriteInt32(-1)
+	if s.Digest == nil {
+		p.WriteInt32(0)
 	} else {
+		p.WriteByteArray(s.Digest)
+	}
+	p.WriteInt32(s.DigestAlgorithm)
+	{
 		p.WriteInt32(int32(len(s.SignerDigests)))
 		for _, _item := range s.SignerDigests {
 			p.WriteString16(_item)

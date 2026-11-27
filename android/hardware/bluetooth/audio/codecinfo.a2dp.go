@@ -22,26 +22,24 @@ func (s *CodecInfoA2dp) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.Capabilities)
-	if s.ChannelMode == nil {
-		p.WriteInt32(-1)
+	if s.Capabilities == nil {
+		p.WriteInt32(0)
 	} else {
+		p.WriteByteArray(s.Capabilities)
+	}
+	{
 		p.WriteInt32(int32(len(s.ChannelMode)))
 		for _, _item := range s.ChannelMode {
 			p.WritePaddedByte(byte(_item))
 		}
 	}
-	if s.SamplingFrequencyHz == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SamplingFrequencyHz)))
 		for _, _item := range s.SamplingFrequencyHz {
 			p.WriteInt32(_item)
 		}
 	}
-	if s.Bitdepth == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Bitdepth)))
 		for _, _item := range s.Bitdepth {
 			p.WriteInt32(_item)

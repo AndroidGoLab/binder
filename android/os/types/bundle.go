@@ -46,18 +46,8 @@ type BundleEntry struct {
 const (
 	bundleMagic       = 0x4C444E42 // 'BNDL'
 	bundleMagicNative = 0x4C444E44 // 'BNDN'
-
-	// Parcel.VAL_* value type tags.
-	bundleValNull        = -1
-	bundleValString      = 0
-	bundleValInteger     = 1
-	bundleValBundle      = 3
-	bundleValLong        = 6
-	bundleValBoolean     = 9
-	bundleValStringArray = 14
-
-	maxBundleEntries = 1 << 16
-	maxBundleDepth   = 32
+	maxBundleEntries  = 1 << 16
+	maxBundleDepth    = 32
 )
 
 var _ parcel.Parcelable = (*Bundle)(nil)
@@ -239,27 +229,27 @@ func readBundleValue(p *parcel.Parcel, depth int) (_ any, ok bool, _ error) {
 		return nil, false, err
 	}
 	switch typ {
-	case bundleValNull:
+	case parcel.ValNull:
 		return nil, true, nil
-	case bundleValString:
+	case parcel.ValString:
 		s, err := p.ReadNullableString16()
 		if err != nil || s == nil {
 			return nil, err == nil, err
 		}
 		return *s, true, nil
-	case bundleValInteger:
+	case parcel.ValInteger:
 		v, err := p.ReadInt32()
 		return v, err == nil, err
-	case bundleValLong:
+	case parcel.ValLong:
 		v, err := p.ReadInt64()
 		return v, err == nil, err
-	case bundleValBoolean:
+	case parcel.ValBoolean:
 		v, err := p.ReadInt32()
 		return v != 0, err == nil, err
-	case bundleValBundle:
+	case parcel.ValBundle:
 		v, err := readBundle(p, depth+1)
 		return v, err == nil, err
-	case bundleValStringArray:
+	case parcel.ValStringArray:
 		v, err := readStringArray(p)
 		return v, err == nil, err
 	default:
@@ -270,29 +260,29 @@ func readBundleValue(p *parcel.Parcel, depth int) (_ any, ok bool, _ error) {
 func writeBundleValue(ctx context.Context, p *parcel.Parcel, value any) error {
 	switch v := value.(type) {
 	case nil:
-		p.WriteInt32(bundleValNull)
+		p.WriteInt32(parcel.ValNull)
 	case string:
-		p.WriteInt32(bundleValString)
+		p.WriteInt32(parcel.ValString)
 		p.WriteString16(v)
 	case int32:
-		p.WriteInt32(bundleValInteger)
+		p.WriteInt32(parcel.ValInteger)
 		p.WriteInt32(v)
 	case int64:
-		p.WriteInt32(bundleValLong)
+		p.WriteInt32(parcel.ValLong)
 		p.WriteInt64(v)
 	case bool:
-		p.WriteInt32(bundleValBoolean)
+		p.WriteInt32(parcel.ValBoolean)
 		if v {
 			p.WriteInt32(1)
 		} else {
 			p.WriteInt32(0)
 		}
 	case *Bundle:
-		p.WriteInt32(bundleValBundle)
+		p.WriteInt32(parcel.ValBundle)
 		return WriteBundle(ctx, p, v)
 	case []string:
-		p.WriteInt32(bundleValStringArray)
-		writeStringArray(p, v)
+		p.WriteInt32(parcel.ValStringArray)
+		p.WriteStringList(v)
 	default:
 		return fmt.Errorf("unsupported bundle value type %T", value)
 	}
@@ -324,16 +314,4 @@ func readStringArray(p *parcel.Parcel) ([]string, error) {
 		}
 	}
 	return out, nil
-}
-
-// writeStringArray writes Parcel.writeStringArray; a nil slice is null (-1).
-func writeStringArray(p *parcel.Parcel, v []string) {
-	if v == nil {
-		p.WriteInt32(-1)
-		return
-	}
-	p.WriteInt32(int32(len(v)))
-	for _, s := range v {
-		p.WriteString16(s)
-	}
 }

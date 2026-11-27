@@ -39,9 +39,7 @@ func (s *Endpoint) MarshalParcel(
 	if _err := s.DownDataQueueParcelable.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.SharedMemories == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SharedMemories)))
 		for _, _item := range s.SharedMemories {
 			p.WriteInt32(1)

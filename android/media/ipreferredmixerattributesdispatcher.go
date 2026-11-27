@@ -71,7 +71,7 @@ func (p *PreferredMixerAttributesDispatcherProxy) DispatchPrefMixerAttributesCha
 				return _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -91,7 +91,7 @@ func (p *PreferredMixerAttributesDispatcherProxy) DispatchPrefMixerAttributesCha
 						return _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			}
 		}

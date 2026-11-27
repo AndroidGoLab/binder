@@ -115,13 +115,21 @@ func (p *TunerLnbCallbackProxy) OnDiseqcMessage(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(diseqcMessage)
+		if diseqcMessage == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(diseqcMessage)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(diseqcMessage)
+				if diseqcMessage == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(diseqcMessage)
+				}
 			}
 		}
 	}

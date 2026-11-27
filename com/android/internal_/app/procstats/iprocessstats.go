@@ -131,6 +131,8 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 					return _result, _err
 				}
 			}
+		} else {
+			(*historic) = nil
 		}
 	}
 
@@ -332,6 +334,8 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 					return _result, _err
 				}
 			}
+		} else {
+			(*committedStats) = nil
 		}
 	}
 
@@ -438,6 +442,8 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 					return _result, _err
 				}
 			}
+		} else {
+			(*committedStats) = nil
 		}
 	}
 	if _sent4 {

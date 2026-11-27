@@ -19,8 +19,16 @@ func (s *RemotelyProvisionedKey) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.KeyBlob)
-	p.WriteByteArray(s.EncodedCertChain)
+	if s.KeyBlob == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.KeyBlob)
+	}
+	if s.EncodedCertChain == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.EncodedCertChain)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

@@ -78,7 +78,7 @@ func (p *MediaRoute2ProviderServiceProxy) SetCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaRoute2ProviderService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRoute2ProviderService, MethodIMediaRoute2ProviderServiceSetCallback)
@@ -238,7 +238,7 @@ func (p *MediaRoute2ProviderServiceProxy) RequestCreateSession(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaRoute2ProviderService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRoute2ProviderService, MethodIMediaRoute2ProviderServiceRequestCreateSession)
@@ -258,7 +258,7 @@ func (p *MediaRoute2ProviderServiceProxy) RequestCreateSession(
 				return _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -277,7 +277,7 @@ func (p *MediaRoute2ProviderServiceProxy) RequestCreateSession(
 						return _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			}
 		}

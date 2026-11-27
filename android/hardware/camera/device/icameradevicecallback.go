@@ -293,6 +293,8 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 					return _result, _err
 				}
 			}
+		} else {
+			(*buffers) = nil
 		}
 	}
 

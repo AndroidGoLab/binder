@@ -136,7 +136,11 @@ func (p *FileProxy) Write(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(offset)
-		_data.WriteByteArray(buffer)
+		if buffer == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(buffer)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -144,7 +148,11 @@ func (p *FileProxy) Write(
 			case 0:
 				_data.WriteInt64(offset)
 			case 1:
-				_data.WriteByteArray(buffer)
+				if buffer == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(buffer)
+				}
 			}
 		}
 	}
@@ -380,7 +388,11 @@ func (s *FileStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIFileWrite:
 		_arg_offset, _err := _data.ReadInt64()

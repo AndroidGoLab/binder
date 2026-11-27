@@ -35,9 +35,7 @@ func (s *DisplayMode) MarshalParcel(
 	}
 	p.WriteFloat32(s.XDpi)
 	p.WriteFloat32(s.YDpi)
-	if s.SupportedHdrTypes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SupportedHdrTypes)))
 		for _, _item := range s.SupportedHdrTypes {
 			p.WriteInt32(_item)

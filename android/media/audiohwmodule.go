@@ -24,9 +24,7 @@ func (s *AudioHwModule) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Handle)
 	p.WriteString16(s.Name)
-	if s.Ports == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Ports)))
 		for _, _item := range s.Ports {
 			p.WriteInt32(1)
@@ -35,9 +33,7 @@ func (s *AudioHwModule) MarshalParcel(
 			}
 		}
 	}
-	if s.Routes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Routes)))
 		for _, _item := range s.Routes {
 			p.WriteInt32(1)

@@ -20,9 +20,7 @@ func (s *SizeList) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Format)
-	if s.Sizes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Sizes)))
 		for _, _item := range s.Sizes {
 			p.WriteInt32(1)

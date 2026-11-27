@@ -20,7 +20,11 @@ func (s *MetadataLtvVendorSpecific) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.CompanyId)
-	p.WriteByteArray(s.OpaqueValue)
+	if s.OpaqueValue == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.OpaqueValue)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

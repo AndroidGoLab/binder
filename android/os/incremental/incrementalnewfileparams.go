@@ -22,8 +22,16 @@ func (s *IncrementalNewFileParams) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.Size)
-	p.WriteByteArray(s.FileId)
-	p.WriteByteArray(s.Metadata)
+	if s.FileId == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.FileId)
+	}
+	if s.Metadata == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Metadata)
+	}
 	p.WriteByteArray(s.Signature)
 
 	parcel.WriteParcelableFooter(p, _headerPos)

@@ -56,13 +56,21 @@ func (p *BenchmarkProxy) SendVec(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(data)
+		if data == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(data)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(data)
+				if data == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(data)
+				}
 			}
 		}
 	}
@@ -139,7 +147,11 @@ func (s *BenchmarkStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

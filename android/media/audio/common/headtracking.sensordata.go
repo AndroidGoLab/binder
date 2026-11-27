@@ -37,9 +37,7 @@ func (u *HeadTrackingSensorData) MarshalParcel(
 
 	switch u.Tag {
 	case HeadTrackingSensorDataTagHeadToStage:
-		if u.HeadToStage == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.HeadToStage)))
 			for _, _item := range u.HeadToStage {
 				p.WriteFloat32(_item)

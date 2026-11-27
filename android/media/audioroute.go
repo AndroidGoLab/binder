@@ -20,9 +20,7 @@ func (s *AudioRoute) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.SourcePortIds == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SourcePortIds)))
 		for _, _item := range s.SourcePortIds {
 			p.WriteInt32(_item)

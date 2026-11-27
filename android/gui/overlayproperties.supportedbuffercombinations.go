@@ -21,33 +21,25 @@ func (s *OverlayPropertiesSupportedBufferCombinations) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.PixelFormats == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.PixelFormats)))
 		for _, _item := range s.PixelFormats {
 			p.WriteInt32(_item)
 		}
 	}
-	if s.Standards == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Standards)))
 		for _, _item := range s.Standards {
 			p.WriteInt32(_item)
 		}
 	}
-	if s.Transfers == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Transfers)))
 		for _, _item := range s.Transfers {
 			p.WriteInt32(_item)
 		}
 	}
-	if s.Ranges == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Ranges)))
 		for _, _item := range s.Ranges {
 			p.WriteInt32(_item)

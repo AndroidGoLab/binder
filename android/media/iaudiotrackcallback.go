@@ -56,13 +56,21 @@ func (p *AudioTrackCallbackProxy) OnCodecFormatChanged(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteByteArray(audioMetadata)
+		if audioMetadata == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(audioMetadata)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteByteArray(audioMetadata)
+				if audioMetadata == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(audioMetadata)
+				}
 			}
 		}
 	}

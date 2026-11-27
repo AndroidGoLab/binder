@@ -16,7 +16,7 @@ import (
 func javaPackageOps(t *testing.T) (*parcel.Parcel, []byte) {
 	t.Helper()
 	attributed := parcel.New()
-	attributed.WriteInt32(appOpsValParcelable)
+	attributed.WriteInt32(parcel.ValParcelable)
 	attributed.WriteInt32(0) // length placeholder
 	start := attributed.Len()
 	attributed.WriteString16("android.app.AppOpsManager$AttributedOpEntry")
@@ -32,12 +32,12 @@ func javaPackageOps(t *testing.T) (*parcel.Parcel, []byte) {
 	p.WriteInt32(26) // OP_CAMERA
 	p.WriteInt32(0)  // MODE_ALLOWED
 	p.WriteInt32(1)
-	p.WriteInt32(appOpsValString)
+	p.WriteInt32(parcel.ValString)
 	p.WriteString16("tag")
 	p.WriteRawBytes(data)
 	p.WriteInt32(27)
 	p.WriteInt32(1)
-	p.WriteInt32(-1) // null map
+	p.WriteInt32(-1)         // null map
 	p.WriteInt32(0x5a5a5a5a) // next value in the reply
 	p.SetPosition(0)
 	return p, data

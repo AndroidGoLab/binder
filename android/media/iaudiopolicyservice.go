@@ -853,7 +853,7 @@ func (p *AudioPolicyServiceProxy) GetOutputForAttr(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetOutputForAttr)
@@ -934,8 +934,8 @@ func (p *AudioPolicyServiceProxy) GetOutputForAttr(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -1141,7 +1141,7 @@ func (p *AudioPolicyServiceProxy) GetInputForAttr(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetInputForAttr)
@@ -1230,8 +1230,8 @@ func (p *AudioPolicyServiceProxy) GetInputForAttr(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -2339,9 +2339,7 @@ func (p *AudioPolicyServiceProxy) MoveEffectsToIo(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if ids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(ids)))
 			for _, _item := range ids {
 				_data.WriteInt32(_item)
@@ -2353,9 +2351,7 @@ func (p *AudioPolicyServiceProxy) MoveEffectsToIo(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if ids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(ids)))
 					for _, _item := range ids {
 						_data.WriteInt32(_item)
@@ -3003,9 +2999,7 @@ func (p *AudioPolicyServiceProxy) SetSupportedSystemUsages(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if systemUsages == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(systemUsages)))
 			for _, _item := range systemUsages {
 				_data.WriteInt32(int32(_item))
@@ -3016,9 +3010,7 @@ func (p *AudioPolicyServiceProxy) SetSupportedSystemUsages(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if systemUsages == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(systemUsages)))
 					for _, _item := range systemUsages {
 						_data.WriteInt32(int32(_item))
@@ -3380,6 +3372,8 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 					return _result, _err
 				}
 			}
+		} else {
+			(*ports) = nil
 		}
 	}
 
@@ -3765,6 +3759,8 @@ func (p *AudioPolicyServiceProxy) ListAudioPatches(
 					return _result, _err
 				}
 			}
+		} else {
+			(*patches) = nil
 		}
 	}
 
@@ -3845,7 +3841,7 @@ func (p *AudioPolicyServiceProxy) RegisterClient(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterClient)
@@ -3892,8 +3888,8 @@ func (p *AudioPolicyServiceProxy) RegisterClient(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -4177,7 +4173,7 @@ func (p *AudioPolicyServiceProxy) RegisterPolicyMixes(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterPolicyMixes)
@@ -4186,9 +4182,7 @@ func (p *AudioPolicyServiceProxy) RegisterPolicyMixes(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if mixes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(mixes)))
 			for _, _item := range mixes {
 				_data.WriteInt32(1)
@@ -4203,9 +4197,7 @@ func (p *AudioPolicyServiceProxy) RegisterPolicyMixes(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if mixes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(mixes)))
 					for _, _item := range mixes {
 						_data.WriteInt32(1)
@@ -4244,8 +4236,8 @@ func (p *AudioPolicyServiceProxy) RegisterPolicyMixes(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -4268,7 +4260,7 @@ func (p *AudioPolicyServiceProxy) GetRegisteredPolicyMixes(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 
@@ -4296,8 +4288,8 @@ func (p *AudioPolicyServiceProxy) GetRegisteredPolicyMixes(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -4344,7 +4336,7 @@ func (p *AudioPolicyServiceProxy) UpdatePolicyMixes(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceUpdatePolicyMixes)
@@ -4352,9 +4344,7 @@ func (p *AudioPolicyServiceProxy) UpdatePolicyMixes(
 		"[Landroid/media/AudioMixUpdate;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if updates == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(updates)))
 			for _, _item := range updates {
 				_data.WriteInt32(1)
@@ -4368,9 +4358,7 @@ func (p *AudioPolicyServiceProxy) UpdatePolicyMixes(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if updates == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(updates)))
 					for _, _item := range updates {
 						_data.WriteInt32(1)
@@ -4407,8 +4395,8 @@ func (p *AudioPolicyServiceProxy) UpdatePolicyMixes(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -4438,9 +4426,7 @@ func (p *AudioPolicyServiceProxy) SetUidDeviceAffinities(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
-		if devices == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -4456,9 +4442,7 @@ func (p *AudioPolicyServiceProxy) SetUidDeviceAffinities(
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
-				if devices == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -4573,9 +4557,7 @@ func (p *AudioPolicyServiceProxy) SetUserIdDeviceAffinities(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		if devices == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -4591,9 +4573,7 @@ func (p *AudioPolicyServiceProxy) SetUserIdDeviceAffinities(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				if devices == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -5112,6 +5092,8 @@ func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 					return _err
 				}
 			}
+		} else {
+			(*formats) = nil
 		}
 	}
 	if _sent2 {
@@ -5130,6 +5112,8 @@ func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 					return _err
 				}
 			}
+		} else {
+			(*formatsEnabled) = nil
 		}
 	}
 
@@ -5241,6 +5225,8 @@ func (p *AudioPolicyServiceProxy) GetReportedSurroundFormats(
 					return _err
 				}
 			}
+		} else {
+			(*formats) = nil
 		}
 	}
 
@@ -5413,9 +5399,7 @@ func (p *AudioPolicyServiceProxy) SetAssistantServicesUids(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if uids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(uids)))
 			for _, _item := range uids {
 				_data.WriteInt32(_item)
@@ -5426,9 +5410,7 @@ func (p *AudioPolicyServiceProxy) SetAssistantServicesUids(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if uids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(uids)))
 					for _, _item := range uids {
 						_data.WriteInt32(_item)
@@ -5482,9 +5464,7 @@ func (p *AudioPolicyServiceProxy) SetActiveAssistantServicesUids(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if activeUids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(activeUids)))
 			for _, _item := range activeUids {
 				_data.WriteInt32(_item)
@@ -5495,9 +5475,7 @@ func (p *AudioPolicyServiceProxy) SetActiveAssistantServicesUids(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if activeUids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(activeUids)))
 					for _, _item := range activeUids {
 						_data.WriteInt32(_item)
@@ -5551,9 +5529,7 @@ func (p *AudioPolicyServiceProxy) SetA11yServicesUids(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if uids == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(uids)))
 			for _, _item := range uids {
 				_data.WriteInt32(_item)
@@ -5564,9 +5540,7 @@ func (p *AudioPolicyServiceProxy) SetA11yServicesUids(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if uids == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(uids)))
 					for _, _item := range uids {
 						_data.WriteInt32(_item)
@@ -6194,9 +6168,7 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForStrategy(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(strategy)
 		_data.WriteInt32(int32(role))
-		if devices == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -6214,9 +6186,7 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForStrategy(
 			case 1:
 				_data.WriteInt32(int32(role))
 			case 2:
-				if devices == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -6279,9 +6249,7 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForStrategy(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(strategy)
 		_data.WriteInt32(int32(role))
-		if devices == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -6299,9 +6267,7 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForStrategy(
 			case 1:
 				_data.WriteInt32(int32(role))
 			case 2:
-				if devices == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -6507,9 +6473,7 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForCapturePreset(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(audioSource))
 		_data.WriteInt32(int32(role))
-		if devices == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -6527,9 +6491,7 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForCapturePreset(
 			case 1:
 				_data.WriteInt32(int32(role))
 			case 2:
-				if devices == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -6592,9 +6554,7 @@ func (p *AudioPolicyServiceProxy) AddDevicesRoleForCapturePreset(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(audioSource))
 		_data.WriteInt32(int32(role))
-		if devices == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -6612,9 +6572,7 @@ func (p *AudioPolicyServiceProxy) AddDevicesRoleForCapturePreset(
 			case 1:
 				_data.WriteInt32(int32(role))
 			case 2:
-				if devices == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -6677,9 +6635,7 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForCapturePreset(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(audioSource))
 		_data.WriteInt32(int32(role))
-		if devices == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -6697,9 +6653,7 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForCapturePreset(
 			case 1:
 				_data.WriteInt32(int32(role))
 			case 2:
-				if devices == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -6896,7 +6850,7 @@ func (p *AudioPolicyServiceProxy) RegisterSoundTriggerCaptureStateListener(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterSoundTriggerCaptureStateListener)
@@ -6943,8 +6897,8 @@ func (p *AudioPolicyServiceProxy) RegisterSoundTriggerCaptureStateListener(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -6973,7 +6927,7 @@ func (p *AudioPolicyServiceProxy) GetSpatializer(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetSpatializer)
@@ -7020,8 +6974,8 @@ func (p *AudioPolicyServiceProxy) GetSpatializer(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -7068,7 +7022,7 @@ func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 				return _result, _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 		if config != nil {
 			_data.WriteInt32(1)
@@ -7076,11 +7030,9 @@ func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 				return _result, _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
-		if devices == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -7100,7 +7052,7 @@ func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 						return _result, _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			case 1:
 				if config != nil {
@@ -7109,12 +7061,10 @@ func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 						return _result, _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			case 2:
-				if devices == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -7878,7 +7828,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7998,7 +7948,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8284,9 +8234,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -8494,9 +8442,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -8778,9 +8724,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err := _arg_count.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
-		if _arg_ports == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_arg_ports)))
 			for _, _item := range _arg_ports {
 				_reply.WriteInt32(1)
@@ -8803,9 +8747,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -8909,9 +8851,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err := _arg_count.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
-		if _arg_patches == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_arg_patches)))
 			for _, _item := range _arg_patches {
 				_reply.WriteInt32(1)
@@ -8963,7 +8903,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9074,7 +9014,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9095,7 +9035,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9103,9 +9043,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -9151,7 +9089,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9410,9 +9348,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err := _arg_count.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
-		if _arg_formats == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_arg_formats)))
 			for _, _item := range _arg_formats {
 				_reply.WriteInt32(1)
@@ -9421,9 +9357,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		if _arg_formatsEnabled == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_arg_formatsEnabled)))
 			for _, _item := range _arg_formatsEnabled {
 				_reply.WriteBool(_item)
@@ -9467,9 +9401,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err := _arg_count.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
-		if _arg_formats == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_arg_formats)))
 			for _, _item := range _arg_formats {
 				_reply.WriteInt32(1)
@@ -9499,9 +9431,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -9675,9 +9605,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -9721,9 +9649,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -9901,9 +9827,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -10079,9 +10003,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -10112,7 +10034,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10144,7 +10066,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10272,9 +10194,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -10296,9 +10216,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

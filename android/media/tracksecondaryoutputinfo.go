@@ -20,9 +20,7 @@ func (s *TrackSecondaryOutputInfo) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.PortId)
-	if s.SecondaryOutputIds == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SecondaryOutputIds)))
 		for _, _item := range s.SecondaryOutputIds {
 			p.WriteInt32(_item)

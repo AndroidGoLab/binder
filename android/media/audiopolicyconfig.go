@@ -22,9 +22,7 @@ func (s *AudioPolicyConfig) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Modules == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Modules)))
 		for _, _item := range s.Modules {
 			p.WriteInt32(1)
@@ -33,9 +31,7 @@ func (s *AudioPolicyConfig) MarshalParcel(
 			}
 		}
 	}
-	if s.SupportedModes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SupportedModes)))
 		for _, _item := range s.SupportedModes {
 			p.WriteInt32(int32(_item))

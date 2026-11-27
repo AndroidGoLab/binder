@@ -69,9 +69,7 @@ func (u *HdrConversionStrategy) MarshalParcel(
 	case HdrConversionStrategyTagPassthrough:
 		p.WriteBool(u.Passthrough)
 	case HdrConversionStrategyTagAutoAllowedHdrTypes:
-		if u.AutoAllowedHdrTypes == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.AutoAllowedHdrTypes)))
 			for _, _item := range u.AutoAllowedHdrTypes {
 				p.WriteInt32(_item)

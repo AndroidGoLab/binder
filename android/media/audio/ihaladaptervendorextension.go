@@ -227,6 +227,8 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 					return _err
 				}
 			}
+		} else {
+			(*syncParameters) = nil
 		}
 	}
 	if _sent3 {
@@ -247,6 +249,8 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 					return _err
 				}
 			}
+		} else {
+			(*asyncParameters) = nil
 		}
 	}
 
@@ -428,9 +432,7 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(scope))
-		if parameters == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(parameters)))
 			for _, _item := range parameters {
 				_data.WriteInt32(1)
@@ -446,9 +448,7 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 			case 0:
 				_data.WriteInt32(int32(scope))
 			case 1:
-				if parameters == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(parameters)))
 					for _, _item := range parameters {
 						_data.WriteInt32(1)
@@ -534,9 +534,7 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteString16(_item)
@@ -586,9 +584,7 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _arg_syncParameters == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_arg_syncParameters)))
 			for _, _item := range _arg_syncParameters {
 				_reply.WriteInt32(1)
@@ -597,9 +593,7 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 				}
 			}
 		}
-		if _arg_asyncParameters == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_arg_asyncParameters)))
 			for _, _item := range _arg_asyncParameters {
 				_reply.WriteInt32(1)
@@ -621,9 +615,7 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -645,9 +637,7 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

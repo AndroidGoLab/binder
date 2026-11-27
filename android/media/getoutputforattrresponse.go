@@ -31,9 +31,7 @@ func (s *GetOutputForAttrResponse) MarshalParcel(
 	p.WriteInt32(int32(s.Stream))
 	p.WriteInt32(s.SelectedDeviceId)
 	p.WriteInt32(s.PortId)
-	if s.SecondaryOutputs == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SecondaryOutputs)))
 		for _, _item := range s.SecondaryOutputs {
 			p.WriteInt32(_item)

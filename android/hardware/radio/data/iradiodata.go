@@ -591,7 +591,7 @@ func (p *RadioDataProxy) SetInitialAttachApn(
 				return _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -606,7 +606,7 @@ func (p *RadioDataProxy) SetInitialAttachApn(
 						return _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			}
 		}
@@ -643,7 +643,7 @@ func (p *RadioDataProxy) SetResponseFunctions(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRadioData)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioData, MethodIRadioDataSetResponseFunctions)
@@ -755,7 +755,7 @@ func (p *RadioDataProxy) SetupDataCall(
 				return _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 		_data.WriteBool(matchAllRuleAllowed)
 	} else {
@@ -801,7 +801,7 @@ func (p *RadioDataProxy) SetupDataCall(
 						return _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			case 9:
 				_data.WriteBool(matchAllRuleAllowed)

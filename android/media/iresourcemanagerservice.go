@@ -97,9 +97,7 @@ func (p *ResourceManagerServiceProxy) Config(
 		"[Landroid/media/MediaResourcePolicyParcel;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if policies == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(policies)))
 			for _, _item := range policies {
 				_data.WriteInt32(1)
@@ -113,9 +111,7 @@ func (p *ResourceManagerServiceProxy) Config(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if policies == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(policies)))
 					for _, _item := range policies {
 						_data.WriteInt32(1)
@@ -171,7 +167,7 @@ func (p *ResourceManagerServiceProxy) AddResource(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceAddResource)
@@ -188,9 +184,7 @@ func (p *ResourceManagerServiceProxy) AddResource(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if resources == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(resources)))
 			for _, _item := range resources {
 				_data.WriteInt32(1)
@@ -213,9 +207,7 @@ func (p *ResourceManagerServiceProxy) AddResource(
 					return _err
 				}
 			case 2:
-				if resources == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(resources)))
 					for _, _item := range resources {
 						_data.WriteInt32(1)
@@ -252,8 +244,8 @@ func (p *ResourceManagerServiceProxy) AddResource(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -286,9 +278,7 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if resources == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(resources)))
 			for _, _item := range resources {
 				_data.WriteInt32(1)
@@ -307,9 +297,7 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 					return _err
 				}
 			case 1:
-				if resources == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(resources)))
 					for _, _item := range resources {
 						_data.WriteInt32(1)
@@ -433,9 +421,7 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		if resources == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(resources)))
 			for _, _item := range resources {
 				_data.WriteInt32(1)
@@ -454,9 +440,7 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 					return _result, _err
 				}
 			case 1:
-				if resources == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(resources)))
 					for _, _item := range resources {
 						_data.WriteInt32(1)
@@ -578,7 +562,7 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceOverrideProcessInfo)
@@ -637,8 +621,8 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -1122,7 +1106,7 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1294,7 +1278,7 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

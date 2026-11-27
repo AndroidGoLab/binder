@@ -19,8 +19,16 @@ func (s *AvbPublicKey) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.Bytes)
-	p.WriteByteArray(s.Sha1)
+	if s.Bytes == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Bytes)
+	}
+	if s.Sha1 == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Sha1)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

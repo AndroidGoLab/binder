@@ -412,7 +412,7 @@ func writeStubCase(
 			f.P("\t\t}()")
 			f.P("\t\t_reply.SetTargetAPILevel(_data.TargetAPILevel())")
 			f.P("\t\t_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())")
-			f.P("\t\t_reply.SetAconfigFlags(_data.AconfigFlags())")
+			f.P("\t\t_reply.SetWireFeatures(_data.WireFeatures())")
 			f.P("\t\t_reply.SetBinderSerializationContext(_data.BinderSerializationContext())")
 		}
 		f.P("\t\tif _err != nil {")
@@ -1341,7 +1341,7 @@ func writeProxyMethod(
 		f.P("\t_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)")
 		f.P("\t_data.SetTargetAPILevel(_capabilities.APILevel)")
 		f.P("\t_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)")
-		f.P("\t_data.SetAconfigFlags(_capabilities.AconfigFlags)")
+		f.P("\t_data.SetWireFeatures(_capabilities.WireFeatures)")
 		f.P("\t_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))")
 	}
 	f.P("\t_data.WriteInterfaceToken(%s)", descriptorConst)
@@ -1434,8 +1434,8 @@ func writeProxyMethod(
 			f.P("\tif _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {")
 			f.P("\t\t_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())")
 			f.P("\t}")
-			f.P("\tif _reply.AconfigFlags() == nil {")
-			f.P("\t\t_reply.SetAconfigFlags(_data.AconfigFlags())")
+			f.P("\tif _reply.WireFeatures() == nil {")
+			f.P("\t\t_reply.SetWireFeatures(_data.WireFeatures())")
 			f.P("\t}")
 			f.P("\t_reply.SetBinderSerializationContext(_data.BinderSerializationContext())")
 		}
@@ -2335,6 +2335,9 @@ func readOutParamArray(
 		f.P("\t\t}")
 	}
 
+	// A -1 count is a null array: clear any previous contents of the destination.
+	f.P("\t} else {")
+	f.P("\t\t%s = nil", varName)
 	f.P("\t}")
 }
 

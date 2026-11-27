@@ -22,9 +22,7 @@ func (s *KeyAttestationPackageInfo) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.PackageName)
 	p.WriteInt64(s.VersionCode)
-	if s.Signatures == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Signatures)))
 		for _, _item := range s.Signatures {
 			p.WriteInt32(1)

@@ -170,7 +170,11 @@ func (p *EffectProxy) Command(
 	_sent3 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdCode)
-		_data.WriteByteArray(cmdData)
+		if cmdData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(cmdData)
+		}
 		_data.WriteInt32(maxResponseSize)
 		_data.WriteInt32(int32(len((*response))))
 	} else {
@@ -181,7 +185,11 @@ func (p *EffectProxy) Command(
 			case 0:
 				_data.WriteInt32(cmdCode)
 			case 1:
-				_data.WriteByteArray(cmdData)
+				if cmdData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(cmdData)
+				}
 			case 2:
 				_data.WriteInt32(maxResponseSize)
 			case 3:
@@ -476,7 +484,11 @@ func (s *EffectStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
-		_reply.WriteByteArray(_arg_response)
+		if _arg_response == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_arg_response)
+		}
 		return _reply, nil
 	case TransactionIEffectDisconnect:
 		_err := s.Impl.Disconnect(ctx)

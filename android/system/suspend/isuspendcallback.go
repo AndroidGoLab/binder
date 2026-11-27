@@ -59,9 +59,7 @@ func (p *SuspendCallbackProxy) NotifyWakeup(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(success)
-		if wakeupReasons == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(wakeupReasons)))
 			for _, _item := range wakeupReasons {
 				_data.WriteString16(_item)
@@ -74,9 +72,7 @@ func (p *SuspendCallbackProxy) NotifyWakeup(
 			case 0:
 				_data.WriteBool(success)
 			case 1:
-				if wakeupReasons == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(wakeupReasons)))
 					for _, _item := range wakeupReasons {
 						_data.WriteString16(_item)

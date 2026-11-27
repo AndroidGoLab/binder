@@ -403,7 +403,7 @@ func (p *DesktopModeProxy) SetTaskListener(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopMode, MethodIDesktopModeSetTaskListener)

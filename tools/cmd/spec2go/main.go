@@ -452,7 +452,7 @@ func isResolvableJavaWireCondition(condition string) bool {
 	if condition == "" {
 		return true
 	}
-	if condition == "_null_flag" || strings.HasPrefix(condition, "aconfig:") {
+	if condition == "_null_flag" || codegen.IsWireFeatureCondition(condition) {
 		return true
 	}
 	parts := strings.SplitN(condition, " & ", 2)
@@ -653,13 +653,13 @@ func convertParcelableToAST(
 					wm = "typed_object"
 				}
 				// A merged "1"/0 presence marker keeps _null_flag so the
-				// codegen writes the marker's null branch (0); an aconfig
-				// gate keeps the field conditional on the device flag.
+				// codegen writes the marker's null branch (0); a wire-feature
+				// gate keeps the field conditional on the device feature.
 				opaque := parser.JavaWireField{
 					Name:        jwf.Name,
 					WriteMethod: wm,
 				}
-				if jwf.Condition == "_null_flag" || strings.HasPrefix(jwf.Condition, "aconfig:") {
+				if jwf.Condition == "_null_flag" || codegen.IsWireFeatureCondition(jwf.Condition) {
 					opaque.Condition = jwf.Condition
 				}
 				wireFields = append(wireFields, opaque)
@@ -675,9 +675,9 @@ func convertParcelableToAST(
 			}
 
 			wireFields = append(wireFields, parser.JavaWireField{
-				Name:        dedupName,
-				WriteMethod: jwf.WriteMethod,
-				Condition:   jwf.Condition,
+				Name:           dedupName,
+				WriteMethod:    jwf.WriteMethod,
+				Condition:      jwf.Condition,
 				NullableString: parc.ConfinedJavaCodec && (jwf.WriteMethod == "string8" || jwf.WriteMethod == "string16"),
 			})
 

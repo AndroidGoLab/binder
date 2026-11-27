@@ -66,7 +66,7 @@ func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIExplicitHealthCheckService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceSetCallback)
@@ -80,7 +80,7 @@ func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 				return _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -93,7 +93,7 @@ func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 						return _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			}
 		}
@@ -217,7 +217,7 @@ func (p *ExplicitHealthCheckServiceProxy) GetSupportedPackages(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIExplicitHealthCheckService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetSupportedPackages)
@@ -272,7 +272,7 @@ func (p *ExplicitHealthCheckServiceProxy) GetRequestedPackages(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIExplicitHealthCheckService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetRequestedPackages)

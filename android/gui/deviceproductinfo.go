@@ -23,13 +23,21 @@ func (s *DeviceProductInfo) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.Name)
-	p.WriteByteArray(s.ManufacturerPnpId)
+	if s.ManufacturerPnpId == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ManufacturerPnpId)
+	}
 	p.WriteString16(s.ProductId)
 	p.WriteInt32(1) // non-null indicator
 	if _err := s.ManufactureOrModelDate.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	p.WriteByteArray(s.RelativeAddress)
+	if s.RelativeAddress == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.RelativeAddress)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

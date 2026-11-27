@@ -39,7 +39,11 @@ func (s *Intent) MarshalParcel(
 	p.WriteString(s.Type)
 	p.WriteString(s.Identifier)
 	p.WriteInt32(s.Flags)
-	p.WriteInt32(s.ExtendedFlags)
+	if _featureOn, _featureKnown := p.Feature("dexfield:android.content.Intent.mExtendedFlags"); !_featureKnown {
+		return fmt.Errorf("Intent.ExtendedFlags: wire feature dexfield:android.content.Intent.mExtendedFlags state is unknown")
+	} else if _featureOn {
+		p.WriteInt32(s.ExtendedFlags)
+	}
 	p.WriteString(s.Package)
 	if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 		return _err
@@ -74,9 +78,9 @@ func (s *Intent) MarshalParcel(
 	} else {
 		p.WriteInt32(0)
 	}
-	if _aconfigOn, _aconfigKnown := p.AconfigFlag("android.security.prevent_intent_redirect"); !_aconfigKnown {
-		return fmt.Errorf("Intent.0: aconfig flag android.security.prevent_intent_redirect state is unknown")
-	} else if _aconfigOn {
+	if _featureOn, _featureKnown := p.Feature("aconfig:android.security.prevent_intent_redirect"); !_featureKnown {
+		return fmt.Errorf("Intent.0: wire feature aconfig:android.security.prevent_intent_redirect state is unknown")
+	} else if _featureOn {
 		p.WriteInt32(0)
 	}
 	return nil
@@ -105,9 +109,13 @@ func (s *Intent) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	s.ExtendedFlags, _err = p.ReadInt32()
-	if _err != nil {
-		return _err
+	if _featureOn, _featureKnown := p.Feature("dexfield:android.content.Intent.mExtendedFlags"); !_featureKnown {
+		return fmt.Errorf("Intent.ExtendedFlags: wire feature dexfield:android.content.Intent.mExtendedFlags state is unknown")
+	} else if _featureOn {
+		s.ExtendedFlags, _err = p.ReadInt32()
+		if _err != nil {
+			return _err
+		}
 	}
 	s.Package, _err = p.ReadString()
 	if _err != nil {

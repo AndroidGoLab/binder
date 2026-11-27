@@ -73,7 +73,7 @@ func TestBundleEmpty(t *testing.T) {
 func TestBundleValueTypesRoundTrip(t *testing.T) {
 	nested := javaBundle(bundleMagic, 1, func(p *parcel.Parcel) {
 		p.WriteString16("inner")
-		p.WriteInt32(bundleValInteger)
+		p.WriteInt32(parcel.ValInteger)
 		p.WriteInt32(5)
 	})
 	for _, tc := range []struct {
@@ -86,24 +86,24 @@ func TestBundleValueTypesRoundTrip(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			wire := javaBundle(tc.magic, 7, func(p *parcel.Parcel) {
 				p.WriteString16("value")
-				p.WriteInt32(bundleValString)
+				p.WriteInt32(parcel.ValString)
 				p.WriteString16("600000")
 				p.WriteString16("i")
-				p.WriteInt32(bundleValInteger)
+				p.WriteInt32(parcel.ValInteger)
 				p.WriteInt32(-7)
 				p.WriteString16("l")
-				p.WriteInt32(bundleValLong)
+				p.WriteInt32(parcel.ValLong)
 				p.WriteInt64(1 << 40)
 				p.WriteString16("t")
-				p.WriteInt32(bundleValBoolean)
+				p.WriteInt32(parcel.ValBoolean)
 				p.WriteInt32(1)
 				p.WriteString16("f")
-				p.WriteInt32(bundleValBoolean)
+				p.WriteInt32(parcel.ValBoolean)
 				p.WriteInt32(0)
 				p.WriteString16("z")
-				p.WriteInt32(bundleValNull)
+				p.WriteInt32(parcel.ValNull)
 				p.WriteString16("b")
-				p.WriteInt32(bundleValBundle)
+				p.WriteInt32(parcel.ValBundle)
 				p.WriteRawBytes(nested)
 			})
 			b, _ := readFixture(t, wire)
@@ -131,7 +131,7 @@ func TestBundleUnknownTypeKeepsRaw(t *testing.T) {
 	const valParcelable = 4
 	wire := javaBundle(bundleMagic, 3, func(p *parcel.Parcel) {
 		p.WriteString16("known")
-		p.WriteInt32(bundleValInteger)
+		p.WriteInt32(parcel.ValInteger)
 		p.WriteInt32(1)
 		p.WriteString16("parcelable")
 		p.WriteInt32(valParcelable)
@@ -139,7 +139,7 @@ func TestBundleUnknownTypeKeepsRaw(t *testing.T) {
 		p.WriteInt32(0x11111111)
 		p.WriteInt32(0x22222222)
 		p.WriteString16("after")
-		p.WriteInt32(bundleValString)
+		p.WriteInt32(parcel.ValString)
 		p.WriteString16("x")
 	})
 	b, _ := readFixture(t, wire)
@@ -166,7 +166,7 @@ func TestBundleOverrunIsError(t *testing.T) {
 	p.WriteInt32(bundleMagic)
 	p.WriteInt32(1)
 	p.WriteString16("k")
-	p.WriteInt32(bundleValInteger)
+	p.WriteInt32(parcel.ValInteger)
 	p.WriteInt32(1)
 	p.SetPosition(0)
 	if _, err := ReadBundle(p); err == nil {
@@ -199,15 +199,15 @@ func TestBundleBuildAndRead(t *testing.T) {
 func TestBundleStringArray(t *testing.T) {
 	wire := javaBundle(bundleMagic, 3, func(p *parcel.Parcel) {
 		p.WriteString16("args")
-		p.WriteInt32(bundleValStringArray)
+		p.WriteInt32(parcel.ValStringArray)
 		p.WriteInt32(2)
 		p.WriteString16("-l")
 		p.WriteString16("ünï")
 		p.WriteString16("empty")
-		p.WriteInt32(bundleValStringArray)
+		p.WriteInt32(parcel.ValStringArray)
 		p.WriteInt32(0)
 		p.WriteString16("null")
-		p.WriteInt32(bundleValStringArray)
+		p.WriteInt32(parcel.ValStringArray)
 		p.WriteInt32(-1)
 	})
 	b, _ := readFixture(t, wire)
@@ -227,7 +227,7 @@ func TestBundleStringArray(t *testing.T) {
 	// A null element decodes as "".
 	nullElem := javaBundle(bundleMagic, 1, func(p *parcel.Parcel) {
 		p.WriteString16("a")
-		p.WriteInt32(bundleValStringArray)
+		p.WriteInt32(parcel.ValStringArray)
 		p.WriteInt32(1)
 		p.WriteInt32(-1)
 	})
@@ -238,7 +238,7 @@ func TestBundleStringArray(t *testing.T) {
 	// A count larger than the remaining bytes is an error, not an allocation.
 	bad := javaBundle(bundleMagic, 1, func(p *parcel.Parcel) {
 		p.WriteString16("a")
-		p.WriteInt32(bundleValStringArray)
+		p.WriteInt32(parcel.ValStringArray)
 		p.WriteInt32(1000)
 	})
 	p := parcel.New()

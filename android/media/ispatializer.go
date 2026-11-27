@@ -552,9 +552,7 @@ func (p *SpatializerProxy) SetGlobalTransform(
 		"[F",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if screenToStage == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(screenToStage)))
 			for _, _item := range screenToStage {
 				_data.WriteFloat32(_item)
@@ -565,9 +563,7 @@ func (p *SpatializerProxy) SetGlobalTransform(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if screenToStage == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(screenToStage)))
 					for _, _item := range screenToStage {
 						_data.WriteFloat32(_item)
@@ -951,7 +947,7 @@ func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerRegisterHeadTrackingCallback)
@@ -998,8 +994,8 @@ func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -1029,7 +1025,11 @@ func (p *SpatializerProxy) SetParameter(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(key)
-		_data.WriteByteArray(value)
+		if value == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(value)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1037,7 +1037,11 @@ func (p *SpatializerProxy) SetParameter(
 			case 0:
 				_data.WriteInt32(key)
 			case 1:
-				_data.WriteByteArray(value)
+				if value == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(value)
+				}
 			}
 		}
 	}
@@ -1093,7 +1097,11 @@ func (p *SpatializerProxy) GetParameter(
 	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(key)
-		_data.WriteByteArray((*value))
+		if (*value) == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray((*value))
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		_sent1 = false
@@ -1103,7 +1111,11 @@ func (p *SpatializerProxy) GetParameter(
 				_data.WriteInt32(key)
 			case 1:
 				_sent1 = true
-				_data.WriteByteArray((*value))
+				if (*value) == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray((*value))
+				}
 			}
 		}
 	}
@@ -1226,9 +1238,7 @@ func (s *SpatializerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WritePaddedByte(byte(_item))
@@ -1277,9 +1287,7 @@ func (s *SpatializerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WritePaddedByte(byte(_item))
@@ -1420,9 +1428,7 @@ func (s *SpatializerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WritePaddedByte(byte(_item))
@@ -1450,7 +1456,7 @@ func (s *SpatializerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1501,7 +1507,11 @@ func (s *SpatializerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_arg_value)
+		if _arg_value == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_arg_value)
+		}
 		return _reply, nil
 	case TransactionISpatializerGetOutput:
 		_result, _err := s.Impl.GetOutput(ctx)

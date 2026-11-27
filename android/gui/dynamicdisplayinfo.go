@@ -26,9 +26,7 @@ func (s *DynamicDisplayInfo) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.SupportedDisplayModes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SupportedDisplayModes)))
 		for _, _item := range s.SupportedDisplayModes {
 			p.WriteInt32(1)
@@ -39,9 +37,7 @@ func (s *DynamicDisplayInfo) MarshalParcel(
 	}
 	p.WriteInt32(s.ActiveDisplayModeId)
 	p.WriteFloat32(s.RenderFrameRate)
-	if s.SupportedColorModes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SupportedColorModes)))
 		for _, _item := range s.SupportedColorModes {
 			p.WriteInt32(_item)

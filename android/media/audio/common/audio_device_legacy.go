@@ -10,6 +10,7 @@ import (
 
 // AudioDeviceType values newer than the vendored AIDL snapshot
 // (system/hardware/interfaces media/aidl AudioDeviceType.aidl, android17-release).
+// TODO: refresh vendored system-hardware-interfaces AudioDeviceType AIDL.
 // TODO: replace with generated constants once the vendored AIDL includes them.
 const (
 	audioDeviceTypeInHearingAid             AudioDeviceType = 15
@@ -30,6 +31,9 @@ type audioDeviceKey struct {
 // audio_devices_t strings from system/media audio-hal-enums.h
 // AUDIO_DEVICE_LIST_UNIQUE_DEF, i.e. what audio_device_to_string prints
 // in dumpsys media.audio_policy.
+//
+// Upkeep rule: for each new SDK branch, diff getAudioDevicePairs() against
+// this table and add the new rows.
 var legacyAudioDeviceNames = map[audioDeviceKey]string{
 	{AudioDeviceTypeNONE, ""}: "AUDIO_DEVICE_NONE",
 
@@ -106,7 +110,7 @@ var legacyAudioDeviceNames = map[audioDeviceKey]string{
 	{AudioDeviceTypeOutSubmix, AudioDeviceDescriptionConnectionVirtual}:   "AUDIO_DEVICE_OUT_REMOTE_SUBMIX",
 }
 
-// LegacyName returns the audio-base.h audio_devices_t name (for example
+// LegacyName returns the audio-hal-enums.h audio_devices_t name (for example
 // "AUDIO_DEVICE_IN_BUILTIN_MIC") that AOSP aidl2legacy conversion maps this
 // description to, as printed by dumpsys media.audio_policy. The bool is
 // false when AOSP has no legacy mapping for the description.

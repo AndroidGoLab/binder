@@ -31,11 +31,13 @@ func (s *IBinaryTransparencyServiceAppInfo) MarshalParcel(
 	p.WriteString16(s.PackageName)
 	p.WriteInt64(s.LongVersion)
 	p.WriteString16(s.SplitName)
-	p.WriteByteArray(s.Digest)
-	p.WriteInt32(s.DigestAlgorithm)
-	if s.SignerDigests == nil {
-		p.WriteInt32(-1)
+	if s.Digest == nil {
+		p.WriteInt32(0)
 	} else {
+		p.WriteByteArray(s.Digest)
+	}
+	p.WriteInt32(s.DigestAlgorithm)
+	{
 		p.WriteInt32(int32(len(s.SignerDigests)))
 		for _, _item := range s.SignerDigests {
 			p.WriteString16(_item)
@@ -43,9 +45,7 @@ func (s *IBinaryTransparencyServiceAppInfo) MarshalParcel(
 	}
 	p.WriteInt32(s.MbaStatus)
 	p.WriteString16(s.Initiator)
-	if s.InitiatorSignerDigests == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.InitiatorSignerDigests)))
 		for _, _item := range s.InitiatorSignerDigests {
 			p.WriteString16(_item)

@@ -27,8 +27,16 @@ func (s *ArchivedActivityParcel) MarshalParcel(
 	if _err := s.OriginalComponentName.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	p.WriteByteArray(s.IconBitmap)
-	p.WriteByteArray(s.MonochromeIconBitmap)
+	if s.IconBitmap == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.IconBitmap)
+	}
+	if s.MonochromeIconBitmap == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.MonochromeIconBitmap)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

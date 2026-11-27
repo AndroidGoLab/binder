@@ -293,7 +293,7 @@ func (p *MediaRouter2ManagerProxy) NotifyRouteListingPreferenceChange(
 				return _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -308,7 +308,7 @@ func (p *MediaRouter2ManagerProxy) NotifyRouteListingPreferenceChange(
 						return _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			}
 		}
@@ -344,7 +344,7 @@ func (p *MediaRouter2ManagerProxy) NotifyRoutesUpdated(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2Manager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifyRoutesUpdated)

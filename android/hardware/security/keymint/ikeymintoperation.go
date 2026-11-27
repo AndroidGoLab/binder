@@ -81,7 +81,7 @@ func (p *KeyMintOperationProxy) UpdateAad(
 				return _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 		if timeStampToken != nil {
 			_data.WriteInt32(1)
@@ -89,7 +89,7 @@ func (p *KeyMintOperationProxy) UpdateAad(
 				return _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -108,7 +108,7 @@ func (p *KeyMintOperationProxy) UpdateAad(
 						return _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			case 2:
 				if timeStampToken != nil {
@@ -117,7 +117,7 @@ func (p *KeyMintOperationProxy) UpdateAad(
 						return _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			}
 		}
@@ -182,7 +182,7 @@ func (p *KeyMintOperationProxy) Update(
 				return _result, _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 		if timeStampToken != nil {
 			_data.WriteInt32(1)
@@ -190,7 +190,7 @@ func (p *KeyMintOperationProxy) Update(
 				return _result, _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -209,7 +209,7 @@ func (p *KeyMintOperationProxy) Update(
 						return _result, _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			case 2:
 				if timeStampToken != nil {
@@ -218,7 +218,7 @@ func (p *KeyMintOperationProxy) Update(
 						return _result, _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			}
 		}
@@ -289,7 +289,7 @@ func (p *KeyMintOperationProxy) Finish(
 				return _result, _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 		if timestampToken != nil {
 			_data.WriteInt32(1)
@@ -297,7 +297,7 @@ func (p *KeyMintOperationProxy) Finish(
 				return _result, _err
 			}
 		} else {
-			_data.WriteInt32(-1)
+			_data.WriteInt32(0)
 		}
 		_data.WriteByteArray(confirmationToken)
 	} else {
@@ -315,7 +315,7 @@ func (p *KeyMintOperationProxy) Finish(
 						return _result, _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			case 3:
 				if timestampToken != nil {
@@ -324,7 +324,7 @@ func (p *KeyMintOperationProxy) Finish(
 						return _result, _err
 					}
 				} else {
-					_data.WriteInt32(-1)
+					_data.WriteInt32(0)
 				}
 			case 4:
 				_data.WriteByteArray(confirmationToken)

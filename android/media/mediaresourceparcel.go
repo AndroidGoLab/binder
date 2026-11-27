@@ -23,7 +23,11 @@ func (s *MediaResourceParcel) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.Type))
 	p.WriteInt32(int32(s.SubType))
-	p.WriteByteArray(s.Id)
+	if s.Id == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Id)
+	}
 	p.WriteInt64(s.Value)
 
 	parcel.WriteParcelableFooter(p, _headerPos)

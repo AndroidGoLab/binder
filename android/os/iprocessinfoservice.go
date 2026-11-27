@@ -135,6 +135,8 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 					return _err
 				}
 			}
+		} else {
+			(*states) = nil
 		}
 	}
 
@@ -244,6 +246,8 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 					return _err
 				}
 			}
+		} else {
+			(*states) = nil
 		}
 	}
 	if _sent2 {
@@ -262,6 +266,8 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 					return _err
 				}
 			}
+		} else {
+			(*scores) = nil
 		}
 	}
 

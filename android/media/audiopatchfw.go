@@ -21,9 +21,7 @@ func (s *AudioPatchFw) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Id)
-	if s.Sources == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Sources)))
 		for _, _item := range s.Sources {
 			p.WriteInt32(1)
@@ -32,9 +30,7 @@ func (s *AudioPatchFw) MarshalParcel(
 			}
 		}
 	}
-	if s.Sinks == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Sinks)))
 		for _, _item := range s.Sinks {
 			p.WriteInt32(1)

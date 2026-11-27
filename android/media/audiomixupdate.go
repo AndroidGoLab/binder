@@ -23,9 +23,7 @@ func (s *AudioMixUpdate) MarshalParcel(
 	if _err := s.AudioMix.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.NewCriteria == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.NewCriteria)))
 		for _, _item := range s.NewCriteria {
 			p.WriteInt32(1)

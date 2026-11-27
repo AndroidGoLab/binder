@@ -22,9 +22,7 @@ func (s *AudioProductStrategy) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Id)
 	p.WriteString16(s.Name)
-	if s.AudioAttributes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AudioAttributes)))
 		for _, _item := range s.AudioAttributes {
 			p.WriteInt32(1)

@@ -24,9 +24,7 @@ func (s *AudioVolumeGroup) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.GroupId)
 	p.WriteString16(s.Name)
-	if s.AudioAttributes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AudioAttributes)))
 		for _, _item := range s.AudioAttributes {
 			p.WriteInt32(1)
@@ -35,9 +33,7 @@ func (s *AudioVolumeGroup) MarshalParcel(
 			}
 		}
 	}
-	if s.Streams == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Streams)))
 		for _, _item := range s.Streams {
 			p.WriteInt32(int32(_item))

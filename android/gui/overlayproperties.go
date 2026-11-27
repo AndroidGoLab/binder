@@ -19,9 +19,7 @@ func (s *OverlayProperties) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Combinations == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Combinations)))
 		for _, _item := range s.Combinations {
 			p.WriteInt32(1)

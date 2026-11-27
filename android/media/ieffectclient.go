@@ -158,8 +158,16 @@ func (p *EffectClientProxy) CommandExecuted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdCode)
-		_data.WriteByteArray(cmdData)
-		_data.WriteByteArray(replyData)
+		if cmdData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(cmdData)
+		}
+		if replyData == nil {
+			_data.WriteInt32(0)
+		} else {
+			_data.WriteByteArray(replyData)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -167,9 +175,17 @@ func (p *EffectClientProxy) CommandExecuted(
 			case 0:
 				_data.WriteInt32(cmdCode)
 			case 1:
-				_data.WriteByteArray(cmdData)
+				if cmdData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(cmdData)
+				}
 			case 2:
-				_data.WriteByteArray(replyData)
+				if replyData == nil {
+					_data.WriteInt32(0)
+				} else {
+					_data.WriteByteArray(replyData)
+				}
 			}
 		}
 	}

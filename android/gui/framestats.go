@@ -22,25 +22,19 @@ func (s *FrameStats) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.RefreshPeriodNano)
-	if s.DesiredPresentTimesNano == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.DesiredPresentTimesNano)))
 		for _, _item := range s.DesiredPresentTimesNano {
 			p.WriteInt64(_item)
 		}
 	}
-	if s.ActualPresentTimesNano == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ActualPresentTimesNano)))
 		for _, _item := range s.ActualPresentTimesNano {
 			p.WriteInt64(_item)
 		}
 	}
-	if s.FrameReadyTimesNano == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.FrameReadyTimesNano)))
 		for _, _item := range s.FrameReadyTimesNano {
 			p.WriteInt64(_item)

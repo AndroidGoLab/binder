@@ -54,9 +54,7 @@ func (u *SlcanInterfaceInterfaceId) MarshalParcel(
 	case SlcanInterfaceInterfaceIdTagTtyname:
 		p.WriteString16(u.Ttyname)
 	case SlcanInterfaceInterfaceIdTagSerialno:
-		if u.Serialno == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Serialno)))
 			for _, _item := range u.Serialno {
 				p.WriteString16(_item)

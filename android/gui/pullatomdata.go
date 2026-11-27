@@ -19,7 +19,11 @@ func (s *PullAtomData) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.Data)
+	if s.Data == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Data)
+	}
 	p.WriteBool(s.Success)
 
 	parcel.WriteParcelableFooter(p, _headerPos)

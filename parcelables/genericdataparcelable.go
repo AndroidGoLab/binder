@@ -39,9 +39,7 @@ func (s *GenericDataParcelable) MarshalParcel(
 		return _err
 	}
 	p.WriteParcelFileDescriptor(s.FileDescriptor)
-	if s.Array == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Array)))
 		for _, _item := range s.Array {
 			p.WriteInt32(_item)

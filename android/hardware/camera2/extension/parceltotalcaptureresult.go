@@ -38,9 +38,7 @@ func (s *ParcelTotalCaptureResult) MarshalParcel(
 	}
 	p.WriteInt32(s.SequenceId)
 	p.WriteInt64(s.FrameNumber)
-	if s.Partials == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Partials)))
 		for _, _item := range s.Partials {
 			p.WriteInt32(1)
@@ -50,9 +48,7 @@ func (s *ParcelTotalCaptureResult) MarshalParcel(
 		}
 	}
 	p.WriteInt32(s.SessionId)
-	if s.PhysicalResult == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.PhysicalResult)))
 		for _, _item := range s.PhysicalResult {
 			p.WriteInt32(1)

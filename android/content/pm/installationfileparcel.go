@@ -25,8 +25,16 @@ func (s *InstallationFileParcel) MarshalParcel(
 	p.WriteString16(s.Name)
 	p.WriteInt32(int32(s.Location))
 	p.WriteInt64(s.Size)
-	p.WriteByteArray(s.Metadata)
-	p.WriteByteArray(s.Signature)
+	if s.Metadata == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Metadata)
+	}
+	if s.Signature == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Signature)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

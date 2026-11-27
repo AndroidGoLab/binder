@@ -18,9 +18,7 @@ func (s *CameraIdRemapping) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.PackageIdRemappings == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.PackageIdRemappings)))
 		for _, _item := range s.PackageIdRemappings {
 			p.WriteInt32(1)

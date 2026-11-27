@@ -23,9 +23,7 @@ func (s *IBluetoothAudioProviderStreamConfig) MarshalParcel(
 	if _err := s.AudioContext.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.StreamMap == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.StreamMap)))
 		for _, _item := range s.StreamMap {
 			p.WriteInt32(1)

@@ -1121,7 +1121,7 @@ func writeJavaWireMarshalParcel(
 	f.P("\tp *parcel.Parcel,")
 	f.P(") error {")
 
-	gate := aconfigGate{f: f, structName: structName}
+	gate := featureGate{f: f, structName: structName}
 	for _, wf := range wireFields {
 		wf = gate.enter(wf)
 		if wf.NullableString {
@@ -1416,7 +1416,7 @@ func writeJavaWireUnmarshalParcel(
 	}
 
 	bailedOut := false
-	gate := aconfigGate{f: f, structName: structName}
+	gate := featureGate{f: f, structName: structName}
 fieldLoop:
 	for _, wf := range wireFields {
 		wf = gate.enter(wf)

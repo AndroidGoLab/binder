@@ -229,6 +229,8 @@ func (p *AudioRecordProxy) GetActiveMicrophones(
 					return _err
 				}
 			}
+		} else {
+			(*activeMicrophones) = nil
 		}
 	}
 
@@ -475,9 +477,7 @@ func (s *AudioRecordStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _arg_activeMicrophones == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_arg_activeMicrophones)))
 			for _, _item := range _arg_activeMicrophones {
 				_reply.WriteInt32(1)

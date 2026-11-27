@@ -22,18 +22,14 @@ func (s *IPowerManagerLowPowerStandbyPolicy) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.Identifier)
-	if s.ExemptPackages == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ExemptPackages)))
 		for _, _item := range s.ExemptPackages {
 			p.WriteString16(_item)
 		}
 	}
 	p.WriteInt32(s.AllowedReasons)
-	if s.AllowedFeatures == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AllowedFeatures)))
 		for _, _item := range s.AllowedFeatures {
 			p.WriteString16(_item)

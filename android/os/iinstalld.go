@@ -471,9 +471,7 @@ func (p *InstalldProxy) CreateAppDataBatched(
 		"[Landroid/os/CreateAppDataArgs;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if args == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(args)))
 			for _, _item := range args {
 				_data.WriteInt32(1)
@@ -487,9 +485,7 @@ func (p *InstalldProxy) CreateAppDataBatched(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if args == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(args)))
 					for _, _item := range args {
 						_data.WriteInt32(1)
@@ -1003,9 +999,7 @@ func (p *InstalldProxy) GetAppSize(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -1014,17 +1008,13 @@ func (p *InstalldProxy) GetAppSize(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(flags)
 		_data.WriteInt32(appId)
-		if ceDataInodes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(ceDataInodes)))
 			for _, _item := range ceDataInodes {
 				_data.WriteInt64(_item)
 			}
 		}
-		if codePaths == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(codePaths)))
 			for _, _item := range codePaths {
 				_data.WriteString16(_item)
@@ -1037,9 +1027,7 @@ func (p *InstalldProxy) GetAppSize(
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -1052,18 +1040,14 @@ func (p *InstalldProxy) GetAppSize(
 			case 4:
 				_data.WriteInt32(appId)
 			case 5:
-				if ceDataInodes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(ceDataInodes)))
 					for _, _item := range ceDataInodes {
 						_data.WriteInt64(_item)
 					}
 				}
 			case 6:
-				if codePaths == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(codePaths)))
 					for _, _item := range codePaths {
 						_data.WriteString16(_item)
@@ -1144,9 +1128,7 @@ func (p *InstalldProxy) GetUserSize(
 		_data.WriteString16(uuid)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(flags)
-		if appIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(appIds)))
 			for _, _item := range appIds {
 				_data.WriteInt32(_item)
@@ -1163,9 +1145,7 @@ func (p *InstalldProxy) GetUserSize(
 			case 2:
 				_data.WriteInt32(flags)
 			case 3:
-				if appIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(appIds)))
 					for _, _item := range appIds {
 						_data.WriteInt32(_item)
@@ -1246,9 +1226,7 @@ func (p *InstalldProxy) GetExternalSize(
 		_data.WriteString16(uuid)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(flags)
-		if appIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(appIds)))
 			for _, _item := range appIds {
 				_data.WriteInt32(_item)
@@ -1265,9 +1243,7 @@ func (p *InstalldProxy) GetExternalSize(
 			case 2:
 				_data.WriteInt32(flags)
 			case 3:
-				if appIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(appIds)))
 					for _, _item := range appIds {
 						_data.WriteInt32(_item)
@@ -1344,9 +1320,7 @@ func (p *InstalldProxy) GetAppCrates(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
-		if packageNames == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -1360,9 +1334,7 @@ func (p *InstalldProxy) GetAppCrates(
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
-				if packageNames == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -2952,9 +2924,7 @@ func (p *InstalldProxy) ReconcileSecondaryDexFile(
 		_data.WriteString16(dexPath)
 		_data.WriteString16(pkgName)
 		_data.WriteInt32(uid)
-		if isas == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(isas)))
 			for _, _item := range isas {
 				_data.WriteString16(_item)
@@ -2973,9 +2943,7 @@ func (p *InstalldProxy) ReconcileSecondaryDexFile(
 			case 2:
 				_data.WriteInt32(uid)
 			case 3:
-				if isas == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(isas)))
 					for _, _item := range isas {
 						_data.WriteString16(_item)
@@ -3553,9 +3521,7 @@ func (p *InstalldProxy) DestroyCeSnapshotsNotSpecified(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteInt32(_identity.UserID)
-		if retainSnapshotIds == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(retainSnapshotIds)))
 			for _, _item := range retainSnapshotIds {
 				_data.WriteInt32(_item)
@@ -3570,9 +3536,7 @@ func (p *InstalldProxy) DestroyCeSnapshotsNotSpecified(
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
-				if retainSnapshotIds == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(retainSnapshotIds)))
 					for _, _item := range retainSnapshotIds {
 						_data.WriteInt32(_item)
@@ -3913,7 +3877,7 @@ func (p *InstalldProxy) CreateFsveritySetupAuthToken(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInstalld)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInstalld, MethodIInstalldCreateFsveritySetupAuthToken)
@@ -3960,8 +3924,8 @@ func (p *InstalldProxy) CreateFsveritySetupAuthToken(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -3995,7 +3959,7 @@ func (p *InstalldProxy) EnableFsverity(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInstalld)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInstalld, MethodIInstalldEnableFsverity)
@@ -4050,8 +4014,8 @@ func (p *InstalldProxy) EnableFsverity(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
-	if _reply.AconfigFlags() == nil {
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -4200,9 +4164,7 @@ func (s *InstalldStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -4442,9 +4404,7 @@ func (s *InstalldStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt64(_item)
@@ -4489,9 +4449,7 @@ func (s *InstalldStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt64(_item)
@@ -4536,9 +4494,7 @@ func (s *InstalldStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt64(_item)
@@ -4579,9 +4535,7 @@ func (s *InstalldStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -4606,9 +4560,7 @@ func (s *InstalldStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -5187,7 +5139,11 @@ func (s *InstalldStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIInstalldInvalidateMounts:
 		_err := s.Impl.InvalidateMounts(ctx)
@@ -5478,7 +5434,7 @@ func (s *InstalldStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5520,7 +5476,7 @@ func (s *InstalldStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetWireFeatures(_data.WireFeatures())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

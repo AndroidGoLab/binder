@@ -20,9 +20,7 @@ func (s *IAccessibilityManagerWindowTransformationSpec) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.TransformationMatrix == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.TransformationMatrix)))
 		for _, _item := range s.TransformationMatrix {
 			p.WriteFloat32(_item)

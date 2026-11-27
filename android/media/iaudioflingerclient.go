@@ -118,9 +118,7 @@ func (p *AudioFlingerClientProxy) OnSupportedLatencyModesChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(output)
-		if latencyModes == nil {
-			_data.WriteInt32(-1)
-		} else {
+		{
 			_data.WriteInt32(int32(len(latencyModes)))
 			for _, _item := range latencyModes {
 				_data.WritePaddedByte(byte(_item))
@@ -133,9 +131,7 @@ func (p *AudioFlingerClientProxy) OnSupportedLatencyModesChanged(
 			case 0:
 				_data.WriteInt32(output)
 			case 1:
-				if latencyModes == nil {
-					_data.WriteInt32(-1)
-				} else {
+				{
 					_data.WriteInt32(int32(len(latencyModes)))
 					for _, _item := range latencyModes {
 						_data.WritePaddedByte(byte(_item))
