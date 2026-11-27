@@ -2,7 +2,9 @@ package content
 
 import (
 	"context"
+	"fmt"
 	types "github.com/AndroidGoLab/binder/android/net/types"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +22,7 @@ type Intent struct {
 	ComponentName   ComponentName
 	Selector        *Intent
 	ClipData        *ClipData
+	Extras          *osTypes.Bundle
 	OriginalIntent  *Intent
 }
 
@@ -41,8 +44,8 @@ func (s *Intent) MarshalParcel(
 	if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	p.WriteInt32(-1) // null SourceBounds
-	p.WriteInt32(0)  // null N
+	p.WriteInt32(0) // null SourceBounds
+	p.WriteInt32(0) // null N
 	if s.Selector != nil {
 		p.WriteInt32(1)
 		if _err := s.Selector.MarshalParcel(ctx, p); _err != nil {
@@ -60,13 +63,20 @@ func (s *Intent) MarshalParcel(
 		p.WriteInt32(0)
 	}
 	p.WriteInt32(s.ContentUserHint)
-	p.WriteInt32(-1) // null Extras
+	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	if s.OriginalIntent != nil {
 		p.WriteInt32(1)
 		if _err := s.OriginalIntent.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
+		p.WriteInt32(0)
+	}
+	if _aconfigOn, _aconfigKnown := p.AconfigFlag("android.security.prevent_intent_redirect"); !_aconfigKnown {
+		return fmt.Errorf("Intent.0: aconfig flag android.security.prevent_intent_redirect state is unknown")
+	} else if _aconfigOn {
 		p.WriteInt32(0)
 	}
 	return nil

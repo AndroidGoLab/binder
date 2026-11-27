@@ -2,6 +2,7 @@ package tv
 
 import (
 	"context"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -23,6 +24,7 @@ type TvTrackInfo struct {
 	VideoFrameRate               float32
 	VideoPixelAspectRatio        float32
 	VideoActiveFormatDescription int32
+	Extra                        *os.Bundle
 }
 
 var _ parcel.Parcelable = (*TvTrackInfo)(nil)
@@ -47,7 +49,9 @@ func (s *TvTrackInfo) MarshalParcel(
 	p.WriteFloat32(s.VideoFrameRate)
 	p.WriteFloat32(s.VideoPixelAspectRatio)
 	p.WriteInt32(s.VideoActiveFormatDescription)
-	p.WriteInt32(-1) // null Extra
+	if _err := os.WriteBundle(ctx, p, s.Extra); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -119,13 +123,11 @@ func (s *TvTrackInfo) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := os.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Extra = _b
 	}
 	return nil
 }

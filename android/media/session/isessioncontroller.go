@@ -170,6 +170,7 @@ func (p *SessionControllerProxy) SendCommand(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerSendCommand)
@@ -235,6 +236,9 @@ func (p *SessionControllerProxy) SendCommand(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -330,6 +334,7 @@ func (p *SessionControllerProxy) RegisterCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerRegisterCallback)
@@ -380,6 +385,9 @@ func (p *SessionControllerProxy) RegisterCallback(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -402,6 +410,7 @@ func (p *SessionControllerProxy) UnregisterCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerUnregisterCallback)
@@ -447,6 +456,9 @@ func (p *SessionControllerProxy) UnregisterCallback(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -557,6 +569,7 @@ func (p *SessionControllerProxy) GetSessionInfo(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
@@ -583,6 +596,9 @@ func (p *SessionControllerProxy) GetSessionInfo(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -615,6 +631,7 @@ func (p *SessionControllerProxy) GetLaunchPendingIntent(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
@@ -641,6 +658,9 @@ func (p *SessionControllerProxy) GetLaunchPendingIntent(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -964,6 +984,7 @@ func (p *SessionControllerProxy) PrepareFromMediaId(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerPrepareFromMediaId)
@@ -1020,6 +1041,9 @@ func (p *SessionControllerProxy) PrepareFromMediaId(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -1044,6 +1068,7 @@ func (p *SessionControllerProxy) PrepareFromSearch(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerPrepareFromSearch)
@@ -1100,6 +1125,9 @@ func (p *SessionControllerProxy) PrepareFromSearch(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -1124,6 +1152,7 @@ func (p *SessionControllerProxy) PrepareFromUri(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerPrepareFromUri)
@@ -1185,6 +1214,9 @@ func (p *SessionControllerProxy) PrepareFromUri(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -1265,6 +1297,7 @@ func (p *SessionControllerProxy) PlayFromMediaId(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerPlayFromMediaId)
@@ -1321,6 +1354,9 @@ func (p *SessionControllerProxy) PlayFromMediaId(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -1345,6 +1381,7 @@ func (p *SessionControllerProxy) PlayFromSearch(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerPlayFromSearch)
@@ -1401,6 +1438,9 @@ func (p *SessionControllerProxy) PlayFromSearch(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -1425,6 +1465,7 @@ func (p *SessionControllerProxy) PlayFromUri(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerPlayFromUri)
@@ -1486,6 +1527,9 @@ func (p *SessionControllerProxy) PlayFromUri(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -2087,6 +2131,7 @@ func (p *SessionControllerProxy) SendCustomAction(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerSendCustomAction)
@@ -2142,6 +2187,9 @@ func (p *SessionControllerProxy) SendCustomAction(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -2213,6 +2261,7 @@ func (p *SessionControllerProxy) GetPlaybackState(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
@@ -2239,6 +2288,9 @@ func (p *SessionControllerProxy) GetPlaybackState(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -2320,6 +2372,7 @@ func (p *SessionControllerProxy) GetQueueTitle(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
@@ -2347,6 +2400,9 @@ func (p *SessionControllerProxy) GetQueueTitle(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -2373,6 +2429,7 @@ func (p *SessionControllerProxy) GetExtras(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
@@ -2399,6 +2456,9 @@ func (p *SessionControllerProxy) GetExtras(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -2529,6 +2589,7 @@ func (s *SessionControllerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2589,6 +2650,7 @@ func (s *SessionControllerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2619,6 +2681,7 @@ func (s *SessionControllerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2659,6 +2722,7 @@ func (s *SessionControllerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2683,6 +2747,7 @@ func (s *SessionControllerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2811,6 +2876,7 @@ func (s *SessionControllerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2851,6 +2917,7 @@ func (s *SessionControllerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2899,6 +2966,7 @@ func (s *SessionControllerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2952,6 +3020,7 @@ func (s *SessionControllerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2992,6 +3061,7 @@ func (s *SessionControllerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3040,6 +3110,7 @@ func (s *SessionControllerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3234,6 +3305,7 @@ func (s *SessionControllerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3267,6 +3339,7 @@ func (s *SessionControllerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3304,6 +3377,7 @@ func (s *SessionControllerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3325,6 +3399,7 @@ func (s *SessionControllerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

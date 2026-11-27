@@ -87,7 +87,7 @@ func (s *PackageInfo) MarshalParcel(
 	p.WriteBool(s.OverlayIsStatic)
 	p.WriteInt32(s.CompileSdkVersion)
 	p.WriteString(s.CompileSdkVersionCodename)
-	p.WriteInt32(-1) // null SigningInfo
+	p.WriteInt32(0) // null SigningInfo
 	p.WriteBool(s.IsApex)
 	p.WriteBool(s.IsActiveApex)
 	p.WriteInt64(s.ArchiveTimeMillis)

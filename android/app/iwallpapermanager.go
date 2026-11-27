@@ -168,6 +168,7 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWallpaperManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerSetWallpaper)
@@ -280,6 +281,9 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -464,6 +468,7 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWallpaperManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaper)
@@ -527,6 +532,9 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -575,6 +583,7 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWallpaperManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperWithFeature)
@@ -645,6 +654,9 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -1114,6 +1126,7 @@ func (p *WallpaperManagerProxy) GetWallpaperInfo(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWallpaperManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperInfo)
@@ -1156,6 +1169,9 @@ func (p *WallpaperManagerProxy) GetWallpaperInfo(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -1189,6 +1205,7 @@ func (p *WallpaperManagerProxy) GetWallpaperInfoWithFlags(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWallpaperManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperInfoWithFlags)
@@ -1234,6 +1251,9 @@ func (p *WallpaperManagerProxy) GetWallpaperInfoWithFlags(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -2059,6 +2079,7 @@ func (p *WallpaperManagerProxy) RemoveOnLocalColorsChangedListener(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWallpaperManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerRemoveOnLocalColorsChangedListener)
@@ -2141,6 +2162,9 @@ func (p *WallpaperManagerProxy) RemoveOnLocalColorsChangedListener(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -2167,6 +2191,7 @@ func (p *WallpaperManagerProxy) AddOnLocalColorsChangedListener(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWallpaperManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerAddOnLocalColorsChangedListener)
@@ -2249,6 +2274,9 @@ func (p *WallpaperManagerProxy) AddOnLocalColorsChangedListener(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -2273,6 +2301,7 @@ func (p *WallpaperManagerProxy) RegisterWallpaperColorsCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWallpaperManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerRegisterWallpaperColorsCallback)
@@ -2327,6 +2356,9 @@ func (p *WallpaperManagerProxy) RegisterWallpaperColorsCallback(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -2351,6 +2383,7 @@ func (p *WallpaperManagerProxy) UnregisterWallpaperColorsCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWallpaperManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerUnregisterWallpaperColorsCallback)
@@ -2404,6 +2437,9 @@ func (p *WallpaperManagerProxy) UnregisterWallpaperColorsCallback(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -2478,6 +2514,7 @@ func (p *WallpaperManagerProxy) NotifyWakingUp(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWallpaperManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerNotifyWakingUp)
@@ -2542,6 +2579,7 @@ func (p *WallpaperManagerProxy) NotifyGoingToSleep(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWallpaperManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerNotifyGoingToSleep)
@@ -2597,6 +2635,9 @@ func (p *WallpaperManagerProxy) NotifyGoingToSleep(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -2905,6 +2946,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3004,6 +3046,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3058,6 +3101,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3313,6 +3357,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3344,6 +3389,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3625,6 +3671,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3690,6 +3737,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3727,6 +3775,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3764,6 +3813,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3838,6 +3888,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

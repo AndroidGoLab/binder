@@ -71,6 +71,7 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellChecker)
@@ -116,6 +117,9 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -225,6 +229,7 @@ func (p *TextServicesManagerProxy) GetSpellCheckerService(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetSpellCheckerService)
@@ -312,6 +317,7 @@ func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerFinishSpellCheckerService)
@@ -428,6 +434,7 @@ func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetEnabledSpellCheckers)
@@ -469,6 +476,9 @@ func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -543,6 +553,7 @@ func (s *TextServicesManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -669,6 +680,7 @@ func (s *TextServicesManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -1610,6 +1610,10 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOps, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppOpsService, MethodIAppOpsServiceGetPackagesForOps)
 	_compiledDescs := []string{
@@ -1661,6 +1665,11 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 	if !_replyOwned {
 		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOps)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1704,6 +1713,10 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetOpsForPackage, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppOpsService, MethodIAppOpsServiceGetOpsForPackage)
 	_compiledDescs := []string{
@@ -1763,6 +1776,11 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 	if !_replyOwned {
 		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetOpsForPackage)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2432,6 +2450,10 @@ func (p *AppOpsServiceProxy) GetUidOps(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetUidOps, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppOpsService, MethodIAppOpsServiceGetUidOps)
 	_compiledDescs := []string{
@@ -2487,6 +2509,11 @@ func (p *AppOpsServiceProxy) GetUidOps(
 	if !_replyOwned {
 		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetUidOps)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4878,6 +4905,10 @@ func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOpsForDevice, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppOpsService, MethodIAppOpsServiceGetPackagesForOpsForDevice)
 	_compiledDescs := []string{
@@ -4933,6 +4964,11 @@ func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 	if !_replyOwned {
 		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOpsForDevice)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -5610,8 +5646,18 @@ func (s *AppOpsServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetPackagesForOps(ctx, _arg_ops)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -5626,6 +5672,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceGetOpsForPackage:
 		_arg_uid, _err := _data.ReadInt32()
@@ -5657,8 +5704,18 @@ func (s *AppOpsServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetOpsForPackage(ctx, _arg_uid, _arg_packageName, _arg_ops)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -5673,6 +5730,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceGetHistoricalOps:
 		_arg_uid, _err := _data.ReadInt32()
@@ -5963,8 +6021,18 @@ func (s *AppOpsServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetUidOps(ctx, _arg_uid, _arg_ops)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -5979,6 +6047,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceSetUidMode:
 		_arg_code, _err := _data.ReadInt32()
@@ -7064,8 +7133,18 @@ func (s *AppOpsServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetPackagesForOpsForDevice(ctx, _arg_ops, _arg_persistentDeviceId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -7080,6 +7159,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

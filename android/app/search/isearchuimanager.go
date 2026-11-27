@@ -70,6 +70,7 @@ func (p *SearchUiManagerProxy) CreateSearchSession(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISearchUiManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchUiManager, MethodISearchUiManagerCreateSearchSession)
@@ -136,6 +137,9 @@ func (p *SearchUiManagerProxy) CreateSearchSession(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -160,6 +164,7 @@ func (p *SearchUiManagerProxy) Query(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISearchUiManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchUiManager, MethodISearchUiManagerQuery)
@@ -225,6 +230,9 @@ func (p *SearchUiManagerProxy) Query(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -332,6 +340,7 @@ func (p *SearchUiManagerProxy) RegisterEmptyQueryResultUpdateCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISearchUiManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchUiManager, MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback)
@@ -388,6 +397,9 @@ func (p *SearchUiManagerProxy) RegisterEmptyQueryResultUpdateCallback(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -411,6 +423,7 @@ func (p *SearchUiManagerProxy) UnregisterEmptyQueryResultUpdateCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISearchUiManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchUiManager, MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback)
@@ -466,6 +479,9 @@ func (p *SearchUiManagerProxy) UnregisterEmptyQueryResultUpdateCallback(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -603,6 +619,7 @@ func (s *SearchUiManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -657,6 +674,7 @@ func (s *SearchUiManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -744,6 +762,7 @@ func (s *SearchUiManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -786,6 +805,7 @@ func (s *SearchUiManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

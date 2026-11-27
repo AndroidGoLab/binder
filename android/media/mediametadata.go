@@ -2,6 +2,7 @@ package media
 
 import (
 	"context"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -9,6 +10,7 @@ import (
 
 type MediaMetadata struct {
 	BitmapDimensionLimit int32
+	Bundle               *types.Bundle
 }
 
 var _ parcel.Parcelable = (*MediaMetadata)(nil)
@@ -17,7 +19,9 @@ func (s *MediaMetadata) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	p.WriteInt32(-1) // null Bundle
+	if _err := types.WriteBundle(ctx, p, s.Bundle); _err != nil {
+		return _err
+	}
 	p.WriteInt32(s.BitmapDimensionLimit)
 	return nil
 }
@@ -27,13 +31,11 @@ func (s *MediaMetadata) UnmarshalParcel(
 ) error {
 	var _err error
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := types.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Bundle = _b
 	}
 	s.BitmapDimensionLimit, _err = p.ReadInt32()
 	if _err != nil {

@@ -74,6 +74,7 @@ func (p *CameraExtensionsProxyServiceProxy) RegisterClient(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceRegisterClient)
@@ -120,6 +121,9 @@ func (p *CameraExtensionsProxyServiceProxy) RegisterClient(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -147,6 +151,7 @@ func (p *CameraExtensionsProxyServiceProxy) UnregisterClient(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceUnregisterClient)
@@ -192,6 +197,9 @@ func (p *CameraExtensionsProxyServiceProxy) UnregisterClient(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -259,6 +267,7 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeSession(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeSession)
@@ -304,6 +313,9 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeSession(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -366,6 +378,7 @@ func (p *CameraExtensionsProxyServiceProxy) InitializePreviewExtension(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializePreviewExtension)
@@ -408,6 +421,9 @@ func (p *CameraExtensionsProxyServiceProxy) InitializePreviewExtension(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -438,6 +454,7 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeImageExtension(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeImageExtension)
@@ -480,6 +497,9 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeImageExtension(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -510,6 +530,7 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeAdvancedExtension(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeAdvancedExtension)
@@ -551,6 +572,9 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeAdvancedExtension(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -611,6 +635,7 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -640,6 +665,7 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -680,6 +706,7 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -713,6 +740,7 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -740,6 +768,7 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -767,6 +796,7 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

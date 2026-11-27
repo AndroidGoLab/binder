@@ -23,6 +23,7 @@ type RoutingSessionInfo struct {
 	SelectableRoutes             []string
 	DeselectableRoutes           []string
 	TransferableRoutes           []string
+	ControlHints                 *types.Bundle
 	UserHandle                   types.UserHandle
 }
 
@@ -44,7 +45,9 @@ func (s *RoutingSessionInfo) MarshalParcel(
 	p.WriteInt32(s.VolumeHandling)
 	p.WriteInt32(s.VolumeMax)
 	p.WriteInt32(s.Volume)
-	p.WriteInt32(-1) // null ControlHints
+	if _err := types.WriteBundle(ctx, p, s.ControlHints); _err != nil {
+		return _err
+	}
 	p.WriteBool(s.IsSystemSession)
 	p.WriteInt32(s.TransferReason)
 	if _err := s.UserHandle.MarshalParcel(ctx, p); _err != nil {

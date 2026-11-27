@@ -24,7 +24,7 @@ func (s *ProfilerInfo) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.ProfileFile)
-	p.WriteInt32(-1) // null ProfileFd
+	p.WriteInt32(0) // null ProfileFd
 	p.WriteInt32(s.SamplingInterval)
 	p.WriteBool(s.AutoStopProfiler)
 	p.WriteBool(s.StreamingOutput)

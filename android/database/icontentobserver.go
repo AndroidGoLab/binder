@@ -56,6 +56,11 @@ func (p *ContentObserverProxy) OnChange(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentObserver+"."+MethodIContentObserverOnChange, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentObserver, MethodIContentObserverOnChange)
 	_compiledDescs := []string{
@@ -117,6 +122,11 @@ func (p *ContentObserverProxy) OnChangeEtc(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentObserver+"."+MethodIContentObserverOnChangeEtc, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentObserver, MethodIContentObserverOnChangeEtc)
 	_compiledDescs := []string{

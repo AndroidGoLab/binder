@@ -3,6 +3,7 @@ package content
 import (
 	"context"
 	types "github.com/AndroidGoLab/binder/android/accounts/types"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type PeriodicSync struct {
 	Period    int64
 	FlexTime  int64
 	Account   *types.Account
+	Extras    *osTypes.Bundle
 }
 
 var _ parcel.Parcelable = (*PeriodicSync)(nil)
@@ -30,7 +32,9 @@ func (s *PeriodicSync) MarshalParcel(
 		p.WriteInt32(0)
 	}
 	p.WriteString16(s.Authority)
-	p.WriteInt32(-1) // null Extras
+	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	p.WriteInt64(s.Period)
 	p.WriteInt64(s.FlexTime)
 	return nil
@@ -57,13 +61,11 @@ func (s *PeriodicSync) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := osTypes.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Extras = _b
 	}
 	s.Period, _err = p.ReadInt64()
 	if _err != nil {

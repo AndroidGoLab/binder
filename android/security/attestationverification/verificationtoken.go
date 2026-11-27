@@ -2,6 +2,7 @@ package attestationverification
 
 import (
 	"context"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type VerificationToken struct {
 	VerificationResult int32
 	Uid                int32
 	AttestationProfile *AttestationProfile
+	Requirements       *os.Bundle
 }
 
 var _ parcel.Parcelable = (*VerificationToken)(nil)
@@ -29,7 +31,9 @@ func (s *VerificationToken) MarshalParcel(
 		p.WriteInt32(0)
 	}
 	p.WriteInt32(s.LocalBindingType)
-	p.WriteInt32(-1) // null Requirements
+	if _err := os.WriteBundle(ctx, p, s.Requirements); _err != nil {
+		return _err
+	}
 	p.WriteInt32(s.VerificationResult)
 	p.WriteInt32(-1) // null Hmac
 	p.WriteInt32(s.Uid)
@@ -57,13 +61,11 @@ func (s *VerificationToken) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := os.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Requirements = _b
 	}
 	s.VerificationResult, _err = p.ReadInt32()
 	if _err != nil {

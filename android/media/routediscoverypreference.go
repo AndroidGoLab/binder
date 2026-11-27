@@ -2,6 +2,7 @@ package media
 
 import (
 	"context"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type RouteDiscoveryPreference struct {
 	PreferredFeatures       []string
 	PackageOrder            []string
 	AllowedPackages         []string
+	Extras                  *types.Bundle
 }
 
 var _ parcel.Parcelable = (*RouteDiscoveryPreference)(nil)
@@ -24,7 +26,9 @@ func (s *RouteDiscoveryPreference) MarshalParcel(
 	p.WriteStringList(s.PackageOrder)
 	p.WriteStringList(s.AllowedPackages)
 	p.WriteBool(s.ShouldPerformActiveScan)
-	p.WriteInt32(-1) // null Extras
+	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -58,13 +62,11 @@ func (s *RouteDiscoveryPreference) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := types.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Extras = _b
 	}
 	return nil
 }

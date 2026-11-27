@@ -3,6 +3,7 @@ package telecom
 import (
 	"context"
 	types "github.com/AndroidGoLab/binder/android/net/types"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -29,6 +30,8 @@ type ParcelableCall struct {
 	Uri                            types.Uri
 	GatewayInfo                    *GatewayInfo
 	StatusHints                    *StatusHints
+	IntentExtras                   *osTypes.Bundle
+	Extras                         *osTypes.Bundle
 }
 
 var _ parcel.Parcelable = (*ParcelableCall)(nil)
@@ -82,8 +85,12 @@ func (s *ParcelableCall) MarshalParcel(
 	}
 	p.WriteInt32(s.VideoState)
 	p.WriteInt32(-1) // null ConferenceableCallIds
-	p.WriteInt32(-1) // null IntentExtras
-	p.WriteInt32(-1) // null Extras
+	if _err := osTypes.WriteBundle(ctx, p, s.IntentExtras); _err != nil {
+		return _err
+	}
+	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	p.WriteInt32(s.SupportedAudioRoutes)
 	p.WriteInt32(0) // placeholder (byte)(mIsRttCallChanged?1:0)
 	p.WriteInt32(0) // null RttCall
@@ -204,22 +211,18 @@ func (s *ParcelableCall) UnmarshalParcel(
 		return _listErr
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := osTypes.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.IntentExtras = _b
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := osTypes.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Extras = _b
 	}
 	s.SupportedAudioRoutes, _err = p.ReadInt32()
 	if _err != nil {

@@ -1,0 +1,60 @@
+# Intent.writeToParcel (android16/17-release) ends with the creator-token
+# slot written only when android.security.prevent_intent_redirect is on:
+# writeInt(0) for a null mCreatorTokenInfo. Go never sends a token.
+parcelables:
+    - name: Intent
+      java_wire_format:
+        - name: Action
+          write_method: string8
+        - name: Uri
+          write_method: delegate
+        - name: Type
+          write_method: string8
+        - name: Identifier
+          write_method: string8
+        - name: Flags
+          write_method: int32
+        - name: ExtendedFlags
+          write_method: int32
+        - name: Package
+          write_method: string8
+        - name: ComponentName
+          write_method: delegate
+        - name: "1"
+          write_method: int32
+          condition: mSourceBounds!=null
+        - name: SourceBounds
+          write_method: delegate
+          condition: mSourceBounds!=null
+          delegate_type: Rect
+        - name: "N"
+          write_method: int32
+          condition: mCategories!=null
+        - name: "1"
+          write_method: int32
+          condition: mSelector!=null
+        - name: Selector
+          write_method: delegate
+          condition: mSelector!=null
+          delegate_type: Intent
+        - name: "1"
+          write_method: int32
+          condition: mClipData!=null
+        - name: ClipData
+          write_method: delegate
+          condition: mClipData!=null
+          delegate_type: ClipData
+        - name: ContentUserHint
+          write_method: int32
+        - name: Extras
+          write_method: bundle
+        - name: "1"
+          write_method: int32
+          condition: mOriginalIntent!=null
+        - name: OriginalIntent
+          write_method: delegate
+          condition: mOriginalIntent!=null
+          delegate_type: Intent
+        - name: "0"
+          write_method: int32
+          condition: aconfig:android.security.prevent_intent_redirect

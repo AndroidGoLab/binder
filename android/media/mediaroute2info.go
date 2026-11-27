@@ -2,6 +2,7 @@ package media
 
 import (
 	"context"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -24,6 +25,7 @@ type MediaRoute2Info struct {
 	Name                   *string
 	Features               []string
 	Description            *string
+	Extras                 *types.Bundle
 }
 
 var _ parcel.Parcelable = (*MediaRoute2Info)(nil)
@@ -47,7 +49,9 @@ func (s *MediaRoute2Info) MarshalParcel(
 	p.WriteInt32(s.Volume)
 	p.WriteString16(s.Address)
 	p.WriteInt32(-1) // null Size()])
-	p.WriteInt32(-1) // null Extras
+	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	p.WriteString16(s.ProviderId)
 	p.WriteBool(s.IsVisibilityRestricted)
 	p.WriteInt32(-1) // null ToArray(newString[0])
@@ -141,13 +145,11 @@ func (s *MediaRoute2Info) UnmarshalParcel(
 		}
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := types.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Extras = _b
 	}
 	s.ProviderId, _err = p.ReadString16()
 	if _err != nil {

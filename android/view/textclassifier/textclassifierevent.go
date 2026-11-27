@@ -2,6 +2,7 @@ package textclassifier
 
 import (
 	"context"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type TextClassifierEvent struct {
 	EventIndex    int32
 	Length        int32
 	ModelName     string
+	Extras        *os.Bundle
 }
 
 var _ parcel.Parcelable = (*TextClassifierEvent)(nil)
@@ -34,7 +36,9 @@ func (s *TextClassifierEvent) MarshalParcel(
 	p.WriteString16(s.ModelName)
 	p.WriteInt32(-1)   // null ActionIndices
 	p.WriteBool(false) // placeholder Locale==null
-	p.WriteInt32(-1)   // null Extras
+	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	return nil
 }
 

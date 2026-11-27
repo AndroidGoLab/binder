@@ -2,7 +2,8 @@ package autofill
 
 import (
 	"context"
-	types "github.com/AndroidGoLab/binder/android/view/inputmethod/types"
+	types "github.com/AndroidGoLab/binder/android/os/types"
+	inputmethodTypes "github.com/AndroidGoLab/binder/android/view/inputmethod/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,7 +14,8 @@ type FillRequest struct {
 	Id                       int32
 	Flags                    int32
 	Hints                    []string
-	InlineSuggestionsRequest *types.InlineSuggestionsRequest
+	ClientState              *types.Bundle
+	InlineSuggestionsRequest *inputmethodTypes.InlineSuggestionsRequest
 }
 
 var _ parcel.Parcelable = (*FillRequest)(nil)
@@ -26,7 +28,9 @@ func (s *FillRequest) MarshalParcel(
 	p.WriteInt32(s.Id)
 	p.WriteInt32(-1) // null FillContexts
 	p.WriteStringList(s.Hints)
-	p.WriteInt32(-1) // null ClientState
+	if _err := types.WriteBundle(ctx, p, s.ClientState); _err != nil {
+		return _err
+	}
 	p.WriteInt32(s.Flags)
 	if s.InlineSuggestionsRequest != nil {
 		p.WriteInt32(1)

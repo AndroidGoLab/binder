@@ -4,6 +4,7 @@ import (
 	"context"
 	appwidget "github.com/AndroidGoLab/binder/android/appwidget"
 	pm "github.com/AndroidGoLab/binder/android/content/pm"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type SearchTarget struct {
 	PackageName           string
 	ShortcutInfo          *pm.ShortcutInfo
 	AppWidgetProviderInfo *appwidget.AppWidgetProviderInfo
+	Extras                *os.Bundle
 }
 
 var _ parcel.Parcelable = (*SearchTarget)(nil)
@@ -52,8 +54,10 @@ func (s *SearchTarget) MarshalParcel(
 	} else {
 		p.WriteInt32(0)
 	}
-	p.WriteInt32(0)  // null SliceUri
-	p.WriteInt32(-1) // null Extras
+	p.WriteInt32(0) // null SliceUri
+	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -135,13 +139,11 @@ func (s *SearchTarget) UnmarshalParcel(
 		}
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := os.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Extras = _b
 	}
 	return nil
 }

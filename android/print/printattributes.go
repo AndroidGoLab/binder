@@ -18,9 +18,9 @@ func (s *PrintAttributes) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	p.WriteInt32(-1) // null MediaSize
-	p.WriteInt32(-1) // null Resolution
-	p.WriteInt32(-1) // null MinMargins
+	p.WriteInt32(0) // null MediaSize
+	p.WriteInt32(0) // null Resolution
+	p.WriteInt32(0) // null MinMargins
 	p.WriteInt32(s.ColorMode)
 	p.WriteInt32(s.DuplexMode)
 	return nil

@@ -2,6 +2,7 @@ package notification
 
 import (
 	"context"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type Adjustment struct {
 	Key     string
 	User    int32
 	Issuer  string
+	Signals *types.Bundle
 }
 
 var _ parcel.Parcelable = (*Adjustment)(nil)
@@ -32,8 +34,10 @@ func (s *Adjustment) MarshalParcel(
 	} else {
 		p.WriteInt32(0)
 	}
-	p.WriteInt32(-1) // null Explanation
-	p.WriteInt32(-1) // null Signals
+	p.WriteInt32(0) // null Explanation
+	if _err := types.WriteBundle(ctx, p, s.Signals); _err != nil {
+		return _err
+	}
 	p.WriteInt32(s.User)
 	p.WriteString16(s.Issuer)
 	return nil

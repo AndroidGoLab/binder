@@ -87,6 +87,7 @@ func (p *SliceManagerProxy) PinSlice(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerPinSlice)
@@ -171,6 +172,9 @@ func (p *SliceManagerProxy) PinSlice(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -195,6 +199,7 @@ func (p *SliceManagerProxy) UnpinSlice(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerUnpinSlice)
@@ -254,6 +259,9 @@ func (p *SliceManagerProxy) UnpinSlice(
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
@@ -335,6 +343,11 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerGetPinnedSpecs)
 	_compiledDescs := []string{
@@ -382,6 +395,14 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 	if !_replyOwned {
 		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -423,6 +444,11 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerGetPinnedSlices)
 	_compiledDescs := []string{
@@ -460,6 +486,14 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 	if !_replyOwned {
 		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -623,6 +657,11 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGrantSlicePermission, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerGrantSlicePermission)
 	_compiledDescs := []string{
@@ -674,6 +713,14 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 	if !_replyOwned {
 		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerGrantSlicePermission)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -694,6 +741,11 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerRevokeSlicePermission, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerRevokeSlicePermission)
 	_compiledDescs := []string{
@@ -745,6 +797,14 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 	if !_replyOwned {
 		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerRevokeSlicePermission)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -767,6 +827,11 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerCheckSlicePermission, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerCheckSlicePermission)
 	_compiledDescs := []string{
@@ -840,6 +905,14 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 	if !_replyOwned {
 		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerCheckSlicePermission)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -866,6 +939,11 @@ func (p *SliceManagerProxy) GrantPermissionFromUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGrantPermissionFromUser, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerGrantPermissionFromUser)
 	_compiledDescs := []string{
@@ -921,6 +999,14 @@ func (p *SliceManagerProxy) GrantPermissionFromUser(
 	if !_replyOwned {
 		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISliceManager+"."+MethodISliceManagerGrantPermissionFromUser)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1011,6 +1097,7 @@ func (s *SliceManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1055,6 +1142,7 @@ func (s *SliceManagerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1097,8 +1185,19 @@ func (s *SliceManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetPinnedSpecs(ctx, _arg_uri, _arg_pkg)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -1113,6 +1212,7 @@ func (s *SliceManagerStub) OnTransaction(
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISliceManagerGetPinnedSlices:
 		_arg_pkg, _err := _data.ReadString16()
@@ -1121,8 +1221,19 @@ func (s *SliceManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetPinnedSlices(ctx, _arg_pkg)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -1137,6 +1248,7 @@ func (s *SliceManagerStub) OnTransaction(
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISliceManagerGetBackupPayload:
 		_arg_user, _err := _data.ReadInt32()
@@ -1196,11 +1308,23 @@ func (s *SliceManagerStub) OnTransaction(
 		}
 		_err = s.Impl.GrantSlicePermission(ctx, _arg_callingPkg, _arg_toPkg, _arg_uri)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISliceManagerRevokeSlicePermission:
 		_arg_callingPkg, _err := _data.ReadString16()
@@ -1225,11 +1349,23 @@ func (s *SliceManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RevokeSlicePermission(ctx, _arg_callingPkg, _arg_toPkg, _arg_uri)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISliceManagerCheckSlicePermission:
 		var _arg_uri net.Uri
@@ -1277,12 +1413,24 @@ func (s *SliceManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CheckSlicePermission(ctx, _arg_uri, _arg_callingPkg, _arg_pid, _arg_uid, _arg_autoGrantPermissions)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISliceManagerGrantPermissionFromUser:
 		var _arg_uri net.Uri
@@ -1311,11 +1459,23 @@ func (s *SliceManagerStub) OnTransaction(
 		}
 		_err = s.Impl.GrantPermissionFromUser(ctx, _arg_uri, _arg_pkg, _arg_callingPkg, _arg_allSlices)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -67,9 +67,9 @@ func (s *NotificationChannel) MarshalParcel(
 	p.WriteBool(s.VibrationEnabled)
 	p.WriteBool(s.ShowBadge)
 	p.WriteBool(s.Deleted)
-	p.WriteInt32(0)  // placeholder (byte)1
-	p.WriteInt32(0)  // null Group
-	p.WriteInt32(-1) // null AudioAttributes
+	p.WriteInt32(0) // placeholder (byte)1
+	p.WriteInt32(0) // null Group
+	p.WriteInt32(0) // null AudioAttributes
 	p.WriteInt32(s.LightColor)
 	p.WriteBool(s.BlockableSystem)
 	p.WriteInt32(s.AllowBubbles)

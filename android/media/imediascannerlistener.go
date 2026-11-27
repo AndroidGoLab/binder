@@ -52,6 +52,11 @@ func (p *MediaScannerListenerProxy) ScanCompleted(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaScannerListener+"."+MethodIMediaScannerListenerScanCompleted, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaScannerListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaScannerListener, MethodIMediaScannerListenerScanCompleted)
 	_compiledDescs := []string{

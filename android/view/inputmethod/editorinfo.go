@@ -28,6 +28,7 @@ type EditorInfo struct {
 	HintText                                *string
 	Label                                   *string
 	AutofillId                              *types.AutofillId
+	Extras                                  *osTypes.Bundle
 	InitialSurroundingText                  SurroundingText
 	HintLocales                             osTypes.LocaleList
 	UserHandle                              osTypes.UserHandle
@@ -62,7 +63,9 @@ func (s *EditorInfo) MarshalParcel(
 	}
 	p.WriteInt32(s.FieldId)
 	p.WriteString16(s.FieldName)
-	p.WriteInt32(-1) // null Extras
+	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	p.WriteInt32(s.SupportedHandwritingGestureTypes)
 	p.WriteInt32(s.SupportedHandwritingGesturePreviewTypes)
 	p.WriteInt32(0)    // null IsStylusHandwritingEnabled
@@ -166,13 +169,11 @@ func (s *EditorInfo) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := osTypes.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Extras = _b
 	}
 	s.SupportedHandwritingGestureTypes, _err = p.ReadInt32()
 	if _err != nil {

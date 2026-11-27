@@ -55,6 +55,7 @@ func (p *RemoteProcessingServiceProxy) UpdateProcessingState(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteProcessingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteProcessingService, MethodIRemoteProcessingServiceUpdateProcessingState)

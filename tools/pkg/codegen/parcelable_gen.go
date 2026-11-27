@@ -185,6 +185,11 @@ func GenerateParcelable(
 			}
 			goName := AIDLToGoName(wf.Name)
 			f.P("\t%s []string", goName)
+		case "bundle":
+			if !isJavaWireBundleField(wf, typeRef) {
+				continue
+			}
+			f.P("\t%s *%sBundle", AIDLToGoName(wf.Name), bundleCodecRef(typeRef))
 		case "repeated":
 			if len(wf.Elements) == 0 {
 				continue
@@ -1205,6 +1210,14 @@ func writeJavaWireMarshalParcel(
 			continue
 		}
 
+		// bundle: Parcel.writeBundle; a nil field writes the -1 null length.
+		if isJavaWireBundleField(wf, typeRef) {
+			f.P("\tif _err := %sWriteBundle(ctx, p, s.%s); _err != nil {", bundleCodecRef(typeRef), AIDLToGoName(wf.Name))
+			f.P("\t\treturn _err")
+			f.P("\t}")
+			continue
+		}
+
 		// repeated: array-of-structs wire format.
 		if wf.WriteMethod == "repeated" && len(wf.Elements) > 0 {
 			goName := AIDLToGoName(wf.Name)
@@ -1251,11 +1264,15 @@ func writeJavaWireMarshalParcel(
 			//   typed_object: int32(0) — writeTypedObject null protocol (0=null, 1=present)
 			//   binder: WriteNullStrongBinder — flat_binder_object null
 			//   others: int32(-1) — length-based protocols use -1 for null
-			switch wf.WriteMethod {
-			case "typed_object":
+			switch {
+			case wf.WriteMethod == "typed_object":
 				f.P("\tp.WriteInt32(0) // null %s", wf.Name)
-			case "binder":
+			case wf.WriteMethod == "binder":
 				f.P("\tif _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil { return _err }")
+			case wf.Condition == "_null_flag":
+				// An unmodeled value behind an int32 presence marker: the
+				// marker's null branch writes 0 and nothing else.
+				f.P("\tp.WriteInt32(0) // null %s", wf.Name)
 			default:
 				f.P("\tp.WriteInt32(-1) // null %s", wf.Name)
 			}
@@ -1507,6 +1524,18 @@ fieldLoop:
 			f.P("\t\t\treturn _slErr")
 			f.P("\t\t}")
 			f.P("\t\ts.%s = _sl", goName)
+			f.P("\t}")
+			continue
+		}
+
+		// bundle: Parcel.readBundle; a -1 length leaves the field nil.
+		if isJavaWireBundleField(wf, typeRef) {
+			f.P("\t{")
+			f.P("\t\t_b, _bErr := %sReadBundle(p)", bundleCodecRef(typeRef))
+			f.P("\t\tif _bErr != nil {")
+			f.P("\t\t\treturn _bErr")
+			f.P("\t\t}")
+			f.P("\t\ts.%s = _b", AIDLToGoName(wf.Name))
 			f.P("\t}")
 			continue
 		}
@@ -1812,6 +1841,28 @@ fieldLoop:
 	}
 	f.P("}")
 	f.P("")
+}
+
+// bundleCodecRef returns the package qualifier ("os.", "types." or "")
+// for Bundle, ReadBundle and WriteBundle. It resolves android.os.Bundle like
+// any typed field, so canonical and split emissions qualify it the same way;
+// android/os and android/os/types both export the three names.
+func bundleCodecRef(typeRef *TypeRefResolver) string {
+	goType := resolveJavaWireGoType(typeRef, "android.os.Bundle")
+	if i := strings.LastIndexByte(goType, '.'); i >= 0 {
+		return goType[:i+1]
+	}
+	return ""
+}
+
+// isJavaWireBundleField reports whether a Java-wire entry is modeled as a
+// *Bundle field: an unconditional writeBundle with a Go-identifier name
+// whose Bundle type resolves. Conditional bundles, bundles in list
+// elements, PersistableBundle and generation without a resolver keep the
+// opaque null/skip handling.
+func isJavaWireBundleField(wf parser.JavaWireField, typeRef *TypeRefResolver) bool {
+	return typeRef != nil && wf.WriteMethod == "bundle" && wf.Condition == "" &&
+		isValidGoFieldName(wf.Name) && resolveJavaWireGoType(typeRef, "android.os.Bundle") != ""
 }
 
 // resolveJavaWireGoType resolves an AIDL qualified name to a Go type string,

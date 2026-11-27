@@ -59,6 +59,7 @@ func (p *InputFilterProxy) Install(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputFilter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFilter, MethodIInputFilterInstall)

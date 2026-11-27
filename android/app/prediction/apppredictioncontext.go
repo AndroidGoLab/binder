@@ -2,6 +2,7 @@ package prediction
 
 import (
 	"context"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -11,6 +12,7 @@ type AppPredictionContext struct {
 	UiSurface            string
 	PredictedTargetCount int32
 	PackageName          string
+	Extras               *os.Bundle
 }
 
 var _ parcel.Parcelable = (*AppPredictionContext)(nil)
@@ -22,7 +24,9 @@ func (s *AppPredictionContext) MarshalParcel(
 	p.WriteString16(s.UiSurface)
 	p.WriteInt32(s.PredictedTargetCount)
 	p.WriteString16(s.PackageName)
-	p.WriteInt32(-1) // null Extras
+	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -43,13 +47,11 @@ func (s *AppPredictionContext) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := os.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Extras = _b
 	}
 	return nil
 }

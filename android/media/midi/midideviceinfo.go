@@ -2,6 +2,7 @@ package midi
 
 import (
 	"context"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type MidiDeviceInfo struct {
 	OutputPortCount int32
 	IsPrivate       bool
 	DefaultProtocol int32
+	Properties      *os.Bundle
 }
 
 var _ parcel.Parcelable = (*MidiDeviceInfo)(nil)
@@ -31,7 +33,9 @@ func (s *MidiDeviceInfo) MarshalParcel(
 	p.WriteBool(s.IsPrivate)
 	p.WriteInt32(s.DefaultProtocol)
 	p.WriteInt32(-1) // null GetBasicProperties(newString[]{PROPERTY_NAME,PROPERTY_MANUFACTURER,PROPERTY_PRODUCT,PROPERTY_VERSION,PROPERTY_SERIAL_NUMBER,PROPERTY_ALSA_CARD,PROPERTY_ALSA_DEVICE})
-	p.WriteInt32(-1) // null Properties
+	if _err := os.WriteBundle(ctx, p, s.Properties); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -95,13 +99,11 @@ func (s *MidiDeviceInfo) UnmarshalParcel(
 		}
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := os.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Properties = _b
 	}
 	return nil
 }

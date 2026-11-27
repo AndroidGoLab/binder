@@ -2214,6 +2214,11 @@ func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImsPublicUserIdentities)
 	_compiledDescs := []string{
@@ -2259,6 +2264,14 @@ func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 	if !_replyOwned {
 		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2518,6 +2531,11 @@ func (p *PhoneSubInfoProxy) GetSmscIdentity(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSmscIdentity)
 	_compiledDescs := []string{
@@ -2559,6 +2577,14 @@ func (p *PhoneSubInfoProxy) GetSmscIdentity(
 	if !_replyOwned {
 		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3239,8 +3265,19 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetImsPublicUserIdentities(ctx, _arg_subId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -3255,6 +3292,7 @@ func (s *PhoneSubInfoStub) OnTransaction(
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetIsimIst:
 		_arg_subId, _err := _data.ReadInt32()
@@ -3334,8 +3372,19 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetSmscIdentity(ctx, _arg_subId, _arg_appType)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -3343,6 +3392,7 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPhoneSubInfoGetSimServiceTable:
 		_arg_subId, _err := _data.ReadInt32()

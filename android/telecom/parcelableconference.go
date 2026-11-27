@@ -2,7 +2,8 @@ package telecom
 
 import (
 	"context"
-	types "github.com/AndroidGoLab/binder/android/location/types"
+	locationTypes "github.com/AndroidGoLab/binder/android/location/types"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -22,7 +23,8 @@ type ParcelableConference struct {
 	CallDirection                 int32
 	PhoneAccount                  *PhoneAccount
 	StatusHints                   *StatusHints
-	Address                       *types.Address
+	Extras                        *types.Bundle
+	Address                       *locationTypes.Address
 	DisconnectCause               *DisconnectCause
 }
 
@@ -56,7 +58,9 @@ func (s *ParcelableConference) MarshalParcel(
 	} else {
 		p.WriteInt32(0)
 	}
-	p.WriteInt32(-1) // null Extras
+	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	p.WriteInt32(s.ConnectionProperties)
 	p.WriteInt64(s.ConnectElapsedTimeMillis)
 	if s.Address != nil {
@@ -134,13 +138,11 @@ func (s *ParcelableConference) UnmarshalParcel(
 		}
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := types.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Extras = _b
 	}
 	s.ConnectionProperties, _err = p.ReadInt32()
 	if _err != nil {
@@ -156,7 +158,7 @@ func (s *ParcelableConference) UnmarshalParcel(
 			return _err
 		}
 		if _flag != 0 {
-			s.Address = &types.Address{}
+			s.Address = &locationTypes.Address{}
 			if _err = s.Address.UnmarshalParcel(p); _err != nil {
 				return _err
 			}

@@ -2,6 +2,7 @@ package credentials
 
 import (
 	"context"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -10,6 +11,7 @@ import (
 type GetCredentialRequest struct {
 	AlwaysSendAppInfoToProvider bool
 	Origin                      string
+	Data                        *types.Bundle
 }
 
 var _ parcel.Parcelable = (*GetCredentialRequest)(nil)
@@ -19,7 +21,9 @@ func (s *GetCredentialRequest) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null CredentialOptions
-	p.WriteInt32(-1) // null Data
+	if _err := types.WriteBundle(ctx, p, s.Data); _err != nil {
+		return _err
+	}
 	p.WriteBool(s.AlwaysSendAppInfoToProvider)
 	p.WriteString(s.Origin)
 	return nil

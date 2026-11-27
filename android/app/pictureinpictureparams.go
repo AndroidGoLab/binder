@@ -19,9 +19,9 @@ func (s *PictureInPictureParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	p.WriteInt32(-1) // null UserActions
-	p.WriteInt32(0)  // null CloseAction
-	p.WriteInt32(-1) // null SourceRectHint
+	p.WriteInt32(0) // null UserActions
+	p.WriteInt32(0) // null CloseAction
+	p.WriteInt32(0) // null SourceRectHint
 	if s.AutoEnterEnabled != false {
 		p.WriteInt32(1)
 		p.WriteBool(s.AutoEnterEnabled)
@@ -34,8 +34,8 @@ func (s *PictureInPictureParams) MarshalParcel(
 	} else {
 		p.WriteInt32(0)
 	}
-	p.WriteInt32(-1) // null Title
-	p.WriteInt32(-1) // null Subtitle
+	p.WriteInt32(0) // null Title
+	p.WriteInt32(0) // null Subtitle
 	if s.IsLaunchIntoPip != false {
 		p.WriteInt32(1)
 		p.WriteBool(s.IsLaunchIntoPip)

@@ -6,7 +6,6 @@ import (
 
 	"github.com/AndroidGoLab/binder/android/content"
 	"github.com/AndroidGoLab/binder/android/content/types"
-	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/stretchr/testify/require"
 )
 
@@ -16,8 +15,8 @@ import (
 func TestIntentCopyPreservesWireSlots(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
-	var canonical, split parcel.Parcel
-	require.NoError(t, (&content.Intent{Action: "action", Type: "text/plain"}).MarshalParcel(ctx, &canonical))
-	require.NoError(t, (&types.Intent{Action: "action", Type: "text/plain"}).MarshalParcel(ctx, &split))
+	canonical, split := flaggedParcel(true), flaggedParcel(true)
+	require.NoError(t, (&content.Intent{Action: "action", Type: "text/plain"}).MarshalParcel(ctx, canonical))
+	require.NoError(t, (&types.Intent{Action: "action", Type: "text/plain"}).MarshalParcel(ctx, split))
 	require.Equal(t, canonical.Data(), split.Data())
 }

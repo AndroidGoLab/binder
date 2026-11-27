@@ -85,6 +85,11 @@ func (p *ConditionProviderProxy) OnSubscribe(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConditionProvider+"."+MethodIConditionProviderOnSubscribe, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIConditionProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConditionProvider, MethodIConditionProviderOnSubscribe)
 	_compiledDescs := []string{
@@ -135,6 +140,11 @@ func (p *ConditionProviderProxy) OnUnsubscribe(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConditionProvider+"."+MethodIConditionProviderOnUnsubscribe, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIConditionProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConditionProvider, MethodIConditionProviderOnUnsubscribe)
 	_compiledDescs := []string{

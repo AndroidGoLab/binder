@@ -2,6 +2,7 @@ package autofill
 
 import (
 	"context"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -10,6 +11,7 @@ import (
 type UserData struct {
 	Id               string
 	DefaultAlgorithm string
+	DefaultArgs      *types.Bundle
 }
 
 var _ parcel.Parcelable = (*UserData)(nil)
@@ -22,7 +24,9 @@ func (s *UserData) MarshalParcel(
 	p.WriteInt32(-1) // null CategoryIds
 	p.WriteInt32(-1) // null Values
 	p.WriteString16(s.DefaultAlgorithm)
-	p.WriteInt32(-1) // null DefaultArgs
+	if _err := types.WriteBundle(ctx, p, s.DefaultArgs); _err != nil {
+		return _err
+	}
 	p.WriteInt32(-1) // null CategoryAlgorithms
 	p.WriteInt32(-1) // null CategoryArgs
 	return nil
@@ -63,13 +67,11 @@ func (s *UserData) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := types.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.DefaultArgs = _b
 	}
 	return nil // opaque CategoryAlgorithms: cannot skip without known wire format
 }

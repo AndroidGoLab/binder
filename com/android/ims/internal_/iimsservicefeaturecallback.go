@@ -64,6 +64,7 @@ func (p *ImsServiceFeatureCallbackProxy) ImsFeatureCreated(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsServiceFeatureCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceFeatureCallback, MethodIImsServiceFeatureCallbackImsFeatureCreated)

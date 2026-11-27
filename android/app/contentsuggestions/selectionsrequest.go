@@ -2,6 +2,7 @@ package contentsuggestions
 
 import (
 	"context"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -9,6 +10,7 @@ import (
 
 type SelectionsRequest struct {
 	TaskId int32
+	Extras *os.Bundle
 }
 
 var _ parcel.Parcelable = (*SelectionsRequest)(nil)
@@ -18,8 +20,10 @@ func (s *SelectionsRequest) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.TaskId)
-	p.WriteInt32(0)  // null InterestPoint
-	p.WriteInt32(-1) // null Extras
+	p.WriteInt32(0) // null InterestPoint
+	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -41,13 +45,11 @@ func (s *SelectionsRequest) UnmarshalParcel(
 		}
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := os.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Extras = _b
 	}
 	return nil
 }

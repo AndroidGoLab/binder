@@ -2,6 +2,7 @@ package session
 
 import (
 	"context"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type PlaybackState struct {
 	Actions          int64
 	ActiveItemId     int64
 	ErrorMessage     *string
+	Extras           *types.Bundle
 }
 
 var _ parcel.Parcelable = (*PlaybackState)(nil)
@@ -33,7 +35,9 @@ func (s *PlaybackState) MarshalParcel(
 	p.WriteInt32(-1) // null CustomActions
 	p.WriteInt64(s.ActiveItemId)
 	parcel.WritePlainCharSequence(p, s.ErrorMessage)
-	p.WriteInt32(-1) // null Extras
+	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	return nil
 }
 

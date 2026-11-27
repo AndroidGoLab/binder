@@ -5,6 +5,7 @@ import (
 	contentTypes "github.com/AndroidGoLab/binder/android/content/types"
 	drawable "github.com/AndroidGoLab/binder/android/graphics/drawable"
 	netTypes "github.com/AndroidGoLab/binder/android/net/types"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	types "github.com/AndroidGoLab/binder/android/widget/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -44,6 +45,7 @@ type Notification struct {
 	LargeIcon                             *drawable.Icon
 	Sound                                 *netTypes.Uri
 	FullScreenIntent                      *PendingIntent
+	Extras                                *osTypes.Bundle
 	BigContentView                        *types.RemoteViews
 	HeadsUpContentView                    *types.RemoteViews
 	PublicVersion                         *Notification
@@ -124,7 +126,7 @@ func (s *Notification) MarshalParcel(
 		p.WriteInt32(0)
 	}
 	p.WriteInt32(s.AudioStreamType)
-	p.WriteInt32(-1) // null AudioAttributes
+	p.WriteInt32(0)  // null AudioAttributes
 	p.WriteInt32(-1) // null Vibrate
 	p.WriteInt32(s.LedARGB)
 	p.WriteInt32(s.LedOnMS)
@@ -142,7 +144,9 @@ func (s *Notification) MarshalParcel(
 	p.WriteString(s.Category)
 	p.WriteString(s.GroupKey)
 	p.WriteString(s.SortKey)
-	p.WriteInt32(-1) // null Extras
+	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	p.WriteInt32(-1) // null Actions
 	if s.BigContentView != nil {
 		p.WriteInt32(1)
@@ -194,7 +198,7 @@ func (s *Notification) MarshalParcel(
 	p.WriteInt32(s.BadgeIcon)
 	parcel.WritePlainCharSequence(p, s.SettingsText)
 	p.WriteInt32(s.GroupAlertBehavior)
-	p.WriteInt32(-1) // null BubbleMetadata
+	p.WriteInt32(0) // null BubbleMetadata
 	p.WriteBool(s.AllowSystemGeneratedContextualActions)
 	p.WriteInt32(s.FgsDeferBehavior)
 	return nil

@@ -5,6 +5,7 @@ import (
 	pm "github.com/AndroidGoLab/binder/android/content/pm"
 	drawable "github.com/AndroidGoLab/binder/android/graphics/drawable"
 	hdmi "github.com/AndroidGoLab/binder/android/hardware/hdmi"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -26,6 +27,7 @@ type TvInputInfo struct {
 	Label                          *string
 	Icon                           *drawable.Icon
 	HdmiDeviceInfo                 *hdmi.HdmiDeviceInfo
+	Extras                         *os.Bundle
 }
 
 var _ parcel.Parcelable = (*TvInputInfo)(nil)
@@ -68,7 +70,9 @@ func (s *TvInputInfo) MarshalParcel(
 	p.WriteBool(s.IsConnectedToHdmiSwitch)
 	p.WriteInt32(s.HdmiConnectionRelativePosition)
 	p.WriteString16(s.ParentId)
-	p.WriteInt32(-1) // null Extras
+	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -182,13 +186,11 @@ func (s *TvInputInfo) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := os.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Extras = _b
 	}
 	return nil
 }

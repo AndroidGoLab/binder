@@ -2,6 +2,7 @@ package metrics
 
 import (
 	"context"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type TrackChangeEvent struct {
 	Width                  int32
 	Height                 int32
 	VideoFrameRate         float32
+	MetricsBundle          *os.Bundle
 }
 
 var _ parcel.Parcelable = (*TrackChangeEvent)(nil)
@@ -43,7 +45,9 @@ func (s *TrackChangeEvent) MarshalParcel(
 	p.WriteInt32(s.Width)
 	p.WriteInt32(s.Height)
 	p.WriteFloat32(s.VideoFrameRate)
-	p.WriteInt32(-1) // null MetricsBundle
+	if _err := os.WriteBundle(ctx, p, s.MetricsBundle); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -141,13 +145,11 @@ func (s *TrackChangeEvent) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := os.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.MetricsBundle = _b
 	}
 	return nil
 }

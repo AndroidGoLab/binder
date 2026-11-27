@@ -3,6 +3,7 @@ package telecom
 import (
 	"context"
 	types "github.com/AndroidGoLab/binder/android/location/types"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -27,6 +28,7 @@ type ParcelableConnection struct {
 	StatusHints                    *StatusHints
 	DisconnectCause                *DisconnectCause
 	ConferenceableConnectionIds    []string
+	Extras                         *osTypes.Bundle
 }
 
 var _ parcel.Parcelable = (*ParcelableConnection)(nil)
@@ -80,7 +82,9 @@ func (s *ParcelableConnection) MarshalParcel(
 		p.WriteInt32(0)
 	}
 	p.WriteStringList(s.ConferenceableConnectionIds)
-	p.WriteInt32(-1) // null Extras
+	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	p.WriteInt32(s.ConnectionProperties)
 	p.WriteInt32(s.SupportedAudioRoutes)
 	p.WriteString16(s.ParentCallId)
@@ -187,13 +191,11 @@ func (s *ParcelableConnection) UnmarshalParcel(
 		s.ConferenceableConnectionIds = _sl
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := osTypes.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Extras = _b
 	}
 	s.ConnectionProperties, _err = p.ReadInt32()
 	if _err != nil {

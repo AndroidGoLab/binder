@@ -34,7 +34,7 @@ func (s *ScanResult) MarshalParcel(
 	} else {
 		p.WriteInt32(0)
 	}
-	p.WriteInt32(-1) // null GetBytes()
+	p.WriteInt32(0) // null GetBytes()
 	p.WriteInt32(s.Rssi)
 	p.WriteInt64(s.TimestampNanos)
 	p.WriteInt32(s.EventType)

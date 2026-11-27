@@ -1,0 +1,3 @@
+parcelables:
+    - name: Uri
+      native_parcelable: true

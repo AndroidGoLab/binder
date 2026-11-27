@@ -2,7 +2,8 @@ package contentcapture
 
 import (
 	"context"
-	types "github.com/AndroidGoLab/binder/android/content/types"
+	contentTypes "github.com/AndroidGoLab/binder/android/content/types"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -10,7 +11,8 @@ import (
 
 type ContentCaptureContext struct {
 	HasClientContext bool
-	ComponentName    *types.ComponentName
+	Extras           *types.Bundle
+	ComponentName    *contentTypes.ComponentName
 }
 
 var _ parcel.Parcelable = (*ContentCaptureContext)(nil)
@@ -20,8 +22,10 @@ func (s *ContentCaptureContext) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.HasClientContext)
-	p.WriteInt32(0)  // null Id
-	p.WriteInt32(-1) // null Extras
+	p.WriteInt32(0) // null Id
+	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	if s.ComponentName != nil {
 		p.WriteInt32(1)
 		if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
@@ -57,13 +61,11 @@ func (s *ContentCaptureContext) UnmarshalParcel(
 		}
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := types.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Extras = _b
 	}
 	{
 		_flag, _err := p.ReadInt32()
@@ -71,7 +73,7 @@ func (s *ContentCaptureContext) UnmarshalParcel(
 			return _err
 		}
 		if _flag != 0 {
-			s.ComponentName = &types.ComponentName{}
+			s.ComponentName = &contentTypes.ComponentName{}
 			if _err = s.ComponentName.UnmarshalParcel(p); _err != nil {
 				return _err
 			}

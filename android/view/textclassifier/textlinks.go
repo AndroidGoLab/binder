@@ -2,6 +2,7 @@ package textclassifier
 
 import (
 	"context"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -9,6 +10,7 @@ import (
 
 type TextLinks struct {
 	FullText string
+	Extras   *os.Bundle
 }
 
 var _ parcel.Parcelable = (*TextLinks)(nil)
@@ -19,7 +21,9 @@ func (s *TextLinks) MarshalParcel(
 ) error {
 	p.WriteString16(s.FullText)
 	p.WriteInt32(-1) // null Links
-	p.WriteInt32(-1) // null Extras
+	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	return nil
 }
 

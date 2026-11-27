@@ -2,6 +2,7 @@ package telecom
 
 import (
 	"context"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type PhoneAccount struct {
 	GroupId              string
 	SupportedAudioRoutes int32
 	SupportedUriSchemes  []string
+	Extras               *types.Bundle
 }
 
 var _ parcel.Parcelable = (*PhoneAccount)(nil)
@@ -30,8 +32,10 @@ func (s *PhoneAccount) MarshalParcel(
 	p.WriteInt32(-1) // null ShortDescription
 	p.WriteStringList(s.SupportedUriSchemes)
 	p.WriteInt32(0)
-	p.WriteInt32(0)  // placeholder (byte)(mIsEnabled?1:0)
-	p.WriteInt32(-1) // null Extras
+	p.WriteInt32(0) // placeholder (byte)(mIsEnabled?1:0)
+	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	p.WriteString16(s.GroupId)
 	p.WriteInt32(s.SupportedAudioRoutes)
 	p.WriteInt32(0) // null False

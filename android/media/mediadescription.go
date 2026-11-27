@@ -3,6 +3,7 @@ package media
 import (
 	"context"
 	drawable "github.com/AndroidGoLab/binder/android/graphics/drawable"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type MediaDescription struct {
 	Subtitle    *string
 	Description *string
 	Icon        *drawable.Icon
+	Extras      *types.Bundle
 }
 
 var _ parcel.Parcelable = (*MediaDescription)(nil)
@@ -34,9 +36,11 @@ func (s *MediaDescription) MarshalParcel(
 	} else {
 		p.WriteInt32(0)
 	}
-	p.WriteInt32(0)  // null IconUri
-	p.WriteInt32(-1) // null Extras
-	p.WriteInt32(0)  // null MediaUri
+	p.WriteInt32(0) // null IconUri
+	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
+	p.WriteInt32(0) // null MediaUri
 	return nil
 }
 
@@ -91,13 +95,11 @@ func (s *MediaDescription) UnmarshalParcel(
 		}
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := types.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Extras = _b
 	}
 	{
 		_opaqueFlag, _opaqueErr := p.ReadInt32()

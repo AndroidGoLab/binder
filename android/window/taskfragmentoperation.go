@@ -2,6 +2,7 @@ package window
 
 import (
 	"context"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type TaskFragmentOperation struct {
 	DimOnTask                     bool
 	MoveToBottomIfClearWhenLaunch bool
 	TaskFragmentCreationParams    *TaskFragmentCreationParams
+	Bundle                        *types.Bundle
 }
 
 var _ parcel.Parcelable = (*TaskFragmentOperation)(nil)
@@ -33,8 +35,10 @@ func (s *TaskFragmentOperation) MarshalParcel(
 	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
 		return _err
 	}
-	p.WriteInt32(0)  // null ActivityIntent
-	p.WriteInt32(-1) // null Bundle
+	p.WriteInt32(0) // null ActivityIntent
+	if _err := types.WriteBundle(ctx, p, s.Bundle); _err != nil {
+		return _err
+	}
 	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
 		return _err
 	}
@@ -78,13 +82,11 @@ func (s *TaskFragmentOperation) UnmarshalParcel(
 		}
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := types.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Bundle = _b
 	}
 	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr

@@ -147,6 +147,7 @@ func (p *TvInputClientProxy) OnSessionCreated(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnSessionCreated)
@@ -263,6 +264,7 @@ func (p *TvInputClientProxy) OnSessionEvent(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnSessionEvent)
@@ -323,6 +325,11 @@ func (p *TvInputClientProxy) OnChannelRetuned(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnChannelRetuned, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnChannelRetuned)
 	_compiledDescs := []string{
@@ -1339,6 +1346,7 @@ func (p *TvInputClientProxy) OnTvMessage(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTvMessage)
@@ -1399,6 +1407,11 @@ func (p *TvInputClientProxy) OnTuned(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTuned, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTuned)
 	_compiledDescs := []string{
@@ -1454,6 +1467,11 @@ func (p *TvInputClientProxy) OnRecordingStopped(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnRecordingStopped, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnRecordingStopped)
 	_compiledDescs := []string{
@@ -1727,6 +1745,7 @@ func (p *TvInputClientProxy) OnTvInputSessionData(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTvInputSessionData)

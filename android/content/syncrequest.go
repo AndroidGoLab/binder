@@ -2,6 +2,7 @@ package content
 
 import (
 	"context"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type SyncRequest struct {
 	SyncRunTimeSecs           int64
 	IsScheduledAsExpeditedJob bool
 	Authority                 string
+	Extras                    *types.Bundle
 }
 
 var _ parcel.Parcelable = (*SyncRequest)(nil)
@@ -20,7 +22,9 @@ func (s *SyncRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	p.WriteInt32(-1) // null Extras
+	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	p.WriteInt64(s.SyncFlexTimeSecs)
 	p.WriteInt64(s.SyncRunTimeSecs)
 	p.WriteInt32(0) // placeholder (mIsPeriodic?1:0)
@@ -38,13 +42,11 @@ func (s *SyncRequest) UnmarshalParcel(
 ) error {
 	var _err error
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := types.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Extras = _b
 	}
 	s.SyncFlexTimeSecs, _err = p.ReadInt64()
 	if _err != nil {

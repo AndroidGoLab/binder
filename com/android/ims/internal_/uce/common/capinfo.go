@@ -2,6 +2,7 @@ package common
 
 import (
 	"context"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -38,6 +39,7 @@ type CapInfo struct {
 	RcsIpVideoCallSupported     bool
 	RcsIpVideoOnlyCallSupported bool
 	CapTimestamp                int64
+	CapInfoBundle               *os.Bundle
 }
 
 var _ parcel.Parcelable = (*CapInfo)(nil)
@@ -77,7 +79,9 @@ func (s *CapInfo) MarshalParcel(
 	p.WriteBool(s.RcsIpVideoOnlyCallSupported)
 	p.WriteInt32(-1) // null Exts
 	p.WriteInt64(s.CapTimestamp)
-	p.WriteInt32(-1) // null CapInfoBundle
+	if _err := os.WriteBundle(ctx, p, s.CapInfoBundle); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -217,13 +221,11 @@ func (s *CapInfo) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := os.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.CapInfoBundle = _b
 	}
 	return nil
 }

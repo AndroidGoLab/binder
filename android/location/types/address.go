@@ -2,6 +2,7 @@ package types
 
 import (
 	"context"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -23,6 +24,7 @@ type Address struct {
 	HasLongitude    bool
 	Phone           string
 	Url             string
+	Extras          *osTypes.Bundle
 }
 
 var _ parcel.Parcelable = (*Address)(nil)
@@ -51,7 +53,9 @@ func (s *Address) MarshalParcel(
 	p.WriteInt32(0) // null Longitude
 	p.WriteString16(s.Phone)
 	p.WriteString16(s.Url)
-	p.WriteInt32(-1) // null Extras
+	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -147,13 +151,11 @@ func (s *Address) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := osTypes.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Extras = _b
 	}
 	return nil
 }

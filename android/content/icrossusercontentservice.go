@@ -56,6 +56,11 @@ func (p *CrossUserContentServiceProxy) UpdateContent(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceUpdateContent, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICrossUserContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossUserContentService, MethodICrossUserContentServiceUpdateContent)
 	_compiledDescs := []string{
@@ -107,6 +112,14 @@ func (p *CrossUserContentServiceProxy) UpdateContent(
 	if !_replyOwned {
 		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceUpdateContent)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -126,6 +139,11 @@ func (p *CrossUserContentServiceProxy) NotifyForUriAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceNotifyForUriAsUser, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICrossUserContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossUserContentService, MethodICrossUserContentServiceNotifyForUriAsUser)
 	_compiledDescs := []string{
@@ -173,6 +191,14 @@ func (p *CrossUserContentServiceProxy) NotifyForUriAsUser(
 	if !_replyOwned {
 		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceNotifyForUriAsUser)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -227,11 +253,23 @@ func (s *CrossUserContentServiceStub) OnTransaction(
 		}
 		_err = s.Impl.UpdateContent(ctx, _arg_uri, _arg_key, _arg_value)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionICrossUserContentServiceNotifyForUriAsUser:
 		var _arg_uri net.Uri
@@ -251,11 +289,23 @@ func (s *CrossUserContentServiceStub) OnTransaction(
 		}
 		_err := s.Impl.NotifyForUriAsUser(ctx, _arg_uri)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

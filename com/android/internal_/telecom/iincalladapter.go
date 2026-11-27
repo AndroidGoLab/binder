@@ -202,6 +202,11 @@ func (p *InCallAdapterProxy) DeflectCall(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInCallAdapter+"."+MethodIInCallAdapterDeflectCall, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInCallAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInCallAdapter, MethodIInCallAdapterDeflectCall)
 	_compiledDescs := []string{
@@ -361,6 +366,11 @@ func (p *InCallAdapterProxy) TransferCall(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInCallAdapter+"."+MethodIInCallAdapterTransferCall, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInCallAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInCallAdapter, MethodIInCallAdapterTransferCall)
 	_compiledDescs := []string{
@@ -697,6 +707,7 @@ func (p *InCallAdapterProxy) RequestCallEndpointChange(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInCallAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInCallAdapter, MethodIInCallAdapterRequestCallEndpointChange)
@@ -1235,6 +1246,11 @@ func (p *InCallAdapterProxy) AddConferenceParticipants(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInCallAdapter+"."+MethodIInCallAdapterAddConferenceParticipants, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInCallAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInCallAdapter, MethodIInCallAdapterAddConferenceParticipants)
 	_compiledDescs := []string{
@@ -1425,6 +1441,7 @@ func (p *InCallAdapterProxy) SendCallEvent(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInCallAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInCallAdapter, MethodIInCallAdapterSendCallEvent)
@@ -1492,6 +1509,7 @@ func (p *InCallAdapterProxy) PutExtras(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInCallAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInCallAdapter, MethodIInCallAdapterPutExtras)
@@ -1807,6 +1825,7 @@ func (p *InCallAdapterProxy) HandoverTo(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInCallAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInCallAdapter, MethodIInCallAdapterHandoverTo)

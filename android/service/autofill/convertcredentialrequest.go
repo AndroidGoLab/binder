@@ -3,6 +3,7 @@ package autofill
 import (
 	"context"
 	types "github.com/AndroidGoLab/binder/android/credentials/types"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -10,6 +11,7 @@ import (
 
 type ConvertCredentialRequest struct {
 	GetCredentialResponse *types.GetCredentialResponse
+	ClientState           *osTypes.Bundle
 }
 
 var _ parcel.Parcelable = (*ConvertCredentialRequest)(nil)
@@ -26,7 +28,9 @@ func (s *ConvertCredentialRequest) MarshalParcel(
 	} else {
 		p.WriteInt32(0)
 	}
-	p.WriteInt32(-1) // null ClientState
+	if _err := osTypes.WriteBundle(ctx, p, s.ClientState); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -46,13 +50,11 @@ func (s *ConvertCredentialRequest) UnmarshalParcel(
 		}
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := osTypes.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.ClientState = _b
 	}
 	return nil
 }

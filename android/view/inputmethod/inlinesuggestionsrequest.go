@@ -2,6 +2,7 @@ package inputmethod
 
 import (
 	"context"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type InlineSuggestionsRequest struct {
 	MaxSuggestionCount int32
 	HostPackageName    string
 	HostDisplayId      int32
+	Extras             *types.Bundle
 }
 
 var _ parcel.Parcelable = (*InlineSuggestionsRequest)(nil)
@@ -24,8 +26,10 @@ func (s *InlineSuggestionsRequest) MarshalParcel(
 	p.WriteInt32(s.MaxSuggestionCount)
 	p.WriteInt32(-1) // null InlinePresentationSpecs
 	p.WriteString16(s.HostPackageName)
-	p.WriteInt32(0)  // null SupportedLocales
-	p.WriteInt32(-1) // null Extras
+	p.WriteInt32(0) // null SupportedLocales
+	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	p.WriteInt32(s.HostDisplayId)
 	p.WriteInt32(0) // null InlineTooltipPresentationSpec
 	return nil

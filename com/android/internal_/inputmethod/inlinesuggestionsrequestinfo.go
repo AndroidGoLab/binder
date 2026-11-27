@@ -3,6 +3,7 @@ package inputmethod
 import (
 	"context"
 	types "github.com/AndroidGoLab/binder/android/content/types"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	autofillTypes "github.com/AndroidGoLab/binder/android/view/autofill/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -12,6 +13,7 @@ import (
 type InlineSuggestionsRequestInfo struct {
 	ComponentName *types.ComponentName
 	AutofillId    *autofillTypes.AutofillId
+	UiExtras      *osTypes.Bundle
 }
 
 var _ parcel.Parcelable = (*InlineSuggestionsRequestInfo)(nil)
@@ -36,7 +38,9 @@ func (s *InlineSuggestionsRequestInfo) MarshalParcel(
 	} else {
 		p.WriteInt32(0)
 	}
-	p.WriteInt32(-1) // null UiExtras
+	if _err := osTypes.WriteBundle(ctx, p, s.UiExtras); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -68,13 +72,11 @@ func (s *InlineSuggestionsRequestInfo) UnmarshalParcel(
 		}
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := osTypes.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.UiExtras = _b
 	}
 	return nil
 }

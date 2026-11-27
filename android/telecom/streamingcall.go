@@ -4,6 +4,7 @@ import (
 	"context"
 	types "github.com/AndroidGoLab/binder/android/content/types"
 	locationTypes "github.com/AndroidGoLab/binder/android/location/types"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type StreamingCall struct {
 	State         int32
 	ComponentName *types.ComponentName
 	Address       *locationTypes.Address
+	Extras        *osTypes.Bundle
 }
 
 var _ parcel.Parcelable = (*StreamingCall)(nil)
@@ -38,7 +40,9 @@ func (s *StreamingCall) MarshalParcel(
 	} else {
 		p.WriteInt32(0)
 	}
-	p.WriteInt32(-1) // null Extras
+	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	p.WriteInt32(s.State)
 	return nil
 }

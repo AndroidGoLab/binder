@@ -83,6 +83,7 @@ func (p *RingtonePlayerProxy) Play(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlay)
@@ -168,6 +169,7 @@ func (p *RingtonePlayerProxy) PlayWithVolumeShaping(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayWithVolumeShaping)
@@ -266,6 +268,7 @@ func (p *RingtonePlayerProxy) Stop(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerStop)
@@ -318,6 +321,7 @@ func (p *RingtonePlayerProxy) IsPlaying(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerIsPlaying)
@@ -364,6 +368,9 @@ func (p *RingtonePlayerProxy) IsPlaying(
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
 	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
@@ -394,6 +401,7 @@ func (p *RingtonePlayerProxy) SetPlaybackProperties(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerSetPlaybackProperties)
@@ -459,6 +467,11 @@ func (p *RingtonePlayerProxy) PlayAsync(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayAsync, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayAsync)
 	_compiledDescs := []string{
@@ -565,6 +578,11 @@ func (p *RingtonePlayerProxy) GetTitle(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerGetTitle, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerGetTitle)
 	_compiledDescs := []string{
@@ -608,6 +626,14 @@ func (p *RingtonePlayerProxy) GetTitle(
 	if !_replyOwned {
 		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerGetTitle)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -631,6 +657,11 @@ func (p *RingtonePlayerProxy) OpenRingtone(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerOpenRingtone)
 	_compiledDescs := []string{
@@ -674,6 +705,14 @@ func (p *RingtonePlayerProxy) OpenRingtone(
 	if !_replyOwned {
 		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -839,6 +878,7 @@ func (s *RingtonePlayerStub) OnTransaction(
 		}()
 		_reply.SetTargetAPILevel(_data.TargetAPILevel())
 		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
 		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -937,12 +977,24 @@ func (s *RingtonePlayerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetTitle(ctx, _arg_uri)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteString16(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIRingtonePlayerOpenRingtone:
 		var _arg_uri net.Uri
@@ -959,12 +1011,24 @@ func (s *RingtonePlayerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.OpenRingtone(ctx, _arg_uri)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteParcelFileDescriptor(_result)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

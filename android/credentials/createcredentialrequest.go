@@ -2,6 +2,7 @@ package credentials
 
 import (
 	"context"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,8 @@ type CreateCredentialRequest struct {
 	IsSystemProviderRequired    bool
 	AlwaysSendAppInfoToProvider bool
 	Origin                      string
+	CredentialData              *types.Bundle
+	CandidateQueryData          *types.Bundle
 }
 
 var _ parcel.Parcelable = (*CreateCredentialRequest)(nil)
@@ -21,8 +24,12 @@ func (s *CreateCredentialRequest) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.Type)
-	p.WriteInt32(-1) // null CredentialData
-	p.WriteInt32(-1) // null CandidateQueryData
+	if _err := types.WriteBundle(ctx, p, s.CredentialData); _err != nil {
+		return _err
+	}
+	if _err := types.WriteBundle(ctx, p, s.CandidateQueryData); _err != nil {
+		return _err
+	}
 	p.WriteBool(s.IsSystemProviderRequired)
 	p.WriteBool(s.AlwaysSendAppInfoToProvider)
 	p.WriteString(s.Origin)
@@ -38,22 +45,18 @@ func (s *CreateCredentialRequest) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := types.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.CredentialData = _b
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := types.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.CandidateQueryData = _b
 	}
 	s.IsSystemProviderRequired, _err = p.ReadBool()
 	if _err != nil {

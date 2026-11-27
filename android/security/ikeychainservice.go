@@ -1520,6 +1520,11 @@ func (p *KeyChainServiceProxy) GetPredefinedAliasForPackageAndUri(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri)
 	_compiledDescs := []string{
@@ -1567,6 +1572,14 @@ func (p *KeyChainServiceProxy) GetPredefinedAliasForPackageAndUri(
 	if !_replyOwned {
 		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.AconfigFlags() == nil {
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2319,12 +2332,24 @@ func (s *KeyChainServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetPredefinedAliasForPackageAndUri(ctx, _arg_packageName, _arg_uri)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetAconfigFlags(_data.AconfigFlags())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteString16(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIKeyChainServiceRemoveCredentialManagementApp:
 		_err := s.Impl.RemoveCredentialManagementApp(ctx)

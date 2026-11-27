@@ -2,6 +2,7 @@ package metrics
 
 import (
 	"context"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -22,6 +23,7 @@ type PlaybackMetrics struct {
 	LocalBytesRead                int64
 	NetworkTransferDurationMillis int64
 	Length                        int32
+	MetricsBundle                 *os.Bundle
 }
 
 var _ parcel.Parcelable = (*PlaybackMetrics)(nil)
@@ -48,7 +50,9 @@ func (s *PlaybackMetrics) MarshalParcel(
 	p.WriteInt64(s.NetworkTransferDurationMillis)
 	p.WriteInt32(s.Length)
 	p.WriteInt32(-1) // null DrmSessionId
-	p.WriteInt32(-1) // null MetricsBundle
+	if _err := os.WriteBundle(ctx, p, s.MetricsBundle); _err != nil {
+		return _err
+	}
 	return nil
 }
 

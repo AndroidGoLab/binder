@@ -89,6 +89,7 @@ func (p *VideoProviderProxy) AddVideoCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVideoProvider, MethodIVideoProviderAddVideoCallback)
@@ -141,6 +142,7 @@ func (p *VideoProviderProxy) RemoveVideoCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVideoProvider, MethodIVideoProviderRemoveVideoCallback)
@@ -599,6 +601,11 @@ func (p *VideoProviderProxy) SetPauseImage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoProvider+"."+MethodIVideoProviderSetPauseImage, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVideoProvider, MethodIVideoProviderSetPauseImage)
 	_compiledDescs := []string{

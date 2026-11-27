@@ -24,7 +24,7 @@ func (s *SharedLibraryInfo) MarshalParcel(
 ) error {
 	p.WriteString(s.Path)
 	p.WriteString(s.PackageName)
-	p.WriteInt32(-1) // null Size()])
+	p.WriteInt32(0) // null Size()])
 	p.WriteString(s.Name)
 	p.WriteInt64(s.Version)
 	p.WriteInt32(s.Type)

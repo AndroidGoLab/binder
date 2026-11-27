@@ -54,6 +54,11 @@ func (p *PacProxyInstalledListenerProxy) OnPacProxyInstalled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyInstalledListener+"."+MethodIPacProxyInstalledListenerOnPacProxyInstalled, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPacProxyInstalledListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPacProxyInstalledListener, MethodIPacProxyInstalledListenerOnPacProxyInstalled)
 	_compiledDescs := []string{

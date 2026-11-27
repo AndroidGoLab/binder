@@ -4,6 +4,7 @@ import (
 	"context"
 	content "github.com/AndroidGoLab/binder/android/content"
 	net "github.com/AndroidGoLab/binder/android/net"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type JobParameters struct {
 	StopReason              int32
 	InternalStopReason      int32
 	DebugStopReason         string
+	TransientExtras         *os.Bundle
 	ClipData                *content.ClipData
 	Network                 *net.Network
 }
@@ -31,7 +33,9 @@ func (s *JobParameters) MarshalParcel(
 	p.WriteInt32(s.JobId)
 	p.WriteString16(s.JobNamespace)
 	p.WriteInt32(-1) // null Extras
-	p.WriteInt32(-1) // null TransientExtras
+	if _err := os.WriteBundle(ctx, p, s.TransientExtras); _err != nil {
+		return _err
+	}
 	if s.ClipData != nil {
 		p.WriteInt32(1)
 		if _err := s.ClipData.MarshalParcel(ctx, p); _err != nil {
@@ -85,13 +89,11 @@ func (s *JobParameters) UnmarshalParcel(
 		}
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := os.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.TransientExtras = _b
 	}
 	{
 		_flag, _err := p.ReadInt32()

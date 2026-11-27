@@ -2,6 +2,7 @@ package tv
 
 import (
 	"context"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type AdRequest struct {
 	StopTime      int64
 	EchoInterval  int64
 	MediaFileType string
+	Metadata      *os.Bundle
 }
 
 var _ parcel.Parcelable = (*AdRequest)(nil)
@@ -24,12 +26,14 @@ func (s *AdRequest) MarshalParcel(
 ) error {
 	p.WriteInt32(s.Id)
 	p.WriteInt32(s.RequestType)
-	p.WriteInt32(-1) // null FileDescriptor
+	p.WriteInt32(0) // null FileDescriptor
 	p.WriteInt64(s.StartTime)
 	p.WriteInt64(s.StopTime)
 	p.WriteInt64(s.EchoInterval)
 	p.WriteString16(s.MediaFileType)
-	p.WriteInt32(-1) // null Metadata
+	if _err := os.WriteBundle(ctx, p, s.Metadata); _err != nil {
+		return _err
+	}
 	return nil
 }
 

@@ -2,6 +2,7 @@ package credentials
 
 import (
 	"context"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -9,6 +10,7 @@ import (
 
 type BeginCreateCredentialRequest struct {
 	Type string
+	Data *os.Bundle
 }
 
 var _ parcel.Parcelable = (*BeginCreateCredentialRequest)(nil)
@@ -19,7 +21,9 @@ func (s *BeginCreateCredentialRequest) MarshalParcel(
 ) error {
 	p.WriteInt32(0) // null CallingAppInfo
 	p.WriteString(s.Type)
-	p.WriteInt32(-1) // null Data
+	if _err := os.WriteBundle(ctx, p, s.Data); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -41,13 +45,11 @@ func (s *BeginCreateCredentialRequest) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := os.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Data = _b
 	}
 	return nil
 }

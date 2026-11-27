@@ -53,6 +53,11 @@ func (p *ConvertCredentialCallbackProxy) OnSuccess(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConvertCredentialCallback+"."+MethodIConvertCredentialCallbackOnSuccess, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIConvertCredentialCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConvertCredentialCallback, MethodIConvertCredentialCallbackOnSuccess)
 	_compiledDescs := []string{
@@ -106,6 +111,7 @@ func (p *ConvertCredentialCallbackProxy) OnFailure(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIConvertCredentialCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConvertCredentialCallback, MethodIConvertCredentialCallbackOnFailure)

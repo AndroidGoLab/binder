@@ -60,6 +60,7 @@ func (p *FillCallbackProxy) OnCancellable(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFillCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFillCallback, MethodIFillCallbackOnCancellable)
@@ -109,6 +110,11 @@ func (p *FillCallbackProxy) OnSuccess(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFillCallback+"."+MethodIFillCallbackOnSuccess, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFillCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFillCallback, MethodIFillCallbackOnSuccess)
 	_compiledDescs := []string{
@@ -163,6 +169,7 @@ func (p *FillCallbackProxy) OnFailure(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFillCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFillCallback, MethodIFillCallbackOnFailure)

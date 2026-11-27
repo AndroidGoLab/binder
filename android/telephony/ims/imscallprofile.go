@@ -2,6 +2,7 @@ package ims
 
 import (
 	"context"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type ImsCallProfile struct {
 	HasKnownUserIntentEmergency    bool
 	RestrictCause                  int32
 	CallerNumberVerificationStatus int32
+	FilteredExtras                 *types.Bundle
 	EmergencyUrns                  []string
 }
 
@@ -27,8 +29,10 @@ func (s *ImsCallProfile) MarshalParcel(
 ) error {
 	p.WriteInt32(s.ServiceType)
 	p.WriteInt32(s.CallType)
-	p.WriteInt32(-1) // null FilteredExtras
-	p.WriteInt32(0)  // null MediaProfile
+	if _err := types.WriteBundle(ctx, p, s.FilteredExtras); _err != nil {
+		return _err
+	}
+	p.WriteInt32(0) // null MediaProfile
 	p.WriteInt32(s.EmergencyServiceCategories)
 	p.WriteStringList(s.EmergencyUrns)
 	p.WriteInt32(s.EmergencyCallRouting)
@@ -53,13 +57,11 @@ func (s *ImsCallProfile) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := types.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.FilteredExtras = _b
 	}
 	{
 		_opaqueFlag, _opaqueErr := p.ReadInt32()

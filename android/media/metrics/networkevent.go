@@ -2,6 +2,7 @@ package metrics
 
 import (
 	"context"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -10,6 +11,7 @@ import (
 type NetworkEvent struct {
 	NetworkType            int32
 	TimeSinceCreatedMillis int64
+	MetricsBundle          *os.Bundle
 }
 
 var _ parcel.Parcelable = (*NetworkEvent)(nil)
@@ -20,7 +22,9 @@ func (s *NetworkEvent) MarshalParcel(
 ) error {
 	p.WriteInt32(s.NetworkType)
 	p.WriteInt64(s.TimeSinceCreatedMillis)
-	p.WriteInt32(-1) // null MetricsBundle
+	if _err := os.WriteBundle(ctx, p, s.MetricsBundle); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -37,13 +41,11 @@ func (s *NetworkEvent) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := os.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.MetricsBundle = _b
 	}
 	return nil
 }

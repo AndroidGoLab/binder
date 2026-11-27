@@ -14,6 +14,7 @@ type Message struct {
 	When          int64
 	SendingUid    int32
 	WorkSourceUid int32
+	Data          *Bundle
 }
 
 var _ parcel.Parcelable = (*Message)(nil)
@@ -27,7 +28,9 @@ func (s *Message) MarshalParcel(
 	p.WriteInt32(s.Arg2)
 	p.WriteInt32(0) // null p
 	p.WriteInt64(s.When)
-	p.WriteInt32(-1) // null Data
+	if _err := WriteBundle(ctx, p, s.Data); _err != nil {
+		return _err
+	}
 	p.WriteInt32(-1) // null ReplyTo
 	p.WriteInt32(s.SendingUid)
 	p.WriteInt32(s.WorkSourceUid)
@@ -64,13 +67,11 @@ func (s *Message) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Data = _b
 	}
 	return nil // opaque ReplyTo: cannot skip without known wire format
 }

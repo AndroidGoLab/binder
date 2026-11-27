@@ -4,6 +4,7 @@ import (
 	"context"
 	content "github.com/AndroidGoLab/binder/android/content"
 	drawable "github.com/AndroidGoLab/binder/android/graphics/drawable"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type ChooserTarget struct {
 	Score         float32
 	Icon          *drawable.Icon
 	ComponentName content.ComponentName
+	IntentExtras  *os.Bundle
 }
 
 var _ parcel.Parcelable = (*ChooserTarget)(nil)
@@ -34,7 +36,9 @@ func (s *ChooserTarget) MarshalParcel(
 	if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	p.WriteInt32(-1) // null IntentExtras
+	if _err := os.WriteBundle(ctx, p, s.IntentExtras); _err != nil {
+		return _err
+	}
 	return nil
 }
 

@@ -24,7 +24,7 @@ func (s *PeriodicAdvertisingReport) MarshalParcel(
 	p.WriteInt32(s.TxPower)
 	p.WriteInt32(s.Rssi)
 	p.WriteInt32(s.DataStatus)
-	p.WriteInt32(-1) // null GetBytes()
+	p.WriteInt32(0) // null GetBytes()
 	return nil
 }
 

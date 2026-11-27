@@ -2,6 +2,7 @@ package location
 
 import (
 	"context"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -24,6 +25,7 @@ type Location struct {
 	BearingAccuracyDegrees       float32
 	MslAltitudeMeters            float64
 	MslAltitudeAccuracyMeters    float32
+	Extras                       *types.Bundle
 }
 
 var _ parcel.Parcelable = (*Location)(nil)
@@ -68,7 +70,9 @@ func (s *Location) MarshalParcel(
 	if s.FieldsMask&1024 != 0 {
 		p.WriteFloat32(s.MslAltitudeAccuracyMeters)
 	}
-	p.WriteInt32(-1) // null Extras
+	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -161,13 +165,11 @@ func (s *Location) UnmarshalParcel(
 		}
 	}
 	{
-		_opaqueLen, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		_b, _bErr := types.ReadBundle(p)
+		if _bErr != nil {
+			return _bErr
 		}
-		if _opaqueLen > 0 {
-			p.SetPosition(p.Position() + int(_opaqueLen))
-		}
+		s.Extras = _b
 	}
 	return nil
 }

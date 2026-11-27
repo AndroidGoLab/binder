@@ -2,6 +2,7 @@ package metrics
 
 import (
 	"context"
+	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type EditingEndedEvent struct {
 	ExporterName           string
 	MuxerName              string
 	OperationTypes         int64
+	MetricsBundle          *os.Bundle
 }
 
 var _ parcel.Parcelable = (*EditingEndedEvent)(nil)
@@ -32,7 +34,9 @@ func (s *EditingEndedEvent) MarshalParcel(
 	p.WriteInt32(-1) // null InputMediaItemInfos
 	p.WriteInt32(0)  // null OutputMediaItemInfo
 	p.WriteInt64(s.OperationTypes)
-	p.WriteInt32(-1) // null MetricsBundle
+	if _err := os.WriteBundle(ctx, p, s.MetricsBundle); _err != nil {
+		return _err
+	}
 	return nil
 }
 

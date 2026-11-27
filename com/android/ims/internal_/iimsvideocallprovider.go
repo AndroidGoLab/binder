@@ -86,6 +86,7 @@ func (p *ImsVideoCallProviderProxy) SetCallback(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetCallback)
@@ -539,6 +540,11 @@ func (p *ImsVideoCallProviderProxy) SetPauseImage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetPauseImage, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetPauseImage)
 	_compiledDescs := []string{

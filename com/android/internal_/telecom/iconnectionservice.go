@@ -193,6 +193,7 @@ func (p *ConnectionServiceProxy) AddConnectionServiceAdapter(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIConnectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionService, MethodIConnectionServiceAddConnectionServiceAdapter)
@@ -256,6 +257,7 @@ func (p *ConnectionServiceProxy) RemoveConnectionServiceAdapter(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIConnectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionService, MethodIConnectionServiceRemoveConnectionServiceAdapter)
@@ -935,6 +937,11 @@ func (p *ConnectionServiceProxy) Deflect(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConnectionService+"."+MethodIConnectionServiceDeflect, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIConnectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionService, MethodIConnectionServiceDeflect)
 	_compiledDescs := []string{
@@ -1177,6 +1184,11 @@ func (p *ConnectionServiceProxy) Transfer(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConnectionService+"."+MethodIConnectionServiceTransfer, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIConnectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionService, MethodIConnectionServiceTransfer)
 	_compiledDescs := []string{
@@ -2139,6 +2151,11 @@ func (p *ConnectionServiceProxy) AddConferenceParticipants(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConnectionService+"."+MethodIConnectionServiceAddConferenceParticipants, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIConnectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionService, MethodIConnectionServiceAddConferenceParticipants)
 	_compiledDescs := []string{
@@ -2338,6 +2355,7 @@ func (p *ConnectionServiceProxy) SendCallEvent(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIConnectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionService, MethodIConnectionServiceSendCallEvent)
@@ -2478,6 +2496,7 @@ func (p *ConnectionServiceProxy) OnExtrasChanged(
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetAconfigFlags(_capabilities.AconfigFlags)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIConnectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionService, MethodIConnectionServiceOnExtrasChanged)
