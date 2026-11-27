@@ -10305,6 +10305,7 @@ parcelables:
         - name: Size
           write_method: int32
     - name: Bundle
+      native_parcelable: true
     - name: CarrierAssociatedAppEntry
       java_wire_format:
         - name: PackageName

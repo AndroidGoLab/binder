@@ -2038,10 +2038,13 @@ func NewActivityManagerProxy(remote binder.IBinder) *ActivityManagerProxy {
     return &ActivityManagerProxy{Remote: remote}
 }
 
-func (p *ActivityManagerProxy) GetProcessLimit(ctx context.Context) (int32, error) {
-    var _result int32
+func (p *ActivityManagerProxy) GetProcessLimit(ctx context.Context) (_result int32, _err error) {
     _data := parcel.New()
-    defer _data.Recycle()
+    defer func() {
+        if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+            binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetProcessLimit, "request", _cleanupErr)
+        }
+    }()
     _data.WriteInterfaceToken(DescriptorIActivityManager)
 
     _code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityManager, MethodIActivityManagerGetProcessLimit)
@@ -2050,10 +2053,20 @@ func (p *ActivityManagerProxy) GetProcessLimit(ctx context.Context) (int32, erro
     }
 
     _reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+    _replyOwned := _reply != nil && _reply != _data
+    if _replyOwned {
+        defer func() {
+            if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+                binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetProcessLimit, "reply", _cleanupErr)
+            }
+        }()
+    }
     if _err != nil {
         return _result, _err
     }
-    defer _reply.Recycle()
+    if !_replyOwned {
+        return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityManager+"."+MethodIActivityManagerGetProcessLimit)
+    }
 
     if _err = binder.ReadStatus(_reply); _err != nil {
         return _result, _err
@@ -2066,6 +2079,10 @@ func (p *ActivityManagerProxy) GetProcessLimit(ctx context.Context) (int32, erro
     return _result, nil
 }
 ```
+
+The proxy owns its request and any distinct reply, even when the transport returns an error.
+One-way calls discard such replies without decoding them. A cleanup failure is joined to an
+existing error or logged without changing a successful call's outcome.
 
 <!-- END GENERATED GENERATED_CODE -->
 
@@ -2103,7 +2120,7 @@ git submodule update --init --depth 1
 make generate
 ```
 
-This discovers all AIDL files across `frameworks-base`, `frameworks-native`, `hardware-interfaces`, and `system-hardware-interfaces`, infers search roots from package declarations, and generates Go proxies for all AOSP services. The current AOSP snapshot produces **5,421 Go files** across **417 packages**.
+This discovers all AIDL files across `frameworks-base`, `frameworks-native`, `hardware-interfaces`, and `system-hardware-interfaces`, infers search roots from package declarations, and generates Go proxies for all AOSP services. The current AOSP snapshot produces **5,423 Go files** across **417 packages**.
 
 Generated specs preserve the spelling of each AIDL type reference and record its
 resolved identity separately. The binding also retains a known package/type
@@ -2424,7 +2441,7 @@ See the example app at [`examples/gomobile/`](examples/gomobile/).
 │   └── driver.go             Open, mmap, ioctl BINDER_WRITE_READ
 ├── servicemanager/           ServiceManager client
 ├── errors/                   AIDL exception types (ExceptionCode, StatusError)
-├── android/                  Pre-generated AOSP service proxies (5,421 files)
+├── android/                  Pre-generated AOSP service proxies (5,423 files)
 │   ├── app/                  ActivityManager, AlarmManager, ...
 │   ├── os/                   ServiceManager, PowerManager, ...
 │   ├── hardware/             HAL interfaces
@@ -2433,6 +2450,6 @@ See the example app at [`examples/gomobile/`](examples/gomobile/).
 ├── interop/                  Interoperability helpers
 │   ├── gadb/                 Pure-Go ADB integration
 │   └── gomobile/             Android AAR via gomobile
-├── examples/                 108 runnable examples
+├── examples/                 111 runnable examples
 └── .github/workflows/        CI configuration
 ```
