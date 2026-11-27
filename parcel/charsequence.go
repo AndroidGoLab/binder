@@ -2,58 +2,98 @@ package parcel
 
 import "fmt"
 
+// CharSequenceValue is an Android CharSequence as TextUtils.writeToParcel
+// writes it. Text nil is a null CharSequence. Spans nil marks a plain
+// (unstyled) sequence; for a styled one it holds the raw span records up
+// to and including the 0 terminator, kept verbatim because each span
+// type has its own payload layout.
+//
+// Example: a VAL_CHARSEQUENCE Bundle value such as a notification title.
+type CharSequenceValue struct {
+	Text  *string
+	Spans []byte
+}
+
 // WritePlainCharSequence writes a nullable, unstyled Android CharSequence.
 //
 // Example: serialize a Bluetooth route name for the destination API.
 func WritePlainCharSequence(p *Parcel, text *string) {
-	p.WriteInt32(1)
-	if p.TargetAPILevel() == 29 {
-		p.WriteNullableString16(text)
-		return
-	}
-	p.WriteNullableString(text)
+	p.writeCharSequence(CharSequenceValue{Text: text})
 }
 
 // ReadPlainCharSequence reads the text and validates and skips its spans.
 //
 // Example: decode a route name and leave the next field aligned.
 func ReadPlainCharSequence(p *Parcel) (*string, error) {
-	kind, err := p.ReadInt32()
-	if err != nil {
-		return nil, err
-	}
-	if kind != 0 && kind != 1 {
-		return nil, fmt.Errorf("parcel: invalid CharSequence kind %d", kind)
-	}
-	var text *string
-	if p.TargetAPILevel() == 29 {
-		text, err = p.ReadNullableString16()
-	} else {
-		text, err = p.ReadNullableString()
-	}
-	if err != nil || text == nil || kind == 1 {
-		return text, err
-	}
-	for {
-		spanType, err := p.ReadInt32()
-		if err != nil {
-			return nil, fmt.Errorf("parcel: reading span type: %w", err)
-		}
-		if spanType == 0 {
-			return text, nil
-		}
-		if err := skipParcelableSpan(p, spanType); err != nil {
-			return nil, fmt.Errorf("parcel: span type %d: %w", spanType, err)
-		}
-	}
+	cs, err := p.readCharSequence()
+	return cs.Text, err
 }
 
 // SkipCharSequence consumes the same wire format as ReadPlainCharSequence.
 //
 // Example: skip an unknown list value without losing the following field.
 func SkipCharSequence(p *Parcel) error {
-	_, err := ReadPlainCharSequence(p)
+	_, err := p.readCharSequence()
 	return err
+}
+
+// writeCharSequence writes cs in the TextUtils layout: kind (1 plain,
+// 0 styled), the text for the target API, then the styled span records.
+//
+// Example: re-emit a decoded styled title byte-for-byte.
+func (p *Parcel) writeCharSequence(cs CharSequenceValue) {
+	switch {
+	case cs.Spans == nil:
+		p.WriteInt32(1)
+	default:
+		p.WriteInt32(0)
+	}
+	switch p.TargetAPILevel() {
+	case 29:
+		p.WriteNullableString16(cs.Text)
+	default:
+		p.WriteNullableString(cs.Text)
+	}
+	if cs.Text != nil {
+		p.WriteRawBytes(cs.Spans)
+	}
+}
+
+// readCharSequence reads the TextUtils layout, validating each span record
+// and keeping a styled sequence's records as raw bytes.
+//
+// Example: decode a VAL_CHARSEQUENCE value.
+func (p *Parcel) readCharSequence() (CharSequenceValue, error) {
+	kind, err := p.ReadInt32()
+	if err != nil {
+		return CharSequenceValue{}, err
+	}
+	if kind != 0 && kind != 1 {
+		return CharSequenceValue{}, fmt.Errorf("parcel: invalid CharSequence kind %d", kind)
+	}
+	var text *string
+	switch p.TargetAPILevel() {
+	case 29:
+		text, err = p.ReadNullableString16()
+	default:
+		text, err = p.ReadNullableString()
+	}
+	if err != nil || text == nil || kind == 1 {
+		return CharSequenceValue{Text: text}, err
+	}
+	start := p.Position()
+	for {
+		spanType, err := p.ReadInt32()
+		if err != nil {
+			return CharSequenceValue{}, fmt.Errorf("parcel: reading span type: %w", err)
+		}
+		if spanType == 0 {
+			return CharSequenceValue{Text: text, Spans: append([]byte(nil), p.Data()[start:p.Position()]...)}, nil
+		}
+		if err := skipParcelableSpan(p, spanType); err != nil {
+			return CharSequenceValue{}, fmt.Errorf("parcel: span type %d: %w", spanType, err)
+		}
+	}
 }
 
 // skipSpanWords consumes checked 32-bit span fields.
