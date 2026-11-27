@@ -148,6 +148,22 @@ func (d *Daemon) handleConnection(
 			}
 			continue
 		}
+		if length == wireFeatureQueryMarker {
+			if first {
+				logger.Debugf(ctx, "wire feature query before capability negotiation")
+				return
+			}
+			name, err := readWireFeatureQuery(conn)
+			if err != nil {
+				logger.Debugf(ctx, "reading wire feature query: %v", err)
+				return
+			}
+			if err := writeWireFeatureAnswer(conn, d.transport.ProtocolCapabilities().WireFeatures, name); err != nil {
+				logger.Debugf(ctx, "writing wire feature answer: %v", err)
+				return
+			}
+			continue
+		}
 		first = false
 		descriptor, code, flags, data, err := readRequestBody(conn, length)
 		if err != nil {

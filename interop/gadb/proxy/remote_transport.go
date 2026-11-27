@@ -21,8 +21,10 @@ const capabilityHandshakeTimeout = 5 * time.Second
 // proxy code.
 type RemoteTransport struct {
 	conn net.Conn
-	mu   sync.Mutex
-	capabilities binder.ProtocolCapabilities
+	// mu serializes exchanges on conn and guards featureAnswers.
+	mu             sync.Mutex
+	featureAnswers map[string]wireFeatureState
+	capabilities   binder.ProtocolCapabilities
 }
 
 // NewRemoteTransport connects to the daemon at the given TCP address.
@@ -51,7 +53,9 @@ func NewRemoteTransport(
 		conn.Close()
 		return nil, fmt.Errorf("clearing capability deadline: %w", err)
 	}
-	return &RemoteTransport{conn: conn, capabilities: caps}, nil
+	rt := &RemoteTransport{conn: conn, capabilities: caps, featureAnswers: make(map[string]wireFeatureState)}
+	rt.capabilities.WireFeatures = remoteWireFeatures{transport: rt}
+	return rt, nil
 }
 
 // Transact sends a binder transaction request to the remote daemon
@@ -94,6 +98,7 @@ func (rt *RemoteTransport) Transact(
 	reply := parcel.FromBytes(replyData)
 	reply.SetTargetAPILevel(rt.capabilities.APILevel)
 	reply.SetDisplayInfoWireProfile(rt.capabilities.DisplayInfoWireProfile)
+	reply.SetWireFeatures(rt.capabilities.WireFeatures)
 	return reply, nil
 }
 

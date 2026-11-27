@@ -17,6 +17,13 @@ import (
 	"github.com/AndroidGoLab/binder/tools/pkg/testutil"
 )
 
+// withoutWireFeatures drops the feature answerer, which the capability frame
+// does not carry: remote features are queried per name instead.
+func withoutWireFeatures(caps binder.ProtocolCapabilities) binder.ProtocolCapabilities {
+	caps.WireFeatures = nil
+	return caps
+}
+
 // TestDaemonNegotiatesAndAcceptsLegacyTransactions exercises the real handler.
 //
 // Example: a client negotiates target facts before an ordinary TCP request.
@@ -39,7 +46,7 @@ func TestDaemonNegotiatesAndAcceptsLegacyTransactions(t *testing.T) {
 		t.Fatal(err)
 	}
 	caps, err := readCapabilitiesResponse(client)
-	if err != nil || caps != transport.ProtocolCapabilities() {
+	if err != nil || caps != withoutWireFeatures(transport.ProtocolCapabilities()) {
 		t.Fatalf("capabilities %+v: %v", caps, err)
 	}
 	if err := WriteRequest(client, "", 0, 0, nil); err != nil {
@@ -109,7 +116,7 @@ func TestRemoteTransportNegotiatesBeforeTransactions(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer remote.Close()
-	if got := remote.ProtocolCapabilities(); got != transport.ProtocolCapabilities() {
+	if got := remote.ProtocolCapabilities(); got.WireFeatures == nil || withoutWireFeatures(got) != withoutWireFeatures(transport.ProtocolCapabilities()) {
 		t.Fatalf("capabilities %+v", got)
 	}
 	reply, err := remote.Transact(context.Background(), "", 0, 0, nil)

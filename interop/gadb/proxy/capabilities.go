@@ -94,9 +94,6 @@ func readCapabilitiesResponse(r io.Reader) (binder.ProtocolCapabilities, error) 
 	if api > math.MaxInt32 || profile > uint32(parcel.DisplayInfoWireProfileAndroid14Vsync) || capture > uint32(binder.SurfaceComposerCaptureAndroid14R35) {
 		return binder.ProtocolCapabilities{}, fmt.Errorf("invalid capability values: api=%d display=%d capture=%d", api, profile, capture)
 	}
-	// TODO: carry the device's wire features (aconfig flags, dex fields) as
-	// WireFeatures; without them host-side marshalling of feature-gated
-	// parcelables (Intent) reports the feature unknown.
 	return binder.ProtocolCapabilities{
 		APILevel:                int(api),
 		DisplayInfoWireProfile:  parcel.DisplayInfoWireProfile(profile),
